@@ -403,5 +403,20 @@
       "Factoring has short certificates for both yes and no answers. Why does that make it unlikely to be NP-complete, and why doesn't Shor's quantum factoring algorithm suggest quantum computers can solve NP-complete problems?",
       "Suppose someone proved P is not equal to NP tomorrow. Why would that still not guarantee public-key cryptography is secure? Use average-case hardness and one-way functions in your answer."
     ]
+  },
+  {
+    "number": 28,
+    "slug": "028-how-the-manhattan-project-was-managed",
+    "title": "How the Manhattan Project was managed",
+    "series": "afternoon",
+    "date": "2026-11-29",
+    "summary": "The Manhattan Project as an institution: the two-year drift after the Einstein letter, Groves and the Military Policy Committee, parallel paths and concurrent plant-building as real options, DuPont and the Hanford xenon crisis, the plutonium-240 pivot to implosion, compartmentalization and its limits, and when the 'Manhattan Project for X' template actually fits.",
+    "questions": [
+      "Why did the American uranium effort move so slowly between the Einstein letter and late 1941, and what two changes, one scientific and one institutional, broke the logjam?",
+      "Using the logic of options, why did running several enrichment and production methods in parallel make sense despite the cost, and why were the Oak Ridge plants chained together rather than one chosen as the winner?",
+      "Why did the Hanford B reactor shut itself down a few hours after starting, why had nobody seen this in earlier reactors, and what about the plant's design let it recover?",
+      "Why did plutonium-240 kill the gun-type design for plutonium, and why did the parallel uranium path matter when that happened?",
+      "Pick something people call for a 'Manhattan Project' for, and explain using the project's actual ingredients why the template does or does not fit."
+    ]
   }
 ]

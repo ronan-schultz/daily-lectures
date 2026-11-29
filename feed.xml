@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 028. How the Manhattan Project was managed</title>
+      <description>The Manhattan Project as an institution: the two-year drift after the Einstein letter, Groves and the Military Policy Committee, parallel paths and concurrent plant-building as real options, DuPont and the Hanford xenon crisis, the plutonium-240 pivot to implosion, compartmentalization and its limits, and when the 'Manhattan Project for X' template actually fits.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why did the American uranium effort move so slowly between the Einstein letter and late 1941, and what two changes, one scientific and one institutional, broke the logjam?
+2. Using the logic of options, why did running several enrichment and production methods in parallel make sense despite the cost, and why were the Oak Ridge plants chained together rather than one chosen as the winner?
+3. Why did the Hanford B reactor shut itself down a few hours after starting, why had nobody seen this in earlier reactors, and what about the plant's design let it recover?
+4. Why did plutonium-240 kill the gun-type design for plutonium, and why did the parallel uranium path matter when that happened?
+5. Pick something people call for a 'Manhattan Project' for, and explain using the project's actual ingredients why the template does or does not fit.</description>
+      <itunes:summary>The Manhattan Project as an institution: the two-year drift after the Einstein letter, Groves and the Military Policy Committee, parallel paths and concurrent plant-building as real options, DuPont and the Hanford xenon crisis, the plutonium-240 pivot to implosion, compartmentalization and its limits, and when the 'Manhattan Project for X' template actually fits.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why did the American uranium effort move so slowly between the Einstein letter and late 1941, and what two changes, one scientific and one institutional, broke the logjam?
+2. Using the logic of options, why did running several enrichment and production methods in parallel make sense despite the cost, and why were the Oak Ridge plants chained together rather than one chosen as the winner?
+3. Why did the Hanford B reactor shut itself down a few hours after starting, why had nobody seen this in earlier reactors, and what about the plant's design let it recover?
+4. Why did plutonium-240 kill the gun-type design for plutonium, and why did the parallel uranium path matter when that happened?
+5. Pick something people call for a 'Manhattan Project' for, and explain using the project's actual ingredients why the template does or does not fit.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/028-how-the-manhattan-project-was-managed.mp3" length="8465709" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-028-how-the-manhattan-project-was-managed</guid>
+      <pubDate>Sun, 29 Nov 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:23:30</itunes:duration>
+      <itunes:episode>28</itunes:episode>
+    </item>
+    <item>
       <title>AM 027. P versus NP: why checking might be easier than finding</title>
       <description>What P and NP actually mean (NP is not 'non-polynomial'), how the Cook-Levin theorem encodes a whole computation as a satisfiability formula, why NP-complete problems still get solved daily, where factoring and quantum computers sit, why cryptography needs far more than P not equal to NP, and the three barriers that block a proof.
 
