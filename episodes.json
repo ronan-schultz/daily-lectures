@@ -388,5 +388,20 @@
       "In the painting study, people learned better from interleaved examples but believed blocked study worked better. Explain why interleaving helps, and why fluency during practice is a poor guide to learning.",
       "The famous result that sleep improved finger-tapping speed by about twenty percent shrank on re-examination. Explain the main confound, why it inflates the overnight gain, and what it implies about judging your progress at the end of a long session."
     ]
+  },
+  {
+    "number": 27,
+    "slug": "027-p-versus-np",
+    "title": "P versus NP: why checking might be easier than finding",
+    "series": "morning",
+    "date": "2026-11-29",
+    "summary": "What P and NP actually mean (NP is not 'non-polynomial'), how the Cook-Levin theorem encodes a whole computation as a satisfiability formula, why NP-complete problems still get solved daily, where factoring and quantum computers sit, why cryptography needs far more than P not equal to NP, and the three barriers that block a proof.",
+    "questions": [
+      "People often say NP means 'not solvable in polynomial time'. Explain what NP actually means, and why it follows directly from that definition that every problem in P is also in NP.",
+      "In the Cook-Levin proof, a verifier's computation is laid out as a grid and translated into a satisfiability formula. Why does the locality of computation, each cell depending only on its neighbors at the previous step, let the formula have only polynomial size?",
+      "SAT is NP-complete, yet industrial solvers routinely handle formulas with millions of variables. Why doesn't this contradict NP-completeness, and what does clause learning do when the solver hits a contradiction?",
+      "Factoring has short certificates for both yes and no answers. Why does that make it unlikely to be NP-complete, and why doesn't Shor's quantum factoring algorithm suggest quantum computers can solve NP-complete problems?",
+      "Suppose someone proved P is not equal to NP tomorrow. Why would that still not guarantee public-key cryptography is secure? Use average-case hardness and one-way functions in your answer."
+    ]
   }
 ]

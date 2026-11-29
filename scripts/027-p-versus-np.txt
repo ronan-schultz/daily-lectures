@@ -1,0 +1,145 @@
+Picture a finished Sudoku. Someone hands it to you and asks: is this right? You run your eye down each row, each column, each box. A minute, maybe less. Now picture the blank grid, a hard one, and someone asks you to fill it in. That can take an hour, or defeat you entirely.
+
+Checking is easy. Finding is hard. Everyone feels that difference. The question at the center of today's lecture is whether that feeling is a fact about the universe or a fact about us. Is there a problem whose answers are easy to check but genuinely, provably hard to find? Or is every "hard" search problem secretly easy, and we just haven't found the trick?
+
+That is the P versus NP question. It has been open for more than fifty years, it carries a million dollar prize from the Clay Mathematics Institute, and most people who work on it think the answer is that checking really is easier than finding. Nobody can prove it.
+
+Before we go further, one myth to clear away. You will often hear that NP stands for "non-polynomial", meaning problems that can't be solved quickly. It doesn't. NP stands for nondeterministic polynomial time, and it is the class of problems whose answers can be checked quickly. Every easy problem is in NP too. Getting that one definition right untangles most of the confusion around the subject.
+
+Here is the roadmap. First, why computer scientists draw the line between easy and hard at "polynomial", and what that line hides. Second, what NP really is: verification, certificates, and the idea of a lucky guess. Third, reductions and NP-completeness, including the actual mechanism of the Cook-Levin theorem, which is the engine of the whole field. Fourth, the gap between theory and practice, because NP-complete problems get solved every day, and that is not a contradiction. Fifth, the strange middle ground: factoring, quantum computers, and why cryptography needs much more than P not equal to NP. And sixth, why this is so hard to prove, including three formal barriers that tell us which proof strategies are doomed.
+
+Part one. What "easy" means.
+
+Complexity theory measures an algorithm by how its running time grows as the input grows. Not seconds on a laptop, but the shape of the curve. If the input has some size, call it the input length, an algorithm might take time proportional to the input length, or the input length squared, or the input length cubed. Those are polynomials. Or it might take time proportional to two raised to the power of the input length. That is exponential.
+
+The difference is not a matter of degree. Double the input to a quadratic algorithm and it takes four times as long. Add just one item to an exponential algorithm and it takes twice as long. Add a hundred items and you have multiplied the running time by roughly ten to the thirty. No improvement in hardware rescues you from that. A computer a million times faster buys you about twenty more items.
+
+So P is the class of yes-or-no problems that can be solved in polynomial time. Is this number even? Is there a path from this city to that city in a road network? Is this list sorted? All in P.
+
+Why polynomial, specifically? In the mid nineteen sixties, Alan Cobham and Jack Edmonds independently argued that polynomial time is the right formal stand-in for "efficient". Edmonds made the case in a paper on matching in graphs, where he found a polynomial algorithm for a problem that looked like it needed brute force, and he argued that this, not raw speed on a particular machine, was the meaningful distinction.
+
+Here is the catch. Polynomial is a mathematical convenience, not a law of nature. An algorithm that runs in the input length to the hundredth power is technically in P and completely useless. An exponential algorithm whose base is one point zero zero zero one is technically hard and fine for any input you will ever meet. In practice this rarely bites, because natural problems that land in P tend to have small exponents, and when someone finds an ugly polynomial algorithm, it often gets whittled down. But keep it in mind. P versus NP is a question about asymptotic shape, and that matters for what a resolution would and wouldn't mean.
+
+Part two. What NP really is.
+
+Take a different kind of problem. You have a map with a few hundred cities and a road budget. Is there a tour that visits every city exactly once and comes in under budget? Or: here is a logical formula made of variables joined by "and", "or" and "not". Is there some assignment of true and false to the variables that makes the whole formula true? That second one is called Boolean satisfiability, or SAT, and it will be our workhorse.
+
+Nobody knows a polynomial algorithm for either. But notice what they share. If the answer is yes, there is a short piece of evidence that proves it. For the tour, the evidence is the tour itself: a list of cities in order. You can check that it visits each city once and add up the distances in a few moments. For SAT, the evidence is the assignment: plug in the trues and falses and evaluate the formula.
+
+That evidence is called a certificate, or a witness. And that is the whole definition. NP is the class of yes-or-no problems where every yes instance has a certificate that is short, meaning polynomial in the input size, and that can be checked in polynomial time. No requirement that the certificate be easy to find. Only that it be easy to check once someone hands it to you.
+
+Where does the word "nondeterministic" come in? The original definition imagined a machine that, at each step, can branch and try every option at once, and accepts if any branch accepts. Equivalently, a machine that guesses perfectly. Such a machine could solve SAT by guessing the right assignment and then checking it. The two definitions are the same: the guess is the certificate, and the deterministic check is the verifier. The certificate version is easier to think about, so I'll stick with it.
+
+Two consequences fall out right away. First, P sits inside NP. If you can solve a problem in polynomial time, you can check it too: just ignore the certificate and solve it. So the question isn't whether these are different sets of problems in general. The question is whether NP contains anything outside P.
+
+Second, notice the asymmetry between yes and no. If a formula is satisfiable, the assignment proves it. But if a formula is unsatisfiable, what is the short proof of that? There's no obvious one. You'd seem to need to rule out every assignment. Problems where the no answers have short certificates form a class called co-NP. Whether NP equals co-NP is its own open question, and it's believed to be false too. That asymmetry will matter when we get to factoring.
+
+Part three. Reductions, and the hardest problems in NP.
+
+Here is the idea that turned a pile of separate hard problems into a single question.
+
+A reduction is a translation. Say you have problem A and problem B. If you can convert any instance of A into an instance of B in polynomial time, so that the answer is preserved, then B is at least as hard as A. Any fast algorithm for B gives you a fast algorithm for A: translate, then solve. Reductions let you compare the difficulty of problems that look nothing alike.
+
+Now the remarkable claim. A problem is called NP-complete if it is in NP, and every single problem in NP reduces to it. An NP-complete problem is a universal problem for the class. Solve it fast, and you solve everything in NP fast. Prove it can't be solved fast, and you have proved P is not equal to NP.
+
+It's not obvious that such problems should exist at all. In nineteen seventy-one, Stephen Cook proved that SAT is one. Leonid Levin found essentially the same result independently in the Soviet Union, published a couple of years later, so it is now called the Cook-Levin theorem.
+
+How do you prove that every problem in NP, including ones nobody has thought of yet, reduces to SAT? You can't go problem by problem. You have to work with the only thing they all have in common: each has a polynomial-time verifier. A machine that takes the input and a certificate and says yes or no.
+
+So here is the trick. Write down the entire computation of that verifier as a grid. Each row is a snapshot of the machine at one moment: the contents of its memory, where its read head is, what internal state it's in. The next row is the next moment. Because the verifier runs in polynomial time, the grid has polynomially many rows, and each row is polynomially long. So the grid is a polynomial-size object.
+
+Now introduce a true-or-false variable for every possible fact about every cell of the grid. "Cell at row seven, column twelve holds the symbol one." "The read head is at column twelve at row seven." And so on.
+
+Then write clauses that say: the first row holds the actual input. The certificate part of the first row is unconstrained; those variables are free. Every row follows from the row above it by the machine's rules. And the last row is in the accepting state.
+
+Here's why that works. The machine's rules are local. What happens to a cell at the next moment depends only on that cell and its immediate neighbors right now. So "row follows from the row above" breaks down into a huge number of small, local constraints, each mentioning a handful of variables. Each one is easy to write as a little formula. Glue them all together with "and".
+
+The resulting formula is satisfiable exactly when there is some way to fill in the free certificate variables that makes the verifier accept. In other words, exactly when the original instance is a yes. And the formula has polynomial size, and building it takes polynomial time. That's the reduction, done once, for every problem in NP at the same time.
+
+Notice the deep idea underneath. Computation is a chain of local steps, and local consistency can be checked by small constraints. A logical formula can encode a whole run of a machine. That insight shows up again and again, all over complexity theory.
+
+The very next year, nineteen seventy-two, Richard Karp showed that twenty-one well-known problems are NP-complete, by reducing SAT to them, directly or through chains. Graph coloring. Finding a large clique in a network. Packing items into a knapsack. Covering a set with as few pieces as possible. Scheduling. Before Karp, these were separate puzzles in separate fields, each with its own frustrated researchers. After Karp, they were one problem in different clothes. Since then, thousands more have joined the list, from protein folding models to generalized versions of Sudoku, Minesweeper and Tetris.
+
+There's a quiet consequence here. Thousands of NP-complete problems, attacked for decades by people in operations research, chip design, biology and logistics, many of whom had no idea they were working on the same thing. Not one fast algorithm ever turned up for any of them. That is a big part of why most researchers believe P is not equal to NP. It isn't a proof. It's a very large failed search.
+
+Part four. Hard in theory, solved every day.
+
+Now a twist that confuses a lot of people. SAT is NP-complete. And yet industrial SAT solvers routinely handle formulas with millions of variables. Chip manufacturers use them to verify hardware designs. Software tools use them to find bugs. Airlines solve enormous scheduling problems. How can this be?
+
+The answer is that NP-completeness is a statement about the worst case. It says: there is no polynomial algorithm that is correct on every possible instance, assuming P is not equal to NP. It says nothing about the instances people actually meet.
+
+Real-world formulas aren't random. They come from structured sources, circuits and schedules and programs, and they have a lot of exploitable regularity. Modern solvers use a method called conflict-driven clause learning. The solver makes guesses, propagates their consequences, and when it hits a contradiction it doesn't just backtrack. It analyzes why the contradiction happened and adds a new clause to the formula that rules out the whole family of bad choices at once. In effect, it learns lemmas as it goes. On structured problems this is spectacularly effective. On carefully built adversarial instances, it still blows up exponentially, just as theory predicts.
+
+There's a lovely phenomenon with random formulas, too. Generate random three-variable clauses and vary the ratio of clauses to variables. With few clauses, formulas are almost always satisfiable, and easy. With many clauses, almost always unsatisfiable, and contradictions show up fast. Right around a ratio of a little over four clauses per variable, the probability of satisfiability drops sharply from near one to near zero, like a phase transition in physics. And that is exactly where the solvers struggle most. The hard instances live on the knife edge.
+
+A similar story played out with linear programming. The simplex method, the workhorse of optimization since the nineteen forties, was shown in the early seventies to take exponential time on certain cleverly constructed examples. Yet in practice it was fast. Two things happened next. In nineteen seventy-nine, Leonid Khachiyan proved linear programming is actually in P, using a completely different method. And decades later, Daniel Spielman and Shang-Hua Teng explained why simplex works in practice: if you add a tiny bit of random noise to any input, the bad cases evaporate. The worst cases were fragile, needle-thin constructions.
+
+So when someone says a problem is NP-hard, the correct translation is: don't expect a guaranteed fast exact algorithm for every input. It is not: give up.
+
+One more escape route: approximation. If you can't find the best tour, maybe you can guarantee one within fifty percent of the best. For some problems that works beautifully. For others, the theory shows a hard wall. And this is one of the most striking results in the field.
+
+Take MAX three-SAT: given a formula of three-variable clauses, satisfy as many clauses as possible. A random assignment satisfies each clause with probability seven eighths, since only one of the eight true-false combinations of its variables fails it. So a coin flip gets you seven eighths of the optimum, on average. Johan Håstad proved, building on a deep result called the PCP theorem, that doing even slightly better than seven eighths, for every formula, is NP-hard. Flipping coins is optimal. Any cleverness beyond that would collapse P and NP.
+
+The PCP theorem itself deserves a sentence. It says that any NP certificate can be rewritten in a redundant form so that a verifier can check it by reading only a constant number of randomly chosen bits, and still catch any false claim with good probability. Think of it like error-correcting codes for proofs. If you liked episode eleven, that's the same spirit: spread the information out so that any error leaves fingerprints everywhere.
+
+Part five. The middle ground, and why cryptography needs more.
+
+If P is not equal to NP, is every problem in NP either easy or NP-complete? No. In nineteen seventy-five, Richard Ladner proved that if P and NP differ, there must be problems in between: in NP, not in P, and not NP-complete. His examples are artificial, but there are natural candidates.
+
+The most famous is factoring. Given a number and a bound, does the number have a factor below the bound? A factor is a certificate for yes. But here's the interesting part: the full prime factorization is a certificate for no as well, because you can check that the primes multiply to the number, check that they're prime, and see that none is below the bound. Checking primality is efficient; that was proven to be in P in two thousand two by Agrawal, Kayal and Saxena. So factoring sits in both NP and co-NP.
+
+That location is a strong hint that factoring is not NP-complete. If an NP-complete problem were in co-NP, then NP would equal co-NP, which almost no one believes. So factoring is probably hard but not maximally hard.
+
+This is where quantum computers come in, and where the popular story is often wrong. Peter Shor's algorithm factors in polynomial time on a quantum computer, which is why it threatens RSA, as we covered in episode nineteen. People often jump from there to "quantum computers solve NP-complete problems". There's no evidence for that, and good reason to doubt it. Shor's algorithm exploits a special structure, the hidden periodicity in modular arithmetic. NP-complete problems have no known structure of that kind. The best general quantum speedup for unstructured search, Grover's algorithm, only takes the square root of the number of possibilities. Square-rooting an exponential leaves an exponential. Two to the input length becomes two to half the input length. Faster, but still exponential.
+
+Now the cryptography point, and it's subtle. People often say "if P equals NP, all cryptography breaks", and conversely they imagine that proving P not equal to NP would make cryptography safe. The first is roughly right. The second is wrong.
+
+Cryptography needs something much stronger than P not equal to NP. First, P versus NP is about the worst case. A code-breaker doesn't need to break every key; breaking most keys, or even a noticeable fraction, is a disaster. Crypto needs problems that are hard on average, for randomly generated instances. Second, crypto needs you to be able to generate a hard instance together with its solution. You need to pick the secret, then publish the puzzle. That's the notion of a one-way function: easy to compute forward, hard to invert on average. Its existence implies P is not equal to NP, but the reverse isn't known.
+
+Russell Impagliazzo drew a famous map of this in the mid nineteen nineties: five possible worlds, with whimsical names. In "Algorithmica", P equals NP and search is easy. In "Heuristica", P is not equal to NP but hard instances are so rare that they almost never come up. In "Pessiland", hard-on-average problems exist but you can't generate them with known answers, so no cryptography: the worst of both worlds. In "Minicrypt", one-way functions exist, giving you things like secure hashing and private-key encryption, but not public-key systems. And in "Cryptomania", public-key cryptography is possible, which is where most people bet we live. Proving P not equal to NP would only rule out the first world. All the others would still be on the table.
+
+And the flip side. If someone proved P equals NP tomorrow, would banks fall by Friday? Only if the proof were constructive and the polynomial were small. A non-constructive proof, or an algorithm with an exponent in the thousands, would be a mathematical earthquake with almost no immediate practical effect. Back to part one: the polynomial line hides constants and exponents.
+
+Part six. Why it's so hard to prove.
+
+Let's start with some history. In nineteen fifty-six, a decade and a half before Cook, Kurt Gödel, yes, the incompleteness Gödel from episode three, wrote a letter to John von Neumann, who was dying of cancer. In it, Gödel asked, in essence, how fast a machine could decide whether a mathematical statement has a proof of a given length. He noted that if it could be done in time roughly linear or quadratic in the proof length, the consequences would be enormous: much of the work of mathematicians could be replaced by machines. That is the P versus NP question in all but name. The letter was only rediscovered in the late nineteen eighties.
+
+It's a good frame for why the question matters beyond computers. If P equaled NP in a practical way, then whenever you could recognize a good solution, a proof, a design, a short explanation of data, you could find one efficiently. Creativity, in the narrow sense of finding things that are easy to verify, would be automatable.
+
+So why can't anyone settle it? Partly because lower bounds are fundamentally harder than upper bounds. To show a problem is easy, you exhibit one algorithm. To show it's hard, you must rule out every possible algorithm, including ones based on ideas nobody has had yet. And we're astonishingly bad at that. We can't even prove that SAT requires more than a small constant multiple of linear time on general models. The gap between what we can prove and what we believe is vast.
+
+Worse, complexity theorists have proved theorems about their own failures. Three barriers, each showing a whole family of proof techniques can't work.
+
+The first is relativization, from Theodore Baker, John Gill and Robert Solovay in nineteen seventy-five. Imagine giving every machine access to a magic black box, an oracle, that answers some fixed question in a single step. Many classic proof techniques, like the diagonalization used by Turing and Gödel, work just as well with any oracle attached. They "relativize". Baker, Gill and Solovay built one oracle relative to which P equals NP, and another relative to which they differ. So any proof that works the same way with every oracle can't resolve the question, because it would have to give the same answer in both worlds. Diagonalization alone is out.
+
+The second is natural proofs, from Alexander Razborov and Steven Rudich in the mid nineties. They looked at the techniques that had produced real lower bounds for restricted kinds of circuits, and noticed those proofs share a shape. They identify some simple, easily checkable property that random functions tend to have and easy functions lack. Razborov and Rudich showed that if a proof of that shape could separate P from NP, it would also give an efficient way to tell pseudorandom functions apart from truly random ones, which would break the very cryptography we believe exists. So, if strong cryptography is real, natural proofs can't do the job. There's a beautiful irony there: the hardness we're trying to prove protects itself from the most obvious ways of proving it.
+
+The third, algebrization, from Scott Aaronson and Avi Wigderson in two thousand eight, extended the relativization barrier to cover the algebraic techniques behind some of the field's biggest successes. A real proof has to slip past all three at once. Not impossible, but nobody has come close for P versus NP.
+
+In surveys of researchers over the last two decades, a large and growing majority, close to nine in ten in the most recent, say they believe P is not equal to NP. A few serious people dissent, arguing that our intuitions come from a tiny sample of algorithms. Primality testing and linear programming both turned out easier than many expected.
+
+Let's recap.
+
+P is the class of problems solvable in polynomial time, a formal stand-in for "efficient" that is robust across machine models but hides constants and exponents. NP is the class of problems whose yes answers have short certificates that can be checked in polynomial time. It does not mean "non-polynomial". P is inside NP; the question is whether the containment is strict.
+
+Reductions translate one problem into another, and NP-complete problems are the ones every NP problem reduces to. Cook and Levin proved SAT is NP-complete by encoding an entire verifier's computation as a grid, and exploiting the fact that computation is local, so local clauses can enforce it. Karp then showed twenty-one classic problems were the same problem in disguise.
+
+NP-completeness is about the worst case. Structured real-world instances are often easy, random instances are hardest at a sharp threshold, and approximation sometimes works and sometimes hits a proven wall, like the seven eighths limit for MAX three-SAT.
+
+Between P and NP-complete lie problems like factoring, which sits in both NP and co-NP and so is probably not NP-complete. Quantum computers factor efficiently but give only a square-root speedup for unstructured search. And cryptography needs average-case hardness and one-way functions, far more than P not equal to NP.
+
+Finally, proving lower bounds is brutally hard, and three barriers, relativization, natural proofs and algebrization, rule out whole families of techniques.
+
+Now, your five questions. Take a moment with each.
+
+Question one. People often say NP means "not solvable in polynomial time". Explain what NP actually means, and why it follows directly from that definition that every problem in P is also in NP.
+
+Question two. In the Cook-Levin proof, the computation of a verifier is laid out as a grid and translated into a satisfiability formula. Why does the locality of computation, the fact that each cell depends only on its neighbors at the previous step, make it possible for the formula to have only polynomial size?
+
+Question three. SAT is NP-complete, yet industrial solvers routinely handle formulas with millions of variables. Explain why this doesn't contradict NP-completeness, and describe what clause learning does when the solver hits a contradiction.
+
+Question four. Factoring has short certificates for both yes and no answers. Why does that make it unlikely to be NP-complete, and why doesn't Shor's quantum factoring algorithm suggest that quantum computers can solve NP-complete problems?
+
+Question five. Suppose someone proved P is not equal to NP tomorrow. Why would that still not guarantee that public-key cryptography is secure? Use the idea of average-case hardness and one-way functions in your answer.
+
+That's the lecture. Reply with your answers whenever you're ready.

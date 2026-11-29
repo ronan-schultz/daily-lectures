@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 027. P versus NP: why checking might be easier than finding</title>
+      <description>What P and NP actually mean (NP is not 'non-polynomial'), how the Cook-Levin theorem encodes a whole computation as a satisfiability formula, why NP-complete problems still get solved daily, where factoring and quantum computers sit, why cryptography needs far more than P not equal to NP, and the three barriers that block a proof.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. People often say NP means 'not solvable in polynomial time'. Explain what NP actually means, and why it follows directly from that definition that every problem in P is also in NP.
+2. In the Cook-Levin proof, a verifier's computation is laid out as a grid and translated into a satisfiability formula. Why does the locality of computation, each cell depending only on its neighbors at the previous step, let the formula have only polynomial size?
+3. SAT is NP-complete, yet industrial solvers routinely handle formulas with millions of variables. Why doesn't this contradict NP-completeness, and what does clause learning do when the solver hits a contradiction?
+4. Factoring has short certificates for both yes and no answers. Why does that make it unlikely to be NP-complete, and why doesn't Shor's quantum factoring algorithm suggest quantum computers can solve NP-complete problems?
+5. Suppose someone proved P is not equal to NP tomorrow. Why would that still not guarantee public-key cryptography is secure? Use average-case hardness and one-way functions in your answer.</description>
+      <itunes:summary>What P and NP actually mean (NP is not 'non-polynomial'), how the Cook-Levin theorem encodes a whole computation as a satisfiability formula, why NP-complete problems still get solved daily, where factoring and quantum computers sit, why cryptography needs far more than P not equal to NP, and the three barriers that block a proof.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. People often say NP means 'not solvable in polynomial time'. Explain what NP actually means, and why it follows directly from that definition that every problem in P is also in NP.
+2. In the Cook-Levin proof, a verifier's computation is laid out as a grid and translated into a satisfiability formula. Why does the locality of computation, each cell depending only on its neighbors at the previous step, let the formula have only polynomial size?
+3. SAT is NP-complete, yet industrial solvers routinely handle formulas with millions of variables. Why doesn't this contradict NP-completeness, and what does clause learning do when the solver hits a contradiction?
+4. Factoring has short certificates for both yes and no answers. Why does that make it unlikely to be NP-complete, and why doesn't Shor's quantum factoring algorithm suggest quantum computers can solve NP-complete problems?
+5. Suppose someone proved P is not equal to NP tomorrow. Why would that still not guarantee public-key cryptography is secure? Use average-case hardness and one-way functions in your answer.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/027-p-versus-np.mp3" length="8720445" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-027-p-versus-np</guid>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:24:13</itunes:duration>
+      <itunes:episode>27</itunes:episode>
+    </item>
+    <item>
       <title>PM 026. How skills are actually learned: practice, spacing and sleep, after the fact-checks</title>
       <description>The ten thousand hour rule versus what Ericsson actually found, the meta-analysis and violin replication that cut it down, chunking and the OK plateau, desirable difficulties (spacing, retrieval, interleaving), and why the famous twenty percent overnight sleep gain mostly shrank. Ends with a concrete guitar practice plan.
 
