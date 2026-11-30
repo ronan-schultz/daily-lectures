@@ -418,5 +418,20 @@
       "Why did plutonium-240 kill the gun-type design for plutonium, and why did the parallel uranium path matter when that happened?",
       "Pick something people call for a 'Manhattan Project' for, and explain using the project's actual ingredients why the template does or does not fit."
     ]
+  },
+  {
+    "number": 29,
+    "slug": "029-fusion-confinement-and-the-lawson-criterion",
+    "title": "Fusion confinement and the Lawson criterion",
+    "series": "morning",
+    "date": "2026-11-30",
+    "summary": "Deriving the Lawson criterion and triple product from a heating-versus-loss balance, then using it to explain tokamaks and stellarators, high-field magnets, laser-driven inertial fusion at NIF, and the neutron, tritium and engineering-gain problems between a burning plasma and a power plant. Opens with a callback on the GPS eccentricity correction.",
+    "questions": [
+      "In the derivation of the Lawson criterion, why does the condition end up on the product of density and confinement time, rather than on either one alone? Explain it from how heating and losses each scale with density.",
+      "Why does a purely toroidal magnetic field fail to confine a plasma, and how does twisting the field lines, in either a tokamak or a stellarator, fix the problem?",
+      "Fusion power density in a magnetic machine rises with the fourth power of the magnetic field strength, at a fixed ratio of plasma pressure to magnetic pressure. Why, and what does that mean for the size of a device built with high-temperature superconducting magnets?",
+      "In inertial fusion, why does the criterion become a condition on areal density, mass density times radius, and why does that make extreme compression essential rather than merely helpful?",
+      "NIF produced more fusion energy than the laser energy hitting the target, yet the facility consumed vastly more energy than it produced. Explain the difference between those two kinds of gain, and name the other obstacles, besides gain, between a burning plasma and a working power plant."
+    ]
   }
 ]

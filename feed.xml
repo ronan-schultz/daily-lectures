@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 029. Fusion confinement and the Lawson criterion</title>
+      <description>Deriving the Lawson criterion and triple product from a heating-versus-loss balance, then using it to explain tokamaks and stellarators, high-field magnets, laser-driven inertial fusion at NIF, and the neutron, tritium and engineering-gain problems between a burning plasma and a power plant. Opens with a callback on the GPS eccentricity correction.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In the derivation of the Lawson criterion, why does the condition end up on the product of density and confinement time, rather than on either one alone? Explain it from how heating and losses each scale with density.
+2. Why does a purely toroidal magnetic field fail to confine a plasma, and how does twisting the field lines, in either a tokamak or a stellarator, fix the problem?
+3. Fusion power density in a magnetic machine rises with the fourth power of the magnetic field strength, at a fixed ratio of plasma pressure to magnetic pressure. Why, and what does that mean for the size of a device built with high-temperature superconducting magnets?
+4. In inertial fusion, why does the criterion become a condition on areal density, mass density times radius, and why does that make extreme compression essential rather than merely helpful?
+5. NIF produced more fusion energy than the laser energy hitting the target, yet the facility consumed vastly more energy than it produced. Explain the difference between those two kinds of gain, and name the other obstacles, besides gain, between a burning plasma and a working power plant.</description>
+      <itunes:summary>Deriving the Lawson criterion and triple product from a heating-versus-loss balance, then using it to explain tokamaks and stellarators, high-field magnets, laser-driven inertial fusion at NIF, and the neutron, tritium and engineering-gain problems between a burning plasma and a power plant. Opens with a callback on the GPS eccentricity correction.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In the derivation of the Lawson criterion, why does the condition end up on the product of density and confinement time, rather than on either one alone? Explain it from how heating and losses each scale with density.
+2. Why does a purely toroidal magnetic field fail to confine a plasma, and how does twisting the field lines, in either a tokamak or a stellarator, fix the problem?
+3. Fusion power density in a magnetic machine rises with the fourth power of the magnetic field strength, at a fixed ratio of plasma pressure to magnetic pressure. Why, and what does that mean for the size of a device built with high-temperature superconducting magnets?
+4. In inertial fusion, why does the criterion become a condition on areal density, mass density times radius, and why does that make extreme compression essential rather than merely helpful?
+5. NIF produced more fusion energy than the laser energy hitting the target, yet the facility consumed vastly more energy than it produced. Explain the difference between those two kinds of gain, and name the other obstacles, besides gain, between a burning plasma and a working power plant.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/029-fusion-confinement-and-the-lawson-criterion.mp3" length="8417181" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-029-fusion-confinement-and-the-lawson-criterion</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:23:22</itunes:duration>
+      <itunes:episode>29</itunes:episode>
+    </item>
+    <item>
       <title>PM 028. How the Manhattan Project was managed</title>
       <description>The Manhattan Project as an institution: the two-year drift after the Einstein letter, Groves and the Military Policy Committee, parallel paths and concurrent plant-building as real options, DuPont and the Hanford xenon crisis, the plutonium-240 pivot to implosion, compartmentalization and its limits, and when the 'Manhattan Project for X' template actually fits.
 

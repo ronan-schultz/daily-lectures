@@ -1,0 +1,133 @@
+Here is a strange fact to start with. The core of the sun, the most famous fusion reactor there is, produces about as much power per cubic meter as a compost heap. A few hundred watts per cubic meter. Your own body, sitting still, makes more heat per unit volume than the center of the sun.
+
+So why does the sun shine so brightly? Because it is enormous, and because it is patient. Its main reaction chain starts with two protons fusing, and that first step needs one proton to turn into a neutron mid-collision, through the weak force. That almost never happens. A given proton in the sun's core waits, on average, billions of years before it fuses. The sun gets away with this because gravity holds the fuel in place for free, forever.
+
+We have neither the size nor the patience. A reactor has to burn thousands of times denser in power than the sun's core, with no gravity to hold it together. Tonight we make that problem precise. There is one inequality, written down by the British physicist John Lawson in the mid nineteen fifties, that every fusion machine on Earth is trying to satisfy. It is called the Lawson criterion. By the end of this lecture you should be able to derive it in your head, and use it to see why tokamaks are huge, why laser fusion is so violent, and why "fusion is always thirty years away" is a story about money as much as physics.
+
+But first, a short callback.
+
+Back in episode one, on GPS, there was a question about the eccentricity correction, and the answer was only half right. A GPS orbit is slightly elliptical. Near Earth the satellite moves faster and sits deeper in the gravity well, so its clock runs slow; far out, it runs fast. The key word is periodic: the error swings once per orbit, tens of nanoseconds at the extremes. A constant clock offset, set once at the factory, cannot cancel something that oscillates. So the receiver computes the correction itself, from the satellite's position and velocity, every time it solves for its location. A constant error, you can absorb into an unknown. A periodic error tied to known orbital geometry, you model and subtract.
+
+The roadmap. Part one: why fusion is hard, and why everyone uses deuterium and tritium. Part two: the energy balance, and Lawson's criterion. Part three: magnetic confinement, and why the plasma keeps escaping. Part four: inertial confinement, where you crush the fuel faster than it can fly apart. Part five: the gap between a burning plasma and a power plant.
+
+Part one. Why fusion is hard.
+
+Once two light nuclei touch, the strong force pulls them together and releases binding energy. The trouble is getting them to touch. Both are positive, so they repel, and the strong force only reaches about the width of a nucleus. In between is a wall of electric repulsion, the Coulomb barrier. For the lightest nuclei that wall is a few hundred kilo-electron-volts high.
+
+Here is the first popular claim to correct. People often say fusion needs temperatures where particles have enough energy to climb that wall. They don't. Reactors run at around ten to twenty kilo-electron-volts, which is more than ten times below the top of the barrier. Two things rescue us. First, quantum tunneling: a nucleus with less energy than the barrier still has a small probability of leaking through it, and that probability rises steeply with energy. Second, a hot gas has a spread of speeds, so there is always a tail of particles moving much faster than average. Fusion in a reactor happens almost entirely in a sweet spot, where the tail of the speed distribution, which shrinks as energy rises, overlaps with the tunneling probability, which grows. That overlap is called the Gamow peak.
+
+A unit translation: one kilo-electron-volt of temperature is about eleven and a half million kelvin, so ten is over a hundred million degrees, several times hotter than the sun's core. From here on I'll just say keV.
+
+Now, which fuel? The easiest reaction by far is deuterium plus tritium. Deuterium is hydrogen with one neutron, tritium is hydrogen with two. They fuse into helium four plus a free neutron, and release about seventeen and a half mega-electron-volts. That energy is not split evenly. Momentum conservation means the light neutron runs off with about fourteen mega-electron-volts, four fifths of the total, and the heavier helium nucleus, the alpha particle, keeps about three and a half.
+
+Hold on to that split. The alpha particle is charged, so it stays trapped in the fuel and heats it. The neutron is neutral, so it ignores every magnetic field you build and slams into the walls. One fifth of the energy keeps the fire going. Four fifths is what you harvest, and also what destroys your machine.
+
+Why not something cleaner? Because at reachable temperatures, deuterium-tritium reacts around a hundred times faster than the next best option. Deuterium-deuterium or proton-boron would ease the neutron and tritium problems, but need far higher temperatures and far better confinement.
+
+Part two. The energy balance, and Lawson.
+
+Take a plasma, a fully ionized gas, at some temperature and density. Fusion is producing heat, and heat is leaking out.
+
+Start with the leak. Rather than model every loss channel, define one number: the energy confinement time, the thermal energy stored divided by the rate at which it is lost. If a plasma holds a megajoule and leaks a megawatt, its confinement time is one second. It measures how good your thermos is, not how long the experiment lasts. A machine can run for an hour with a confinement time of a few seconds, as long as you keep reheating it.
+
+The stored energy in a plasma is easy. Each particle carries about three halves times the temperature. Count both ions and electrons, and you get three times the ion density times the temperature, per cubic meter. So the loss rate per cubic meter is three times the density times the temperature, all divided by the confinement time.
+
+Now the heating. Reactions per cubic meter per second equal the deuterium density times the tritium density times the reactivity, the cross section averaged over the speed distribution, which packages all the tunneling physics into one function of temperature. With a fifty-fifty mix, that's one quarter of the density squared, times the reactivity.
+
+Here is the catch. Only the alpha's share of each reaction stays in the plasma. So the self-heating per cubic meter is one quarter, times the density squared, times the reactivity, times the alpha energy of three and a half mega-electron-volts.
+
+Ignition means the fire sustains itself: alpha heating at least matches losses, with no external heating needed. Write that inequality and look at it. On the heating side, density squared. On the loss side, density to the first power, divided by the confinement time. Divide one density across, and the condition becomes: density times confinement time must exceed twelve times the temperature, divided by the reactivity times the alpha energy.
+
+That's Lawson's result: the product of density and confinement time must clear a threshold that depends only on temperature.
+
+Why the product? Fusion is a two-body process, so its rate grows like density squared, while losses grow like density, the amount of stuff you keep hot. Doubling density doubles the ratio of heating to losses; so does doubling confinement time. They're interchangeable. Thin and long, or dense and brief. That trade is exactly the split between the two main approaches to fusion.
+
+Now the temperature dependence. Between about ten and twenty kilo-electron-volts, the reactivity happens to rise roughly as temperature squared. So the threshold for density times confinement time goes like temperature divided by temperature squared, which is one over temperature. Multiply both sides by temperature, and in that range the temperature drops out of the right-hand side. You get a single number. Density times temperature times confinement time must exceed about three times ten to the twenty-one, in units of kilo-electron-volt seconds per cubic meter. That is the famous triple product, and its minimum sits around fourteen kilo-electron-volts.
+
+There is a nice physical reading of it. Density times temperature is pressure. So the triple product is pressure times confinement time. Fusion is a pressure-times-holding-time problem. Hold that phrasing; it explains the design of every machine we are about to discuss.
+
+Why not just go hotter? Above a few tens of kilo-electron-volts the reactivity flattens out, while pressure, which your magnets or lasers must fight, keeps rising. Fourteen keV is the sweet spot.
+
+One more set of definitions, because the news gets these wrong constantly. The physics gain is fusion power out divided by heating power delivered to the plasma. A gain of one is scientific breakeven. Ignition means the gain goes to infinity, because the plasma needs no external heating at all. Around a gain of five, alpha heating supplies more than half the total, and that is called a burning plasma. Engineering gain is different: electricity out of the plant over electricity drawn from the grid. It's the only number a utility cares about, and it is far harder. We'll see a famous result where the two differ by roughly a factor of a hundred.
+
+Part three. Magnetic confinement.
+
+The thin-and-long route. You want a plasma at a density of maybe ten to the twenty particles per cubic meter, which is about a millionth of the density of air, held for a few seconds. Nothing solid can touch it. So you use magnetic fields.
+
+A charged particle in a magnetic field spirals around the field line. Across the field, it is stuck on a tight circle, a few millimeters for an ion in a strong field. Along the field, it is completely free. So a straight magnetic tube confines particles sideways but lets them stream out the ends. Pinching the ends with stronger field, a magnetic mirror, reflects some of them, but collisions keep scattering particles into the leaky direction.
+
+The obvious fix: bend the tube into a doughnut, a torus, so the field lines have no ends.
+
+Here is the catch. In a torus, the field is necessarily stronger on the inside of the ring and weaker on the outside, because the coils are bunched together near the hole. A particle spiraling in a field that changes in strength across its orbit drifts. And in a curved field it drifts again, from the centrifugal effect of following the curve. Both drifts push ions one way, up, say, and electrons the other way, down. So the top of the plasma charges positive, the bottom negative, and now you have a vertical electric field. A charged particle in crossed electric and magnetic fields drifts perpendicular to both, and that is straight outward. Both ions and electrons, together, drift into the wall. A pure toroidal field fails within microseconds.
+
+The fix is to twist the field lines. If each field line winds around the short way of the doughnut as it goes around the long way, a particle spends part of its time on the top and part on the bottom, and the charge separation shorts itself out along the field line. This twist is called rotational transform, and the two main families of machines differ only in how they produce it.
+
+The tokamak gets the twist by driving a huge electric current through the plasma itself, millions of amps in a big machine. That current makes its own field that wraps the short way around. The idea came from Igor Tamm and Andrei Sakharov in the Soviet Union in the early nineteen fifties. For years it looked like just another concept, until the Soviet T-3 machine reported electron temperatures around a kilo-electron-volt in nineteen sixty-eight. Western physicists were skeptical, so a British team from Culham flew to Moscow in nineteen sixty-nine with a laser scattering diagnostic and measured it themselves. The numbers held. Within a few years, labs around the world converted to tokamaks.
+
+The tokamak's weakness is that current. It's driven like a transformer's secondary, so it is naturally pulsed, and it can go unstable and collapse in milliseconds, a disruption, dumping megajoules and huge forces into the structure.
+
+The stellarator, invented by Lyman Spitzer at Princeton in nineteen fifty-one, makes the twist entirely with external coils bent into wild three-dimensional shapes. No plasma current, so it can run continuously. The price was decades of poor confinement, because a twisted, non-symmetric field lets particles drift out. The modern fix is computational: optimize the coil shapes until particle orbits behave almost as if the field were symmetric. Germany's Wendelstein seven X, operating since twenty fifteen, is the flagship of that idea.
+
+Now, why are these machines so big? Turbulence. Early theory assumed heat leaked out through collisions, which would give excellent confinement. In practice, the steep gradient from a hundred million degrees to nearly nothing drives small turbulent eddies that carry heat out far faster. The practical answer is to make the path longer, so confinement time grows faster than linearly with the size of the machine.
+
+There was one great surprise. In nineteen eighty-two, Fritz Wagner's group on the German ASDEX tokamak found that when they pushed enough heating power in, the plasma suddenly jumped into a state with roughly double the confinement time. A thin layer at the edge spontaneously suppressed turbulence, sheared flows tearing the eddies apart, and a steep pressure step, the pedestal, formed. They called it high-confinement mode, or H-mode, and nearly every reactor design since assumes it. The catch: the edge pressure periodically crashes in bursts that blast heat onto the wall.
+
+Then there is the pressure limit. Remember the triple product is pressure times confinement time. Your plasma pressure is pushing against the magnetic field. The ratio of plasma pressure to magnetic pressure is called beta, and stability limits hold it to a few percent in a conventional tokamak. Magnetic pressure grows as the field strength squared. So, at fixed beta, plasma pressure goes as field strength squared, and fusion power density, which goes as pressure squared, rises with field strength to the fourth power.
+
+That fourth power is why the most interesting recent hardware story isn't plasma physics at all; it's superconductors. Magnets made from rare-earth barium copper oxide, so-called high-temperature superconductors, can carry much higher fields. In twenty twenty-one, Commonwealth Fusion Systems and MIT demonstrated a large magnet of this type at twenty tesla. Double the field, and in principle you get the same performance from a machine with a much smaller volume. That's the bet behind their compact SPARC tokamak.
+
+Part four. Inertial confinement.
+
+Now the other end of the trade. Forget holding the plasma. Compress the fuel to enormous density, heat it, and let it burn in the brief moment before it blows itself apart. The only thing confining it is its own inertia.
+
+What's the confinement time then? Roughly the time it takes a sound wave to cross the fuel, which is the radius divided by the sound speed. Plug that into Lawson's density-times-time condition, and the time becomes the radius divided by the sound speed. Sound speed is set by temperature. So at fixed temperature, the condition becomes a condition on density times radius. In inertial fusion people use mass density, and the key number is the areal density, the mass density times the radius, measured in grams per square centimeter. You can read it as how much stuff an alpha particle has to plow through on the way out. If the hot spot is thick enough, around a third of a gram per square centimeter, the alphas deposit their energy inside it and self-heating takes off.
+
+Here is the unforgiving part. The mass of fuel goes as density times radius cubed. If you need a fixed density times radius, then the mass you need goes as one over density squared. Compress the fuel a thousand times, and you need a million times less of it. That is why inertial fusion is about extreme compression. Without it, the fuel pellet would have to be a bomb-sized quantity. With it, you use a capsule a couple of millimeters across holding a fraction of a milligram of fuel.
+
+How do you compress it? At the National Ignition Facility in California, a hundred and ninety-two laser beams fire into a tiny gold cylinder called a hohlraum, whose walls glow with X-rays that bathe the capsule evenly and boil off its outer layer. That outer layer explodes outward, and by Newton's third law the rest of the capsule is driven inward, like a spherical rocket. The fuel implodes at a few hundred kilometers per second, stagnates in the center, and a central hot spot ignites, ideally spreading a burn wave out into the colder, denser fuel around it.
+
+The enemy here is a hydrodynamic instability called Rayleigh-Taylor. Whenever a light fluid pushes on a heavy one, the interface is unstable, which is the same reason water falls out of an upturned glass even though air pressure could hold it up. Any tiny bump on the capsule surface grows during the implosion, mixes cold shell material into the hot spot, and quenches it. So the capsule must be extraordinarily smooth and the drive extremely uniform.
+
+On December fifth, twenty twenty-two, NIF crossed target gain greater than one for the first time: about two megajoules of laser energy in, a little over three megajoules of fusion energy out. Since then the yields have climbed. In twenty twenty-five, a shot produced about eight and a half megajoules, a target gain of roughly four.
+
+Now, the honest version of the headline. That gain is fusion energy over laser energy arriving at the target. The lasers themselves are extraordinarily inefficient, flashlamp-pumped glass designed in the nineteen nineties, and to deliver those two megajoules they draw on the order of three hundred megajoules from the grid. So the wall-plug gain is around one percent. And NIF fires a few times a day at most, while a power plant would need something like ten shots per second, each with a precision-manufactured target costing pennies rather than many thousands of dollars. NIF exists mainly for weapons stewardship, not power. Ignition was a real milestone, but in physics gain, not engineering gain.
+
+Part five. From burning plasma to power plant.
+
+Back to magnetic fusion's scoreboard. The record for fusion energy from one pulse in a magnetic machine was set at JET, the Joint European Torus in England, in its final deuterium-tritium campaign in late twenty twenty-three: about sixty-nine megajoules over roughly five seconds. JET's best physics gain, back in nineteen ninety-seven, was about two thirds. So magnetic fusion has not yet reached scientific breakeven, though it is far closer to running steadily.
+
+The next big step is ITER, under construction in southern France with members including Europe, the US, China, Russia, Japan, Korea, and India. Its design goal is a gain of ten: five hundred megawatts of fusion from fifty megawatts of heating, sustained for several minutes. That's firmly in the burning-plasma regime, where alpha heating dominates and the plasma partly governs itself. ITER is big because of the size scaling of confinement time from part three, using conventional superconductors. Its schedule has slipped badly. A new baseline in twenty twenty-four put the start of research operations in twenty thirty-four, and deuterium-tritium operations around twenty thirty-nine.
+
+Now suppose the plasma works perfectly. Three problems remain, and they are why many fusion engineers say the plasma is the easy part.
+
+First, neutrons. Four fifths of the energy leaves as fourteen mega-electron-volt neutrons. They pass straight through the first wall and deposit their energy in a thick surrounding structure called the blanket, which is how you get heat out to make steam. But on the way they knock atoms out of their lattice positions in the wall material, many times over the life of a component, and their nuclear reactions produce helium inside the metal, which forms bubbles and embrittles it. No existing facility produces that neutron spectrum at reactor intensity, so we don't fully know how candidate materials will behave. It also activates the structure, though with the right alloys the waste is far shorter-lived than fission waste.
+
+Second, tritium. With a half-life of about twelve years, there's essentially none in nature; the civilian supply is mainly a byproduct of Canadian-design heavy-water reactors, measured in tens of kilograms. A plant making a gigawatt of electricity would burn on the order of a hundred kilograms a year. So a fusion plant must make its own fuel. You put lithium in the blanket. Lithium six absorbs a neutron and splits into helium and tritium. Each fusion reaction makes one neutron and consumes one tritium, so you need a breeding ratio above one, more than one tritium bred per tritium burned, to cover losses, decay, and the inventory to start the next plant. Some neutrons will be lost to structure and ports, so designs add neutron multipliers like beryllium or lead, which turn one fast neutron into two. Tritium breeding at scale has never been demonstrated. It is arguably the single most important unproven step.
+
+Third, recirculating power. Magnets, cryogenics, heating systems, pumps, all of it draws power. For a plant to sell meaningful electricity, the physics gain must be well above ITER's ten; reactor studies typically want twenty-five or more. That is the gap between scientific and engineering gain, the same gap we saw at NIF, just hidden in a different place.
+
+Finally, the old joke: fusion is thirty years away and always will be. Here is the real version. In nineteen seventy-six, a US government planning study laid out several funding scenarios for magnetic fusion, each with a projected date for a demonstration reactor. The aggressive plans gave dates in the nineteen nineties. And one scenario, at roughly the funding level of the day, was labeled in effect as "fusion never". Actual funding over the following decades ran below even that line. So the predictions were not simply naive about physics; they were conditional on money that never came. Though the physicists of the fifties really were naive about turbulence. Both stories are true. What's new is a stack of advances, NIF ignition, high-field magnets, optimized stellarators, and a wave of private capital, but whether anyone solves neutrons, tritium and gain on a commercial timeline is genuinely open.
+
+Let's recap.
+
+Fusion tunnels through the electric repulsion between nuclei, in the overlap between the hot tail of the speed distribution and the tunneling probability. Deuterium-tritium wins on reaction rate, and splits its energy: one fifth to an alpha that heats the fuel, four fifths to a neutron that heats the blanket and damages the walls.
+
+Lawson's criterion is a balance: alpha heating goes as density squared, losses as density over confinement time, so their product must clear a bar. Near fourteen keV that becomes a triple product, really pressure times confinement time.
+
+Magnetic machines go thin and long. The field must be twisted to cancel drifts, by plasma current or by shaped coils; turbulence sets confinement, so machines are big, unless high fields shrink them through the fourth-power law. Inertial machines go dense and brief, where the criterion becomes areal density and compression cuts the fuel needed as one over density squared.
+
+And a power plant still needs walls that survive neutrons, tritium breeding above one, and gain high enough to pay for itself.
+
+Now, five questions. Pause after each one and answer out loud before going on.
+
+Question one. In the derivation of the Lawson criterion, why does the condition end up on the product of density and confinement time, rather than on either one alone? Explain it from how heating and losses each scale with density.
+
+Question two. Why does a purely toroidal magnetic field fail to confine a plasma, and how does twisting the field lines, in either a tokamak or a stellarator, fix the problem?
+
+Question three. Fusion power density in a magnetic machine rises with the fourth power of the magnetic field strength, at a fixed ratio of plasma pressure to magnetic pressure. Walk through why, and explain what that means for the size of a device built with high-temperature superconducting magnets.
+
+Question four. In inertial fusion, why does the criterion become a condition on areal density, mass density times radius, and why does that make extreme compression essential rather than merely helpful?
+
+Question five. NIF produced more fusion energy than the laser energy hitting the target, yet the facility as a whole consumed vastly more energy than it produced. Explain the difference between those two kinds of gain, and name the other obstacles, besides gain, that stand between a burning plasma and a working power plant.
+
+That's the lecture. Reply with your answers whenever you're ready.
