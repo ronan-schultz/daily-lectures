@@ -1,0 +1,143 @@
+Picture a small room at Swarthmore College, around 1951. Seven or eight young men sit around a table. On the wall, a card shows a single vertical line. Next to it, another card shows three lines of different lengths, labeled one, two and three. The question is childishly easy: which of the three matches the first line? Alone, people get this right more than ninety nine times in a hundred.
+
+The men answer out loud, one by one, in seating order. For a couple of rounds everyone agrees. Then, on the third round, the first man gives an answer that is plainly wrong. So does the second. So does the third. By the time it reaches the man in the second to last seat, six people have calmly named the wrong line. He is the only real subject. Everyone else is working for the experimenter.
+
+What does he say?
+
+That scene, and a summer camp in the Oklahoma woods a few years later, became two of the most retold stories in social psychology. One is about conformity. The other is about how groups come to hate each other, and what makes them stop. Both are more interesting than their textbook summaries, in opposite ways. The Asch result is sturdier than skeptics expect, but it means something different from what most people think. Robbers Cave is the one that needs a harder look.
+
+Here is the roadmap. First, Muzafer Sherif and a trick of the eye that let him watch a social norm being born. Second, Asch's line experiments and the variations that reveal the mechanism. Third, how Asch has fared under replication. Fourth, Sherif again, at Robbers Cave, with the Eagles and the Rattlers. Fifth, the camp that collapsed, and what the archives show. And finally, what it all means, including the contact hypothesis.
+
+Part one. The light that moves.
+
+Muzafer Sherif was born in 1906 in western Turkey, in the last years of the Ottoman Empire. By his own account, he saw intergroup violence up close as a teenager after the First World War, and he spent his career asking how ordinary people end up inside groups that hate each other. He trained at Harvard and Columbia.
+
+His first famous experiment used an optical illusion called the autokinetic effect. Put a person in a completely dark room and show them a tiny, stationary point of light. Within seconds, the light seems to drift. It isn't moving at all. With no visual frame of reference, small eye movements get read as movement of the light. Ask people how far it moved, and they will give you a number, a few inches, maybe more, and it will vary a lot from person to person.
+
+Here is what Sherif did with that. He had people make estimates alone, and each settled into a personal range. Then he put two or three people in the dark room together, making their estimates out loud. Over a few sessions, their estimates converged on a shared number. A group norm had formed, out of nothing, about something that did not exist. And then the crucial part: when people were later tested alone again, they tended to keep the group's number. The norm had moved inside them.
+
+Notice the structure. The task was genuinely ambiguous. There was no right answer, so leaning on other people's estimates was arguably rational. If the world gives you no information, other people are the only information you have. That is what later researchers would call informational influence.
+
+That is exactly the gap that Solomon Asch wanted to close.
+
+Part two. Asch and the lines.
+
+Asch was born in Warsaw in 1907, emigrated to the United States as a boy, and became a psychologist strongly influenced by the Gestalt school, which stressed that people perceive and reason about the world as meaningful wholes. He was not a cynic about human nature. He thought Sherif's result said less than people claimed. Of course people go along with the group when the stimulus is a phantom. The real test, Asch reasoned, is a case where the right answer is obvious. Will people still yield when their own eyes tell them the group is wrong?
+
+He expected, by most accounts, that they mostly wouldn't.
+
+So he built the line task. Each session had a series of trials. On some, the confederates answered correctly. On the critical trials, usually twelve of eighteen, they all gave the same wrong answer, sometimes off by a large margin. The real subject always sat near the end, so he heard most of the group before he spoke.
+
+The headline numbers, which have been confirmed many times in the published reports, run like this. Across the critical trials, subjects went along with the wrong majority about a third of the time. Roughly three quarters of subjects conformed at least once. About a quarter never conformed at all. And a small minority conformed on nearly every trial.
+
+Now, here is the catch, and it is the part the textbooks usually drop. Turn that one third around. About two thirds of the time, a lone person facing a unanimous group of strangers said what they saw. Asch's own famous write-up, in Scientific American in 1955, was framed around independence and the conditions that support it, not just around yielding. Later scholars have written whole papers on what they call the puzzling misreading of the Asch study, in which a result that was mostly about people holding their ground became a parable about sheep.
+
+Both readings are true at once. A third is a strikingly high rate of error on a trivially easy task. And most responses were still independent. Keep both in mind.
+
+The variations are where the mechanism shows. Asch didn't just run one condition; he took the situation apart.
+
+First, group size. With only one confederate disagreeing, conformity was negligible. With two, it rose. With three, it was close to its full strength, and adding more people beyond that did little. So the effect is not proportional to the size of the crowd. It is about the appearance of a consensus, and three people who agree already look like one.
+
+Second, and most dramatic, the ally. If just one other person in the room gave the correct answer, breaking the unanimity, conformity collapsed, to something like a quarter of its usual level or less. And here is the subtle part. Asch also tried an ally who broke from the majority but gave a different wrong answer. That also cut conformity sharply. So the ally did not need to be right. What mattered was that someone had shown dissent was possible. The spell was the unanimity, not the specific claim.
+
+Third, privacy. When the subject could write the answer down instead of saying it aloud in front of the group, conformity dropped sharply. That is a big clue about mechanism. If the group had actually changed what people saw, writing it down privately wouldn't help. That it helps means much of the effect is about what people are willing to say, not what they perceive.
+
+Asch also interviewed his subjects afterward. A very small number seemed to actually see the lines the way the group did. More common was a distortion of judgment: they saw correctly but concluded they must be wrong. The rest knew the group was wrong and went along so as not to stand out. Later researchers named the two forces normative influence, the wish to be accepted, and informational influence, the belief that the group knows something you don't. Sherif's dark room was nearly all informational. Asch's room had both, with normative pressure doing more of the work.
+
+Part three. Did it hold up?
+
+The most famous challenge came from Britain in 1980. Stephen Perrin and Christopher Spencer ran the paradigm with university students in engineering, mathematics and chemistry, and found almost no conformity: a single conforming response in nearly four hundred critical trials. They called the Asch effect a child of its time, a product of the conformist atmosphere of nineteen fifties America.
+
+Here is the catch with that story. Those students were precisely the kind of people trained to trust measurement over social opinion, and Perrin and Spencer themselves found substantial conformity when they ran different groups under higher stakes, including young offenders facing probation officers as confederates. So the British result says less "conformity disappeared" and more "it depends heavily on who you are and who is in the room with you."
+
+The larger picture came from a 1996 meta-analysis by Rod Bond and Peter Smith, pooling well over a hundred Asch-type studies from seventeen countries. Within the United States, conformity had declined since the nineteen fifties. Across countries, it was higher in more collectivist cultures than in individualist ones. So it is partly a child of its time. But it doesn't vanish.
+
+The cleanest recent test is a replication by Axel Franzen and Sebastian Mader at the University of Bern, run in person in 2021 and published in 2023. About two hundred students sat at a table with five confederates and did the classic line task. The error rate on critical trials was thirty three percent, statistically indistinguishable from Asch's original. Seventy years, a different country, a very different culture of individualism, and nearly the same number.
+
+They added twists. When subjects earned a small cash payment for each correct answer, errors fell to about a quarter, but did not disappear. With political opinion statements instead of lines, people shifted toward the group there too. And personality, from intelligence to self esteem to need for approval, barely predicted who conformed. Conformity here looks less like a trait of weak people and more like a property of the situation.
+
+So the scorecard for Asch: the basic effect replicates well; the size shifts with culture, era, stakes and who the group is; and the standard telling exaggerates it by ignoring the two thirds of independent answers and the power of a single ally.
+
+Now, Sherif, and the woods.
+
+Part four. Robbers Cave.
+
+By the early nineteen fifties Sherif had moved from norms within a group to conflict between groups. His theory, which came to be called realistic conflict theory, was simple and, at the time, a bit radical. Hostility between groups, he argued, does not need bad people or deep personality flaws or ancient hatreds. It grows out of the structure of the situation: when two groups compete for something only one can have, prejudice and hostility follow. And, crucially, if you change the structure, by giving the groups goals that neither can reach without the other, hostility can be reduced.
+
+To test this, Sherif ran a series of field experiments disguised as summer camps. The most famous was in the summer of 1954, at Robbers Cave State Park in Oklahoma, named after an old outlaw hideout.
+
+The subjects were twenty two boys, about eleven years old, carefully screened to be as similar as possible: white, Protestant, middle class, from the Oklahoma City area, judged well adjusted, and strangers to one another. The point of the screening was to rule out every explanation except the one under test. If these boys came to hate each other, it would not be because of religion, race, class or troubled histories.
+
+The study ran in three stages. In the first, the boys arrived in two separate groups and, for about a week, neither group knew the other existed. Each group hiked, swam, cooked, and built an identity. They named themselves. One group became the Rattlers, the other the Eagles. They made flags and developed their own norms; the Rattlers, for instance, prided themselves on toughness.
+
+In the second stage, the groups were brought into contact through a tournament: baseball, tug of war, tent pitching, treasure hunts, with points and prizes. The winning team would get a trophy, and each winner would get a medal and a pocketknife. The losers would get nothing.
+
+What happened next is the part everyone remembers. Name-calling started almost immediately. The Eagles burned the Rattlers' flag. The Rattlers raided the Eagles' cabin. There were food fights in the mess hall, and some boys gathered rocks for a fight. Asked to rate the groups, boys rated their own as brave and friendly, and the other as sneaky and smelly. Ordinary, well-adjusted children had, within days, produced stereotypes, in-group favoritism and open hostility.
+
+Then the third stage, the one Sherif cared most about. First the researchers tried simple contact: putting the groups together for pleasant activities, like meals or watching a film. It didn't help. The meals just became venues for more food fights. Proximity alone did nothing.
+
+So the staff introduced what Sherif called superordinate goals: problems that both groups cared about and that neither could solve alone. The camp's water supply suddenly failed, and the boys had to work together to find the blockage in the pipe. A movie the boys wanted could only be rented if both groups pooled their money. On an outing, a truck that was supposed to fetch food got stuck, and the boys pulled it with a rope, the same rope they had used in the tug of war, now all on the same side.
+
+Over a series of these, hostility fell. Friendships began to cross group lines. At the end, the boys asked to ride home together on the same bus, and the group that had won a small prize used it to buy drinks for everyone.
+
+It is a lovely story. It went into every textbook. And that is exactly why it deserves the hard look.
+
+Part five. The camp that didn't work.
+
+Robbers Cave was not Sherif's first attempt. There were earlier camps, in 1949 and in 1953. The 1953 study, at a place called Middle Grove in upstate New York, is the key one, and it barely appeared in the published literature. The Australian writer and psychologist Gina Perry went into Sherif's archives and interviewed surviving participants and staff, and published what she found in a 2018 book called The Lost Boys.
+
+At Middle Grove, the plan was more ambitious. The boys first lived together as one group and formed friendships, and were then split into two teams, in a way designed to break up those friendships, to see if competition could override them. The staff, posing as camp workers, worked to sow conflict. According to Perry's account, staff engineered incidents, such as tearing down one group's tent, intending that the boys would blame the other team.
+
+Here is the catch: the boys didn't take the bait. They grew suspicious that the adults were behind the trouble. Instead of turning on each other, they started to doubt the staff. The conflict Sherif's theory predicted did not develop the way it was supposed to, and the study was abandoned before the planned conclusion. One former participant, interviewed decades later, described it as smart adults manipulating children of ten and eleven.
+
+First, the result was not inevitable. A similar setup produced a different outcome when the boys already knew each other and sensed the manipulation. So the 1954 design, with groups kept apart until they had separate identities, was not a neutral test. It was a design that had learned from failure.
+
+Second, Perry argues that the staff were not passive observers at Robbers Cave either. The archival record suggests the counselors shaped events: how they framed the competition, which incidents they let escalate, and when to step in. Even deciding to do nothing while a raid is being planned is an intervention when you are the adults in charge. Reviewers note that Perry sometimes fills gaps with her own inferences too. But the general point holds: the published account read as if hostility unfolded naturally, and the record shows a more managed process.
+
+Third, Robbers Cave was a single run, with two groups, at one camp. Statistically, that is a sample size of one, not twenty two. It is a vivid case study, not a test with a control condition.
+
+So what survived? Here is the balanced version. The claim that competition for scarce resources tends to breed group hostility is well supported by a lot of other evidence, from labs and from history. The claim that superordinate goals can reduce hostility is plausible and has some support. But Robbers Cave itself is weaker evidence for either than its fame suggests.
+
+And one finding from later research turned part of Sherif's theory on its head. In the early nineteen seventies, Henri Tajfel, a Polish-born Jewish psychologist who had served in the French army and survived the Second World War as a prisoner of war in Germany, ran what became known as the minimal group experiments. He split British schoolboys into groups on almost meaningless grounds, such as supposedly preferring one abstract painter over another, or even by a coin toss in later versions. The boys never met their group members and had nothing to compete over. Then he had them divide small sums of money between anonymous members of their own group and the other group.
+
+They favored their own group. Often, they even chose options that maximized the difference between the groups over options that would have given their own group more in absolute terms. So no real competition was needed. Category membership alone was enough to produce favoritism. This became the foundation of social identity theory, and it suggests that the Eagles and the Rattlers may have been primed for hostility the moment they had names and flags, before any trophies were on the table. Competition intensifies it; it may not be required to start it.
+
+One caution on Tajfel, in the spirit of honesty: minimal-group favoritism tends to be about giving your own group a bit more, rather than about actively harming the other. Favoritism and hostility are different things, and the jump from one to the other is exactly where real competition, history and leadership come in.
+
+Part six. What this means for real groups.
+
+A policy idea runs alongside all of this: the contact hypothesis. Gordon Allport, in his 1954 book The Nature of Prejudice, argued that contact reduces prejudice under certain conditions: equal status, common goals, cooperation, and support from authorities. That is close to Sherif. Shared meals at Robbers Cave weren't enough; cooperation toward a shared goal was.
+
+How well has the contact hypothesis held up? In 2006 Thomas Pettigrew and Linda Tropp published a meta-analysis of more than five hundred studies and found that contact was reliably associated with lower prejudice, and, interestingly, that Allport's conditions helped but weren't strictly necessary.
+
+Here is the catch. Most of those studies were correlational, and less prejudiced people seek out more contact, so the arrow could run backwards. In 2019 Elizabeth Levy Paluck, Seth Green and Donald Green looked only at randomized studies with delayed outcomes. There were far fewer, the effects were positive but smaller, and they were weakest for race and ethnicity. Contact probably helps; the strong claims outran the evidence.
+
+So what is the common lesson? It is about situations, not people.
+
+In Asch's room, the most powerful variable was not the size of the crowd but whether anyone had broken ranks. If you have ever sat in a meeting where everyone seemed to agree, until one person raised a doubt and three more suddenly had concerns, you have seen the ally effect. The practical moves follow: collect independent written judgments before discussion, let the most senior person speak last, and value the first dissenter even when they are wrong, because dissent is what unlocks the information in the room.
+
+Sherif's story says hostility can grow from the structure of incentives, and that goals no one can reach alone are a better lever than exhortation or mere exposure. Tajfel adds that labels and boundaries do some of the work on their own. And Perry adds a lesson about science: a vivid story, told by a researcher who already believed the theory, with the failed attempt left out, can become far more certain in the retelling than it ever was in the woods.
+
+Let me recap.
+
+Sherif's dark room showed a norm forming where there was no right answer, and persisting when people were tested alone. That is mostly informational influence.
+
+Asch made the answer obvious. People still went along with a wrong, unanimous majority about a third of the time, though most answers stayed independent. The pressure peaked at about three confederates, collapsed with one dissenter, even a wrong one, and fell when answers were private, which points to pressure on what people say, not on what they see.
+
+That effect has held up. It shifts with culture and era, the British null came from an unusual sample, and the 2021 Swiss replication landed at thirty three percent, with incentives reducing but not removing it.
+
+At Robbers Cave, competition produced hostility, mere contact didn't fix it, and superordinate goals did. But the failed Middle Grove camp, the staff's hand in events, and a sample of one make it weaker evidence than its fame suggests. Tajfel showed favoritism can arise with no competition at all, and contact works, but more modestly than its reputation once you look only at randomized studies.
+
+Now, the quiz. Five questions. Pause after each one, and answer out loud or in your head before moving on.
+
+Question one. In Asch's experiments, writing answers privately sharply reduced conformity. What does that tell you about whether the group changed what people perceived, and which kind of social influence does it point to?
+
+Question two. An ally who broke from the majority by giving a different wrong answer still cut conformity sharply. Why does that matter for understanding what gave the unanimous majority its power?
+
+Question three. Sherif's dark-room experiments and Asch's line experiments both produced conformity. Why did Asch think his design was the stronger test, and what kind of influence dominated in each?
+
+Question four. The Middle Grove camp in 1953 collapsed when the boys suspected the staff. Explain why that failure, and the way the 1954 design differed from it, weakens the claim that Robbers Cave showed hostility arising naturally from competition.
+
+Question five. Tajfel's minimal group experiments produced in-group favoritism without any competition. Why does that complicate Sherif's realistic conflict theory, and why might the favoritism Tajfel found still fall short of the hostility seen at Robbers Cave?
+
+That's it for today. Reply with your answers whenever you're ready.
