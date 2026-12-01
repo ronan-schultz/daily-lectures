@@ -448,5 +448,20 @@
       "The Middle Grove camp in 1953 collapsed when the boys suspected the staff. Explain why that failure, and the way the 1954 design differed from it, weakens the claim that Robbers Cave showed hostility arising naturally from competition.",
       "Tajfel's minimal group experiments produced in-group favoritism without any competition. Why does that complicate Sherif's realistic conflict theory, and why might the favoritism Tajfel found still fall short of the hostility seen at Robbers Cave?"
     ]
+  },
+  {
+    "number": 31,
+    "slug": "031-how-the-immune-system-tells-self-from-non-self",
+    "title": "How the immune system tells self from non-self",
+    "series": "morning",
+    "date": "2026-12-01",
+    "summary": "Why 'self versus non-self' is a slogan rather than a lookup table: random receptor generation, tolerance as something learned, thymic selection and AIRE, peripheral tolerance and Foxp3 regulatory T cells, innate pattern recognition, kinetic proofreading, and what autoimmunity and checkpoint inhibitors reveal.",
+    "questions": [
+      "A T cell must pass both positive and negative selection in the thymus. Explain why each exam is needed, and why passing both leaves a cell that is likely to respond strongly to foreign peptides but not to self.",
+      "People with AIRE mutations develop autoimmunity against several organs at once. Explain the mechanism: what does AIRE normally do in the thymus, and why does losing it let self-reactive T cells through?",
+      "A self-reactive T cell meets its self peptide on a calm, uninfected cell in the body. Why does it usually become switched off rather than activated, and how does that explain Janeway's \"dirty little secret\" about adjuvants?",
+      "A virus shuts down M H C class one on the cells it infects to hide from killer T cells. Why does that move tend to backfire, and which cells exploit it?",
+      "Checkpoint inhibitors that block CTLA-4 or PD-1 often cause autoimmune side effects in the colon, thyroid or skin. What does that tell you about whether healthy people lack self-reactive T cells, and which mechanism of tolerance is being removed?"
+    ]
   }
 ]

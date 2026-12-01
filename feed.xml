@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 031. How the immune system tells self from non-self</title>
+      <description>Why 'self versus non-self' is a slogan rather than a lookup table: random receptor generation, tolerance as something learned, thymic selection and AIRE, peripheral tolerance and Foxp3 regulatory T cells, innate pattern recognition, kinetic proofreading, and what autoimmunity and checkpoint inhibitors reveal.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A T cell must pass both positive and negative selection in the thymus. Explain why each exam is needed, and why passing both leaves a cell that is likely to respond strongly to foreign peptides but not to self.
+2. People with AIRE mutations develop autoimmunity against several organs at once. Explain the mechanism: what does AIRE normally do in the thymus, and why does losing it let self-reactive T cells through?
+3. A self-reactive T cell meets its self peptide on a calm, uninfected cell in the body. Why does it usually become switched off rather than activated, and how does that explain Janeway's "dirty little secret" about adjuvants?
+4. A virus shuts down M H C class one on the cells it infects to hide from killer T cells. Why does that move tend to backfire, and which cells exploit it?
+5. Checkpoint inhibitors that block CTLA-4 or PD-1 often cause autoimmune side effects in the colon, thyroid or skin. What does that tell you about whether healthy people lack self-reactive T cells, and which mechanism of tolerance is being removed?</description>
+      <itunes:summary>Why 'self versus non-self' is a slogan rather than a lookup table: random receptor generation, tolerance as something learned, thymic selection and AIRE, peripheral tolerance and Foxp3 regulatory T cells, innate pattern recognition, kinetic proofreading, and what autoimmunity and checkpoint inhibitors reveal.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A T cell must pass both positive and negative selection in the thymus. Explain why each exam is needed, and why passing both leaves a cell that is likely to respond strongly to foreign peptides but not to self.
+2. People with AIRE mutations develop autoimmunity against several organs at once. Explain the mechanism: what does AIRE normally do in the thymus, and why does losing it let self-reactive T cells through?
+3. A self-reactive T cell meets its self peptide on a calm, uninfected cell in the body. Why does it usually become switched off rather than activated, and how does that explain Janeway's "dirty little secret" about adjuvants?
+4. A virus shuts down M H C class one on the cells it infects to hide from killer T cells. Why does that move tend to backfire, and which cells exploit it?
+5. Checkpoint inhibitors that block CTLA-4 or PD-1 often cause autoimmune side effects in the colon, thyroid or skin. What does that tell you about whether healthy people lack self-reactive T cells, and which mechanism of tolerance is being removed?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/031-how-the-immune-system-tells-self-from-non-self.mp3" length="8657661" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-031-how-the-immune-system-tells-self-from-non-self</guid>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:24:02</itunes:duration>
+      <itunes:episode>31</itunes:episode>
+    </item>
+    <item>
       <title>PM 030. Asch and Robbers Cave: conformity, conflict, and what held up</title>
       <description>Sherif's autokinetic norms, Asch's line experiments and the variations that reveal the mechanism (group size, the lone ally, private answers), and how the effect replicated through Bond and Smith and the 2021 Bern study. Then Robbers Cave, the failed Middle Grove camp Gina Perry dug up, Tajfel's minimal groups, and what randomized studies say about the contact hypothesis.
 
