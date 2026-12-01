@@ -463,5 +463,20 @@
       "A virus shuts down M H C class one on the cells it infects to hide from killer T cells. Why does that move tend to backfire, and which cells exploit it?",
       "Checkpoint inhibitors that block CTLA-4 or PD-1 often cause autoimmune side effects in the colon, thyroid or skin. What does that tell you about whether healthy people lack self-reactive T cells, and which mechanism of tolerance is being removed?"
     ]
+  },
+  {
+    "number": 32,
+    "slug": "032-negotiation-as-a-learnable-skill",
+    "title": "Negotiation as a learnable skill",
+    "series": "afternoon",
+    "date": "2026-12-01",
+    "summary": "What sixty years of research says about negotiating: walk-away points and BATNA, Nash's bargaining solution, anchors and first offers (and the shaky precise-offer trick), creating value from differences and the fixed-pie bias, fairness and reactive devaluation, and how the 'women don't ask' finding has been complicated.",
+    "questions": [
+      "Two candidates get the same job offer; one has a competing offer, the other has none. Using the disagreement point in Nash's bargaining solution, explain why the first should expect a better deal even with identical skill.",
+      "Galinsky and Mussweiler found first offers anchor outcomes but that the advantage could be largely neutralized. What did the receiving side do, and why does that defense work given how anchoring operates?",
+      "Explain how a lose-lose agreement happens, where both sides end up worse off on an issue where they wanted the same thing. What assumption causes it, and what habit prevents it?",
+      "Two business partners disagree about how fast a company will grow, and it is blocking a sale. Why can that disagreement make a deal easier, and what kind of contract exploits it?",
+      "The 'women don't ask' finding has been complicated by later research. Describe two later findings and explain why they change the practical advice from 'ask more' to something different."
+    ]
   }
 ]

@@ -1,0 +1,137 @@
+In the nineteen twenties, a management thinker named Mary Parker Follett was sitting in a small reading room at the Harvard library. Someone else in the room wanted the window open. She wanted it shut.
+
+Think about the obvious ways that ends. One person wins and the other sulks. Or you split the difference and crack the window halfway, which gives one of them a draft and the other not quite enough air. Nobody is happy, but it feels fair.
+
+What they actually did was open a window in the next room, where nobody was sitting. He got fresh air. She got no draft. Follett called this integration, and she noticed something that took the field another fifty years to formalize. The positions, open versus shut, were in direct conflict. The interests underneath them, air versus no draft, were not.
+
+Tonight is about negotiation as a skill you can actually train. Not the airport-bookstore version, with its power moves and its secret phrases. The version that comes from about sixty years of research in economics and psychology, some of which holds up beautifully and some of which, as usual, is shakier than the books admit.
+
+Here is the roadmap. First, the skeleton: the few numbers that define every negotiation before anyone says a word. Second, the fight over a fixed pie, and what the research says about anchors and first offers. Third, the much bigger opportunity, which is making the pie larger, and why people so reliably fail to do it. Fourth, the human layer: fairness, suspicion, and what the evidence says about the tactics people sell. Fifth, who asks and who doesn't, and a famous finding about gender that has turned out to be more complicated than the headline. And then a practical routine you can use on your next real negotiation.
+
+Part one. The skeleton.
+
+Every negotiation, from buying a used car to a merger, starts with a structure that exists before anyone opens their mouth. And the most important part of it is invisible to the other side.
+
+Each party has a walk-away point. Economists call it a reservation price. For a buyer, it's the most you'd pay before you'd rather leave. For a seller, it's the least you'd accept. If the buyer's walk-away is above the seller's walk-away, there's a stretch of prices where both of you are better off with a deal than without one. That stretch is called the zone of possible agreement. The decision theorist Howard Raiffa built much of the modern teaching of negotiation around this picture in the early nineteen eighties.
+
+If there's no overlap, there's no deal, and no amount of charm should produce one. That's worth saying out loud, because a lot of bad deals come from people who forgot it.
+
+So where does your walk-away point come from? This is where the most useful acronym in the field comes in. In nineteen eighty-one, Roger Fisher and William Ury of the Harvard Negotiation Project published Getting to Yes, and they named it your BATNA: your best alternative to a negotiated agreement. Not your hope. Not your target. The concrete thing you will actually do if this conversation fails. The other job offer. The other apartment. Keeping your old car.
+
+Here's why this matters more than any tactic. Your walk-away point should be derived from your best alternative, not from how badly you want this particular deal. And your power in the room comes almost entirely from that alternative. If you have a good one, you can afford to say no, and the other side can feel it.
+
+There's a lovely piece of mathematics hiding here. In nineteen fifty, John Nash, the same Nash from game theory, asked what a fair split would look like if you wrote down a few reasonable axioms. His answer: measure each side's gain relative to what they'd get if talks broke down, and pick the deal that maximizes the product of those two gains. You don't need the formula. You need the implication. The disagreement point, which is just each side's best alternative, sits inside the solution. Improve your alternative, and the predicted split moves toward you, even if nothing else about the deal changes.
+
+So the first and most boring lesson is also the most powerful. Most of the work of negotiating happens before the meeting, and a lot of it is improving your alternative. Get the second offer. Find the second supplier. It feels like it has nothing to do with negotiation. It is the negotiation.
+
+And there's a second half. Try to estimate their best alternative. If you're a job candidate, what does it cost them to leave the seat empty for three more months, or restart the search? Thinking hard about their alternatives, rather than only about your own fears, turns out to matter in the research too. We'll get there.
+
+Part two. Fighting over the pie.
+
+Some negotiations really are mostly about one number. Price of a car. Rent. In the literature this is called distributive bargaining, a term from Richard Walton and Robert McKersie's nineteen sixty-five study of labor negotiations. Whatever one side gains, the other loses.
+
+What decides where inside the zone you end up?
+
+The single most studied answer is anchoring. You probably remember the basic anchoring effect from the Kahneman and Tversky episode: an arbitrary number, even one you know is arbitrary, drags later estimates toward it. Negotiation is where that effect has real money attached.
+
+The classic field demonstration is from nineteen eighty-seven. Gregory Northcraft and Margaret Neale took real estate agents in Tucson, gave them a full tour of an actual house, a thick information packet, and the usual comparable sales. The only thing that varied was the listed asking price. Agents who saw a higher list price produced higher estimates of the home's value. And here's the part I like: when asked what had driven their estimates, most of them didn't mention the list price at all. Professionals, on their own turf, moved by a number they said didn't move them.
+
+In two thousand one, Adam Galinsky and Thomas Mussweiler took this into the negotiation room. Across several experiments, whichever side made the first offer tended to get a better outcome, and the first offer was a strong predictor of the final price. The common folk advice is never to name a number first, because you might reveal too much. The research says that, when you have decent information about the value, going first is usually an advantage, because you get to set the anchor.
+
+Now here is the catch, and it's the part worth remembering. In the same work, they tested a defense. When the person receiving the anchor was prompted to focus on information that contradicted it, like the other side's best alternative, or their own ambitious target, the anchoring advantage largely disappeared. So anchors are strong, but they work by pulling your attention. Deliberately pointing your attention somewhere else is the antidote. If someone opens extremely, don't argue with their number on its own terms. Write down your own target and your estimate of their alternative before you respond, and re-anchor.
+
+What about how to make the first offer? Here the evidence gets softer.
+
+There's a well-known finding that precise first offers, say forty-eight fifty instead of five thousand, draw smaller counteroffers, supposedly because precision signals that you've done your homework. It got a lot of press. But when a group of experimental economists tested it with real money at stake and real back-and-forth bargaining, the effect was fragile. They found it in hypothetical vignettes. With incentives it was there but not robust. In live bargaining it mostly vanished. Their best guess is a simpler mechanism: precise offers invite precise counteroffers, rather than signaling expertise. So: harmless to use, but don't think of it as a lever.
+
+A more solid piece of advice is about concessions. Concessions carry information. If you drop by a big amount, then a big amount again, you're telling the other side there's plenty of room left. If your concessions get smaller each round, you're signaling that you're approaching your limit. Shrinking concessions are how you communicate a floor without stating one.
+
+And then there's time. In nineteen eighty-two, the economist Ariel Rubinstein solved a model in which two people take turns making offers to split a pie, and every round of delay shrinks the pie a little, the way waiting costs everyone something. The solution says agreement should happen immediately, and that the more patient party gets the bigger share. In practice, patience means being the person who's less hurt by delay, which brings you straight back to alternatives. The side with a good alternative can wait. The side without one cannot, and both of them know it.
+
+Part three. Making the pie bigger.
+
+So far this sounds like a tug of war. Here's the thing. Most real negotiations are not about one number, and treating them as if they were is the single most expensive mistake people make.
+
+Go back to Follett's window. The trick was not clever bargaining over the angle of the window. It was noticing that the two people cared about different things.
+
+Fisher and Ury built Getting to Yes on this distinction between positions and interests. A position is what you say you want. An interest is why you want it. The book's famous example is the Camp David negotiations in nineteen seventy-eight between Egypt and Israel over the Sinai Peninsula, which Israel had held since the war of nineteen sixty-seven. Stated as positions, it looked impossible: both wanted the territory. Underneath, Israel's core interest was security: no Egyptian tanks massed near its border. Egypt's core interest was sovereignty: this was Egyptian land, and it wanted it back. Those are different things. The eventual treaty returned the Sinai to Egyptian sovereignty, with large parts of it demilitarized. Each side got what it most cared about. It wasn't a midpoint on a line. It was a different shape of deal.
+
+Here is the mechanism stated generally. Value gets created from differences. If I care a lot about issue A and a little about issue B, and you're the reverse, we can trade: I give way on B, you give way on A, and we're both better off than if we'd split each issue down the middle. That's called logrolling. Splitting every issue fifty-fifty, which feels fair and civilized, is often the worst thing you can do, because it throws away all those trades.
+
+Differences in priorities are the obvious source. There are others. Differences in forecasts: if I think the business will grow fast and you think it won't, we can write a deal where my payment depends on whether it grows. Each of us is betting on our own belief, and each of us thinks we're getting a good deal. That's called a contingent contract, and it's how earn-outs in acquisitions work. Differences in risk tolerance: the side that minds risk less can take on more of it, for a price. Differences in timing: one side needs cash now, the other can wait.
+
+So if creating value is that straightforward, why don't people do it?
+
+Because almost everyone walks in assuming the pie is fixed. This is called the fixed-pie bias, and Leigh Thompson spent much of her career on it. In nineteen ninety-six, Thompson and Janice Hrebec published a review of thirty-two experiments on what they called lose-lose agreements. These are cases where both sides actually wanted the same outcome on some issue, completely compatible interests, and yet they settled on something worse for both. How does that happen? Each side assumes that anything the other side asks for must be bad for them. So they concede on a point they actually agreed about, or fight for the opposite of what they wanted, purely because the other side seemed to want it. The review found this was common, and, more strikingly, that it could happen even when people had some sense that their interests were compatible.
+
+The fix is unglamorous. Ask questions about priorities. Share some information about your own, which feels dangerous but usually isn't, as long as you don't reveal your walk-away point. And instead of negotiating issue by issue, put several issues on the table at once and make offers that bundle them. A useful habit from the research is to make two or three package offers at the same time that are equally good for you. Watching which one the other side prefers tells you about their priorities, without either of you having to confess anything.
+
+Notice that this doesn't make you soft. Creating value and claiming value happen in the same negotiation. A bigger pie still gets divided, and everything in part two still applies to the dividing. Walton and McKersie called the tension between the two the negotiator's central dilemma, and it doesn't go away. But a moderate share of a much bigger pie usually beats winning a tug of war over a small one.
+
+Part four. The human layer.
+
+So far the other side has been a rational agent with a walk-away point. Real people bring other things into the room.
+
+Start with fairness. In nineteen eighty-two, the German economists Werner Güth, Rolf Schmittberger and Bernd Schwarze ran what became the ultimatum game. One person gets a sum of money and proposes how to split it. The other can accept, and both get paid, or reject, and both get nothing. Pure self-interest says the responder should accept any positive amount, so the proposer should offer almost nothing. That's not what happens. Low offers, say below about a fifth of the pot, get rejected a large fraction of the time, and proposers, anticipating this, typically offer something closer to forty or fifty percent.
+
+The lesson for negotiation is direct. People will pay real money to punish a deal that feels insulting. Which means the other side's walk-away point is not just about their alternatives. It moves depending on whether they feel treated fairly. An aggressive anchor helps you, up to the point where it reads as an insult, and then it can blow up the whole thing. This is why skilled negotiators justify their numbers with an outside standard, like market data, a comparable sale, a published rate. A number backed by a standard feels like reality. A number backed by nothing feels like greed.
+
+Second, there's a nasty bias called reactive devaluation. In work published in nineteen ninety-one, Lee Ross and Constance Stillinger asked Stanford students to evaluate proposals about the university's investments in apartheid-era South Africa, which was a live campus fight at the time. The same proposal was rated less favorably when students were told the university had already offered it. Think about what that means. A concession, the moment it comes from the other side, looks less valuable, simply because they were willing to give it. That's why proposals sometimes go better when they're framed as coming from a neutral party or a mediator, or when you invite the other side to propose the solution themselves, so that it's theirs.
+
+Third, framing. Margaret Neale and Max Bazerman, building on Kahneman and Tversky's work on losses, ran negotiation experiments in the mid nineteen eighties where the only difference was whether negotiators thought about outcomes as gains or as losses. Negotiators who were framed to think in terms of losses, "every dollar below this is money I'm giving up", reached fewer agreements, because people take more risks to avoid losses, and walking away is a gamble. In practice, you can help the other side say yes by framing your proposal in terms of what they gain against their alternative, not what they give up against their opening number.
+
+Now, the tactics people sell.
+
+There's genuine evidence for something called strategic mimicry. In a two thousand eight study by William Maddux, Elizabeth Mullen and Adam Galinsky, negotiators who were told to subtly mirror their counterpart's posture and mannerisms reached deals noticeably more often, and the mimics didn't get those deals by giving more away. The title of the paper is "Chameleons bake bigger pies and take bigger pieces." It's a real finding. It's also one set of lab studies, and I'd treat the effect size as uncertain, as with much social psychology from that era.
+
+Then there's the hostage-negotiator school, made famous by the former F B I negotiator Chris Voss in his book Never Split the Difference. Its core ideas are listening techniques: repeating the other person's last few words back to them, and naming their emotion out loud: "it sounds like you're worried this sets a precedent." There's adjacent lab research suggesting that putting feelings into words can dampen emotional reactions, and there's the mimicry work. But most of the specific claims in that school rest on field experience and stories, not controlled studies. That doesn't mean they don't work. It means you should test them on yourself, rather than treating them as settled science. And the underlying idea, that you learn the interests behind positions by getting people to talk, connects straight back to part three, and that part is solid.
+
+Part five. Who asks.
+
+In two thousand three, the economist Linda Babcock and the writer Sara Laschever published Women Don't Ask. It opened with a striking number from a survey of Carnegie Mellon master's graduates: only a small minority of the women, around seven percent, had negotiated their starting salary, against a majority of the men, roughly fifty-seven percent. Those who negotiated got meaningfully more. Compounded over a career, small differences in starting salary become large differences in lifetime pay. The book's advice was straightforward: women should ask more.
+
+The story since then is more interesting, and more uncomfortable.
+
+First, in two thousand seven, Hannah Riley Bowles, Babcock, and Lei Lai ran experiments where evaluators watched or read about candidates who either did or didn't ask for more compensation. Evaluators penalized women who asked more than they penalized men who asked, in terms of being less willing to work with them. So part of the gap may not be a failure to ask. It may be a reasonable reading of the social cost of asking.
+
+Second, the data shifted. A study by Benjamin Artz, Amanda Goodall and Andrew Oswald, using a large Australian workplace survey, found women asked for raises about as often as men, but were less likely to get them. And a more recent study by Laura Kray and colleagues, surveying M B A graduates, found women reported negotiating their first post-M B A salary more often than men, about fifty-four percent versus forty-four, yet the pay gap was still there at graduation and grew over the following decade.
+
+So the honest version is this. The original finding was real for its sample and its time. But "the gap exists because women don't ask" turned out to be an oversimplification. In more recent data, asking is roughly equal or even reversed, and the difference shows up in how the asks are received. Researchers argue about how much of the remaining gap is negotiation at all, versus job choice, hours, and outright discrimination. What I can say with confidence is that "just ask more" isn't a complete answer, and that framing an ask around a shared interest, or around an outside standard like market data, tends to reduce the social penalty for anyone, because it makes the ask about the situation rather than about the person's appetite.
+
+Part six. Turning this into a skill.
+
+So how do you train this, rather than just know it? Here's a routine distilled from everything above.
+
+Before the negotiation, write four things down. One: your best alternative, made concrete, and anything you can do this week to improve it. Two: your walk-away point, derived from that alternative, not from your feelings. Three: your ambitious but defensible target, backed by an outside standard. Four: your best estimate of their alternative and their interests. That fourth one is the step people skip, and it's the one that both protects you against their anchor and reveals where value can be created.
+
+Then list every issue that's on the table or could be. Not just price. Timing, scope, risk, payment terms, title, flexibility. For each one, guess how much it matters to you and how much to them. The issues where those guesses differ are your trade candidates.
+
+In the room, if you have good information, consider opening first, with a number you can justify. If they open first, refocus on your written target and their alternative before you respond. Ask more questions than feels natural. Make package offers rather than conceding one issue at a time. Let your concessions shrink.
+
+And afterward, which is where the skill actually develops, review. What did you learn about their priorities that you didn't know going in? Did you split anything fifty-fifty that you could have traded? Where did you move because of an anchor rather than information? The research on expertise says feedback is what turns repetition into improvement, and negotiation is a domain where you usually never see the other side's walk-away point, so you have to build your own feedback loop on purpose.
+
+Let's recap.
+
+Every negotiation has a hidden skeleton: two walk-away points and the zone between them. Your walk-away point should come from your best alternative, and Nash's bargaining solution shows formally why improving that alternative shifts the outcome toward you.
+
+When the pie is fixed, anchors matter, and first offers often help, as Northcraft and Neale and later Galinsky and Mussweiler showed. But the defense is attentional: focus on their alternative and your own target. The precise-offer trick is weaker than advertised. Shrinking concessions signal your floor, and patience, which comes from having alternatives, is power.
+
+Most negotiations aren't fixed-pie. Value comes from differences in priorities, forecasts, risk and timing. People miss it because of the fixed-pie bias, sometimes even settling for lose-lose outcomes on issues where they agreed.
+
+People care about fairness, devalue concessions from the other side, and take risks when thinking in losses. Mimicry has some lab support. Many popular tactics rest more on stories than studies.
+
+And the famous finding that women don't ask was real in its sample but turned out to be incomplete. Newer data show women ask as often or more, and the difference lies largely in how asks are received.
+
+Now, your five questions.
+
+Question one. Two candidates get the same job offer. One has a competing offer in hand, the other has none. Using the idea of the disagreement point in Nash's bargaining solution, explain why the first candidate should expect a better deal even if both negotiate with identical skill.
+
+Question two. Galinsky and Mussweiler found that first offers anchor the final outcome, but also that the anchoring advantage could be largely neutralized. What did the receiving side do to neutralize it, and why does that defense work, given how anchoring operates?
+
+Question three. Explain how a lose-lose agreement can happen, where both sides end up worse off on an issue where they actually wanted the same thing. What assumption causes it, and what negotiating habit prevents it?
+
+Question four. Two business partners disagree about how fast a company will grow, and that disagreement is blocking a sale. Explain why this disagreement can actually make a deal easier rather than harder, and what kind of contract exploits it.
+
+Question five. The original "women don't ask" finding has been complicated by later research. Describe two of the later findings, and explain why they change the practical advice from "ask more" to something different.
+
+That's the episode. Reply with your answers whenever you're ready.
