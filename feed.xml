@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 034. How a jury trial actually works, and what TV gets wrong</title>
+      <description>Why only about two percent of federal defendants go to trial and how the trial still prices every plea deal, what gets decided before a jury is seated, jury selection from Batson to Arizona's abolition of peremptory strikes, the rules of evidence as an information filter, and what research says about how juries actually decide.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Only about two percent of federal criminal defendants go to trial. Explain why the jury trial nonetheless shapes the outcome of the other ninety-eight percent of cases, and what the trial penalty has to do with it.
+2. Federal grand juries almost never refuse to indict. Why doesn't that statistic, by itself, prove that grand juries are rubber stamps?
+3. The hearsay rule excludes a statement like "my neighbor told me she saw the defendant at the scene." What is the underlying reason for excluding it, and why does the same reasoning justify exceptions like excited statements or business records?
+4. Kalven and Zeisel found that when judges and juries disagreed, juries were usually more lenient. What explanation did they offer, and why does it matter that complex cases did not produce more disagreement than simple ones?
+5. Why can the government not appeal an acquittal, even one that followed a legal error in the defendant's favor, and what does that asymmetry have in common with the reasonable doubt standard?</description>
+      <itunes:summary>Why only about two percent of federal defendants go to trial and how the trial still prices every plea deal, what gets decided before a jury is seated, jury selection from Batson to Arizona's abolition of peremptory strikes, the rules of evidence as an information filter, and what research says about how juries actually decide.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Only about two percent of federal criminal defendants go to trial. Explain why the jury trial nonetheless shapes the outcome of the other ninety-eight percent of cases, and what the trial penalty has to do with it.
+2. Federal grand juries almost never refuse to indict. Why doesn't that statistic, by itself, prove that grand juries are rubber stamps?
+3. The hearsay rule excludes a statement like "my neighbor told me she saw the defendant at the scene." What is the underlying reason for excluding it, and why does the same reasoning justify exceptions like excited statements or business records?
+4. Kalven and Zeisel found that when judges and juries disagreed, juries were usually more lenient. What explanation did they offer, and why does it matter that complex cases did not produce more disagreement than simple ones?
+5. Why can the government not appeal an acquittal, even one that followed a legal error in the defendant's favor, and what does that asymmetry have in common with the reasonable doubt standard?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/034-how-a-jury-trial-actually-works.mp3" length="7898349" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-034-how-a-jury-trial-actually-works</guid>
+      <pubDate>Wed, 02 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:21:56</itunes:duration>
+      <itunes:episode>34</itunes:episode>
+    </item>
+    <item>
       <title>AM 033. How batteries work, and why lithium</title>
       <description>A battery as a reaction cut in half, voltage as a chemical-potential gap, why lithium metal anodes grew dendrites and intercalation fixed it, the self-made SEI skin that protects graphite kinetically, layered oxides versus iron phosphate, and how cells age and why cold fast charging plates lithium.
 

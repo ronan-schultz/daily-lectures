@@ -1,0 +1,129 @@
+How a jury trial actually works, and what television gets wrong.
+
+Picture the courtroom you know from television. A prosecutor paces. A witness cracks under cross-examination. Someone shouts "objection," the judge snaps "sustained," and by the end of the hour twelve people file back in with a verdict. It is a good story. It is also, for almost every criminal case in America, a story that never happens.
+
+Here is the number to hold on to. In federal court in fiscal year twenty twenty-two, about ninety percent of defendants pleaded guilty. About eight percent had their cases dismissed. Roughly two percent went to trial. And of the people who did go to trial, most were convicted. Fewer than half of one percent of all federal defendants walked out acquitted by a judge or jury. State courts vary, but the overall shape is the same.
+
+So the jury trial is rare. But here is the catch: it still governs everything. The trial is like the strike price on an option that almost never gets exercised. Its value shapes every deal made in its shadow. If you want to understand criminal justice, you have to understand the trial, and then understand why almost nobody uses it.
+
+Here is the roadmap. First, why trials vanished, and how plea bargaining became the real system. Second, the stretch before trial, where most cases are actually decided. Third, how a jury gets picked, and the long fight over who gets to strike whom. Fourth, the trial itself, seen as a machine for controlling what information reaches twelve strangers. Fifth, what we know about what happens inside the jury room, including what decades of research say about whether juries get it right. And finally, what happens after the verdict, and why the system treats an acquittal so differently from a conviction.
+
+Part one. The vanishing trial.
+
+The Sixth Amendment promises a speedy and public trial by an impartial jury in all criminal prosecutions. The Seventh promises a jury in civil suits at common law where the value in controversy exceeds twenty dollars. That twenty dollar threshold was never updated for inflation, which tells you something about how much attention the provision gets.
+
+The founders treated the jury as a political institution, not just a fact-finding device. It was a way to put ordinary citizens between the government and the accused. So how did we get from that to two percent?
+
+The short answer is plea bargaining. A defendant gives up the right to trial, and in exchange the prosecutor reduces the charge, drops some counts, or recommends a lighter sentence. For much of the nineteenth century, courts viewed this with suspicion. By the late twentieth century it was simply how the system ran. In two cases decided in twenty twelve, Missouri versus Frye and Lafler versus Cooper, Justice Anthony Kennedy wrote that criminal justice today is for the most part a system of pleas, not a system of trials. The Court drew the obvious consequence: if pleas are the system, then defendants have a constitutional right to competent lawyering during plea negotiations, not only at trial.
+
+Why does plea bargaining dominate? Think about it as a negotiation, like the one in episode thirty-two. Each side has a walk-away point, and the walk-away point is the expected outcome of trial. The prosecutor faces limited staff and a crushing caseload. A full jury trial can eat days or weeks. The defendant faces uncertainty and, crucially, a gap between the sentence offered for pleading and the sentence likely after conviction at trial. Defense lawyers call that gap the trial penalty.
+
+How large can that gap get? Consider Bordenkircher versus Hayes, from nineteen seventy-eight. Paul Hayes was charged with passing a forged check for about eighty-eight dollars. The prosecutor offered five years if he pleaded guilty. If he refused, the prosecutor said, he would seek an indictment under Kentucky's habitual offender law, because Hayes had two prior felonies. Hayes refused, went to trial, lost, and got life in prison. The Supreme Court upheld it, five to four. The majority's reasoning was that this is simply the give and take of negotiation; the prosecutor openly presented the choice, and Hayes was free to accept or reject it.
+
+Now, this is a place where reasonable people sharply disagree, so let me lay out both sides rather than give you a verdict.
+
+Defenders of plea bargaining make several arguments. Without it, the courts would collapse; there are nowhere near enough judges, courtrooms, or jurors to try even a fraction of cases. Most defendants who plead are in fact guilty, and a plea spares victims from testifying, gives certainty to everyone, and rewards acceptance of responsibility. And defendants are choosing it; they are not forced to accept.
+
+Critics answer that the choice is coerced when the gap is large enough. If the offer is two years and the trial risk is twenty, even an innocent person might rationally plead. They point to exonerations where the defendant had pleaded guilty. They argue that the jury was supposed to be a check on the government, and a system where the prosecutor effectively sets the sentence by choosing the charge moves power from judges and juries to prosecutors, largely out of public view.
+
+What both sides agree on is the mechanism: the plea is priced off the expected trial. Which means the trial, even unused, sets the price of justice.
+
+Part two. The case before the case.
+
+If most cases are decided before trial, what decides them?
+
+Start with the charge itself. In the federal system and in many states, a serious charge requires an indictment from a grand jury. A grand jury is not a trial jury. It is a larger panel, usually sixteen to twenty-three people in federal court, that hears evidence in secret and decides whether there is probable cause to bring charges. There is no judge in the room, and in federal court no defense lawyer. The prosecutor presents what the prosecutor chooses to present.
+
+Here is a line you may have heard: a grand jury would indict a ham sandwich if the prosecutor asked. It is attributed to Sol Wachtler, a New York judge, in the nineteen eighties. And the numbers are striking. In one widely cited year, federal grand juries declined to indict in only a handful of cases out of more than a hundred and sixty thousand prosecutions. But be careful interpreting that. It does not prove grand juries are rubber stamps. Prosecutors screen cases before presenting them, and a prosecutor who expects a no simply does not bring the case. The low rejection rate is partly a selection effect. The grand jury's real power may be the cases it deters, which by their nature never show up in the statistics.
+
+Then comes discovery, the exchange of evidence. Here the most important rule comes from Brady versus Maryland, decided in nineteen sixty-three. The prosecution must turn over evidence favorable to the defense when it is material to guilt or punishment. That includes evidence that undercuts a prosecution witness. Why does this rule exist? Because the adversarial system assumes two roughly equal sides each digging up evidence, and that assumption fails when one side has the police, the crime lab, and the investigators. Brady is a patch on that asymmetry.
+
+Then come pretrial motions, and here is where cases are often really decided. A motion to suppress asks the judge to exclude evidence obtained in violation of the Constitution, say from an illegal search. Win that motion, and the prosecution may have no case. Lose it, and the defendant may decide to plead. So a lot of the action in a criminal case happens in front of a single professional, on paper, long before anyone is sworn in.
+
+Part three. Choosing the twelve.
+
+Suppose the case does go to trial. Where does the jury come from?
+
+It starts with a list. Courts draw names from voter rolls and driver's license records, summon a pool, and pick a panel through questioning called voir dire.
+
+During voir dire, the judge and often the lawyers question prospective jurors. Then the lawyers can remove people in two ways. A challenge for cause removes someone who cannot be fair: the juror who knows the victim, or says they could never convict on a police officer's word alone. A peremptory challenge removes someone for no stated reason at all. Each side gets a fixed number, which varies by jurisdiction and the seriousness of the case.
+
+Why have peremptory challenges at all? The traditional argument is that they let each side remove jurors it suspects of bias but cannot prove it, which gives both sides more confidence in the panel.
+
+But here is the problem. If you can strike anyone for any reason, you can strike people based on race. For a century this happened openly in parts of the country. In nineteen eighty-six, in Batson versus Kentucky, the Court changed the procedure. If one side shows a pattern suggesting race-based strikes, the other side must offer a race-neutral reason, and the judge decides whether that reason is genuine or a pretext. Later cases extended the rule to sex and to strikes by the defense.
+
+Did Batson work? Critics say only partly, because almost any reason can be dressed up as race neutral. "The juror avoided eye contact." "The juror seemed uninterested." Judges are reluctant to call a lawyer a liar. So some states are trying something stronger. Arizona abolished peremptory challenges entirely, starting in twenty twenty-two. Supporters of peremptories warn that without them, lawyers lose a tool for removing subtly biased jurors and will fight harder over challenges for cause. Opponents say the tool's cost outweighs its benefit. This is an active experiment, and we do not yet have strong data on which approach produces fairer juries.
+
+Now the voting rule. Unanimity feels like constitutional bedrock, but it has a stranger history. In nineteen seventy-two the Court allowed states to accept split verdicts, like ten to two. By the late twentieth century only Louisiana and Oregon still did. In twenty twenty, in Ramos versus Louisiana, the Court overruled that decision and held that the Sixth Amendment requires a unanimous verdict to convict of a serious crime, in state courts as well as federal. Part of the argument rested on history: Louisiana's rule had been adopted at an eighteen ninety-eight constitutional convention whose stated purpose included entrenching white supremacy, and the split-verdict rule let a jury outvote its minority members.
+
+Why does unanimity matter mechanically? Because it changes deliberation. Under a majority rule, once you have enough votes, you can stop talking. Under unanimity, the holdout has to be engaged, persuaded, or at least heard. Research comparing the two finds that majority-rule juries tend to deliberate for less time and give minority jurors less attention. Unanimity also produces more hung juries, which is the price of that extra deliberation.
+
+Part four. The trial as an information machine.
+
+Now the trial itself. Here is a useful way to see it. A trial is a machine for controlling what information reaches the decision maker, in what order, and in what form.
+
+The order is fixed. Opening statements, which are not evidence, only a preview. Then the prosecution's case: witnesses questioned on direct examination by the side that called them, then cross-examined by the other side. Then closing arguments, also not evidence. Then the judge's instructions on the law. Then deliberation.
+
+Notice something about the burden of proof. The prosecution must prove every element of the crime beyond a reasonable doubt. The defense does not have to prove anything. When the prosecution rests, the defense will typically ask the judge to acquit right there, in federal court under what is called a Rule twenty-nine motion, arguing that no reasonable jury could convict on the evidence presented. And the defendant has a right not to testify. Since Griffin versus California in nineteen sixty-five, the prosecution cannot even suggest to the jury that silence implies guilt.
+
+Then there are the rules of evidence. The modern federal version, the Federal Rules of Evidence, took effect in nineteen seventy-five, and most states copied them closely. Two rules are worth understanding as mechanisms rather than as trivia.
+
+First, hearsay. Hearsay is an out-of-court statement offered to prove that what it says is true. If a witness testifies, "My neighbor told me she saw the defendant at the scene," that is hearsay when it is offered to prove the defendant was at the scene. Why exclude it? Because the person whose perception actually matters, the neighbor, is not in court. You cannot test her eyesight, her memory, her honesty, or what exactly she meant. The rule is fundamentally about cross-examination. The evidence is not banned because it is useless; it is banned because it cannot be tested.
+
+But then why are there about thirty exceptions? Because some out-of-court statements are reliable for structural reasons. A statement blurted out in the excitement of an event is less likely to be calculated. Business records made routinely are trusted because a business depends on them. Statements against one's own interest are less likely to be lies, because people do not usually falsely incriminate themselves. Each exception is a bet about when the conditions for lying or error are unlikely.
+
+Second, character evidence. The prosecution generally cannot introduce the defendant's past crimes to show that he is the kind of person who commits crimes. Why not? It is certainly informative in a statistical sense. The concern is that jurors overweight it. They may convict because they think the defendant is a bad person who deserves punishment anyway, rather than because this crime was proven. The rule trades some accuracy in the abstract for protection against a specific, predictable bias.
+
+So what is an objection doing? On television, it is drama. In reality, it does two things. It asks the judge to keep information away from the jury right now. And just as important, it preserves the issue for appeal. If a lawyer does not object at the time, an appeals court will usually refuse to hear complaints about that evidence later, or will apply a much tougher standard. Objections are less about winning the moment and more about building a record.
+
+Part five. Inside the jury room.
+
+Then the judge reads the instructions, and the jury retreats. What happens next is mostly secret. But researchers have studied it through post-trial interviews, mock juries, and comparisons with judges.
+
+Start with the instructions. They are often written in dense legal language, and studies of juror comprehension have repeatedly found that jurors misunderstand important parts.
+
+Take the phrase "beyond a reasonable doubt." Courts mostly refuse to define it numerically, and many refuse to define it at all beyond some general phrasing. When researchers have surveyed judges and asked them to translate the standard into a probability, the typical answer lands somewhere around ninety percent. But jurors given the standard in words spread out over a wide range. Why do courts resist a number? Partly because a number would invite jurors to think of convicting an innocent person as an acceptable error rate, which sounds terrible even if it is implicitly true.
+
+So how do jurors decide? The most influential theory is the story model, developed by Nancy Pennington and Reid Hastie. Jurors do not tally evidence like an accountant. They build stories that explain the evidence, and then pick the verdict that fits the best story. A story is judged on coverage, how much evidence it explains, and coherence, whether it hangs together and makes psychological sense. Here is the practical upshot. Evidence presented in story order is more persuasive than the same evidence presented in witness order. It is why an opening statement is really an attempt to install a story before the evidence arrives.
+
+Then the vote. Research on deliberation finds that the final verdict usually matches the majority position on the first ballot. Deliberation matters most when the jury starts out close to evenly split, and in criminal cases, when the jury starts evenly divided, the reasonable doubt standard tends to pull it toward acquittal. That asymmetry is the standard doing what it was designed to do.
+
+Now the big question: are juries any good?
+
+The landmark study is the Chicago Jury Project, published by Harry Kalven and Hans Zeisel in nineteen sixty-six as The American Jury. They asked judges presiding over about thirty-five hundred criminal jury trials how they would have decided each case. The judge and jury agreed about seventy-eight percent of the time. When they disagreed, it was lopsided. The jury acquitted where the judge would have convicted about nineteen percent of the time. The reverse, jury convicting where the judge would acquit, was about three percent.
+
+Why the gap? Kalven and Zeisel did not find that juries were confused by complexity; complex cases did not produce more disagreement than simple ones. Instead, disagreements usually involved close evidence plus a difference in values, such as a broader view of self-defense, or a sense that the punishment was too harsh. They called this the liberation hypothesis: when the evidence is clear, jurors follow it, but when it is close, jurors feel liberated to let their values tip the balance. So the honest summary is this. Juries and judges mostly agree. When they differ, it is usually in close cases, and juries lean toward leniency.
+
+Is that a bug or a feature? Depends on what you think the jury is for. If it is purely a fact-finding device, divergence from expert judges looks like noise. If it is a democratic check meant to bring community values into law, divergence in close cases is the point.
+
+Here is a popular claim to check: the CSI effect. The idea is that crime shows have trained jurors to demand DNA and forensic evidence, so they acquit when it is missing. Prosecutors talk about this a lot. When Judge Donald Shelton and colleagues surveyed over a thousand people summoned for jury duty in Michigan in two thousand six, they found that viewers of CSI did expect more scientific evidence. But that expectation rarely translated into a different willingness to convict. Most jurors were willing to convict on witness testimony. Shelton's conclusion was that there is a broader "tech effect," a general expectation of scientific evidence from living in a technological culture, but little support for the specific claim that a television show is causing acquittals. So the popular version is oversimplified at best.
+
+Finally, the most controversial power a jury has: nullification. A jury can acquit even when the evidence proves guilt, because acquittals cannot be appealed and jurors cannot be punished for their verdict. That goes back at least to the trial of the printer John Peter Zenger in seventeen thirty-five, where a jury refused to convict for seditious libel. In the nineteenth century, some Northern juries refused to convict people who helped fugitive slaves escape. In the twentieth, some Southern juries refused to convict white defendants for violence against Black people and civil rights workers. Same power, opposite uses. In eighteen ninety-five, in Sparf versus United States, the Supreme Court held that judges do not have to tell jurors they have this power, and today courts routinely instruct jurors to follow the law as given.
+
+Advocates argue nullification is a safety valve, letting communities refuse to enforce laws they find unjust, and that hiding it from jurors is a kind of deception. Opponents argue it makes outcomes depend on the prejudices of twelve random people, undermines equal treatment under the law, and has historically protected the powerful as often as the weak. The institution as it stands is a deliberate ambiguity: the power exists, but nobody is told about it.
+
+Part six. After the verdict.
+
+The verdict is read. If it is guilty, sentencing usually comes later, decided by the judge, often guided by sentencing guidelines. Except in capital cases and some states, the jury does not set the sentence.
+
+If the verdict is not guilty, it is over. The Double Jeopardy Clause means the government cannot appeal an acquittal, even if the judge made a legal error that helped the defendant. Why this asymmetry? Because without it, the state, with far greater resources, could try someone again and again until it got a conviction. The asymmetry mirrors the reasonable doubt standard. Both encode the same choice: the system prefers wrongly acquitting to wrongly convicting.
+
+A convicted defendant can appeal, but appeals are not retrials. An appeals court does not hear witnesses or reweigh credibility. It reads the record and asks whether legal errors occurred, and whether the defendant preserved them by objecting. Even then, many errors are deemed harmless, meaning the court concludes the verdict would have been the same anyway. That is why the trial record, and those objections, matter so much.
+
+Recap.
+
+Let me pull this together. The jury trial is rare, but it sets the price of the plea bargains that resolve nearly everything else, and the trial penalty is the lever; whether that is efficient negotiation or coercion is a live debate. Many cases are decided before trial, through charging, the grand jury, Brady disclosure, and suppression motions. Jury selection runs through challenges for cause and peremptory strikes, which Batson tried and only partly managed to police. Since Ramos, serious convictions require unanimity everywhere. The trial controls information: hearsay is about cross-examination, character rules are about overweighting. Jurors build stories, first ballots usually predict the verdict, and juries mostly agree with judges, leaning lenient in close cases. The CSI effect is weaker than its reputation. And the system tilts deliberately toward the defendant at the end.
+
+Quiz time. Five questions. Pause after each one and answer out loud or in your head.
+
+Question one. Only about two percent of federal criminal defendants go to trial. Explain why the jury trial nonetheless shapes the outcome of the other ninety-eight percent of cases, and what the trial penalty has to do with it.
+
+Question two. Federal grand juries almost never refuse to indict. Why doesn't that statistic, by itself, prove that grand juries are rubber stamps?
+
+Question three. The hearsay rule excludes a statement like "my neighbor told me she saw the defendant at the scene." What is the underlying reason for excluding it, and why does the same reasoning justify exceptions like excited statements or business records?
+
+Question four. Kalven and Zeisel found that when judges and juries disagreed, juries were usually more lenient. What explanation did they offer, and why does it matter that complex cases did not produce more disagreement than simple ones?
+
+Question five. Why can the government not appeal an acquittal, even one that followed a legal error in the defendant's favor, and what does that asymmetry have in common with the reasonable doubt standard?
+
+That is the episode. Send your answers whenever you like.
