@@ -478,5 +478,20 @@
       "Two business partners disagree about how fast a company will grow, and it is blocking a sale. Why can that disagreement make a deal easier, and what kind of contract exploits it?",
       "The 'women don't ask' finding has been complicated by later research. Describe two later findings and explain why they change the practical advice from 'ask more' to something different."
     ]
+  },
+  {
+    "number": 33,
+    "slug": "033-how-batteries-work-and-why-lithium",
+    "title": "How batteries work, and why lithium",
+    "series": "morning",
+    "date": "2026-12-02",
+    "summary": "A battery as a reaction cut in half, voltage as a chemical-potential gap, why lithium metal anodes grew dendrites and intercalation fixed it, the self-made SEI skin that protects graphite kinetically, layered oxides versus iron phosphate, and how cells age and why cold fast charging plates lithium.",
+    "questions": [
+      "A battery's electrolyte must conduct ions but not electrons. Explain why both halves of that requirement are necessary: what happens if it conducts neither, and what happens if it conducts both?",
+      "Lithiated graphite sits at a potential where the carbonate electrolyte should be destroyed. Why does the cell work anyway, and where does the battery's core design rule show up again in your answer?",
+      "Why can you only pull a bit over half the lithium out of lithium cobalt oxide in practice? And what two effects of lithium iron phosphate's phosphate groups make it both safer and higher in voltage than plain iron would suggest?",
+      "Why does fast charging a cold battery risk plating lithium on graphite? Explain the role of graphite's potential relative to lithium metal, and why high current and low temperature push in the same direction.",
+      "A new anode material reaches 99.9% coulombic efficiency. Why is that still not good enough for a long-lived cell, and why does SEI-driven capacity loss slow down as a cell ages?"
+    ]
   }
 ]

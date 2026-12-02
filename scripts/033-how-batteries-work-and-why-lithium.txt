@@ -1,0 +1,153 @@
+Here is a strange fact about the battery in your phone. The negative electrode should not, thermodynamically, be able to sit next to its electrolyte at all. The liquid inside the cell is being chemically attacked every second it sits there. The only reason the cell works is that, on its very first charge, it builds itself a skin a few tens of nanometers thick, and then spends the rest of its life slowly dying as that skin grows.
+
+That is today's topic. How batteries actually work, why lithium won, and why so many hard problems in batteries come down to some version of that skin.
+
+First, a short callback, because one idea from episode one keeps earning its keep.
+
+In GPS, your receiver's clock is cheap and wrong by an unknown amount. The trick was not to fix the clock. The trick was to promote the clock error to an unknown. Three position coordinates plus one clock bias makes four unknowns, so you use four satellites, and the bias falls out of the same solve as your position. Any error common to all your measurements gets absorbed into that extra unknown.
+
+A battery management system makes the same move. You cannot measure how much charge is left in a cell. You can measure voltage, current and temperature. So the chip treats state of charge as a hidden variable, and runs a filter that corrects its estimate whenever the measured voltage disagrees with what its model predicted. The nuisance becomes the unknown. We will see why that is especially hard for one chemistry.
+
+The roadmap. Part one: what a battery is, and where the voltage comes from. Part two: why lithium, and why the obvious lithium battery catches fire. Part three: intercalation and the three Nobel prize winners. Part four: the electrolyte and that skin. Part five: cathodes, and the trade between energy and safety. Part six: how cells age, why fast charging in the cold is dangerous, and what comes next.
+
+Part one. What is a battery?
+
+A battery is a chemical reaction that has been cut in half and forced to send its electrons the long way around.
+
+Take any reaction where electrons move from one species to another. Drop zinc into copper sulfate solution, and the zinc gives up electrons, the copper ions take them, and the energy comes out as heat. Nothing useful happens. Now separate the halves and connect them two ways. One connection is a wire, which carries electrons but not ions. The other is an electrolyte, which carries ions but not electrons.
+
+That is the entire design principle. The reaction can only proceed if electrons go through the wire and ions go through the electrolyte, in balance. The wire is where you put your phone. Open the circuit and the reaction stops, because charge would pile up on each side almost instantly.
+
+So the electrolyte has one job above all. Conduct ions, and do not conduct electrons. If it conducted electrons too, the reaction would just run internally and the cell would discharge itself into heat. That is precisely what an internal short circuit is.
+
+Where does the voltage come from? This is the part popular explanations usually blur.
+
+The voltage is not stored in the electrons. It is set by how badly the working ion wants to leave one electrode and enter the other. That desire is the chemical potential. The open-circuit voltage is the chemical potential of lithium in the negative electrode, minus the chemical potential of lithium in the positive electrode, divided by the charge of one electron. In other words, it is the free energy released per lithium atom that makes the trip, expressed per unit of charge.
+
+That framing tells you how to build a high-voltage cell. Put the lithium somewhere it is miserable, and give it somewhere it would be very happy. Lithium metal is about as miserable as lithium gets. A transition metal oxide, with cobalt or nickel hungry for electrons, is a very happy home. The gap between them is about four volts.
+
+Here is the catch. That same gap is what makes the cell want to destroy itself. Keep that in mind.
+
+Part two. Why lithium?
+
+Shop for a charge carrier and you want three things. An element that gives up its electron very easily, so the voltage is high. A light one, so each gram stores a lot of charge. And a small ion, so it can move through solids.
+
+Lithium wins all three. It is the lightest metal, with an atomic mass of about seven. It has the most negative standard reduction potential of any element, a bit over three volts below the hydrogen reference. And its ion is tiny, so it slips into gaps in crystal lattices that block larger ions.
+
+Compare sodium, one row down. It is cheap and abundant, and sodium-ion cells are now made commercially. But it is more than three times heavier, its potential is about a third of a volt less extreme, and its larger ion does not fit comfortably into graphite. Sodium starts from behind on energy per kilogram.
+
+So the obvious design is a lithium metal negative electrode with a positive electrode that can accept lithium. That was the first design people tried, in the nineteen seventies.
+
+Stanley Whittingham, at Exxon during the oil crises, built a rechargeable cell with a lithium metal anode and a titanium disulfide cathode. Titanium disulfide is layered, and lithium could slide in between the layers and back out. It worked, at a bit over two volts.
+
+And then the cells caught fire.
+
+Here is the mechanism. Recharging a lithium metal anode means plating lithium ions back onto a metal surface. You want a smooth film. You do not get one. Any small bump sticks slightly further into the electrolyte, so the field there is a bit stronger and the ions have a slightly shorter path. So the bump grows faster than its surroundings. That is positive feedback, and positive feedback on a surface produces needles and mossy branches called dendrites.
+
+Eventually a dendrite can grow across the separator and touch the positive electrode. Now there is an electron path inside the cell. The short dumps energy as heat in one small spot, and you know what lithium metal and a hot flammable solvent do together.
+
+So the question for the next decade became: how do you keep most of lithium's advantages without ever plating lithium metal?
+
+Part three. Intercalation.
+
+The answer was to never let lithium be a metal. Store lithium ions inside host crystals on both sides, and shuttle them back and forth. The hosts barely change structure. They just get a little fuller or emptier. Inserting guests into a host lattice is called intercalation, and the result is sometimes called a rocking-chair battery, because the lithium rocks between two hosts.
+
+The cost is obvious. Hosts weigh something, and they hold lithium less miserably than metal does. Lithium metal stores roughly ten times more charge per gram than graphite. You pay that price for safety and cycle life.
+
+The modern cell came together in three steps, and the three people behind them shared the twenty nineteen Nobel Prize in Chemistry. The first was Whittingham's: the layered intercalation cathode.
+
+The second was John Goodenough's, at Oxford, in nineteen eighty. His reasoning was about voltage. In a sulfide, the sulfur's own electrons sit at an energy that gets in the way when you try to oxidize the metal further. Oxygen holds its electrons much more tightly. So an oxide host lets you oxidize the metal further, which means a happier home for lithium, which means a higher voltage. Goodenough and Koichi Mizushima showed that lithium cobalt oxide delivered around four volts, nearly double Whittingham's cell.
+
+There was a subtle bonus. Lithium cobalt oxide is made with the lithium already inside, in air. So the negative electrode does not need to start with any lithium at all. It can be an empty host.
+
+The third step was Akira Yoshino's, at Asahi Kasei, in the mid nineteen eighties. He paired Goodenough's cathode with a carbon anode. Fully loaded graphite holds one lithium for every six carbons. The cell is assembled discharged, with all the lithium in the cathode, and the first charge at the factory drives it into the carbon. Metallic lithium never needs to exist. Sony commercialized the design in nineteen ninety one.
+
+Why graphite? Because lithium in graphite sits only about a tenth of a volt above lithium metal. You give up almost no voltage compared with the dangerous design, but the lithium stays as ions tucked between sheets, where dendrites cannot form. At least, not usually. We will see the exception.
+
+Part four. The electrolyte and the skin.
+
+Now the strange fact from the opening.
+
+Every electrolyte has a stability window. Push the potential too low and the electrolyte is reduced: it accepts electrons and decomposes. Push it too high and it is oxidized. Water's thermodynamic window is only about one and a quarter volts, beyond which you split it into hydrogen and oxygen. That is why a lead-acid cell sits at about two volts, and why you cannot make a four-volt cell with water.
+
+So lithium-ion cells use organic carbonate solvents with a lithium salt dissolved in them. Their window is wider. But here is the problem. Even they are not stable at the potential of lithiated graphite. A tenth of a volt above lithium metal, the anode is a strong enough reducing agent to tear the solvent apart.
+
+And it does. On the first charge, electrolyte reduces at the graphite surface, and the products, lithium carbonate, lithium fluoride, organic lithium salts and polymers, precipitate onto it. That layer is the solid electrolyte interphase, the SEI. The term comes from Emanuel Peled, in nineteen seventy nine.
+
+Why does the cell survive? A well-formed SEI conducts lithium ions but does not conduct electrons. Notice that. It is the same design rule as the whole battery. The SEI is a second, solid electrolyte that the cell grows for itself. Once it is thick enough, electrons from the graphite can no longer reach fresh solvent, so decomposition stops. Lithium ions still pass through.
+
+So the cell is not thermodynamically stable. It is kinetically protected. The anode and electrolyte still want to react. They are separated by a film made from their own wreckage.
+
+That is why the solvent mattered so much, and the history is chemistry by accident. Early researchers used propylene carbonate. With graphite it was a disaster: its molecules slipped in between the graphene sheets along with the lithium, decomposed in there, made gas, and blew the layers apart. The graphite exfoliated. Ethylene carbonate, which differs by lacking a single methyl group, instead forms a dense, protective SEI on the surface. It is solid at room temperature, so it is mixed with thinner carbonates. That mixture, plus additives, is in almost every cell you own.
+
+The SEI is also the first thing that costs you capacity. Every lithium locked into it never shuttles again. Formation typically consumes something like five to ten percent of a cell's lithium. Manufacturers build in extra lithium and spend days running careful formation cycles, because a well-formed SEI decides how the cell will age.
+
+Part five. The cathode, and the trade between energy and safety.
+
+Lithium cobalt oxide has a secret. On paper you can pull every lithium out. In practice, only a bit over half.
+
+Why? Pulling lithium out oxidizes cobalt from plus three toward plus four. Near the top of that range, the cobalt's electron states overlap with the oxygen's, and you start pulling electrons out of oxygen instead. Oxidized oxygen does not want to stay in the lattice. The layers shift, the structure destabilizes, and in the worst case oxygen gas is released. Now picture an oxygen source inside a sealed can of flammable solvent.
+
+So the cathode story since nineteen ninety one is a trade among energy, cost, and how tightly the cathode holds its oxygen.
+
+One branch replaced much of the cobalt with nickel and manganese: the nickel manganese cobalt family, and an aluminum-doped cousin. More nickel means more capacity and less cobalt, which is expensive and has a difficult supply chain. But high-nickel cathodes are more reactive and more prone to releasing oxygen when hot or overcharged. You gain energy and lose margin.
+
+The other branch went the opposite way. In nineteen ninety seven, Goodenough's group at Texas, led by Akshaya Padhi, reported lithium iron phosphate. Its oxygen is locked into phosphate groups by very strong phosphorus-oxygen bonds. That is the safety story. Even abused, it does not feed a fire the way layered oxides can.
+
+And there is a lovely second mechanism. Iron in a simple oxide would give a low voltage. But the phosphate pulls electron density away from the iron through the bonds, the inductive effect. That lowers the iron's redox energy, which raises the cell voltage to a bit over three volts. Same metal, different neighbors, extra voltage. You can tune a cathode by choosing what the metal is bonded through.
+
+Iron phosphate barely conducts electrons, so it took tiny particles and thin carbon coatings to make it practical. It gives up perhaps a quarter to a third of the energy density of good high-nickel cells, but it is cheap, cobalt-free, long-lived, and now powers a large share of new electric vehicles, especially in China, and most grid storage.
+
+Back to the callback. Iron phosphate's voltage curve is almost flat across most of its range. The material exists as two coexisting phases, lithium-rich and lithium-poor, and the voltage depends on the equilibrium between them, not on how much of each you have. Great for steady output. Terrible for the management system, because voltage says almost nothing about how full the cell is. The filter leans on counting current in and out, and corrects its drift only when the cell visits the steep ends of the curve. That is why some iron phosphate cars ask you to charge to one hundred percent every so often. They are recalibrating their hidden variable.
+
+One perspective check, since the gasoline comparison is usually done badly. Good cells store around a quarter of a kilowatt hour per kilogram. Gasoline stores around twelve, roughly fifty times more. But an engine turns perhaps a quarter to a third of that into motion, and an electric drivetrain turns around ninety percent. Add pack overhead, and the honest gap is still more than ten times, which is why batteries win cars and struggle with long-haul aircraft. It is just nowhere near fifty.
+
+Part six. How cells die, why the cold is dangerous, and what comes next.
+
+Start with a number that sounds excellent. Suppose ninety nine point nine percent of the lithium that goes into the anode comes back each cycle. That is the coulombic efficiency. A tenth of a percent lost sounds negligible.
+
+Compound it. Point nine nine nine to the power of one thousand is about thirty seven percent. Lose a tenth of a percent per cycle and you have lost nearly two thirds of your lithium after a thousand cycles. To keep eighty percent, you need losses below about two hundredths of a percent per cycle. That is why researchers obsess over the fourth decimal place.
+
+Where does the lithium go? Mostly into the SEI, which is never perfectly passivating. It cracks as graphite breathes during cycling, and electrons slowly leak through it, so it keeps growing and keeps eating lithium. Here is the elegant part. The growth is limited by how fast something can get through the existing layer, so the thicker it gets, the slower it grows. That gives a capacity loss that rises roughly with the square root of time. Fast early, slower later. A new phone that drops a few percent in its first months and then seems to stabilize is showing you a diffusion-limited process.
+
+Heat speeds every side reaction. High voltage oxidizes electrolyte at the cathode and strains its structure. That is why devices offer to stop charging at eighty percent, and why the last stretch charges slowly: chargers hold a constant current until the cell hits its voltage limit, then hold that voltage while the current tapers, so the electrodes are never pushed past their safe potentials.
+
+Now the dangerous one. Lithium plating.
+
+Lithiated graphite sits only a tenth of a volt above lithium metal. A thin margin. Pushing current into the anode pulls its potential down by an overpotential, the extra voltage needed to drive the reaction at that speed. If lithium arrives at the graphite surface faster than it can diffuse into the layers, the surface potential can drop below lithium metal. Then it is easier for the ion to plate out as metal than to intercalate.
+
+What makes this worse? High current, meaning fast charging. And cold, because cold slows diffusion in graphite and ion transport through the electrolyte and SEI, so the overpotential at a given current grows. Fast charging a cold battery is the textbook recipe.
+
+Why does it matter? Plated lithium reacts, and some becomes electrically isolated, so-called dead lithium, which is lost capacity. Worse, plated lithium can grow dendrites. We are back at Whittingham's fire. That is why electric cars warm the battery before a fast charger, and why your phone may refuse to fast charge when it is freezing.
+
+And when things do go wrong, thermal runaway is a chain. Something heats the cell. Somewhere around a hundred degrees Celsius, the SEI starts to decompose, exposing graphite to electrolyte, which releases more heat. The separator shrinks or melts, allowing large shorts. Hotter still, layered oxide cathodes release oxygen, which burns the solvent. Each step triggers the next faster than heat can escape. Positive feedback again. And that is why iron phosphate, with its locked-in oxygen, is the choice when safety matters more than range.
+
+What comes next? The goal since the nineteen seventies: lithium metal anodes without dendrites. The leading idea is a solid electrolyte, a ceramic or polymer that conducts lithium ions. The original hope was simple: a hard enough solid would mechanically block dendrites. The real version is messier. Lithium still finds its way through ceramics, into cracks, pores and boundaries between grains. And solids need to be held under pressure to keep contact, because they do not flow into gaps like liquids. Real progress, several pilot lines, still a frontier.
+
+Meanwhile, silicon can store roughly ten times as much lithium per gram as graphite, but it swells to three to four times its volume when full, shattering particles and the SEI each cycle. Which brings us straight back to the fourth decimal place. So manufacturers blend in modest amounts of silicon and push the fraction up year by year.
+
+Let me recap.
+
+A battery is a reaction cut in half: electrons through the wire, ions through the electrolyte. The voltage is the difference in lithium's chemical potential between the electrodes, and lithium wins because it is light, extremely electropositive, and small.
+
+Lithium metal anodes failed because plating is unstable: bumps outgrow flat areas into dendrites. Intercalation fixed it, through Whittingham's layered host, Goodenough's oxide for higher voltage, and Yoshino's carbon anode with the lithium starting in the cathode.
+
+Graphite sits outside the electrolyte's stability window, so the cell grows an SEI that passes ions and blocks electrons, the same rule as the whole battery. It protects kinetically, not thermodynamically.
+
+Layered oxides give up only part of their lithium before oxygen gets involved. Iron phosphate locks its oxygen away and gains voltage through the inductive effect, at the cost of energy and a flat voltage curve.
+
+Cells die mainly by losing lithium into a slowly growing SEI, at a rate that falls roughly with the square root of time. Fast charging in the cold plates lithium.
+
+Now the quiz. Five questions. Pause after each and answer out loud.
+
+Question one. A battery's electrolyte must conduct ions but not electrons. Explain why both halves of that requirement are necessary: what happens if it conducts neither, and what happens if it conducts both?
+
+Question two. Lithiated graphite sits at a potential where the carbonate electrolyte should be destroyed. Why does the cell work anyway, and where does the battery's core design rule show up again in your answer?
+
+Question three. Why can you only pull a bit over half the lithium out of lithium cobalt oxide in practice? And what two effects of lithium iron phosphate's phosphate groups make it both safer and higher in voltage than plain iron would suggest?
+
+Question four. Why does fast charging a cold battery risk plating lithium on graphite? Explain the role of graphite's potential relative to lithium metal, and why high current and low temperature push in the same direction.
+
+Question five. A new anode material reaches ninety nine point nine percent coulombic efficiency. Why is that still not good enough for a long-lived cell, and why does SEI-driven capacity loss slow down as a cell ages?
+
+That is it for today. Reply with your answers, and I will grade them.

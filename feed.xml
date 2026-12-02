@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 033. How batteries work, and why lithium</title>
+      <description>A battery as a reaction cut in half, voltage as a chemical-potential gap, why lithium metal anodes grew dendrites and intercalation fixed it, the self-made SEI skin that protects graphite kinetically, layered oxides versus iron phosphate, and how cells age and why cold fast charging plates lithium.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A battery's electrolyte must conduct ions but not electrons. Explain why both halves of that requirement are necessary: what happens if it conducts neither, and what happens if it conducts both?
+2. Lithiated graphite sits at a potential where the carbonate electrolyte should be destroyed. Why does the cell work anyway, and where does the battery's core design rule show up again in your answer?
+3. Why can you only pull a bit over half the lithium out of lithium cobalt oxide in practice? And what two effects of lithium iron phosphate's phosphate groups make it both safer and higher in voltage than plain iron would suggest?
+4. Why does fast charging a cold battery risk plating lithium on graphite? Explain the role of graphite's potential relative to lithium metal, and why high current and low temperature push in the same direction.
+5. A new anode material reaches 99.9% coulombic efficiency. Why is that still not good enough for a long-lived cell, and why does SEI-driven capacity loss slow down as a cell ages?</description>
+      <itunes:summary>A battery as a reaction cut in half, voltage as a chemical-potential gap, why lithium metal anodes grew dendrites and intercalation fixed it, the self-made SEI skin that protects graphite kinetically, layered oxides versus iron phosphate, and how cells age and why cold fast charging plates lithium.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A battery's electrolyte must conduct ions but not electrons. Explain why both halves of that requirement are necessary: what happens if it conducts neither, and what happens if it conducts both?
+2. Lithiated graphite sits at a potential where the carbonate electrolyte should be destroyed. Why does the cell work anyway, and where does the battery's core design rule show up again in your answer?
+3. Why can you only pull a bit over half the lithium out of lithium cobalt oxide in practice? And what two effects of lithium iron phosphate's phosphate groups make it both safer and higher in voltage than plain iron would suggest?
+4. Why does fast charging a cold battery risk plating lithium on graphite? Explain the role of graphite's potential relative to lithium metal, and why high current and low temperature push in the same direction.
+5. A new anode material reaches 99.9% coulombic efficiency. Why is that still not good enough for a long-lived cell, and why does SEI-driven capacity loss slow down as a cell ages?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/033-how-batteries-work-and-why-lithium.mp3" length="7128381" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-033-how-batteries-work-and-why-lithium</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:19:48</itunes:duration>
+      <itunes:episode>33</itunes:episode>
+    </item>
+    <item>
       <title>PM 032. Negotiation as a learnable skill</title>
       <description>What sixty years of research says about negotiating: walk-away points and BATNA, Nash's bargaining solution, anchors and first offers (and the shaky precise-offer trick), creating value from differences and the fixed-pie bias, fairness and reactive devaluation, and how the 'women don't ask' finding has been complicated.
 
