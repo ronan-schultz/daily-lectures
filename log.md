@@ -8,22 +8,20 @@ The nightly run reads this before choosing a topic and appends to it after every
 
 - 2026-11-16: added an afternoon series for his commute home. Lanes he picked: skills, how institutions work, and big psychology or sociology ideas mixed with history or biography. Wants the lanes mixed, not one fixed theme.
 - 2026-11-17: the voice (am_michael) bores him; wants it less monotone. Switched to af_heart (AM) and bm_george (PM) at 1.2x speed; scripts now ~3,500 words with more varied rhythm.
+- 2026-12-02, after ep 34 (jury trials): wants the lectures to be about his fields: finance, CS, quant, investing, economics, and law that touches money (taxes etc). "Not very interested in jury." Backlogs rewritten below; old general-interest lanes retired.
 
-## Topic backlog: afternoon series (pick, don't repeat; rotate lanes)
-Skills: music theory for guitar, why chord progressions work, explained like a system; the science of cooking (Maillard reactions, emulsions, why recipes say what they say); how languages are built, why some are hard for English speakers, and what that implies for learning one.
-Institutions: how a bill actually becomes law, including what the civics version leaves out; how the shipping container reshaped the world economy; why Bretton Woods collapsed in 1971; how the Manhattan Project was managed; why the Roman Republic fell, as institutional failure.
-Psychology and sociology through history and biography: Kahneman and Tversky, and what survived the replication crisis; game theory in the Cuban Missile Crisis; how science actually works (Kuhn and Popper); Milgram and the Stanford prison experiment, then and under re-examination; Robert Moses and how power works in a city.
-Institutions and psychology backlogs are used up as of ep 28. New institutions ideas: how the Federal Reserve actually sets rates and what the plumbing (reserves, repo, IORB) does; how a jury trial works vs TV; how the electrical utility and rate-case system works. New psychology/sociology ideas: the marshmallow test and what replicated; Durkheim's Suicide and the birth of sociology as statistics; Asch conformity and Sherif's Robbers Cave.
-Skills backlog is used up; new skills ideas: how to read a contract, how to taste and pair wine or coffee, negotiation as a learnable skill (done, ep 32).
+## Topic backlog: afternoon series (finance, economics, law of money; pick, don't repeat; rotate lanes)
+Retired 2026-12-02: skills, general institutions, and psychology lanes (unused ideas there are dropped; don't pick them).
+Markets and investing: LTCM, from Nobel models to a Fed-brokered rescue; the efficient markets debate, Fama vs Shiller, and what the evidence says; Bogle and the index fund revolution, and whether passive is now too big; the 2008 crisis plumbing (CDOs, AIG and collateral calls, repo runs); Thorp, Kelly betting, and the first quant; the factor zoo, p-hacking in finance, and what replicates; the 2010 Flash Crash and how modern market structure works; GameStop 2021, payment for order flow and clearinghouse margin; Archegos and total return swaps; Buffett's actual edge (float, insurance, leverage) vs the folklore.
+Economics and money: how the Fed actually sets rates, reserves, repo, IORB and the floor system; the Great Inflation and Volcker; Japan's lost decades and the balance-sheet recession idea; how sovereign debt crises work (Greece, Argentina); the euro's design flaw; who really pays a tariff (incidence); the Great Depression and the gold standard; how money is created (banks vs the textbook multiplier); MMT vs mainstream, both sides' arguments.
+Law and rules of money: how US income tax actually works (brackets, capital gains, carried interest, wash sales, tax-loss harvesting); corporate tax, inversions and the 2017 overhaul; how Chapter 11 works and the absolute priority rule; securities law 1933 and 1934, registration and disclosure; insider trading law (Dirks, Newman, the misappropriation theory); how hedge funds and VC funds are legally structured (LP/GP, 3(c)(1) vs 3(c)(7), Reg D, carry and the waterfall); how an IPO works vs direct listings and SPACs; Sarbanes-Oxley and Dodd-Frank (the Volcker rule).
 Add new topics here as they come up.
 
-## Topic backlog: morning STEM series (approved categories; pick, don't repeat)
-Physics and engineering: transistor scaling and the end of Dennard scaling; jet engine thermodynamic cycle and bypass ratio; how MRI works (spin, resonance, k-space).
-Math and computer science: public-key cryptography from modular arithmetic to RSA and the quantum threat; Gödel's incompleteness theorems, actual vs pop version; error-correcting codes.
-Biology and chemistry: how CRISPR finds one sequence among three billion; mRNA vaccines and the lipid nanoparticle problem; catalysis via Haber-Bosch.
-Systems: how the grid holds 60 Hz, and Texas 2021; how a language model is trained, tokens to gradient descent; weather forecasting, numerical models and chaos.
-Original backlog is used up (as of ep 27). New ideas: the FFT and why n log n changed everything; quantum computing beyond Shor (qubits, decoherence, error correction thresholds); how batteries work and why lithium (done, ep 33); nuclear fusion confinement and the Lawson criterion; how the immune system tells self from non-self; information theory of compression.
-Add new topics here as they come up, in the same categories or new ones.
+## Topic backlog: morning series (CS, math, quant; pick, don't repeat)
+CS: the FFT and why n log n changed everything; information theory of compression; quantum computing beyond Shor (qubits, decoherence, error-correction thresholds); consensus (Paxos and Raft) and how distributed databases stay consistent; how a modern CPU executes (pipelines, branch prediction, caches, Spectre); hash functions, Merkle trees and what blockchains actually guarantee; how a compiler optimizes; reinforcement learning from Bellman to AlphaGo.
+Math and probability: stochastic calculus from random walks to Ito's lemma; Black-Scholes, the derivation and the 1987 smile; random matrix theory and why sample covariance matrices lie; Markov chain Monte Carlo; convex optimization and why it matters for portfolios; extreme value theory and fat tails; the bootstrap and resampling; Bayesian vs frequentist inference, the real disagreement; martingales and the optional stopping theorem.
+Physics/engineering/bio may still appear occasionally, but CS, math and quant come first.
+Add new topics here as they come up.
 
 ## Episodes
 | # | Date | Series | Topic | Quiz result | Weak spots to revisit |
