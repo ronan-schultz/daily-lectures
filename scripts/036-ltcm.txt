@@ -1,0 +1,123 @@
+In the spring of 1998, a hedge fund in Greenwich, Connecticut had about four and a half billion dollars of its own capital, roughly a hundred and twenty-five billion dollars of assets on its balance sheet, and derivatives contracts with a face value of more than a trillion dollars. Two of its partners had won the Nobel Prize in economics just a few months earlier. By the end of September 1998, the fund had lost more than ninety percent of its capital, and the president of the Federal Reserve Bank of New York was sitting in a conference room with the heads of Wall Street's biggest banks, asking them to put up three and a half billion dollars so the fund could be wound down slowly instead of all at once.
+
+That fund was Long-Term Capital Management. You have probably heard the one-line version of the story: geniuses trusted their models, the models failed, and the Fed bailed them out. Almost every part of that sentence is wrong, or at least badly incomplete. The models were not the main thing that failed. The Fed did not put in a dollar of public money. And the most interesting lesson is not about hubris. It is about a specific mechanism: how a trade that is genuinely, mathematically right can still kill you, because of who else is in it and who is lending you the money to hold it.
+
+Here is the plan. First, who these people were and what a convergence trade actually is. Second, how the fund made money from nineteen ninety-four to ninety-seven, and why its leverage kept creeping up. Third, the summer of 1998: Russia, the flight to liquidity, and the week everything moved the wrong way at once. Fourth, the rescue, what the Fed did and did not do. And fifth, the theory that explains it, the limits of arbitrage and the liquidity spiral, and why the same mechanism showed up again in 2008, in 2020, and keeps showing up.
+
+Part one. The people, and the trade.
+
+John Meriwether ran the bond arbitrage group at Salomon Brothers in the nineteen eighties. That group was, for a while, the most profitable desk on Wall Street. Meriwether's insight as a manager was to hire academics, people with finance and math PhDs, and let them trade. Eric Rosenfeld, Larry Hilibrand, Victor Haghani, Greg Hawkins. When a Treasury auction scandal in 1991, involving a trader who was not part of his group, forced Meriwether out of Salomon, he took the idea with him. He started Long-Term Capital in early 1994, brought most of his old team, and added two names that opened every door: Robert Merton and Myron Scholes, the economists behind the modern theory of option pricing. Later David Mullins, a former vice chairman of the Federal Reserve, joined too.
+
+The fund raised more than a billion dollars at launch, which at the time was enormous for a hedge fund. It charged a two percent management fee and twenty-five percent of profits, higher than usual. Investors paid it anyway.
+
+So what did they actually do? The core business was convergence trading, sometimes called relative value. The idea is simple to state. Find two securities whose prices should be nearly identical, or should come together by a known date, but currently are not. Buy the cheap one, sell short the expensive one, and wait.
+
+The cleanest example is on-the-run versus off-the-run Treasury bonds. When the US Treasury auctions a new thirty-year bond, that newest issue is called on the run. Everyone trades it. It is the benchmark. The bond issued six months earlier, which now has twenty-nine and a half years left, is off the run. Economically these two bonds are almost the same thing: the same issuer, the same government, nearly the same maturity. But the newest one is more liquid, so people pay up for it, and its yield is a little lower. Maybe a dozen hundredths of a percent lower. Over time, as an even newer bond is auctioned, today's on-the-run bond becomes off the run itself, loses its liquidity premium, and the gap closes.
+
+So you buy the older, cheaper bond, short the newer, pricier one, and you have hedged away almost all the interest rate risk. If rates go up or down, both bonds move together. What you are left with is a bet on one thing: the spread between them narrowing. And it almost always does.
+
+Here is the catch. The spread is tiny. A tenth of a percentage point on a bond position earns you almost nothing unless the position is huge. So to turn that into a twenty or forty percent return on capital, you have to borrow. A lot.
+
+That is the whole business model in one sentence: very high probability, very small edge, multiplied by very large leverage.
+
+The fund did many versions of this. Interest rate swap spreads, the gap between swap rates and government bond yields, which it bet would narrow. Mortgage securities against Treasuries. Italian government bonds against German ones, betting that as the euro approached, the yields of the future member countries would converge. Danish mortgage bonds. Merger arbitrage, buying the target of an announced takeover and waiting for the deal to close. A famous equity pair: Royal Dutch and Shell, two share classes with claims on the same combined oil company in a fixed sixty-forty split, which nonetheless traded at prices that did not match that ratio. And, by 1997, a large short position in long-dated stock market volatility. They sold long-maturity options on equity indexes, betting that the implied volatility priced into those options was too high relative to what would actually be realized. That position was big enough that people on the Street reportedly nicknamed the fund the central bank of volatility.
+
+Notice something about that list. Each trade looks independent. Swap spreads in America, bond yields in Italy, a pair of oil company shares in Europe, option volatility in stock indexes. Different countries, different assets, different reasons for the mispricing. If those trades really are independent, then diversifying across them makes the whole book much safer than any single trade. That was the thinking. Keep that in mind. It is the single most important assumption in this story.
+
+Part two. The good years, and the leverage ratchet.
+
+For four years it worked brilliantly. Net of those high fees, the fund returned roughly twenty percent in its partial first year, then about forty-three percent in 1995, about forty-one percent in 1996, and about seventeen percent in 1997. The volatility of those returns was low. Monthly losses were rare and small. On a risk-adjusted basis it looked like one of the best investment operations ever built.
+
+But notice the slowdown in 1997. Seventeen percent was still good, but the easy money was leaving. Why? Because everybody had noticed. Salomon's own arbitrage desk, the proprietary trading groups at Goldman, Merrill, and other banks, plenty of other hedge funds: they all studied what Long-Term Capital was doing and did the same trades. When many people buy the cheap bond and short the expensive one, the spread narrows before you even put the trade on. The edge per trade shrank.
+
+So what do you do when the edge per dollar shrinks but you still want the same return on equity? You have two options. Find new trades, or use more leverage on the old ones. The fund did both. It moved into areas further from its core expertise, like the equity volatility and merger arbitrage positions. And at the end of 1997, it did something that sounds conservative but was not. It handed back about two point seven billion dollars to outside investors, cutting its capital to around four point seven billion, but it did not shrink its positions to match.
+
+Think about what that does. The balance sheet stays at about a hundred and twenty-five billion. The equity drops from more than seven billion to under five. The ratio of assets to equity goes from somewhere under twenty to one, to about twenty-five or more to one. The Fed's own history of the episode describes the fund as carrying roughly thirty dollars of debt for each dollar of capital by the end of 1997.
+
+Let us do the arithmetic, because it is the heart of everything. If your assets are twenty-five times your equity, then a loss equal to four percent of your assets wipes out all of your equity. One twenty-fifth. Four percent. On a portfolio of government bonds and hedged spreads, four percent sounds like a lot. But these were not outright positions; they were spreads. And what matters is how much those spreads could move against you all at the same time.
+
+How did they get financing on those terms? Partly reputation. Banks wanted the fund's business and wanted to see its order flow. And partly structure. Much of the financing was repo, where you post a bond as collateral and borrow against it, and the fund negotiated very low haircuts, meaning it could borrow nearly the full value of the bond. Its derivatives positions, the swaps and options, often required little or no initial margin from it. Other people's money, on very generous terms, from many dealers, none of whom could see the fund's whole book.
+
+Part three. The summer of 1998.
+
+The trouble started far away. Through 1997, a crisis rolled through East Asia: Thailand, Indonesia, South Korea. Investors grew nervous about emerging markets generally. Then, on August seventeenth, 1998, Russia devalued the ruble and defaulted on its domestic government debt, the short-term ruble bonds, and declared a moratorium on certain foreign payments.
+
+Long-Term Capital did have some Russian exposure, but that is not what hurt it. What hurt it was the reaction. Across the world, investors ran for safety and, above all, for liquidity. They wanted the most liquid, most obviously safe assets on earth. Which meant newly issued US Treasuries. Which meant on-the-run bonds.
+
+And now you can see the problem. Every single convergence trade the fund held was, at bottom, long the less liquid thing and short the more liquid thing. Long off-the-run Treasuries, short on-the-run. Long mortgages and corporate credit, short government bonds. Long Italian bonds, short German. Long the cheap share, short the expensive. And short equity volatility, which is precisely what spikes when everyone panics.
+
+In a flight to liquidity, every one of those spreads widens at the same moment, for the same reason. The trades that looked independent, spread across countries and asset classes, turned out to share one hidden factor: a premium for liquidity. And in a crisis, that factor dominates everything else. The correlations the fund had estimated from calm years jumped toward one.
+
+That is the real failure of the risk model. It was not that the option pricing formula broke. It was that the historical correlations, measured in normal times, said nothing about what happens when the whole market wants the same thing at once. If you listened to this morning's episode on covariance matrices, this is the same lesson from a different angle: the estimated correlation structure is least reliable precisely when you need it most.
+
+August twenty-first was a Friday. The fund lost something like half a billion dollars that single day. By the end of August, it had lost about forty-four percent of its capital for the month, about one point eight billion dollars. On September second, Meriwether sent a letter to investors disclosing the losses and asking for more capital, framing the moment as an opportunity, since spreads were now wider than ever. Some big investors passed.
+
+Here is the turn. The letter leaked. Now the whole Street knew the fund was wounded, and knew roughly what it owned, because many of them had copied its trades. Think about what a rational competitor does in that situation. If you know a giant holder will eventually be forced to sell, you sell first, or you short the same positions, and you mark your own trades against them aggressively. The fund's size, which had been its advantage, became a target. It could not exit quietly. Its positions in some markets were so large that it effectively was the market. Any attempt to sell would push prices further against it.
+
+Dealers holding collateral and derivatives against the fund also had every incentive to protect themselves. When a counterparty might fail, you mark its positions conservatively and demand more collateral. Each margin call forced the fund to raise cash, and the only way to raise cash was to sell into a falling market, which widened spreads further, which triggered more margin calls.
+
+September got worse than August. By the third week, the fund's capital was well under a billion dollars, against positions still in the tens of billions in assets and more than a trillion in notional derivatives.
+
+Part four. The rescue, and what it actually was.
+
+On Friday, September eighteenth, the fund's leaders told William McDonough, president of the New York Fed, how bad things were. Over that weekend, Fed officials, including Peter Fisher, who ran the New York Fed's markets desk, went to Greenwich and looked at the books. What they saw worried them, and not mainly for the fund's sake.
+
+Here is the reasoning, as the Fed laid it out afterward. If the fund defaulted, every one of its dozens of counterparties would rush to close out its contracts and sell the collateral it held, at the same time, into markets that were already illiquid. Many of those counterparties held the very same positions on their own books. A disorderly liquidation would push prices down hard, hurting not only the fund's lenders but everyone holding similar trades. The Fed's fear was not that one hedge fund would die. It was a fire sale that could jam up major markets.
+
+Meanwhile, there was a private offer. On September twenty-third, a group of Warren Buffett's Berkshire Hathaway, the insurer AIG, and Goldman Sachs offered to buy the fund's portfolio, with about four billion dollars of new capital behind it, paying the partners a token sum of about a quarter of a billion dollars and effectively firing them. The offer came with a deadline of twelve thirty that afternoon. Meriwether replied that he could not accept it in that form; by most accounts, the fund's legal structure meant he could not sign away the portfolio on a few hours' notice without consents he did not have. The deadline passed.
+
+That evening, at the New York Fed's offices, fourteen banks and brokerage firms agreed to a recapitalization of about three point six billion dollars. In return, the consortium took ninety percent of the fund. The original partners and investors were left with ten percent of a fund that would be wound down under the banks' supervision. Bear Stearns, which cleared the fund's trades, famously declined to contribute.
+
+Now let us correct the folklore. First, no taxpayer money was involved. The Fed provided a room, a phone, and pressure. The money came from the banks, who were acting in their own interest: they would likely lose more in a chaotic default than by funding an orderly wind-down. Second, the partners were not bailed out in any personal sense. They had much of their own wealth in the fund, and most of it was gone. Third, the consortium did not lose its money. The positions were unwound over the following year and a bit, and the banks got their investment back by about the end of 1999.
+
+But here is where the honest debate begins. Even without public money, the Fed's involvement sent a signal: that a large enough private firm, at a dangerous enough moment, could get the central bank to organize its rescue. And the Fed also cut its policy rate three times that fall: at the end of September, then in a surprise move between meetings in mid-October, then again in November. Those cuts were about the wider market turmoil, not this fund alone, but they eased funding conditions for everyone holding risky positions.
+
+Critics argue this was the seed of what traders came to call the Greenspan put: the expectation that the Fed would step in when markets seized up, which encourages more leverage next time. Defenders argue the alternative, a fire sale in the middle of an emerging market crisis, could have done far more damage to people who had nothing to do with the fund, and that the episode was handled with minimal moral hazard because shareholders were nearly wiped out. Both arguments are serious, and economists still disagree about how to weigh them. The same argument returned, with much bigger numbers, in 2008.
+
+Part five. The theory: why being right is not enough.
+
+Now the part I think matters most for you, because you will use these ideas.
+
+The standard textbook story of arbitrage says that if two assets are mispriced relative to each other, arbitrageurs will trade until the gap disappears, and that is what keeps markets efficient. The arbitrageur bears no risk, because the hedged position is guaranteed to converge.
+
+In 1997, a year before the collapse, the economists Andrei Shleifer and Robert Vishny published a paper called The Limits of Arbitrage. Its argument is almost a script for what happened next. Real arbitrage is done by specialists, they said, and specialists use other people's money. The investors and lenders who provide that money cannot fully see or understand the trades. So they judge the specialist by recent performance.
+
+Here is the catch. When a mispricing gets worse, the arbitrage opportunity gets better. The expected profit from putting on the trade now is higher than ever. But at exactly that moment, the arbitrageur has just lost money on his existing position. His investors see losses and pull capital. His lenders see losses and demand more collateral. So he is forced to shrink the position precisely when it is most attractive, and his forced selling makes the mispricing worse still. Arbitrage, in this model, is weakest exactly when it is most needed.
+
+That is Long-Term Capital in a paragraph. The September second letter, saying the opportunities had never been better, was probably correct. Many of the spreads did eventually converge, and the consortium recovered its money partly because of that. The fund was right about the destination. It simply could not survive the trip.
+
+There is a famous line, usually attributed to Keynes, though the attribution is uncertain: markets can stay irrational longer than you can stay solvent. The deeper version is that solvency is not something you control. It is something your lenders decide, using prices set by your competitors, in a market where your own selling moves the price.
+
+Later work formalized this further. Markus Brunnermeier and Lasse Pedersen, in a 2009 paper, described two spirals that feed each other. The loss spiral: a price drop causes losses for leveraged holders, who must sell to stay within their leverage limits, which pushes prices down further. And the margin spiral: in turbulent markets, lenders raise haircuts and margins, which forces leverage down for everyone at the same time, triggering more selling. Market liquidity, how easily you can trade an asset, and funding liquidity, how easily you can borrow against it, collapse together. Each one makes the other worse.
+
+Now connect that to the fund's risk measurement. Its risk models, like most of the era, leaned on historical volatilities and correlations and something like value at risk: an estimate of how much you might lose on a bad day at some confidence level. You will sometimes hear the claim that the fund's losses were a ten sigma event, so improbable it should never have happened in the life of the universe. Be skeptical of that framing. A loss looks like a ten sigma event only if you measure it with a model built from calm-period correlations and thin-tailed assumptions. Under a model that includes a common liquidity factor, a crowded trade, and forced selling, a loss of that size in a crisis is not freakish at all. The rare event was not the market move. The error was the assumption that the positions were independent.
+
+And there is the crowding lesson, which might be the most modern of all. The fund's trades were not secret, and as they were copied, two things happened. The edge shrank, pushing the fund toward more leverage. And the exit door got crowded, so that when the fund needed to leave, everyone holding the same positions needed to leave too. A strategy that is safe when one firm runs it can be dangerous when twenty firms run it, because the risk is not in the trade; it is in the collective position.
+
+So did any of this repeat? Yes, again and again. In August 2007, a cluster of quantitative equity funds running similar long-short factor strategies suffered sudden, simultaneous losses over a few days, which researchers including Amir Khandani and Andrew Lo traced to one or more large funds unwinding crowded positions. In 2008, the repo and collateral mechanics we just described played out across the whole banking system. In March 2020, the so-called Treasury basis trade, where hedge funds held cash Treasuries against futures using repo financing, hit margin calls during the Covid market panic, and the Fed ended up buying Treasuries on a massive scale. Different assets, different decade, same machine: a small, real edge, multiplied by leverage, financed short term, with crowded exits.
+
+And what happened to the people? Meriwether started a new fund, JWM Partners, in 1999, running similar but less leveraged strategies. It was hurt badly in the 2008 crisis and wound down the next year. The intellectual legacy is less tidy. Option pricing theory itself did not fail. What failed was the leap from pricing a single derivative correctly to running a hugely leveraged, crowded portfolio as if the risk of each piece could be measured separately.
+
+Let us recap.
+
+Long-Term Capital ran convergence trades: buy the cheap security, short the nearly identical expensive one, and wait for the gap to close. The edges were small, so the fund used very high leverage, and as competitors copied its trades and the edges shrank, its leverage rose, especially after it returned capital at the end of 1997 without shrinking its positions.
+
+The trades looked independent, but almost all of them were long illiquidity and short liquidity. When Russia defaulted in August 1998 and investors fled to the most liquid assets, every spread widened at once. Historical correlations, measured in calm times, collapsed toward one.
+
+Losses, leaked news, and crowded positions turned the problem into a spiral: competitors trading against the fund, lenders raising collateral demands, and forced selling that deepened the losses.
+
+The New York Fed organized, but did not fund, a three point six billion dollar private recapitalization by fourteen firms. Partners were largely wiped out, the banks got their money back, and the debate over moral hazard continues.
+
+And the theory: Shleifer and Vishny's limits of arbitrage, and Brunnermeier and Pedersen's liquidity spirals, explain why being right about a mispricing does not mean you survive it. The binding constraint is not the trade. It is the funding.
+
+Now, five questions. Take a moment with each.
+
+Question one. A convergence trade on on-the-run versus off-the-run Treasuries is hedged against interest rate moves. Explain what risk is left in the trade, and why that remaining risk tends to show up exactly during a crisis.
+
+Question two. At the end of 1997 the fund returned capital to investors but kept its positions the same size. Walk through why that made the fund more fragile, and connect it to the arithmetic linking leverage to the size of an asset loss that wipes out equity.
+
+Question three. The fund's trades spanned different countries and asset classes, which should have diversified the book. Why did that diversification fail in August and September of 1998, and what does that say about using historical correlations for risk?
+
+Question four. According to Shleifer and Vishny's limits of arbitrage argument, why does arbitrage capital tend to shrink precisely when mispricings are largest? Explain the role of investors and lenders who judge the specialist by recent performance.
+
+Question five. The rescue used no public money and the partners were mostly wiped out. Lay out the argument that it still created moral hazard, and the argument that it was the least bad option.

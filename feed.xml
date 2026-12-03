@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 036. LTCM: from Nobel models to a Fed-brokered rescue</title>
+      <description>How Long-Term Capital Management turned tiny convergence spreads into huge returns with leverage, why its seemingly independent trades all shared one hidden liquidity factor when Russia defaulted in 1998, what the New York Fed's private rescue did and did not do, and the limits-of-arbitrage and liquidity-spiral theory that explains why being right was not enough.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A convergence trade on on-the-run versus off-the-run Treasuries is hedged against interest rate moves. Explain what risk is left in the trade, and why that remaining risk tends to show up exactly during a crisis.
+2. At the end of 1997 the fund returned capital to investors but kept its positions the same size. Walk through why that made the fund more fragile, and connect it to the arithmetic linking leverage to the size of an asset loss that wipes out equity.
+3. The fund's trades spanned different countries and asset classes, which should have diversified the book. Why did that diversification fail in August and September of 1998, and what does that say about using historical correlations for risk?
+4. According to Shleifer and Vishny's limits of arbitrage argument, why does arbitrage capital tend to shrink precisely when mispricings are largest? Explain the role of investors and lenders who judge the specialist by recent performance.
+5. The rescue used no public money and the partners were mostly wiped out. Lay out the argument that it still created moral hazard, and the argument that it was the least bad option.</description>
+      <itunes:summary>How Long-Term Capital Management turned tiny convergence spreads into huge returns with leverage, why its seemingly independent trades all shared one hidden liquidity factor when Russia defaulted in 1998, what the New York Fed's private rescue did and did not do, and the limits-of-arbitrage and liquidity-spiral theory that explains why being right was not enough.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A convergence trade on on-the-run versus off-the-run Treasuries is hedged against interest rate moves. Explain what risk is left in the trade, and why that remaining risk tends to show up exactly during a crisis.
+2. At the end of 1997 the fund returned capital to investors but kept its positions the same size. Walk through why that made the fund more fragile, and connect it to the arithmetic linking leverage to the size of an asset loss that wipes out equity.
+3. The fund's trades spanned different countries and asset classes, which should have diversified the book. Why did that diversification fail in August and September of 1998, and what does that say about using historical correlations for risk?
+4. According to Shleifer and Vishny's limits of arbitrage argument, why does arbitrage capital tend to shrink precisely when mispricings are largest? Explain the role of investors and lenders who judge the specialist by recent performance.
+5. The rescue used no public money and the partners were mostly wiped out. Lay out the argument that it still created moral hazard, and the argument that it was the least bad option.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/036-ltcm.mp3" length="8343453" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-036-ltcm</guid>
+      <pubDate>Thu, 03 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:23:10</itunes:duration>
+      <itunes:episode>36</itunes:episode>
+    </item>
+    <item>
       <title>AM 035. Why your covariance matrix lies: random matrix theory for portfolios</title>
       <description>Why sample covariance matrices smear their eigenvalues when assets are a sizable fraction of observations, from Wishart and Wigner to the Marchenko-Pastur law and the 1999 papers that found most stock correlations look like noise, the BBP detection threshold, why optimizers amplify the error, and the fixes: clipping, Ledoit-Wolf linear shrinkage and nonlinear shrinkage.
 
