@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 035. Why your covariance matrix lies: random matrix theory for portfolios</title>
+      <description>Why sample covariance matrices smear their eigenvalues when assets are a sizable fraction of observations, from Wishart and Wigner to the Marchenko-Pastur law and the 1999 papers that found most stock correlations look like noise, the BBP detection threshold, why optimizers amplify the error, and the fixes: clipping, Ledoit-Wolf linear shrinkage and nonlinear shrinkage.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In the proportional limit, the average of the sample eigenvalues is still correct, yet the matrix is badly wrong. Explain what kind of error that is, and why it specifically hurts a minimum-variance optimizer rather than an estimate of total variance for an equal-weight portfolio.
+2. The Marchenko-Pastur upper edge depends on the variance you assume for the noise. Why did the presence of a giant market eigenvalue force researchers to adjust that variance before drawing the noise band, and which way did the adjustment move the edge?
+3. The BBP transition says a true factor below a certain strength is invisible in the sample. Explain why that is not a failure of the estimator that a smarter method could overcome, and what the two distortions are when the factor is strong enough to appear.
+4. Linear shrinkage toward a scaled identity moves every eigenvalue toward the average and leaves the eigenvectors alone. Why does that help the optimizer, and why can nonlinear shrinkage do better than any single shrinkage intensity?
+5. A colleague cleans the covariance matrix with nonlinear shrinkage and complains that the portfolio's estimated volatility went up, so the cleaning must have made things worse. What would you tell them, using the in-sample versus out-of-sample result?</description>
+      <itunes:summary>Why sample covariance matrices smear their eigenvalues when assets are a sizable fraction of observations, from Wishart and Wigner to the Marchenko-Pastur law and the 1999 papers that found most stock correlations look like noise, the BBP detection threshold, why optimizers amplify the error, and the fixes: clipping, Ledoit-Wolf linear shrinkage and nonlinear shrinkage.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In the proportional limit, the average of the sample eigenvalues is still correct, yet the matrix is badly wrong. Explain what kind of error that is, and why it specifically hurts a minimum-variance optimizer rather than an estimate of total variance for an equal-weight portfolio.
+2. The Marchenko-Pastur upper edge depends on the variance you assume for the noise. Why did the presence of a giant market eigenvalue force researchers to adjust that variance before drawing the noise band, and which way did the adjustment move the edge?
+3. The BBP transition says a true factor below a certain strength is invisible in the sample. Explain why that is not a failure of the estimator that a smarter method could overcome, and what the two distortions are when the factor is strong enough to appear.
+4. Linear shrinkage toward a scaled identity moves every eigenvalue toward the average and leaves the eigenvectors alone. Why does that help the optimizer, and why can nonlinear shrinkage do better than any single shrinkage intensity?
+5. A colleague cleans the covariance matrix with nonlinear shrinkage and complains that the portfolio's estimated volatility went up, so the cleaning must have made things worse. What would you tell them, using the in-sample versus out-of-sample result?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/035-random-matrix-covariance.mp3" length="8025645" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-035-random-matrix-covariance</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:22:17</itunes:duration>
+      <itunes:episode>35</itunes:episode>
+    </item>
+    <item>
       <title>PM 034. How a jury trial actually works, and what TV gets wrong</title>
       <description>Why only about two percent of federal defendants go to trial and how the trial still prices every plea deal, what gets decided before a jury is seated, jury selection from Batson to Arizona's abolition of peremptory strikes, the rules of evidence as an information filter, and what research says about how juries actually decide.
 
