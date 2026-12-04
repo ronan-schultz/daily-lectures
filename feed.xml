@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 038. Chapter 11 and the absolute priority rule: who gets paid when a company fails</title>
+      <description>Why bankruptcy exists (the creditors' bargain), the Chapter 11 toolkit, how plans are voted and crammed down under absolute priority from Boyd and Case to 203 North LaSalle, why priority was routinely bent in the eighties and why that stopped, and the modern fights: 363 sales, Serta-style uptiers, and Purdue's third-party releases.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The absolute priority rule is written into the Code, yet studies of eighties bankruptcies found shareholders routinely got something while creditors were impaired. Explain why that was not, in most cases, a legal violation, and name two sources of bargaining power that let equity extract value.
+2. Using the idea that shareholders of an insolvent firm hold a call option on the enterprise, explain why applying absolute priority at a single valuation date transfers value to senior creditors, and how a mechanism like Bebchuk's options or redemption option value tries to fix it.
+3. In 203 North LaSalle, old equity offered to put in new money to keep the company. Why did the Supreme Court find that giving them the exclusive right to do so violated absolute priority, and what would have cured it?
+4. Explain how a Serta-style uptier is, at its core, a priority fight within a class. Why did the open market purchase exception matter, and why does the outcome depend so heavily on the specific loan document?
+5. The creditors' bargain theory says bankruptcy should preserve value without redistributing. Pick either the Chrysler sale or the Purdue releases and explain how each side of the debate maps onto that theory.</description>
+      <itunes:summary>Why bankruptcy exists (the creditors' bargain), the Chapter 11 toolkit, how plans are voted and crammed down under absolute priority from Boyd and Case to 203 North LaSalle, why priority was routinely bent in the eighties and why that stopped, and the modern fights: 363 sales, Serta-style uptiers, and Purdue's third-party releases.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The absolute priority rule is written into the Code, yet studies of eighties bankruptcies found shareholders routinely got something while creditors were impaired. Explain why that was not, in most cases, a legal violation, and name two sources of bargaining power that let equity extract value.
+2. Using the idea that shareholders of an insolvent firm hold a call option on the enterprise, explain why applying absolute priority at a single valuation date transfers value to senior creditors, and how a mechanism like Bebchuk's options or redemption option value tries to fix it.
+3. In 203 North LaSalle, old equity offered to put in new money to keep the company. Why did the Supreme Court find that giving them the exclusive right to do so violated absolute priority, and what would have cured it?
+4. Explain how a Serta-style uptier is, at its core, a priority fight within a class. Why did the open market purchase exception matter, and why does the outcome depend so heavily on the specific loan document?
+5. The creditors' bargain theory says bankruptcy should preserve value without redistributing. Pick either the Chrysler sale or the Purdue releases and explain how each side of the debate maps onto that theory.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/038-chapter-11-absolute-priority.mp3" length="8333805" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-038-chapter-11-absolute-priority</guid>
+      <pubDate>Fri, 04 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:23:08</itunes:duration>
+      <itunes:episode>38</itunes:episode>
+    </item>
+    <item>
       <title>AM 037. The fast Fourier transform: why n log n changed everything</title>
       <description>Derives the FFT from the even-odd split and the butterfly, traces it from Gauss in 1805 to Cooley and Tukey's Cold War paper, explains why the convolution theorem is the real payoff, and follows it into Carr-Madan option pricing and the open question of whether n log n is optimal.
 

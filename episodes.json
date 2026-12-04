@@ -553,5 +553,20 @@
       "You want the distribution of the sum of two independent random variables and use FFTs to get it. Why does multiplying in Fourier space give the right answer, and what bug do you get if you forget to pad with zeros?",
       "In the Carr-Madan method, why can't you Fourier transform the call price as a function of log strike directly? What does the damping factor do, and what limits how large you can make it?"
     ]
+  },
+  {
+    "number": 38,
+    "slug": "038-chapter-11-absolute-priority",
+    "title": "Chapter 11 and the absolute priority rule: who gets paid when a company fails",
+    "series": "afternoon",
+    "date": "2026-12-04",
+    "summary": "Why bankruptcy exists (the creditors' bargain), the Chapter 11 toolkit, how plans are voted and crammed down under absolute priority from Boyd and Case to 203 North LaSalle, why priority was routinely bent in the eighties and why that stopped, and the modern fights: 363 sales, Serta-style uptiers, and Purdue's third-party releases.",
+    "questions": [
+      "The absolute priority rule is written into the Code, yet studies of eighties bankruptcies found shareholders routinely got something while creditors were impaired. Explain why that was not, in most cases, a legal violation, and name two sources of bargaining power that let equity extract value.",
+      "Using the idea that shareholders of an insolvent firm hold a call option on the enterprise, explain why applying absolute priority at a single valuation date transfers value to senior creditors, and how a mechanism like Bebchuk's options or redemption option value tries to fix it.",
+      "In 203 North LaSalle, old equity offered to put in new money to keep the company. Why did the Supreme Court find that giving them the exclusive right to do so violated absolute priority, and what would have cured it?",
+      "Explain how a Serta-style uptier is, at its core, a priority fight within a class. Why did the open market purchase exception matter, and why does the outcome depend so heavily on the specific loan document?",
+      "The creditors' bargain theory says bankruptcy should preserve value without redistributing. Pick either the Chrysler sale or the Purdue releases and explain how each side of the debate maps onto that theory."
+    ]
   }
 ]

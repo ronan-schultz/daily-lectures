@@ -1,0 +1,137 @@
+In May of 2020, with rental car lots empty and airports silent, Hertz filed for Chapter 11. The stock should have gone to zero. That is the textbook story: when a company goes bankrupt, shareholders are last in line, and last in line usually means nothing.
+
+Instead, retail traders bid the shares up several hundred percent while the company was in bankruptcy. Hertz even tried to sell new stock to them, until the Securities and Exchange Commission raised concerns and the offering was dropped. And then the strange part. The used car market went wild, Hertz's fleet became worth far more than anyone expected, and when the company emerged in 2021, the old shareholders walked away with roughly eight dollars a share in cash plus warrants.
+
+So were the traders idiots who got lucky? Or did they understand something about bankruptcy that the textbook leaves out?
+
+Tonight is about Chapter 11, the part of the United States Bankruptcy Code that lets a company keep operating while it rewrites its debts. And it is about one rule in particular, the absolute priority rule, which says who gets paid in what order. The rule sounds simple. In practice it has been bent, bargained around, litigated, and in the last decade attacked from outside bankruptcy entirely.
+
+Here is the roadmap. First, why bankruptcy law exists at all, and the economic argument that justifies it. Second, the toolkit: the automatic stay, debtor in possession financing, and the debtor's exclusive right to propose a plan. Third, the plan itself: classes, voting, and cramdown, which is where absolute priority lives. Fourth, what the evidence says about how often the rule was actually followed, and why it was so often bent. Fifth, the modern frontier: asset sales instead of plans, liability management fights among lenders, and the Supreme Court's Purdue Pharma decision.
+
+Part one. Why have bankruptcy at all?
+
+Start with a company that owes more than it can pay. Every creditor has a contract and state law remedies. A secured lender can seize its collateral. An unsecured creditor can sue, win a judgment, and have the sheriff levy on assets. Outside bankruptcy, collection is a race. First to the courthouse wins.
+
+Suppose the company is worth a billion dollars as a running business, but only four hundred million sold off piece by piece. Each creditor wants to grab what it can before the others. And each grab, a truck here, a bank account there, destroys going concern value that would have made everyone better off.
+
+Thomas Jackson, in the early nineteen eighties, called this a common pool problem, like an overfished fishery. His creditors' bargain argument says that creditors who sat down beforehand, not knowing who would win the race, would have agreed to a collective proceeding: stop the race, keep the assets together, and divide the whole according to their pre-existing priorities.
+
+Notice that last clause. In Jackson's view, bankruptcy should solve the collective action problem and nothing more. It should not redistribute. The other camp, associated with Elizabeth Warren's academic work before her political career, argued bankruptcy legitimately protects employees, communities, and tort victims who never negotiated a contract. You will see that debate resurface whenever a plan pays someone out of order for a reason that sounds sympathetic.
+
+Part two. The toolkit.
+
+The moment a company files, a provision called the automatic stay kicks in. Section three sixty-two. No new lawsuits, no foreclosures, no collection actions, no setoffs, without permission from the court. The race stops, instantly, with no judge needing to sign anything.
+
+One big exception: most derivatives and repurchase agreements are safe harbored, so counterparties can terminate and seize collateral despite the stay. The critics' point, pressed after Lehman Brothers filed in 2008, is that this recreates the very race the stay exists to stop.
+
+Second tool. In Chapter 11, existing management usually stays in charge, as the debtor in possession, partly on the theory that managers who fear being replaced will wait too long to file.
+
+Third tool. Money. A bankrupt company still has to make payroll. Who lends to it? The answer is debtor in possession financing, under section three sixty-four. The court can give the new lender priority over other unsecured claims, a lien on unencumbered assets, and, if existing secured lenders are adequately protected, even a priming lien that jumps ahead of them. That last power is remarkable. A court can take a lender's first place in line and give it to someone else, as long as the displaced lender's position is protected in value.
+
+In practice, the existing lenders usually provide the financing themselves, precisely to avoid being primed. And they often negotiate what is called a roll-up, where some of their old pre-bankruptcy debt gets converted into new super-priority bankruptcy debt. Here is the catch: that is a way of improving your place in line using the leverage of being the only willing lender. Keep that pattern in mind. It comes back.
+
+Fourth tool, and the one that matters most for bargaining. Exclusivity. For the first one hundred and twenty days, only the debtor can file a plan of reorganization. Courts can extend that, but since 2005 there is a hard cap at eighteen months. Why does exclusivity matter so much? Because whoever writes the plan sets the agenda. Creditors can vote no, but they cannot propose an alternative. In the eighties, before the cap, courts routinely extended exclusivity for years, and that gave management and shareholders enormous holdout power. Remember that when we get to the evidence.
+
+Part three. The plan, the vote, and the absolute priority rule.
+
+A Chapter 11 plan sorts claims into classes. Secured lenders with the same collateral in one class, trade creditors perhaps in another, bondholders in another, shareholders last. Claims in a class have to be substantially similar.
+
+Then the classes vote. A class of creditors accepts if, of those who actually vote, holders of at least two thirds of the dollar amount and more than half of the number of claims say yes. Notice the double test. Two thirds by dollars stops a crowd of small creditors from overriding the big ones. More than half by count stops one big creditor from overriding everyone. A class that is left unimpaired, meaning its rights are untouched, is deemed to accept. A class that gets nothing at all is deemed to reject.
+
+Now, what if a class votes no?
+
+First, every dissenting individual creditor is protected by what is called the best interests test. Each holdout must get at least what it would have gotten in a Chapter 7 liquidation. That is a floor, and it is usually low, because liquidation value is usually low.
+
+Second, if an entire class rejects, the plan can still be confirmed through cramdown, under section eleven twenty-nine b. To cram down, you need at least one impaired class to have accepted, not counting insiders. And the plan has to be, in the statute's words, fair and equitable, and must not discriminate unfairly against the dissenting class.
+
+Fair and equitable has a specific meaning, and that meaning is the absolute priority rule. For a dissenting class of unsecured creditors, either they are paid in full, in present value, or no class junior to them receives or retains anything on account of its junior interest. If the bondholders are not paid in full and they vote no, the shareholders cannot keep a single share.
+
+For a dissenting secured class, the creditor keeps its lien and receives payments worth, in present value, the value of its collateral. Which raises the question of the discount rate. In a 2004 case called Till, a plurality of the Supreme Court said start at the prime rate and add a modest risk premium. Finance people wince, because no risky reorganized borrower could borrow at prime plus a couple of points in the open market.
+
+Where did absolute priority come from? Railroads. In the late nineteenth century, failed railroads were reorganized in what were called equity receiverships. The insiders, often the bankers and the shareholders, would set up a new company, buy the old railroad's assets at a foreclosure sale, and offer stock in the new company to the senior bondholders and to themselves. The unsecured creditors in the middle were frozen out. Old equity jumped over them.
+
+In 1913, in Northern Pacific Railway against Boyd, the Supreme Court said no. A creditor named Boyd had been squeezed out while old stockholders got shares in the new company, and the Court held that a reorganization could not let shareholders retain value ahead of creditors who were not paid. Then in 1939, in Case against Los Angeles Lumber Products, Justice William O. Douglas made the rule explicit. Fair and equitable is a term of art, and it means strict priority. Old shareholders can participate only if they contribute something in money or money's worth. And he added that their experience, their management skill, their continued involvement, do not count.
+
+That line about money or money's worth became known as the new value exception. Can old equity keep the company if it writes a fresh check? The 1978 Code did not say, and courts split for twenty years. In 1999, in Bank of America against 203 North LaSalle Street Partnership, the Supreme Court ducked the big question but decided the narrow one. A plan that gave the old owners the exclusive right to contribute new money and keep the equity failed, because that exclusive opportunity is itself property, and it was being given to them on account of their old interest. If old equity wants to buy in, the opportunity has to be market tested, through competing bids or a competing plan.
+
+Think about why that reasoning is so elegant from a finance point of view. The exclusive right to buy the equity at a fixed price is an option. Options have value even when they are out of the money. Handing old equity an option for free is handing them value, and the absolute priority rule says they cannot have value while seniors are impaired.
+
+Part four. What actually happened.
+
+So that is the rule. Was it followed?
+
+In 1990, two studies landed that became standard citations. Lawrence Weiss looked at a sample of thirty-seven large bankruptcies of exchange-listed firms in the eighties and found that priority was violated in the large majority of them, roughly three quarters. Allan Eberhart, William Moore, and Rodney Roenfeldt looked at a similar period and found that shareholders received, on average, something on the order of seven or eight percent of the total value distributed, in cases where creditors were not paid in full. Equity was supposed to get zero. It systematically got something.
+
+How is that possible if the rule is in the statute? Here is the key point. Absolute priority is a cramdown rule. It only bites if a class dissents and the plan has to be forced through. If the senior creditors vote yes to a plan that gives shareholders a sliver, there is no violation in the legal sense. The deviations were negotiated, not imposed.
+
+So why would rational senior creditors agree to give money to people who were legally entitled to nothing? Three reasons, and they compound.
+
+First, delay is expensive, and in the eighties, management controlled delay. Before the eighteen month cap, exclusivity could be extended for years. Every month in Chapter 11 burns professional fees, distracts management, scares customers, and erodes value. If equity, through a management team aligned with it, can hold up the case, paying them a few percent to go away can be cheaper than fighting.
+
+Second, valuation is not a fact. It is an argument. To apply absolute priority you have to know what the company is worth, because that tells you how far down the waterfall the value reaches. And the value of a business emerging from bankruptcy is not observed in any market. It is estimated, by experts paid by parties with opposite incentives.
+
+Run a simple example. A company owes a thousand dollars of senior debt and five hundred of junior debt. If the enterprise is worth nine hundred, the seniors are impaired and take all the new equity, while juniors and shareholders get nothing. If it is worth sixteen hundred, seniors and juniors are both paid in full and shareholders keep a hundred. Same company. The seniors' expert will say nine hundred, because a low valuation hands them a business they believe is worth more. The shareholders' expert will say sixteen hundred. The judge picks a number, and that number decides who owns the company. So valuation risk is a bargaining chip, and the juniors' ability to threaten a high valuation fight is worth something.
+
+Third, and this is the deepest point, junior claims are options. Lucian Bebchuk, in a 1988 paper, made this precise. Shareholders of an insolvent firm hold a call option on the enterprise with a strike price equal to the debt. If the firm is worth nine hundred and the debt is fifteen hundred, the option is out of the money, but it still has time value, because the firm could recover. Absolute priority, applied at a single moment with a single valuation, wipes out that time value and hands it to the seniors. Bebchuk proposed a mechanism: give each junior class options to buy out the classes above it at the face value of their claims, so nobody has to agree on a valuation. If you think the firm is worth more than the senior debt, pay off the seniors and take it.
+
+Hertz is the vivid illustration of why that time value is real. At filing, the market and almost every analyst thought the equity was out of the money. A year later, used car prices had surged, and the enterprise was worth enough to pay creditors in full and leave something for shareholders. If the case had been run on a quick valuation in mid 2020, equity would have been wiped out. Those traders were, knowingly or not, buying a cheap, long dated option on a volatile asset.
+
+Now the twist in the history. Starting in the late nineties and accelerating in the two thousands, priority deviations became much rarer. Studies comparing the early nineties to the mid two thousands found the frequency of payments to equity in impaired cases dropped sharply. Why?
+
+The answer, captured by Douglas Baird and Robert Rasmussen in a 2002 article titled "The End of Bankruptcy", is that control shifted to creditors. Secured lenders took liens on essentially everything. Debtor in possession loans came with milestones: sell the company by this date or you default. Hedge funds bought the fulcrum security, the class where the value runs out, specifically to end up owning the company. And in 2005 the eighteen month cap on exclusivity arrived.
+
+In effect, the time value that equity used to extract through delay disappeared, because the lenders took control of the clock.
+
+One policy footnote. In 2014, a commission of the American Bankruptcy Institute proposed what it called redemption option value: pay an out of the money junior class the value of the option it would have held, rather than wiping it out at a single snapshot. It was never enacted, but it shows how close the reformers came to treating priority as an option pricing problem.
+
+Part five. The modern frontier.
+
+If creditors controlled the clock, the next question was whether they needed a plan at all.
+
+Section three sixty-three of the Code lets a debtor sell assets outside the ordinary course of business with court approval. The original idea was selling a division or a building. But a sale of substantially all the assets, early in the case, can effectively decide who gets what before anyone votes on a plan. Critics call this a sub rosa plan: a plan in disguise that skips the voting, the classification, and the cramdown protections.
+
+The landmark examples are Chrysler and General Motors in 2009, each of which sold essentially its whole business to a new government backed entity within weeks of filing. Some Chrysler secured creditors, including Indiana pension funds, objected that a retiree health trust got more than its priority justified. Defenders answered that the only alternative was liquidation, that secured lenders got more than liquidation value, and that a buyer may choose whom to deal with. Critics answered that the sale skipped the protections Chapter 11 exists to provide. The sales went through, and the dispute over whether they were a rescue or a precedent for skipping the rules is still alive.
+
+In 2017 the Supreme Court did draw one line. In Czyzewski against Jevic Holding, the debtor and its lenders wanted to end a case through a structured dismissal that paid some unsecured creditors while skipping a group of truck drivers who held higher priority wage claims. The Court, six to two, said no. A final distribution at the end of a case cannot violate priority without the consent of the creditors who are skipped. The message: you can be creative about process, but the priority scheme is not optional at the end.
+
+Then the fights moved outside bankruptcy entirely. Welcome to liability management.
+
+Modern leveraged loans are mostly covenant light, and their documents are long and full of baskets and exceptions. Sponsors and their lawyers learned to use that slack. In 2016, J.Crew moved valuable trademark rights into a subsidiary that sat outside the lenders' collateral package, then used those assets to support new financing. Lenders nicknamed the move a trapdoor. That became the template for what is called a drop-down.
+
+The other template is the uptier. In 2020, mattress maker Serta Simmons did a deal with a majority group of its lenders. The majority provided new money and exchanged their existing loans into new debt that ranked ahead of everyone else's. The excluded minority, holding the same loans as the day before, suddenly found themselves behind a new layer of senior debt. How was that allowed? The credit agreement required pro rata treatment of lenders, but it had an exception for open market purchases. The company argued the exchange with a handpicked group was an open market purchase.
+
+Here is the connection to tonight's theme. An uptier is a priority fight inside a class that, in bankruptcy, would have had to be treated equally. It is the creditors among themselves deciding who is senior, using majority voting provisions in the contract. When Serta later filed in Houston, the bankruptcy court upheld the transaction. But on the last day of 2024, the Fifth Circuit reversed, holding that a privately negotiated exchange with selected lenders was not an open market purchase in the ordinary meaning of that phrase. Around the same time, a New York appeals court looking at a differently worded agreement in another company's case allowed a similar transaction. So the answer is document by document, and lenders have responded by forming cooperation agreements, essentially binding themselves not to be picked off, before any deal is proposed.
+
+A side note on venue: companies have wide freedom to choose where to file, and scholars like Lynn LoPucki have long argued that this sets courts competing to attract big cases by pleasing whoever picks the forum, usually management and the controlling lenders.
+
+The last frontier is mass torts. If a company faces thousands of injury claims, Chapter 11 offers a way to channel them into a trust and settle them collectively. The controversial part is releases for people who are not the debtor.
+
+In Purdue Pharma, the maker of OxyContin, the plan included a release of opioid claims against members of the Sackler family, who controlled the company but did not themselves file for bankruptcy, in exchange for a contribution of several billion dollars to the estate. Most voting claimants approved. But the release bound everyone, including people who objected. In June 2024, in Harrington against Purdue Pharma, the Supreme Court held five to four that the Bankruptcy Code does not authorize nonconsensual releases of claims against non-debtors. The majority's logic was textual and structural: bankruptcy discharge is a privilege for debtors who put all their assets on the table, and the Sacklers had not. The dissent argued that the decision would make mass tort settlements harder and that victims as a group would end up with less. Both concerns are real. Afterward, the parties negotiated a revised deal in 2025 with a larger Sackler contribution, built on releases from those who agreed rather than from everyone.
+
+A cousin of that fight, the Texas two-step, split a company in two under Texas divisive merger law, put the tort liabilities in one piece and sent only that piece into Chapter 11. Johnson and Johnson tried it with talc claims, and in 2023 the Third Circuit threw the case out: a debtor backed by a funding commitment from a parent worth billions was not in genuine financial distress.
+
+Let me recap.
+
+Bankruptcy exists to stop a destructive collection race and preserve going concern value. The cleanest theory, the creditors' bargain, says it should do that without rearranging entitlements, though a competing tradition argues for broader goals.
+
+Chapter 11 provides the tools: the automatic stay, debtor in possession financing with the power to prime, and exclusivity, which hands the pen to whoever writes the plan.
+
+Plans are voted by class, with a two thirds by amount and more than half by number test, and a dissenting class can be crammed down only if the plan is fair and equitable. For unsecured classes, that means absolute priority: no value to juniors until the dissenting seniors are paid in full. The rule came from railroad reorganizations, Boyd in 1913 and Case in 1939, and 203 North LaSalle extended it to options handed to old equity.
+
+In practice, through the eighties, deviations were common and negotiated, driven by control over delay, contested valuation, and the real option value of junior claims. As lenders took control of the clock, deviations became rare.
+
+And today the priority fights have moved to three new places: quick asset sales that decide outcomes before a vote, liability management deals that rearrange priority among lenders outside of bankruptcy, and mass tort cases, where the Supreme Court in Purdue said a non-debtor cannot get a release that claimants did not agree to.
+
+Now, five questions. Pause after each one and answer out loud before moving on.
+
+Question one. The absolute priority rule is written into the Code, yet studies of eighties bankruptcies found shareholders routinely got something while creditors were impaired. Explain why that was not, in most cases, a legal violation, and name two sources of bargaining power that let equity extract value.
+
+Question two. Using the idea that shareholders of an insolvent firm hold a call option on the enterprise, explain why applying absolute priority at a single valuation date transfers value to senior creditors, and how a mechanism like Bebchuk's options or redemption option value tries to fix it.
+
+Question three. In 203 North LaSalle, old equity offered to put in new money to keep the company. Why did the Supreme Court find that giving them the exclusive right to do so violated absolute priority, and what would have cured it?
+
+Question four. Explain how a Serta style uptier is, at its core, a priority fight within a class. Why did the open market purchase exception matter, and why does the outcome depend so heavily on the specific loan document?
+
+Question five. The Jackson creditors' bargain says bankruptcy should preserve value without redistributing. Pick either the Chrysler sale or the Purdue releases and explain how each side of the debate maps onto that theory.
+
+That is the lecture. Send your answers when you are ready.
