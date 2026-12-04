@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 037. The fast Fourier transform: why n log n changed everything</title>
+      <description>Derives the FFT from the even-odd split and the butterfly, traces it from Gauss in 1805 to Cooley and Tukey's Cold War paper, explains why the convolution theorem is the real payoff, and follows it into Carr-Madan option pricing and the open question of whether n log n is optimal.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In the even-odd split, the upper half of the output frequencies costs almost nothing extra once you have the lower half. Explain why, using what happens to the half-size transforms past their own length and what happens to the twiddle factor half a turn further around the circle.
+2. The fast transform needs about size times log size operations instead of size squared. Explain where the logarithm comes from structurally, and why this kind of speedup matters more than a computer a thousand times faster.
+3. Gauss had the algorithm around 1805, and it was rediscovered several times before 1965 without catching on. What made 1965 different, and why does the algorithm's value depend on problem size?
+4. You want the distribution of the sum of two independent random variables and use FFTs to get it. Why does multiplying in Fourier space give the right answer, and what bug do you get if you forget to pad with zeros?
+5. In the Carr-Madan method, why can't you Fourier transform the call price as a function of log strike directly? What does the damping factor do, and what limits how large you can make it?</description>
+      <itunes:summary>Derives the FFT from the even-odd split and the butterfly, traces it from Gauss in 1805 to Cooley and Tukey's Cold War paper, explains why the convolution theorem is the real payoff, and follows it into Carr-Madan option pricing and the open question of whether n log n is optimal.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In the even-odd split, the upper half of the output frequencies costs almost nothing extra once you have the lower half. Explain why, using what happens to the half-size transforms past their own length and what happens to the twiddle factor half a turn further around the circle.
+2. The fast transform needs about size times log size operations instead of size squared. Explain where the logarithm comes from structurally, and why this kind of speedup matters more than a computer a thousand times faster.
+3. Gauss had the algorithm around 1805, and it was rediscovered several times before 1965 without catching on. What made 1965 different, and why does the algorithm's value depend on problem size?
+4. You want the distribution of the sum of two independent random variables and use FFTs to get it. Why does multiplying in Fourier space give the right answer, and what bug do you get if you forget to pad with zeros?
+5. In the Carr-Madan method, why can't you Fourier transform the call price as a function of log strike directly? What does the damping factor do, and what limits how large you can make it?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/037-fft.mp3" length="8283261" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-037-fft</guid>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:23:00</itunes:duration>
+      <itunes:episode>37</itunes:episode>
+    </item>
+    <item>
       <title>PM 036. LTCM: from Nobel models to a Fed-brokered rescue</title>
       <description>How Long-Term Capital Management turned tiny convergence spreads into huge returns with leverage, why its seemingly independent trades all shared one hidden liquidity factor when Russia defaulted in 1998, what the New York Fed's private rescue did and did not do, and the limits-of-arbitrage and liquidity-spiral theory that explains why being right was not enough.
 

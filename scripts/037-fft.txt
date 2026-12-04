@@ -1,0 +1,145 @@
+In the autumn of 1805, Carl Friedrich Gauss was trying to pin down the orbits of two newly found asteroids, Pallas and Juno. He had a handful of observations, spaced around the orbit, and he wanted to fit them with a sum of sines and cosines. Doing that by hand meant a lot of multiplying. So he found a shortcut. He split the problem into smaller pieces, solved the pieces, and stitched them back together.
+
+He wrote it up in Latin, never published it in his lifetime, and it sat in his collected works for over a century, unread by the people who needed it.
+
+Then, in 1965, two men at IBM and Princeton published a five-page paper describing essentially the same shortcut. It is now one of the most important algorithms ever written. It is inside your phone's radio, every MP3 you have ever played, every MRI scanner, the code that multiplies enormous integers, and, as we'll see, a standard method for pricing options under stochastic volatility.
+
+This is the fast Fourier transform. Tonight we'll derive it, figure out why it is fast, trace how it got lost and found, and then follow it into quant finance, where it lets you price an entire strip of strikes in one shot.
+
+Before that, a quick callback to episode one. Remember the GPS question about the eccentricity correction? Because a satellite's orbit is slightly elliptical, its clock runs a little fast near the far point and a little slow near the close point. The key fact was that this error is periodic. It rises and falls once per orbit. A constant clock offset, the kind the receiver can absorb as an unknown, cannot cancel something that oscillates. So the receiver computes the eccentricity term explicitly from the orbit, as a function of where the satellite is in its cycle. Hold onto that phrase: periodic, once per orbit. Periodic structure is exactly what Fourier analysis is built to see. Gauss was staring at the same kind of problem two hundred years ago.
+
+Here is the roadmap. Part one: what the discrete Fourier transform actually computes, and why the naive way costs the number of samples squared. Part two: the trick, the even-odd split, and where the logarithm comes from. Part three: the history, including a Cold War story and a correction to the popular version. Part four: the convolution theorem, which is the real reason the fast transform changed everything. Part five: option pricing with Carr and Madan. And part six: what is still open, including whether you can do better than size times log size at all.
+
+Part one. What are we computing?
+
+You have a list of numbers. Say a thousand samples of a signal, taken at evenly spaced times. The discrete Fourier transform asks a simple question for each frequency: how much of this signal looks like a wave at that frequency?
+
+The cleanest way to picture it is with a spinning arrow. For each frequency, imagine an arrow on the complex plane that rotates at a steady rate, completing a whole number of turns over the length of your data. At each sample, you multiply your data value by where the arrow is pointing, and you add up all those products. If your signal happens to rise and fall in step with that rotation, the products line up and the sum gets big. If it doesn't, the products point every which way and mostly cancel. The size of the sum tells you how much of that frequency is present. Its angle tells you the phase, meaning where in its cycle the wave starts.
+
+Those arrow positions are the roots of unity. If you have a thousand samples, the arrow positions are the thousand points evenly spaced around the unit circle. Every one of them, raised to the thousandth power, gives you back exactly one.
+
+Now count the work. For each frequency, you touch every sample once. And there are as many frequencies as samples. So the cost is the number of samples times the number of samples. The number of samples squared.
+
+For a thousand points, that's a million multiplications. Fine. For a million points, it's a trillion. In 1965, that was hopeless. Even today, a trillion complex multiply-adds per transform is not something you do inside a radio chip thousands of times a second.
+
+So the question is: is all that work necessary? Or is there structure we are throwing away?
+
+Part two. The trick.
+
+Here is the catch with the naive method. Those arrow positions are not random numbers. They are powers of one single number, the first root of unity. And powers of roots of unity repeat themselves in very tidy ways. The naive method recomputes the same products over and over without noticing.
+
+Let's exploit it. Assume the number of samples is a power of two, say eight, to keep it concrete. Split your samples into two groups: the ones at even positions and the ones at odd positions.
+
+Look at the even samples alone. There are four of them. In the full transform, each even sample is multiplied by the arrow raised to an even power. But an arrow that completes some turns across eight slots, sampled only at every second slot, is the same as an arrow completing the same turns across four slots. So the contribution of the even samples is just a four-point Fourier transform of the even samples. Nothing new.
+
+The odd samples are almost the same story. Each odd position is one step past an even position. So the odd contribution is also a four-point transform, of the odd samples, but multiplied by one extra factor of the arrow, a single rotation. That extra rotation has a charming name: the twiddle factor.
+
+So the full eight-point transform at a given frequency equals the even half's transform, plus the twiddle factor times the odd half's transform.
+
+That already halves the work, roughly. But there's a second gift. A four-point transform only has four distinct outputs, yet we need eight frequencies. What happens at the frequencies in the upper half? The half-size transforms simply repeat, because they are periodic with period four. And the twiddle factor, one half-turn further around the circle, flips sign. So the upper frequency is the even part minus the twiddled odd part, while the lower frequency is the even part plus it.
+
+One multiplication, one addition, one subtraction, and you get two outputs. People draw this as a little crossed diagram and call it a butterfly.
+
+Now recurse. The four-point transforms split into two-point transforms, and the two-point transforms into single samples, where the transform of one number is just that number. How many levels of splitting are there? You keep halving until you reach one, so the number of levels is the base-two logarithm of the number of samples. And at each level, you do a constant amount of work per sample, one butterfly for each pair.
+
+Total cost: the number of samples times its base-two logarithm. Size times log size. That's the famous result.
+
+Let me make that concrete, because the size of the gap is the whole story. For a million samples, the logarithm base two is about twenty. So the fast transform needs on the order of twenty million operations instead of a trillion. A speedup of roughly fifty thousand. And the gap grows without limit as the data gets bigger. This is not a constant-factor tweak like a faster chip. It changes which problems are computable at all.
+
+Two practical notes. First, the recursion scrambles the order. If you do the splitting in place, the outputs come out in bit-reversed order: write the index in binary, reverse the bits, and that's where the value lands. Every FFT implementation has a step that sorts this out. Second, you do not need a power of two. Cooley and Tukey's paper works for any number of samples that factors, splitting into as many groups as the factor. And for prime sizes, there are clever reductions, by Rader and by Bluestein, that turn a prime-length transform into a convolution, which you then compute, ironically, with another FFT.
+
+Part three. Lost and found.
+
+The popular story is that Cooley and Tukey invented the fast Fourier transform in 1965. That's the oversimplified version. The real version is stranger and better.
+
+Gauss had the core idea around 1805, as I said. It was published only after his death, in Latin, in his collected works, and it was framed as an interpolation trick for orbits. Nobody in signal processing was reading it. Over the next century and a half, versions of the trick kept being rediscovered for specific sizes. Carl Runge used one around 1903. Danielson and Lanczos, in 1942, described the doubling idea for X-ray crystallography computations, the even-odd split almost exactly. Irving Good published a related algorithm in 1958 for factors that share no common divisor. Each time, the idea surfaced in a niche, solved a local problem, and sank again.
+
+Why did it keep sinking? Because for hand computation with small sizes, a factor of five or ten is nice but not revolutionary. The algorithm's value scales with problem size. You need computers, and large data, before size times log size versus size squared becomes the difference between possible and impossible.
+
+That changed in the early nineteen sixties, and the trigger was the Cold War. Richard Garwin, a physicist who advised the government, was at a meeting of the President's Science Advisory Committee and noticed John Tukey, the Princeton statistician, scribbling. Tukey had been thinking about how to compute Fourier transforms faster. Garwin immediately saw a use: detecting Soviet nuclear tests. An underground explosion produces seismic waves, and telling an explosion from an earthquake means analyzing the frequency content of seismometer readings from stations around the world. Verifying a test ban treaty would require doing that at huge scale.
+
+Garwin took the idea to James Cooley at IBM's research lab and asked him to program it. Reportedly, he didn't tell Cooley the real motivation; he described it as a calculation of periodic spin structure in a crystal of helium-three. Cooley wrote the code, and the paper came out in 1965 in Mathematics of Computation. And this time it stuck, because the world finally had the computers and the data to need it. IBM also chose not to patent it, and the algorithm spread quickly through the academic and engineering world.
+
+The coda: in 1984, Heideman, Johnson and Burrus went back through the history and showed that Gauss had it first. So the algorithm is a lesson in how ideas propagate. Being right is not enough. You need the problem to be big enough that being right matters.
+
+Part four. The convolution theorem, which is the real payoff.
+
+So far, the FFT looks like a fast way to get a spectrum. Useful for audio and radar. But the reason it reshaped computation is a different fact: the convolution theorem.
+
+What's a convolution? Take two sequences. Slide one across the other, and at each offset, multiply overlapping terms and add them up. That operation is everywhere. Filtering a signal is a convolution of the signal with the filter's response. Multiplying two polynomials is a convolution of their coefficient lists. Multiplying two huge integers is a convolution of their digits, followed by carrying. And, this is the one for you, the distribution of a sum of two independent random variables is the convolution of their distributions.
+
+Done directly, convolving two two long sequences costs the length squared.
+
+The convolution theorem says: the Fourier transform turns convolution into plain pointwise multiplication. Transform both sequences, multiply them element by element, transform back. With the FFT, that's three transforms at size times log size each, plus one multiplication per point. So convolution drops from size squared to size times log size.
+
+Why is that true? Here's an intuition that doesn't need the algebra. Think about polynomials. A polynomial is fully determined by its list of coefficients. But it is also fully determined by its values at enough distinct points, one more than its degree. In coefficient form, multiplying two polynomials is a convolution, which is expensive. In value form, multiplying them is trivial: just multiply the values at each point. The Fourier transform is precisely the change of basis from coefficients to values, where the chosen points are the roots of unity. And the roots of unity are the special set of points where that change of basis can be done in size times log size, thanks to the even-odd symmetry we just used.
+
+So the FFT is really a fast way to evaluate a polynomial at all the roots of unity at once, and the inverse FFT is a fast way to interpolate back.
+
+There's one practical trap. The discrete transform treats your data as periodic, as if the end wraps around to the beginning. So what it naturally computes is circular convolution, where the tail of the result wraps around and lands on top of the start. If you want ordinary convolution, you pad both sequences with zeros to at least the combined length, so there is room for the full result and nothing wraps. Forgetting the padding gives you answers that look plausible and are wrong. That is a classic bug, and it's the same periodicity we'll meet again in option pricing.
+
+Big integer multiplication is a good illustration of how far this goes. Schoolbook multiplication of two numbers is the number of digits squared. In 1971, Schönhage and Strassen used FFT-based convolution to get size times log size times log of log size. Mathematicians conjectured that size times log size should be achievable, and in 2019 David Harvey and Joris van der Hoeven finally proved it, with an algorithm that is a theoretical landmark and completely useless in practice because it only wins for numbers of astronomical size. But the FFT-based methods in between are what libraries actually use when you multiply numbers with millions of digits.
+
+And for probability: characteristic functions. The characteristic function of a random variable is essentially its Fourier transform. The characteristic function of a sum of independent variables is the product of their characteristic functions. That's the convolution theorem in probability clothing. In credit risk, for example, when you need the loss distribution of a portfolio of many independent exposures, you can multiply their characteristic functions and invert with an FFT, instead of convolving distributions one at a time.
+
+Which brings us to options.
+
+Part five. Carr and Madan, and pricing a whole strike strip at once.
+
+Here's the setup. Black and Scholes gives a closed-form price because the log of the stock price is normally distributed. Once you move to richer models, like Heston's stochastic volatility, or jump models such as variance gamma, the density of the log price usually has no closed form. But, and this is the key, the characteristic function often does. For Heston, it's a messy but explicit formula. For Lévy processes, it falls straight out of the Lévy-Khintchine representation.
+
+So you know the Fourier transform of the density, but not the density. Pricing a call means integrating the payoff against the density. Can we do that integral in Fourier space?
+
+Peter Carr and Dilip Madan, in a 1999 paper in the Journal of Computational Finance, showed how. Their idea is to treat the call price as a function of the log of the strike, and to take the Fourier transform of that function directly. Then you can write that transform in terms of the characteristic function, in closed form. Inverting it gives you call prices, and because the inversion is a discrete Fourier transform on a grid of log strikes, the FFT hands you prices for the whole grid in one pass.
+
+Here's the catch. The call price, viewed as a function of log strike, isn't integrable. As the strike goes to zero, the log strike goes to minus infinity, and the call price doesn't fade away; it approaches the current stock price. A function that levels off at a constant doesn't have a well-behaved Fourier transform.
+
+Carr and Madan's fix is a damping factor. Multiply the call price by an exponential in the log strike, an exponential of a positive constant called alpha times the log strike. As the log strike heads to minus infinity, that exponential crushes the price toward zero, and now the function is integrable. You transform the damped price, invert, and then divide the damping back out at the end.
+
+Is there a free lunch in choosing alpha? No. Alpha has to be small enough that the model actually has the moment you implicitly need, roughly that the expected stock price raised to the power one plus alpha is finite. Heavy-tailed models limit how large alpha can be. And in practice, the accuracy of the numerical integral depends a lot on alpha; a poor choice gives wildly oscillating integrands and garbage prices, especially for short maturities or deep out of the money strikes. People spent years writing papers on how to choose it.
+
+There's also a grid trade-off that comes straight from the FFT's structure. The spacing between your frequency points times the spacing between your log strike points is fixed: it equals two pi divided by the number of points. So if you want a fine grid of strikes, you get a coarse grid in frequency, which makes the integral less accurate, unless you increase the number of points. You can't independently choose both. Carr and Madan used Simpson's rule weights to improve the integration, and later work, the fractional FFT, loosened the constraint so you can pick both spacings freely.
+
+Why does this matter on a desk? Calibration. To fit Heston to a volatility surface, an optimizer prices hundreds of options thousands of times while it searches over parameters. Pricing each option with a separate numerical integral is slow. Pricing each maturity's whole strike strip in a single FFT is fast. That speed is what made calibrating these models routine.
+
+And the honest postscript: the FFT approach is no longer the last word. In 2008, Fang and Oosterlee introduced the COS method, which expands the density in a cosine series on a truncated interval. For smooth densities it converges exponentially fast and often beats Carr-Madan with far fewer points. But it rests on the same pillar: you know the characteristic function, and you compute in Fourier space.
+
+Part six. What's still open.
+
+First, the practical side. On real hardware, an FFT is usually not limited by arithmetic. It's limited by memory. The butterflies at each level pair up elements far apart in memory, which is murder on caches. In the late nineties, Matteo Frigo and Steven Johnson at MIT built FFTW, the Fastest Fourier Transform in the West. Its trick was to not commit to one algorithm. It generates many small, highly optimized code blocks, and at runtime a planner actually times different ways of decomposing your particular size on your particular machine, and picks the fastest. Measurement beat theory. Vendor libraries since then follow the same idea.
+
+Numerically, the FFT is also unusually well behaved. Floating point rounding errors grow only slowly, roughly with the logarithm of the size, because each output is the result of only about log-of-the-size layers of operations. That's much better than the naive sum, which piles up error through as many additions as there are samples. So the fast algorithm is also the more accurate one, which is rare.
+
+Second, the theoretical side. Is size times log size optimal? Nobody knows in general. In 1973, Jacques Morgenstern proved an size times log size lower bound, but only for a restricted class of algorithms: linear ones that use constants of bounded size. Lift that restriction and there is no proof that you can't do better. It's one of the quietly embarrassing open problems in complexity theory. The algorithm everyone uses every day might not be the best possible, and we can't prove it either way.
+
+Third, you can sometimes cheat by exploiting structure in the answer rather than the input. If you know the spectrum is sparse, meaning only a handful of frequencies matter, then a 2012 line of work from MIT, by Hassanieh, Indyk, Katabi and Price, gave sparse FFT algorithms that run in time depending mainly on the number of significant frequencies, potentially faster than even reading all the input. The idea is to hash frequencies into buckets using clever filters, find the loud ones, and subtract them.
+
+And fourth, a connection to episode nineteen. Shor's factoring algorithm uses the quantum Fourier transform, which applies a Fourier transform to the amplitudes of a quantum state using only a number of gates that grows only like the square of the logarithm of the size. That sounds exponentially better than the FFT. Here's the catch: you can't read the output. Measuring the state gives you one sample, one frequency, drawn with probability proportional to its strength. That's useless for computing a spectrum, but perfect for Shor, who only needs to find the period of a function, and the period shows up as the dominant frequency. So the quantum version is not a faster FFT. It's a different tool that happens to share the math.
+
+Let's recap.
+
+The discrete Fourier transform measures how much each frequency is present by correlating the data with spinning arrows at the roots of unity. Done naively it costs the number of samples squared.
+
+The fast transform splits the samples into even and odd positions. Each half is a half-size transform, the odd half picks up a twiddle factor, and because the half-size results repeat and the twiddle flips sign one half-turn later, each pair of outputs costs a single butterfly. Halving gives a logarithmic number of levels, so the total is size times log size. For a million points, that's a speedup of tens of thousands.
+
+Gauss had it in 1805. It was rediscovered repeatedly and ignored, because it only matters at scale. Cooley and Tukey's 1965 paper, pushed by Garwin's interest in detecting nuclear tests, landed when computers made scale real.
+
+Its biggest impact is the convolution theorem: Fourier space turns convolution into multiplication, so filtering, polynomial and integer multiplication, and sums of independent random variables all drop from size squared to size times log size. Watch the wraparound: pad with zeros.
+
+In quant finance, Carr and Madan use known characteristic functions to price whole strike strips at once, with a damping factor to make the call price integrable, a grid constraint tying strike spacing to frequency spacing, and a method that made calibration of models like Heston practical.
+
+And the frontier: memory-bound engineering, a lower bound nobody has proved, sparse transforms, and a quantum cousin that's powerful precisely because you only ever see one sample.
+
+Now, five questions. Take your time with each.
+
+Question one. In the even-odd split, the upper half of the output frequencies costs almost nothing extra once you have the lower half. Explain why, using two facts: what happens to the half-size transforms past their own length, and what happens to the twiddle factor half a turn further around the circle.
+
+Question two. The fast transform needs about size times log size operations instead of size squared. Explain where the logarithm comes from structurally, and why this kind of speedup matters more than buying a computer that is a thousand times faster.
+
+Question three. Gauss had the algorithm around 1805, and it was rediscovered several times before 1965 without catching on. What made 1965 different? Explain why the value of this algorithm depends on problem size.
+
+Question four. You want the distribution of the sum of two independent random variables, and you use FFTs to do it. Explain why multiplying in Fourier space gives the right answer, and describe the bug you get if you forget to pad with zeros.
+
+Question five. In the Carr-Madan method, why can't you take the Fourier transform of the call price as a function of log strike directly? Explain what the damping factor does, and what limits how large you can make it.
+
+That's the fast Fourier transform. Good morning.

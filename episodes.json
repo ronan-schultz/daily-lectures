@@ -538,5 +538,20 @@
       "According to Shleifer and Vishny's limits of arbitrage argument, why does arbitrage capital tend to shrink precisely when mispricings are largest? Explain the role of investors and lenders who judge the specialist by recent performance.",
       "The rescue used no public money and the partners were mostly wiped out. Lay out the argument that it still created moral hazard, and the argument that it was the least bad option."
     ]
+  },
+  {
+    "number": 37,
+    "slug": "037-fft",
+    "title": "The fast Fourier transform: why n log n changed everything",
+    "series": "morning",
+    "date": "2026-12-04",
+    "summary": "Derives the FFT from the even-odd split and the butterfly, traces it from Gauss in 1805 to Cooley and Tukey's Cold War paper, explains why the convolution theorem is the real payoff, and follows it into Carr-Madan option pricing and the open question of whether n log n is optimal.",
+    "questions": [
+      "In the even-odd split, the upper half of the output frequencies costs almost nothing extra once you have the lower half. Explain why, using what happens to the half-size transforms past their own length and what happens to the twiddle factor half a turn further around the circle.",
+      "The fast transform needs about size times log size operations instead of size squared. Explain where the logarithm comes from structurally, and why this kind of speedup matters more than a computer a thousand times faster.",
+      "Gauss had the algorithm around 1805, and it was rediscovered several times before 1965 without catching on. What made 1965 different, and why does the algorithm's value depend on problem size?",
+      "You want the distribution of the sum of two independent random variables and use FFTs to get it. Why does multiplying in Fourier space give the right answer, and what bug do you get if you forget to pad with zeros?",
+      "In the Carr-Madan method, why can't you Fourier transform the call price as a function of log strike directly? What does the damping factor do, and what limits how large you can make it?"
+    ]
   }
 ]
