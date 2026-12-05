@@ -568,5 +568,20 @@
       "Explain how a Serta-style uptier is, at its core, a priority fight within a class. Why did the open market purchase exception matter, and why does the outcome depend so heavily on the specific loan document?",
       "The creditors' bargain theory says bankruptcy should preserve value without redistributing. Pick either the Chrysler sale or the Purdue releases and explain how each side of the debate maps onto that theory."
     ]
+  },
+  {
+    "number": 39,
+    "slug": "039-ito-calculus",
+    "title": "Stochastic calculus: from random walks to Itô's lemma",
+    "series": "morning",
+    "date": "2026-12-05",
+    "summary": "Brownian motion built from coin flips, why its squared moves add up to time (quadratic variation), why integrating against noise forces the Itô-versus-Stratonovich choice, Itô's lemma and volatility drag, the Itô and Doeblin story, and how the curvature term produces Black-Scholes and makes a delta-hedged option a bet on realized variance.",
+    "questions": [
+      "Over many short intervals, the sum of absolute Brownian moves blows up, but the sum of squared moves converges to elapsed time with no randomness left. Explain why each happens, in terms of how the size and variability of each piece scale with the interval length.",
+      "Integrating Brownian motion against itself gives one half the final value squared minus one half T with left endpoints, but one half the final value squared with midpoints. Why does the evaluation point matter here when it never does in ordinary calculus, and why is the left endpoint right for trading gains?",
+      "Using Itô's lemma on the log of a geometric Brownian motion, explain why the median price grows more slowly than the expected price, and why adding leverage eventually lowers the typical growth rate.",
+      "In the Black-Scholes derivation, the stock's expected return disappears. Which step makes it cancel, and what role does the curvature term from Itô's lemma play in the equation that is left?",
+      "A trader buys an option, delta-hedges continuously, and realized volatility over the option's life exactly equals the implied volatility she paid. Why can she still make or lose money, and what would price jumps do to her hedge?"
+    ]
   }
 ]

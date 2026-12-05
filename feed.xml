@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 039. Stochastic calculus: from random walks to Itô's lemma</title>
+      <description>Brownian motion built from coin flips, why its squared moves add up to time (quadratic variation), why integrating against noise forces the Itô-versus-Stratonovich choice, Itô's lemma and volatility drag, the Itô and Doeblin story, and how the curvature term produces Black-Scholes and makes a delta-hedged option a bet on realized variance.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Over many short intervals, the sum of absolute Brownian moves blows up, but the sum of squared moves converges to elapsed time with no randomness left. Explain why each happens, in terms of how the size and variability of each piece scale with the interval length.
+2. Integrating Brownian motion against itself gives one half the final value squared minus one half T with left endpoints, but one half the final value squared with midpoints. Why does the evaluation point matter here when it never does in ordinary calculus, and why is the left endpoint right for trading gains?
+3. Using Itô's lemma on the log of a geometric Brownian motion, explain why the median price grows more slowly than the expected price, and why adding leverage eventually lowers the typical growth rate.
+4. In the Black-Scholes derivation, the stock's expected return disappears. Which step makes it cancel, and what role does the curvature term from Itô's lemma play in the equation that is left?
+5. A trader buys an option, delta-hedges continuously, and realized volatility over the option's life exactly equals the implied volatility she paid. Why can she still make or lose money, and what would price jumps do to her hedge?</description>
+      <itunes:summary>Brownian motion built from coin flips, why its squared moves add up to time (quadratic variation), why integrating against noise forces the Itô-versus-Stratonovich choice, Itô's lemma and volatility drag, the Itô and Doeblin story, and how the curvature term produces Black-Scholes and makes a delta-hedged option a bet on realized variance.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Over many short intervals, the sum of absolute Brownian moves blows up, but the sum of squared moves converges to elapsed time with no randomness left. Explain why each happens, in terms of how the size and variability of each piece scale with the interval length.
+2. Integrating Brownian motion against itself gives one half the final value squared minus one half T with left endpoints, but one half the final value squared with midpoints. Why does the evaluation point matter here when it never does in ordinary calculus, and why is the left endpoint right for trading gains?
+3. Using Itô's lemma on the log of a geometric Brownian motion, explain why the median price grows more slowly than the expected price, and why adding leverage eventually lowers the typical growth rate.
+4. In the Black-Scholes derivation, the stock's expected return disappears. Which step makes it cancel, and what role does the curvature term from Itô's lemma play in the equation that is left?
+5. A trader buys an option, delta-hedges continuously, and realized volatility over the option's life exactly equals the implied volatility she paid. Why can she still make or lose money, and what would price jumps do to her hedge?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/039-ito-calculus.mp3" length="7875885" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-039-ito-calculus</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:21:52</itunes:duration>
+      <itunes:episode>39</itunes:episode>
+    </item>
+    <item>
       <title>PM 038. Chapter 11 and the absolute priority rule: who gets paid when a company fails</title>
       <description>Why bankruptcy exists (the creditors' bargain), the Chapter 11 toolkit, how plans are voted and crammed down under absolute priority from Boyd and Case to 203 North LaSalle, why priority was routinely bent in the eighties and why that stopped, and the modern fights: 363 sales, Serta-style uptiers, and Purdue's third-party releases.
 

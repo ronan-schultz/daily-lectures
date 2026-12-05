@@ -1,0 +1,155 @@
+On the twenty-ninth of March, nineteen hundred, a young Frenchman named Louis Bachelier defended a doctoral thesis in Paris. Its title was The Theory of Speculation. It modeled the price of French government bonds as a random process, and along the way it derived the mathematics of what we now call Brownian motion. That was five years before Einstein's famous paper on the same subject.
+
+The examiners included Henri Poincaré, one of the greatest mathematicians alive. His report was polite, even admiring in places. But the topic was strange for a mathematics degree, and Bachelier got a respectable grade rather than the top one. He spent much of his career in provincial posts, and the thesis faded.
+
+Half a century later, the story goes, the statistician Jimmie Savage stumbled on Bachelier's work in a library and sent postcards to economists asking whether anyone knew of it. Paul Samuelson did not, and he went and read it. What came out of that rediscovery, over the next twenty years, was modern continuous-time finance.
+
+But there was a missing piece. Bachelier could describe a random price. What he could not do, cleanly, was answer the next question: if the price is random, how does a function of the price move? An option, a portfolio, the logarithm of wealth. All of those are functions of a random path. And the ordinary calculus you learned in school gives the wrong answer for them.
+
+Tonight is about the calculus that gives the right answer. We'll build Brownian motion out of coin flips. We'll find the one strange fact that makes everything different, which is that the square of a tiny random move is not negligible. We'll see why integrating against a random path forces a choice that ordinary calculus never asks you to make. Then we'll derive Itô's lemma, use it to explain volatility drag, meet the two men who found it during a world war, and finish by seeing exactly where the Black-Scholes equation comes from, and what an options trader is really betting on.
+
+Part one. From coin flips to Brownian motion.
+
+Start with a walker. Every tick of the clock, flip a fair coin. Heads, step up. Tails, step down. After many ticks, where is the walker?
+
+On average, nowhere. The expected position is zero. But the spread grows. Each step has variance equal to the step size squared, and because the steps are independent, variances add. So after some number of steps, the variance is the number of steps times the step size squared. The typical distance from the start grows like the square root of the number of steps, not the number itself.
+
+Now shrink the clock. Make the ticks closer and closer together, so that in one unit of time there are thousands, then millions of steps. If you keep the step size fixed, the walker flies off to infinity. If you shrink the step size in proportion to the time step, the walker freezes in place. There is exactly one scaling that gives something interesting in the limit: the step size has to shrink like the square root of the time step.
+
+Do that, and by the central limit theorem, the position at any fixed time becomes normally distributed, with variance equal to the elapsed time. That limiting object is Brownian motion, sometimes called the Wiener process, after Norbert Wiener, who put it on rigorous footing in the early nineteen-twenties.
+
+It has three defining properties. It starts at zero. Its increments over non-overlapping intervals are independent. And the increment over any interval is normal with mean zero and variance equal to the length of that interval. Add one more, that the paths are continuous, and you have it.
+
+Here is the first strange consequence. Over a tiny interval of length delta t, the path moves by something on the order of the square root of delta t. So the slope over that interval, the move divided by the time, is on the order of one over the square root of delta t. As delta t shrinks, that blows up.
+
+Brownian motion has no slope. Anywhere. Paley, Wiener and Zygmund proved in nineteen thirty-three that, with probability one, the path is nowhere differentiable. It is continuous, so there are no jumps, but it is infinitely jagged. Zoom in on any piece and it looks just as rough as the whole. There is no scale at which it smooths out into a line.
+
+A second consequence. Add up the absolute sizes of all the little moves over an interval. That is the total variation, the length of the path if you like. Each move is about the square root of delta t, and there are one over delta t of them, so the total is about one over the square root of delta t. Infinite in the limit. A Brownian path wiggles through infinite distance in any finite time.
+
+Keep that fact in your pocket. It is the reason ordinary integration is about to fail.
+
+Part two. The square of a small move.
+
+Now do something slightly different. Instead of adding up the absolute moves, add up the squared moves.
+
+Each squared increment has expected value equal to delta t, because the variance of the increment is delta t. There are T over delta t of them in an interval of length T. So the expected sum is T. Fine. But here's the remarkable part: the sum does not just have the right average. It becomes certain.
+
+Why? Each squared increment is random, but its own variance is tiny, on the order of delta t squared. Two times delta t squared, to be exact, for a normal. Add up T over delta t of them, independent, and the variance of the sum is about two T times delta t. That goes to zero. The randomness averages away. It is a law of large numbers happening inside every interval, no matter how short.
+
+So the sum of squared increments of Brownian motion over an interval converges to the length of the interval. Not approximately, not on average. With probability one, in the limit. This quantity is called the quadratic variation, and for Brownian motion it equals elapsed time.
+
+Compare that to a smooth function. A smooth path moves by something proportional to delta t over a short interval, so its squared moves are proportional to delta t squared, and their sum vanishes. Smooth paths have zero quadratic variation. That is precisely why, in ordinary calculus, you drop second-order terms. They really are negligible.
+
+For Brownian motion they are not. Each squared move is the same order as the time step itself. That gives the famous shorthand that every quant has seen scribbled on a whiteboard: d W squared equals d t. The square of the Brownian increment behaves, for all purposes of calculus, like the time increment. Not randomly. Deterministically.
+
+If you remember one thing from tonight, make it this. A random path that moves like the square root of time has squared moves that add up to time itself, and second-order effects stop being second order.
+
+Part three. Integrating against noise.
+
+Suppose you trade a stock whose price follows a random path. At each moment you hold some number of shares, and that number can depend on what has happened so far. Your gain over a short interval is your holding times the price change. Your total gain is the sum of those, and in the limit, an integral: the integral of your holding against the price.
+
+In ordinary calculus, integrals like this are defined by chopping the interval into pieces, evaluating the integrand somewhere in each piece, multiplying by the change in the integrator, and summing. For a smooth integrator, it does not matter where in each piece you evaluate. Left end, right end, middle, you get the same limit.
+
+That guarantee relies on the integrator having finite total variation. Brownian motion has infinite total variation. So the guarantee is gone, and the evaluation point suddenly matters.
+
+Let's see it. Integrate the Brownian path against itself, from zero to T. Use the left endpoint of each piece. A little algebra, which is worth doing on paper sometime, shows the sum equals one half of the final value squared, minus one half of the sum of squared increments. And we just saw that sum of squared increments converges to T. So the answer is one half of W at T squared, minus one half of T.
+
+Now use the midpoint instead, or equivalently the average of left and right. The correction term disappears, and you get one half of W at T squared. The answer from ordinary calculus.
+
+Two different answers, and the gap between them is exactly one half the quadratic variation. Not a rounding error. A different integral.
+
+The left-endpoint version is the Itô integral. The midpoint version is the Stratonovich integral, after the Russian physicist Ruslan Stratonovich, who developed it in the nineteen-sixties. Which one is right?
+
+Neither is wrong. They answer different questions. And for finance, the question settles it. When you trade, you choose your position before the next price move happens. You cannot peek. Evaluating your holding at the left endpoint of each interval is exactly the statement that your strategy is non-anticipating. The midpoint rule would let your position depend on where the price goes halfway through the next interval. That is a little bit of clairvoyance, and in the limit it is worth a systematic amount of money: the half quadratic variation term.
+
+The Itô integral has two properties that follow from this. First, if the integrator is a martingale, so is the integral. In plain terms, if the price is a fair game with no drift, no trading strategy that only uses past information can turn it into an unfair game in your favor. That is the mathematical skeleton of no free lunch.
+
+Second, the Itô isometry. The variance of the integral equals the expected value of the integral of the holding squared, over time. Your risk accumulates as the square of your position, times time. That sounds obvious, and it is meant to: the Itô integral makes the obvious thing true.
+
+Part four. Itô's lemma.
+
+Now the main event. Take a function of Brownian motion, call it f of W, and ask how it changes over a tiny interval.
+
+Expand in a Taylor series. The change in f equals the first derivative times the change in W, plus one half the second derivative times the change in W squared, plus higher-order terms.
+
+In ordinary calculus, you would drop everything after the first term. But we know the change in W squared is not small. It is d t. So the second term survives. The third-order term is on the order of delta t to the three-halves, which does vanish, and so does everything beyond.
+
+The result is Itô's lemma in its simplest form. The change in f equals the first derivative times d W, plus one half the second derivative times d t.
+
+That extra term, one half the second derivative times time, is the whole subject. It says curvature turns randomness into drift. If the function is convex, curving upward, then random wiggles in its input push its expected value up over time. If it is concave, they push it down. This is Jensen's inequality, written as a rate.
+
+The general version handles a process with its own drift and volatility. Say a process moves with a drift, call it mu, times d t, plus a volatility, sigma, times d W. And take a function that depends on both the process and time. Then the change in the function equals three drift pieces plus one random piece. The drift pieces are: the partial derivative with respect to time; the drift times the first derivative in the process; and one half the volatility squared times the second derivative in the process. All times d t. The random piece is the volatility times the first derivative, times d W.
+
+Say that once more slowly, because it is the formula behind almost everything in derivatives. Time decay, plus drift times slope, plus one half volatility squared times curvature, all times d t. Plus volatility times slope, times the Brownian increment.
+
+Let's use it. The standard model for a stock is geometric Brownian motion: the percentage change in the price is a drift, mu, times d t, plus a volatility, sigma, times d W. Returns are random, and their size scales with the price.
+
+What happens to the logarithm of the price? The log has first derivative one over the price and second derivative minus one over the price squared. Plug into Itô's lemma. The drift times slope term gives mu. The curvature term gives one half sigma squared times minus one over the price squared, times the price squared. That is minus one half sigma squared.
+
+So the log price drifts at mu minus one half sigma squared, not mu.
+
+Here is the catch, and it surprises people every time. The expected price grows at rate mu. But the typical price, the median, grows at the slower rate mu minus one half sigma squared. Volatility, by itself, eats growth. This is called volatility drag, or variance drain.
+
+You have seen the arithmetic version. Lose fifty percent, then gain fifty percent. The average return is zero. But you are down twenty-five percent. Wiggles cost you, because compounding is multiplicative and the logarithm is concave.
+
+Put real numbers on it. A stock with an expected return of eight percent and volatility of forty percent has a median growth rate of eight percent minus half of sixteen percent. That is zero. The average outcome grows at eight percent a year, carried by a thin tail of huge winners, while the typical path goes nowhere. That one line of Itô's lemma explains a lot about single-stock returns, about why leveraged ETFs decay in choppy markets, and about why the growth-optimal bet in Kelly's sense is smaller than you think. Push leverage up and the half sigma squared term grows quadratically while the drift grows only linearly. Eventually the drag wins.
+
+Part five. Two men in a war.
+
+Kiyosi Itô was a young mathematician working at the Cabinet Statistics Bureau in Tokyo in the early nineteen-forties. He had read Kolmogorov, and Paul Lévy, and he was dissatisfied. The analysts described random processes through their probability distributions, which evolve according to partial differential equations. Itô wanted to work with the paths themselves, to write down an equation for how a single random trajectory moves, the way Newton writes down an equation for a single planet.
+
+His first paper on the stochastic integral circulated in Japanese in nineteen forty-two, during the war, in a mimeographed journal. A version appeared in nineteen forty-four. The formula that now carries his name followed, and by nineteen fifty-one the full machinery of stochastic differential equations was in place. For decades it was a tool for probabilists. Itô received the first Gauss Prize, for mathematics with impact outside mathematics, in two thousand six, at the age of ninety. Finance was one of the fields the prize committee pointed to.
+
+Now the twist. In early nineteen forty, a young French-German mathematician named Wolfgang Doeblin was serving as a soldier in the French army near the German border. In his spare time he wrote a manuscript on Kolmogorov's equation and mailed it to the French Academy of Sciences as a sealed envelope, a pli cacheté, a centuries-old way of time-stamping an idea without publishing it. Doeblin died months later, in nineteen forty, during the German invasion.
+
+The envelope stayed sealed for sixty years. When it was opened in two thousand, mathematicians found in it a version of what we would now recognize as Itô's formula, worked out independently, by a twenty-five-year-old, in a barracks.
+
+It's a good reminder that ideas whose time has come tend to arrive more than once. We saw the same thing with Gauss and the fast Fourier transform.
+
+What about Stratonovich? His integral obeys the ordinary chain rule, with no extra curvature term, which is why physicists and engineers often prefer it. And there is a deep reason. The Wong-Zakai theorem says that if you take a system driven by smooth but rapidly fluctuating noise, and then let the noise approach white noise, the limit is described by the Stratonovich equation, not the Itô one. Real physical noise always has some tiny correlation time, so physics tends to land on Stratonovich.
+
+Finance lands on Itô, for the reason we already met: information. A trading strategy cannot respond to the move it is about to experience. You can always convert between the two calculi by adding or removing the half quadratic variation term. The danger is only in mixing them up. A surprising number of published models have done exactly that.
+
+Part six. Where Black-Scholes comes from, and what a trader actually bets on.
+
+Let's spend the payoff. Suppose an option's value is a function of the stock price and time. Apply Itô's lemma with the stock following geometric Brownian motion. The change in the option's value equals the time decay, plus the drift times the delta, plus one half sigma squared times the price squared times the gamma, all times d t. Plus sigma times the price times the delta, times d W.
+
+Now build a portfolio: long one option, short delta shares of stock. The stock's random piece is sigma times the price times d W. Multiply by delta and subtract. The option's random piece cancels exactly. And notice that the drift, mu, cancels too, because it entered only through the delta term, which the stock hedge removes.
+
+What's left has no randomness at all over that instant. A riskless portfolio must earn the risk-free rate, or there is an arbitrage. Set its return equal to the risk-free rate, and you get the Black-Scholes partial differential equation. Time decay, plus the risk-free rate times price times delta, plus one half sigma squared times price squared times gamma, equals the risk-free rate times the option value.
+
+The expected return of the stock vanished from the problem. That is the startling claim of the nineteen seventy-three papers by Black, Scholes and Merton, and Itô's lemma is the engine. Merton, in particular, brought Itô calculus into finance explicitly. Without the curvature term there would be no gamma in the equation, and nothing would tie the option's time decay to volatility.
+
+Now look at that equation the way a trader does. Rearranged, with rates set to zero for simplicity, it says time decay equals minus one half sigma squared times price squared times gamma. A long option position loses money to time every day, at a rate set by the volatility you priced in, and gains money from the squared moves of the stock, through its curvature.
+
+So suppose you buy an option at some implied volatility and delta-hedge it continuously. Over each little interval, your profit is approximately one half gamma times the price squared, times the difference between the realized squared return and the implied variance times d t.
+
+Read that slowly. A delta-hedged option is a bet on quadratic variation. You win if the stock's realized squared moves exceed what you paid for, and you lose if they fall short. Direction does not matter. The square kills the sign. Every day, gamma pays you for the squared move and theta charges you rent for the variance you paid for. Itô's d W squared equals d t is, on a trading desk, literally the daily profit and loss.
+
+And because the profit is weighted by gamma, which depends on where the stock is relative to the strike, it is a path-dependent bet on variance. You can get the volatility forecast right and still lose, if the big moves happen when you are far from the strike. That is part of why the market built variance swaps, which pay realized variance directly. Their replication, worked out in the nineteen-nineties, uses a strip of options weighted by one over strike squared, which produces a log contract, and the log contract's hedging profit is exactly the half sigma squared term from the volatility drag calculation. The same curvature, showing up again.
+
+Now, the honest caveat. All of this assumes continuous paths. Real prices jump. Earnings announcements, crashes, a central bank surprise. With jumps, the squared moves include a piece no continuous hedge can capture, delta hedging stops being riskless, and the clean Black-Scholes argument breaks. Quadratic variation then has two parts, a continuous part and a sum of squared jumps. A lot of modern option pricing, and the implied volatility smile you have seen, is the market pricing that second part. And continuous hedging is a fiction in the other direction too: discrete rebalancing leaves an error that shrinks only like the square root of the hedge interval, so hedging four times as often only halves it. Same square-root scaling we started with.
+
+Recap.
+
+Brownian motion is the limit of a random walk whose step size shrinks like the square root of the time step. That scaling makes the path continuous but nowhere differentiable, with infinite length in any interval.
+
+Its squared increments, though, add up to elapsed time with certainty. That is quadratic variation, the shorthand d W squared equals d t, and it means second-order terms survive.
+
+Because the path has infinite variation, integrating against it forces a choice of evaluation point. The left endpoint, Itô, encodes trading without foresight and makes gains from trading a martingale. The midpoint, Stratonovich, keeps the ordinary chain rule and is the natural limit of smooth physical noise.
+
+Itô's lemma is Taylor's theorem with the second-order term kept: time decay, plus drift times slope, plus one half volatility squared times curvature. Applied to the log price it gives volatility drag, median growth of mu minus one half sigma squared.
+
+Applied to an option, it gives the Black-Scholes equation, removes the stock's expected return, and turns a delta-hedged option into a bet on realized versus implied quadratic variation, a bet that breaks down when prices jump.
+
+Now, five questions. Pause after each one and answer out loud before moving on.
+
+Question one. Over many short intervals, the sum of absolute Brownian moves blows up, but the sum of squared moves converges to elapsed time with no randomness left. Explain why each of those happens, in terms of how the size and the variability of each piece scale with the interval length.
+
+Question two. Integrating Brownian motion against itself gives one half the final value squared minus one half T using left endpoints, but just one half the final value squared using midpoints. Why does the evaluation point matter here when it never matters in ordinary calculus, and why is the left endpoint the right choice for modeling trading gains?
+
+Question three. Using Itô's lemma on the logarithm of a geometric Brownian motion, explain why the median price grows more slowly than the expected price, and why adding leverage eventually lowers the typical growth rate rather than raising it.
+
+Question four. In the Black-Scholes derivation, the stock's expected return disappears. Walk through which step makes it cancel, and what role the curvature term from Itô's lemma plays in the equation that is left.
+
+Question five. A trader buys an option, delta-hedges it continuously, and the stock's realized volatility over the life of the option turns out exactly equal to the implied volatility she paid. Explain why she can still make or lose money, and what jumps in the price would do to her hedge.
