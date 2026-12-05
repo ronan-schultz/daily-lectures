@@ -1,0 +1,119 @@
+On the morning of September seventeenth, 2019, something broke in the most boring corner of American finance. Overnight repo, the market where dealers borrow cash for a single day against Treasury bonds, normally traded a hair above two percent. That morning, some trades printed near ten percent. Ten percent, for a one day loan backed by the safest collateral on earth.
+
+Here is the strange part. At that moment, American banks held about one point four trillion dollars of reserves at the Federal Reserve. A decade earlier, the entire system had run on a few tens of billions. So how do you run short of cash while sitting on a trillion and a half of it?
+
+The answer says a lot about how the Fed actually controls interest rates today. And it is not the story in the textbook.
+
+The textbook story goes like this. The Fed targets the federal funds rate. To push it down, the Fed buys bonds, adds reserves, and the extra supply lowers the price of borrowing reserves. To push it up, it sells bonds and drains reserves. Supply and demand, with the Fed controlling supply.
+
+That was roughly true before 2008. It has not been true since. Today the Fed mostly does not move rates by changing the quantity of anything. It moves rates by announcing a number, the interest it pays on the money banks keep with it, and letting arbitrage carry that number out into the economy. The quantity of reserves still matters, as September 2019 proved, but it matters in a different way.
+
+Here is the roadmap. First, the old system, where reserves were scarce and the Fed fine-tuned supply every morning. Second, how 2008 blew that system up, and the surprising problem of a floor that leaked. Third, the floor system as it works today, with its four administered rates. Fourth, where the floor meets its limits: the 2019 repo spike, quantitative tightening, and the hunt for the point where reserves stop being ample. And fifth, the live debate, including the proposal in Congress to stop paying interest on reserves altogether, and what each side argues.
+
+Part one. The world of scarce reserves.
+
+Start with what a reserve is. A bank's reserve balance is its checking account at the Federal Reserve. It is the money banks use to pay each other. When you send a payment from your bank to someone at another bank, what actually moves at the end of the day is reserves, from one bank's account at the Fed to the other's.
+
+Before 2008, the Fed paid nothing on these balances. Zero interest. So banks hated holding more than they needed. They needed some, for two reasons: a legal reserve requirement on certain deposits, and a cushion to avoid overdrafting their Fed account at the end of the day. Anything above that was dead money.
+
+That gave you a market. Banks with a little extra lent it overnight to banks that were short. The rate on those unsecured overnight loans is the federal funds rate. And because total reserves were tiny, on the order of tens of billions of dollars for the whole country, the demand curve for reserves was steep. Small changes in supply moved the rate a lot.
+
+So every morning, the trading desk at the Federal Reserve Bank of New York forecast how much demand there would be for reserves, and how much supply there would be after things the Fed did not control. The big one was the Treasury's own account at the Fed. When taxes flow in, money leaves bank reserves and lands in the Treasury's account, draining the system. When the Treasury spends, it flows back. The Desk would then do small repo operations, lending or borrowing cash for a day or two, to nudge reserves to exactly the level that would put the funds rate on target.
+
+Economists formalized this in the late 1960s. William Poole showed that a bank's demand for reserves comes from balancing two costs: the interest it gives up by holding idle reserves, against the penalty of coming up short at the end of the day. That model explains why the funds rate behaved like a price set at a knife edge. It worked, mostly. Rates wobbled day to day, sometimes by a lot, especially around tax dates and the end of quarters. But on average the Desk hit its target.
+
+Notice what made it work. Scarcity. The Fed could control the price only because it controlled a supply that was small relative to the swings in demand. Hold onto that, because 2008 removed it.
+
+Part two. The flood, and the leaky floor.
+
+In the fall of 2008, the Fed lent enormous amounts to banks, dealers, money funds, and foreign central banks through swap lines. Then it started buying mortgage bonds and Treasuries. Every dollar it lent or spent landed somewhere as reserves. Within months, reserves went from tens of billions to hundreds of billions, and eventually past a trillion.
+
+Think about what that does to the old system. If the demand curve for reserves is steep at low quantities and flat near zero at high quantities, then flooding the system pushes you way out along the flat part. The overnight rate collapses toward zero. The Fed loses control. It can no longer use reserves to set the price, because there are far too many of them.
+
+The Fed saw this coming. Congress had already authorized it, back in 2006, to pay interest on reserves starting in 2011. In October 2008, the emergency law that created the bank bailout fund moved that date up to immediately. The Fed began paying interest on reserves that month.
+
+Here is the idea. If the Fed pays, say, two percent on reserves, then no bank should ever lend reserves overnight for less than two percent. Why lend to another bank, taking credit risk, at one and a half percent, when you could leave the money at the Fed, risk free, at two? So the interest rate on reserves should act as a floor under market rates. Supply can be enormous. The price is set by the floor.
+
+Here is the catch. It did not work as advertised. Through the zero-rate years and well beyond, the federal funds rate traded below the interest rate on reserves. The floor leaked. Why?
+
+Because not everyone who holds money at the Fed is a bank. The Federal Home Loan Banks, the government-sponsored lenders that fund mortgage lending by member banks, keep accounts at the Fed but are not eligible to earn interest on reserves. Neither are Fannie Mae and Freddie Mac. So these institutions had cash sitting at the Fed earning nothing, and they were happy to lend it overnight to a bank for anything above zero. And the banks who borrowed could deposit it right back at the Fed and pocket the difference.
+
+That is a free arbitrage, so why didn't banks compete it away by bidding the funds rate up to the floor? Balance sheet cost. When a bank borrows a billion dollars and parks it at the Fed, its balance sheet grows by a billion. After 2008, that growth is not free. Deposit insurance assessments are charged on liabilities. The leverage ratio requires capital against total assets, even riskless ones. So the arbitrage paid only if the spread beat the cost of the bigger balance sheet. Who had the lightest balance sheet costs? Mostly the American branches of foreign banks, which were not charged the same deposit insurance assessment and whose home regulators often measured leverage only at quarter ends. To this day a large share of the federal funds market is just this trade: Home Loan Banks lending to foreign bank branches, who park the money at the Fed.
+
+Sit with how strange that is. The rate the Fed officially targets, the one quoted on the news, is set in a market that mostly exists because of a gap in who earns interest at the Fed, and how regulators measure balance sheets.
+
+The Fed's fix was a second, lower floor that reaches the non-banks directly. Starting with tests in 2013, it built the overnight reverse repurchase facility. Money market funds, the Home Loan Banks, and other approved counterparties can lend cash to the Fed overnight, against Treasury collateral, at a fixed rate. Now a money fund will not lend to anyone for less than that rate, because it could lend to the Fed instead. The reverse repo rate became the floor under the floor, and the leak was plugged.
+
+Part three. How the floor system actually works.
+
+In January 2019 the Fed made it official. It announced that it would keep running policy with an ample supply of reserves, where control of rates comes from administered rates, not from fine-tuning quantities. So today, when the Federal Open Market Committee meets, it sets not one number but a small stack of them.
+
+As of its late October 2026 meeting, the target range for the federal funds rate was three and three quarters to four percent. The interest rate on reserve balances was three point nine percent. The overnight reverse repo rate was three and three quarters, the bottom of the range. And the rate at the standing repo facility, where the Fed lends cash against Treasuries, was four percent, the top of the range. The discount window rate is also four percent.
+
+Picture those as a ladder. At the bottom, the reverse repo rate catches the non-banks. Just below the top, the interest on reserves catches the banks. At the top, the standing repo rate is a ceiling: if repo rates spike above it, eligible dealers and banks can borrow from the Fed instead. The effective funds rate, for reasons we just covered, has generally traded a little below the interest on reserves, comfortably inside the range.
+
+So how does a rate change actually happen? The Committee votes, say, to cut by a quarter point. The next day, the Fed pays a quarter point less on reserves and on reverse repo, and charges a quarter point less at the standing repo facility. It does not need to buy or sell a single bond. Every bank's alternative return drops overnight, and lending rates follow, because lending to anyone else below what the Fed pays makes no sense, and lending far above it invites competition from everyone holding reserves.
+
+From there, the transmission is a chain of arbitrages. Overnight bank funding follows the interest on reserves. Money funds and repo follow the reverse repo rate. Treasury bills have to compete with both, so bill yields move with them. Futures markets price the expected path of the overnight rate, so two year yields move with what the market thinks the Committee will do next. Longer yields add a term premium on top. Mortgage rates sit on top of long yields, plus a spread. Every link is a trade someone could make if prices got out of line.
+
+Here is the conceptual payoff, the thing the floor system bought. It separated the interest rate from the size of the balance sheet. Under scarce reserves, you could not do quantitative easing and keep rates above zero, because buying bonds adds reserves, and added reserves crush the rate. Under a floor, you can hold roughly eight trillion dollars of assets and still set the overnight rate at five percent, as the Fed did in 2023. Two separate dials: one for the price of overnight money, one for the size of the Fed's portfolio and therefore its effect on longer term yields.
+
+That separation is real. But it rests on one assumption, which is that reserves stay on the flat part of the demand curve. And nobody knows exactly where the flat part ends.
+
+Part four. Where the floor meets the kink.
+
+Back to September 2019. The Fed had been shrinking its balance sheet since 2017, letting bonds roll off. Reserves had fallen from a peak near two point eight trillion to around one point four trillion. The Fed believed that was still ample. Then came a single day with two drains at once: quarterly corporate tax payments, which pulled cash into the Treasury's account, and settlement of a large batch of new Treasury securities, which pulled more. Well over a hundred billion dollars left the banking system in a day.
+
+Repo rates exploded. The secured overnight financing rate, the broad Treasury repo benchmark, printed above five percent when the funds target range topped out at two and a quarter. The effective funds rate itself rose above the top of the range. For the first time in the floor era, the Fed had lost control on the upside.
+
+Why, with a trillion and a half in reserves? Here is the real version, which is more interesting than "reserves got low."
+
+First, reserves were concentrated. A handful of the largest banks held a big share of them. Second, those banks did not treat their reserves as spare. After 2008, liquidity regulation required them to hold large stocks of high quality liquid assets, and their own internal stress tests and resolution plans demanded a lot of it be held as reserves specifically, available instantly, not as Treasuries that would need to be sold or repo'd in a panic. So a big bank's demand for reserves was not the Poole demand of a 2006 bank, a few billion to avoid an overdraft. It was hundreds of billions to satisfy regulators and its own risk managers. And third, a big bank's intraday payments flow needs reserves even if the end-of-day balance looks fine.
+
+So the kink in the demand curve, the point where adding or removing reserves starts to move the rate, sat far further out than anyone had assumed. The system was not running out of reserves. It was running out of reserves that anyone was willing to lend.
+
+The Fed responded by injecting cash through repo operations and, starting that October, buying Treasury bills to rebuild reserves. It insisted, carefully, that the bill purchases were not quantitative easing. Was that a meaningful distinction or spin? It is meaningful. Quantitative easing buys long bonds to remove duration from the market and push down long rates. Buying short bills that are nearly the same as reserves just swaps one cash-like asset for another, without taking duration risk out of private hands. The purpose is plumbing, not stimulus.
+
+The lesson the Fed drew was that it needed a ceiling, not just a floor. In July 2021 it created the standing repo facility, a permanent offer to lend cash overnight against Treasuries at the top of the range. If repo ever spikes again, dealers can arbitrage it down by borrowing from the Fed. That is the corridor element sitting on top of the floor.
+
+Then came the pandemic, and a second, much bigger flood. Reserves rose to over four trillion by the end of 2021. So much cash sloshed around that the reverse repo facility itself ballooned: by the end of 2022, money funds were lending the Fed about two and a half trillion dollars a night, because there was nothing better to do with it.
+
+When the Fed began quantitative tightening in mid 2022, that reverse repo pile was the first thing to drain. That turns out to matter. Money that sits in reverse repo is not bank reserves. As the Treasury issued more bills and the Fed let its bonds roll off, money funds pulled cash out of reverse repo to buy the bills, and reserves barely fell for a long time. By 2025, reverse repo was nearly empty. From then on, every dollar of runoff came straight out of reserves.
+
+And the stress returned, smaller but recognizable. Repo rates started pushing above the interest on reserves around month ends. On the last day of October 2025, banks borrowed a record of about fifty billion dollars from the standing repo facility. The Fed had already announced it would stop shrinking the balance sheet, and it ended quantitative tightening at the end of 2025. Then it started what it calls reserve management purchases, buying Treasury bills, initially at a pace of about forty billion dollars a month, to keep reserves growing in line with the economy and with seasonal swings in the Treasury's account.
+
+Here is the subtle part. The Fed now officially aims to keep reserves ample, not abundant. Abundant means far out on the flat part of the curve, where nothing moves the rate. Ample means just to the right of the kink, with enough buffer for a bad tax day. The Fed watches money market spreads, like repo rates against the interest on reserves, as a gauge of where it is on the curve, because it cannot observe the curve directly. And the facility designed to be a backstop has a stigma problem: banks worry that borrowing from the Fed signals weakness, even when it is just an arbitrage. Much of the recent plumbing debate is about making the standing repo facility feel as routine as the reverse repo facility, for instance by clearing it centrally so that a borrowing does not tie up a bank's balance sheet the same way.
+
+Part five. The live debate: should the Fed pay interest on reserves at all?
+
+This is where it gets political, so I will describe how it works and what each side argues, and leave the verdict to you.
+
+Here is the arithmetic that started the fight. The Fed earns interest on its portfolio of Treasuries and mortgage bonds, many of them bought when long rates were very low. It pays interest on reserves and reverse repo at the short rate. From 2008 to 2021, short rates were mostly near zero, so the Fed earned a big spread and sent the profits to the Treasury, often close to a hundred billion dollars a year in the mid 2010s.
+
+When the Fed raised rates fast in 2022, that flipped. The Fed was suddenly paying five percent on trillions of reserves while earning maybe two and a half on its old bonds. Starting in September 2022 it ran operating losses. It does not book them like a company would. It records what it calls a deferred asset, essentially an IOU to itself, and stops sending money to the Treasury until future profits pay it down. That deferred asset grew past two hundred billion dollars.
+
+So in 2025, Senators Ted Cruz and Rick Scott introduced a bill to end the Fed's authority to pay interest on reserves, and Cruz floated attaching it to the budget reconciliation bill. Supporters cite a Congressional Budget Office estimate of roughly a trillion dollars in savings over a decade. Their argument runs like this. The Fed is paying large sums to banks, including foreign bank branches, on money they did not have to earn anything for. Those payments come out of what would otherwise go to taxpayers. And some economists, notably at the Cato Institute and in the free-banking tradition, add a structural critique: the floor system lets the Fed keep an enormous balance sheet with no rate consequence, which makes it easier to do large asset purchases and harder to shrink back, and it hollows out private interbank lending, since banks no longer need each other overnight. On this view, a return to a smaller, scarce-reserves or corridor system would be healthier, and other central banks run corridors successfully.
+
+The Fed and most mainstream monetary economists answer with mechanism. The savings estimate assumes the Fed's balance sheet stays put while the interest payments vanish. But if you stop paying interest on three trillion of reserves while the Fed still targets a four percent overnight rate, banks will try to dump the zero-yield reserves into anything else, bills and repo, and short rates crash toward zero. Rate control is lost. To get it back, the Fed would have to shrink reserves back to the scarce region, which means selling trillions of securities into the market, potentially at a loss, on top of losing the floor's separation of the two dials. Defenders also point out that a large share of the interest is just the Fed passing through market rates, since without it banks would earn similar returns holding bills, and the Treasury would pay that interest to them directly on the extra bills it would need to issue. And they note that over the full cycle, the Fed sent the Treasury roughly a trillion dollars in profits between 2009 and 2021, so judging the system on the worst three years is selective.
+
+There are middle positions too. One is tiering: pay interest only on reserves above some threshold, as the European Central Bank and the Bank of Japan have done, so the marginal rate still sets market prices but the average subsidy shrinks. Another is changing the benchmark. Several Fed officials, notably Dallas Fed President Lorie Logan, have argued the federal funds market is now too small and too odd, being mostly that Home Loan Bank to foreign branch trade, to be the best thing to target, and that a broad repo rate would better reflect actual funding conditions.
+
+Here is how I would frame the real disagreement, without picking a side. One camp thinks of interest on reserves as a cost to taxpayers and a subsidy to banks, and asks why the government pays private institutions to hold its own money. The other camp thinks of it as the price tag on a particular way of running monetary policy, which can be changed, but only by changing the whole operating system, not by deleting one line. Both agree the payments are large. They disagree on whether they are a transfer or a necessary cost of control.
+
+Recap.
+
+Before 2008, reserves were scarce, the Fed paid nothing on them, and the New York Desk set the funds rate by adjusting supply a little every morning against a steep demand curve. The 2008 flood pushed the system onto the flat part of that curve, so the Fed began paying interest on reserves to create a floor. That floor leaked, because the Home Loan Banks and other non-banks could not earn it, and balance sheet costs kept banks from fully arbitraging the gap. The reverse repo facility plugged the leak by giving money funds and others a floor of their own. Today the Fed sets a ladder of administered rates, reverse repo at the bottom, interest on reserves near the top, the standing repo rate as a ceiling, and changes them without trading. That separated the policy rate from the size of the balance sheet. But the separation holds only while reserves are ample, and in 2019 and again in 2025 the system found the kink sooner than expected, because post-crisis banks demand reserves for regulation and internal liquidity, not just to avoid overdrafts. Now the Fed buys bills to keep reserves just ample, while Congress debates whether to pay interest on them at all.
+
+Time for the quiz. Five questions. Pause after each and answer out loud.
+
+Question one. Under the scarce reserves system, the Fed could set the funds rate by adding or draining a few billion dollars of reserves. After 2008, that stopped working. Explain why, in terms of where the system sits on the demand curve for reserves.
+
+Question two. Paying interest on reserves should have made it a floor under the federal funds rate, yet the funds rate traded below it for years. Explain the two ingredients that made the floor leak, and how the reverse repo facility fixed it.
+
+Question three. In September 2019, banks held around one and a half trillion dollars of reserves, yet repo rates spiked far above the target range. Why was that not enough reserves, and what changed about banks' demand for them after 2008?
+
+Question four. When the Fed began quantitative tightening in 2022, reserves barely fell at first, even as its balance sheet shrank. Why, and why did that change once the reverse repo facility was nearly empty?
+
+Question five. Critics say ending interest on reserves would save taxpayers roughly a trillion dollars. Defenders say it would cost the Fed control of short term rates. Walk through the mechanism the defenders describe, and name one compromise that tries to keep control while cutting the payments.
+
+Reply with your answers, and I will grade them.

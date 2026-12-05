@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 040. How the Fed actually sets rates: reserves, repo and the floor system</title>
+      <description>Why the textbook story of the Fed moving rates by changing the money supply stopped being true in 2008: the scarce-reserves system, interest on reserves and the leaky floor, the ladder of administered rates, the 2019 and 2025 repo squeezes, and the fight in Congress over paying interest on reserves.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Under the scarce reserves system, the Fed could set the funds rate by adding or draining a few billion dollars of reserves. After 2008, that stopped working. Explain why, in terms of where the system sits on the demand curve for reserves.
+2. Paying interest on reserves should have made it a floor under the federal funds rate, yet the funds rate traded below it for years. Explain the two ingredients that made the floor leak, and how the reverse repo facility fixed it.
+3. In September 2019, banks held around one and a half trillion dollars of reserves, yet repo rates spiked far above the target range. Why was that not enough reserves, and what changed about banks' demand for them after 2008?
+4. When the Fed began quantitative tightening in 2022, reserves barely fell at first, even as its balance sheet shrank. Why, and why did that change once the reverse repo facility was nearly empty?
+5. Critics say ending interest on reserves would save taxpayers roughly a trillion dollars. Defenders say it would cost the Fed control of short term rates. Walk through the mechanism the defenders describe, and name one compromise that tries to keep control while cutting the payments.</description>
+      <itunes:summary>Why the textbook story of the Fed moving rates by changing the money supply stopped being true in 2008: the scarce-reserves system, interest on reserves and the leaky floor, the ladder of administered rates, the 2019 and 2025 repo squeezes, and the fight in Congress over paying interest on reserves.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Under the scarce reserves system, the Fed could set the funds rate by adding or draining a few billion dollars of reserves. After 2008, that stopped working. Explain why, in terms of where the system sits on the demand curve for reserves.
+2. Paying interest on reserves should have made it a floor under the federal funds rate, yet the funds rate traded below it for years. Explain the two ingredients that made the floor leak, and how the reverse repo facility fixed it.
+3. In September 2019, banks held around one and a half trillion dollars of reserves, yet repo rates spiked far above the target range. Why was that not enough reserves, and what changed about banks' demand for them after 2008?
+4. When the Fed began quantitative tightening in 2022, reserves barely fell at first, even as its balance sheet shrank. Why, and why did that change once the reverse repo facility was nearly empty?
+5. Critics say ending interest on reserves would save taxpayers roughly a trillion dollars. Defenders say it would cost the Fed control of short term rates. Walk through the mechanism the defenders describe, and name one compromise that tries to keep control while cutting the payments.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/040-fed-floor-system.mp3" length="8037741" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-040-fed-floor-system</guid>
+      <pubDate>Sat, 05 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:22:19</itunes:duration>
+      <itunes:episode>40</itunes:episode>
+    </item>
+    <item>
       <title>AM 039. Stochastic calculus: from random walks to Itô's lemma</title>
       <description>Brownian motion built from coin flips, why its squared moves add up to time (quadratic variation), why integrating against noise forces the Itô-versus-Stratonovich choice, Itô's lemma and volatility drag, the Itô and Doeblin story, and how the curvature term produces Black-Scholes and makes a delta-hedged option a bet on realized variance.
 

@@ -583,5 +583,20 @@
       "In the Black-Scholes derivation, the stock's expected return disappears. Which step makes it cancel, and what role does the curvature term from Itô's lemma play in the equation that is left?",
       "A trader buys an option, delta-hedges continuously, and realized volatility over the option's life exactly equals the implied volatility she paid. Why can she still make or lose money, and what would price jumps do to her hedge?"
     ]
+  },
+  {
+    "number": 40,
+    "slug": "040-fed-floor-system",
+    "title": "How the Fed actually sets rates: reserves, repo and the floor system",
+    "series": "afternoon",
+    "date": "2026-12-05",
+    "summary": "Why the textbook story of the Fed moving rates by changing the money supply stopped being true in 2008: the scarce-reserves system, interest on reserves and the leaky floor, the ladder of administered rates, the 2019 and 2025 repo squeezes, and the fight in Congress over paying interest on reserves.",
+    "questions": [
+      "Under the scarce reserves system, the Fed could set the funds rate by adding or draining a few billion dollars of reserves. After 2008, that stopped working. Explain why, in terms of where the system sits on the demand curve for reserves.",
+      "Paying interest on reserves should have made it a floor under the federal funds rate, yet the funds rate traded below it for years. Explain the two ingredients that made the floor leak, and how the reverse repo facility fixed it.",
+      "In September 2019, banks held around one and a half trillion dollars of reserves, yet repo rates spiked far above the target range. Why was that not enough reserves, and what changed about banks' demand for them after 2008?",
+      "When the Fed began quantitative tightening in 2022, reserves barely fell at first, even as its balance sheet shrank. Why, and why did that change once the reverse repo facility was nearly empty?",
+      "Critics say ending interest on reserves would save taxpayers roughly a trillion dollars. Defenders say it would cost the Fed control of short term rates. Walk through the mechanism the defenders describe, and name one compromise that tries to keep control while cutting the payments."
+    ]
   }
 ]
