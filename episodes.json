@@ -613,5 +613,20 @@
       "A big out-of-order window helps a loop that sums a large array but does almost nothing for a loop that walks a linked list scattered across memory. Use Little's law and memory-level parallelism to explain why.",
       "In Spectre, the processor rolls back every speculative instruction perfectly, so no register or memory location ever holds the stolen secret. Explain how the secret still leaks, what survives the rollback, and why this makes Spectre a flaw in the gap between architecture and microarchitecture rather than an ordinary bug."
     ]
+  },
+  {
+    "number": 42,
+    "slug": "042-buffetts-actual-edge",
+    "title": "Buffett's actual edge: float, cheap leverage, and the folklore",
+    "series": "afternoon",
+    "date": "2026-12-06",
+    "summary": "Days after Buffett's death, a look past the obituary version: insurance float as a loan that pays you, uncallable leverage of about 1.6 to 1, what the Buffett's Alpha paper's betting-against-beta and quality factors do and don't explain, deferred taxes and crisis deals, and why the edge was hard to copy and faded.",
+    "questions": [
+      "Explain what insurance float is, and the mechanism by which its cost can be negative. What single number tells you, for a given year, whether float was cheaper than free?",
+      "Berkshire's leverage was only about 1.6 to 1, a fraction of what LTCM ran. Explain why the terms of that leverage mattered more than its size, and connect your answer to why LTCM failed while Berkshire survived a 44 percent drawdown against a rising market.",
+      "Explain the mechanism behind the betting-against-beta anomaly, starting from investors who cannot borrow. Then explain why an investor with cheap, uncallable leverage is the natural one to exploit it.",
+      "In the Buffett's Alpha paper, adding two factors cut his alpha roughly in half and made it statistically insignificant. Give one reason this does not show Buffett lacked skill, and one reason a skeptic might say the factors explain less than they appear to.",
+      "Why was the cost advantage of float worth much more to Berkshire in the early eighties than in the 2010s, even if the float cost the same? And why does deferring capital gains tax make such a large difference over long horizons, even at the same tax rate?"
+    ]
   }
 ]

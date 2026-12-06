@@ -1,0 +1,125 @@
+Warren Buffett died this past Tuesday, at ninety-six. He had already handed the chief executive job at Berkshire Hathaway to Greg Abel at the start of this year. So this week you have probably heard the obituary version of his career, and you could recite it yourself. He bought wonderful businesses at fair prices. He was patient. He ignored the noise. He lived in the same house in Omaha and drank Cherry Coke.
+
+All of that is true. None of it explains the numbers.
+
+Here is the puzzle. Over sixty years, from 1965 through 2024, Berkshire's stock compounded at about twenty percent a year, against about ten percent for the S and P five hundred with dividends. That gap, compounded over sixty years, is the difference between turning a dollar into about four hundred dollars and turning it into about fifty-five thousand. Patience is free. Lots of people are patient. Lots of people read Benjamin Graham. So what was the machine?
+
+My claim today, which I will try to earn, is that Buffett's edge had three pieces that the folklore mostly leaves out. First, a source of borrowed money that was cheaper than the government's, and that could not be called back in a panic. Second, a consistent tilt toward a specific kind of stock, safe, cheap, and high quality, which academics only named decades later. And third, a set of structural advantages, in tax, in reputation, and in being the buyer of last resort, that a normal fund simply cannot copy. Stock picking matters. It is just not the whole story.
+
+Here is the roadmap. Part one, the folklore against the record. Part two, the insurance float, a loan that pays you. Part three, the leverage nobody calls leverage, and why its terms mattered more than its size. Part four, the academic autopsy, a paper called Buffett's Alpha, and what it does and does not prove. Part five, the quieter edges: taxes, and being the man you call when you are desperate. And part six, why this was so hard to copy and why it faded. Then a recap and five questions.
+
+Part one. The folklore against the record.
+
+Start with the early years, because they are different in kind. From 1956 to 1969 Buffett ran investment partnerships. The terms were unusual even then. No management fee at all. He took a quarter of the gains above a six percent hurdle, and nothing below it. The returns were spectacular, and the methods were classic Graham. He bought cigar butts, companies so cheap there was one last free puff left in them, did merger arbitrage, and took control positions. The young Buffett was closer to an activist and an arbitrageur than to the grandfatherly buy-and-hold figure on the magazine covers.
+
+One of those cigar butts was a failing textile mill called Berkshire Hathaway, which he took control of in 1965 and later called one of his worst decisions. So the vehicle that made him famous began as a mistake.
+
+Now let me put one number on the table that does not fit the folklore at all. In a careful study I will come back to, the researchers found that between the middle of 1998 and early 2000, Berkshire's market value fell by about forty-four percent. Over the same stretch, the overall market rose by about thirty-two percent. That is a gap of roughly seventy-six percentage points, during the dot-com mania, when Buffett refused to buy technology stocks and was widely mocked as a man whose time had passed.
+
+Why does that matter? Berkshire's long-run volatility was about twenty-five percent a year, against about sixteen for the market. That is not a sleepy compounder. It is a concentrated, leveraged bet that happened to be a very good one. And a normal fund manager, with redemptions and a margin desk, would likely have been fired or forced to sell somewhere in that drawdown. Hold that thought. It is the key to part three.
+
+Part two. The float.
+
+In 1967 Berkshire bought a small Omaha insurer called National Indemnity, for about eight point six million dollars. Along with the company came roughly twenty million dollars of what insurance people call float. Buffett spent the rest of his life explaining float in his shareholder letters, and it is the single most important concept in this lecture.
+
+Here is the mechanism. A property and casualty insurer collects premiums up front. Claims arrive later, sometimes months later, sometimes decades later for things like asbestos or workers' compensation. In the meantime the insurer holds the money. That pool, premiums received but not yet paid out as claims, is the float. It belongs, in an accounting sense, to policyholders. But the insurer gets to invest it.
+
+So float is a liability. It is borrowed money. The interesting question is what it costs.
+
+The cost of float is the underwriting result. Insurers track something called the combined ratio: losses plus expenses, divided by premiums. If the combined ratio is above one hundred percent, the insurer paid out more than it took in, and that shortfall is the interest it effectively paid to borrow the float. If the combined ratio is below one hundred percent, the insurer made an underwriting profit. In that case, somebody paid Berkshire to hold their money. The interest rate on the loan was negative.
+
+Think about how strange that is. In most of finance the government borrows cheapest and everyone else pays a spread above it. Berkshire, for long stretches, borrowed below zero.
+
+The industry as a whole usually does not manage this. Competition pushes prices down until the typical insurer runs a combined ratio around or above one hundred, and earns its living on investment income. Berkshire's trick was discipline about price. From 1986 to 1999, National Indemnity let its premium volume shrink dramatically rather than match competitors who were cutting prices. And Buffett promised the staff that nobody would be fired because volume fell. Why? If your job depends on writing business, you will find reasons to write underpriced business. Remove the fear, and you remove the excuse. So the cost of float is not set by a market rate. It is set by underwriting discipline, which is a culture problem.
+
+The pool grew enormously, through GEICO, the reinsurer General Re, and Ajit Jain's reinsurance operation, which wrote huge one-off policies nobody else had the capital to take. By the end of 2024, float exceeded one hundred and seventy billion dollars. From roughly twenty million.
+
+Now, here is the catch. Float is only cheap if your reserves are honest. An insurer can make its combined ratio look good this year by under-reserving, by assuming claims will be smaller than they turn out to be. The bill arrives later. General Re did exactly this to Berkshire. After the 1998 acquisition it produced large underwriting losses that earlier reserving had hidden. Buffett later said that paying for General Re with Berkshire stock was a serious mistake. So float can turn expensive. It is not free money. It is cheap money with tail risk, and the tail risk is in the reserving.
+
+Part three. The leverage nobody calls leverage.
+
+The folklore says Buffett avoided debt. And it is true that Berkshire has carried relatively little conventional borrowing at the parent company. But leverage is not about the word debt. Leverage is about how many dollars of assets you control per dollar of your own equity.
+
+Add up the float, plus another quiet liability we will discuss in part five, deferred taxes, plus the debt that does exist. The researchers in the study I mentioned estimated that Berkshire ran at roughly one point six dollars of assets per dollar of equity, on average, over several decades. That is real leverage. Nothing like LTCM's twenty-five to one, but enough to turn a good portfolio into a great result.
+
+And the price of that leverage? They estimated the average cost of Berkshire's float at about two point two percent a year, more than three percentage points below the average Treasury bill rate. In more than half of the years it cost less than nothing; a few bad years pulled the average up.
+
+So let me put it in a sentence you can say out loud. Buffett borrowed at below the government's rate, about sixty cents for every dollar of equity, and put it into stocks.
+
+But the size and price of the leverage are not what made it special. The terms were. This is the point I asked you to hold from part one.
+
+Recall LTCM from a few episodes ago. Their trades were often right in the long run. They died because their financing was short term and marked to market: losses brought collateral calls, forced selling, and more losses.
+
+Now look at float. When Berkshire's stock portfolio falls by forty percent, what happens to its insurance liabilities? Nothing. A policyholder in Ohio whose car gets hit next spring does not get paid any sooner because Coca-Cola stock went down. The claims arrive on their own schedule, driven by accidents and hurricanes, not by the stock market. There is no margin call. Nobody can redeem. The money is, in Buffett's phrase, sticky.
+
+That is the hidden asset. Leverage that cannot be called lets you survive the drawdown that kills everyone else. Berkshire fell forty-four percent against a rising market, and the consequence was unkind magazine articles, not a forced liquidation. Plenty of people have had leverage. Very few have had leverage that could not be taken away at the worst moment.
+
+One more piece of plumbing. Regulators and rating agencies limit how much a thinly capitalized insurer can hold in stocks, so most insurers hold mostly bonds. Berkshire's unusually large capital cushion is what let it put the float into stocks and whole businesses. Big capital permits stock-heavy investing, good returns build more capital, and the cycle feeds itself.
+
+Part four. The academic autopsy.
+
+In 2013 three researchers associated with the asset manager A Q R, Andrea Frazzini, David Kabiller, and Lasse Heje Pedersen, released a paper called Buffett's Alpha. It was later published in the Financial Analysts Journal in 2018. Their question was blunt. Can we explain Buffett's returns with things we can measure?
+
+First, the headline result on risk-adjusted performance. From 1976 to 2011, Berkshire's Sharpe ratio, the average return above the Treasury bill rate divided by the volatility, was about zero point seven six. The market's was about zero point three nine. So Buffett roughly doubled the market's reward per unit of risk, over thirty-five years. A Sharpe of three quarters is excellent but not miraculous over a short window. What is extraordinary is sustaining it for thirty-five years.
+
+Second, the leverage piece. If you simply levered the market by one point six to one, you would get an excess return of around ten percent a year. Berkshire's excess return was around nineteen percent. So leverage alone explains only part of it. The underlying portfolio had to be better than the market too.
+
+Third, and this is the heart of the paper, what made the portfolio better? They used two factors that the same research group had studied.
+
+The first is called betting against beta. Here is the mechanism, and it goes back to Fischer Black in the early seventies. Many investors cannot or will not borrow. If they want more expected return, their only option is to buy stocks with a high beta, stocks that swing more than the market. That excess demand bids high-beta stocks up and pushes their future returns down. Low-beta stocks, the boring ones, get left behind and end up offering more return per unit of risk than theory says they should. The profitable trade is to buy safe, low-beta stocks and lever them up. Notice who is best positioned to do that. Someone with cheap, uncallable leverage. Berkshire's beta was only about zero point seven, even though it was levered. Low-beta stocks, levered up with float. It fits the anomaly like a key in a lock.
+
+The second factor is called quality minus junk. Quality here has a technical meaning: companies that are profitable, growing, stable, and that pay out cash to shareholders. The finding is that high-quality companies have historically earned higher risk-adjusted returns than their prices imply, perhaps because investors find them boring, or overpay for exciting junk. Buffett's loadings on this factor were strongly positive. Which is just a statistician's way of saying he bought wonderful businesses at fair prices.
+
+So what happens when you add both factors to a standard model? Berkshire's measured alpha, its unexplained excess return, was about twelve percent a year with the usual factors: the market, size, value, and momentum. With betting against beta and quality added, it fell to about six percent, and it was no longer statistically significant. For his portfolio of publicly traded stocks specifically, the drop was even more dramatic. The alpha went from about five percent to essentially zero. The two factors almost completely explained his public stock picking.
+
+Now, how should you read that? This is where people overstate the paper in both directions.
+
+One overstatement goes: Buffett had no skill, it was all factors. That is wrong for two reasons. First, the factors were named by academics decades after Buffett started harvesting them. He found the anomaly first, and he found a way to finance it that almost nobody else had. Discovering a factor before it is published is skill, almost by definition. Second, an alpha of six percent that is not statistically significant is not an alpha of zero. With a volatile stock and a finite sample, the test simply cannot distinguish six from zero. Absence of significance is not evidence of absence.
+
+The other overstatement goes: the factors are just relabeled Buffett, so the paper explains nothing. There is something to that critique. When a research group builds factors out of the characteristics of successful investors, it is not shocking that the factors explain those investors. But the paper's real contribution is a recipe. It says the returns came from a describable process: safe, cheap, quality stocks, levered about one point six to one, financed at below the risk-free rate, held through enormous drawdowns. The genius, in their framing, was the combination of that process with the financing and the nerve.
+
+One more result. When they split Berkshire into public stocks and the private businesses it owned outright, the public stock portfolio had the better risk-adjusted performance. That cuts against the story that his real edge was hands-on management of the businesses he owned.
+
+Part five. The quieter edges.
+
+Let me give you two structural advantages that are almost never mentioned in the obituaries, and that a typical fund cannot reproduce.
+
+The first is taxes. When a stock goes up and you do not sell it, the gain is unrealized and untaxed. The tax you would owe sits on the balance sheet as a deferred tax liability. Buffett described it as an interest-free loan from the Treasury, with no due date unless you sell. And because it is invested along with everything else, it compounds.
+
+Here is an example he used himself, in the late eighties, with a corporate tax rate of about a third. Suppose one dollar doubles every year for twenty years, which turns it into about a million. If you sell and pay tax every year, you keep about two thirds of each year's gain, so you grow by a factor of about one point six six per year, not two. After twenty years you have roughly twenty-five thousand dollars. If instead you never sell until the end and pay the tax once, you end up with roughly seven hundred thousand. Same investment, same tax rate, a factor of about twenty-seven difference, purely from when the tax gets paid. Turnover has a cost that most fund managers never see on their reports, because their investors pay it.
+
+A related point is the corporate structure. Inside Berkshire, a subsidiary that throws off more cash than it needs, See's Candies is the classic example, can send that cash up to Omaha to be reinvested anywhere, with no tax friction, because wholly owned subsidiaries file a consolidated return with the parent. See's, bought in 1972 for about three times its tangible book value, needed little new capital, and for decades its cash funded other purchases. An individual moving profits from one business to another pays dividend tax first. Berkshire could reallocate across a conglomerate without that leak.
+
+The second quiet edge is being the buyer of last resort. In September 2008, during the worst week of the financial crisis, Goldman Sachs needed to show the world it could raise capital. Berkshire put in five billion dollars of preferred stock paying ten percent a year, plus warrants to buy another five billion dollars of common stock at a fixed price. In 2011, when Bank of America's stock was under heavy pressure, Berkshire again invested five billion dollars in preferred stock, this time paying six percent, with warrants on seven hundred million common shares. Why did Berkshire get terms no one else could? Because in a panic, the scarce thing is not money. It is credible money that can commit instantly, with no financing contingency, from someone whose name alone calms the market. Buffett's endorsement was part of what Goldman and Bank of America were buying. That is a reputational asset that compounds over decades, and it converts directly into better prices.
+
+Part six. Why it was hard to copy, and why it faded.
+
+So why did nobody just replicate this? The recipe is now public. Buy safe, cheap, high-quality companies, lever them about one point six to one, and wait.
+
+Here is the catch. The ingredients are easy to list and very hard to assemble. Leverage from a bank or a prime broker is callable, and it costs more than the Treasury rate, not less. Uncallable float at a negative cost requires running a profitable insurance company, which most insurers fail to do. Investors in a normal fund can redeem, and they redeem precisely after a forty-four percent drawdown, which is precisely when you need them to stay. And a reputation as the buyer of last resort takes decades to build and cannot be bought. The factor portfolio is copyable. The financing and the staying power are not.
+
+There is also a skeptic's argument you should take seriously: survivorship. With millions of investors, someone will have an astonishing sixty-year record by luck alone. Buffett addressed this himself in a 1984 talk at Columbia called The Superinvestors of Graham-and-Doddsville. His image was a national coin-flipping contest. Of course a few people will flip heads twenty times in a row. But, he said, if you found that a disproportionate number of the winners came from one small village, you would want to know what they were eating. He then presented a group of Graham-school investors who nearly all beat the market with different holdings. A good argument, not an airtight one, since he chose the examples. But a Sharpe ratio near three quarters sustained for thirty-five years, with an identifiable mechanism behind it, is very hard to attribute to luck. Oddly, the factor paper helps his case: it shows the returns came from a coherent process, which is exactly what luck does not produce.
+
+And then there is the fade. Buffett said for years that size is the enemy of performance. With hundreds of billions of dollars, you are restricted to the largest, most heavily analyzed stocks on earth. Over the past couple of decades, Berkshire's stock has broadly tracked the market rather than crushing it, sometimes ahead, sometimes behind. Part of that is size. Part of it may be that the anomalies Buffett harvested, low beta and quality, became famous, got packaged into products, and became more crowded. And part of it is rates. The float's advantage is measured against the risk-free rate. Borrowing slightly below zero when Treasury bills pay seven or ten percent is an enormous subsidy. When everyone can borrow at zero, it is a small one. Buffett's strongest decades came in a rate environment that made his financing edge unusually valuable.
+
+Let me recap.
+
+The obituary Buffett is a patient stock picker. The actual Buffett was running a leveraged, concentrated portfolio, financed by insurance float. Float's cost is the underwriting loss, and with discipline it was often negative. The leverage was modest, about one point six to one, but uncallable, because claims do not accelerate when stocks fall. That staying power let Berkshire survive drawdowns that would have destroyed a normally financed fund.
+
+On the asset side, the Buffett's Alpha paper found that his stocks loaded heavily on two factors, betting against beta and quality minus junk. Those factors cut his measured alpha roughly in half and made it statistically insignificant, and almost fully explained his public stock picking. That does not mean no skill. He found the factors before anyone named them, and an insignificant six percent is not zero. It means the edge was a process, plus financing, plus nerve.
+
+Around that sat quieter edges: deferred taxes as an interest-free loan, tax-free reallocation inside a conglomerate, and preferential terms as the trusted buyer in a panic. And the edge faded with size, with crowding, and with low interest rates shrinking the value of cheap float.
+
+Now, five questions. Take them one at a time.
+
+Question one. Explain what insurance float is, and explain the mechanism by which its cost can be negative. What single number tells you, for a given year, whether float was cheaper than free?
+
+Question two. Berkshire's leverage was only about one point six to one, a fraction of what LTCM ran. Explain why the terms of that leverage mattered more than its size, and connect your answer to why LTCM failed while Berkshire survived a forty-four percent drawdown against a rising market.
+
+Question three. Explain the mechanism behind the betting against beta anomaly, starting from investors who cannot borrow. Then explain why an investor with cheap, uncallable leverage is the natural one to exploit it.
+
+Question four. In the Buffett's Alpha paper, adding two factors cut his alpha roughly in half and made it statistically insignificant. Give one reason this does not show Buffett lacked skill, and one reason a skeptic might say the factors explain less than they appear to.
+
+Question five. Why was the cost advantage of float worth much more to Berkshire in the early eighties than in the twenty-tens, even if the float cost exactly the same in both periods? And separately, why does deferring capital gains tax make such a large difference over long horizons, even at the same tax rate?
+
+That is the lecture. Reply with your answers whenever you are ready.

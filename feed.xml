@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 042. Buffett's actual edge: float, cheap leverage, and the folklore</title>
+      <description>Days after Buffett's death, a look past the obituary version: insurance float as a loan that pays you, uncallable leverage of about 1.6 to 1, what the Buffett's Alpha paper's betting-against-beta and quality factors do and don't explain, deferred taxes and crisis deals, and why the edge was hard to copy and faded.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Explain what insurance float is, and the mechanism by which its cost can be negative. What single number tells you, for a given year, whether float was cheaper than free?
+2. Berkshire's leverage was only about 1.6 to 1, a fraction of what LTCM ran. Explain why the terms of that leverage mattered more than its size, and connect your answer to why LTCM failed while Berkshire survived a 44 percent drawdown against a rising market.
+3. Explain the mechanism behind the betting-against-beta anomaly, starting from investors who cannot borrow. Then explain why an investor with cheap, uncallable leverage is the natural one to exploit it.
+4. In the Buffett's Alpha paper, adding two factors cut his alpha roughly in half and made it statistically insignificant. Give one reason this does not show Buffett lacked skill, and one reason a skeptic might say the factors explain less than they appear to.
+5. Why was the cost advantage of float worth much more to Berkshire in the early eighties than in the 2010s, even if the float cost the same? And why does deferring capital gains tax make such a large difference over long horizons, even at the same tax rate?</description>
+      <itunes:summary>Days after Buffett's death, a look past the obituary version: insurance float as a loan that pays you, uncallable leverage of about 1.6 to 1, what the Buffett's Alpha paper's betting-against-beta and quality factors do and don't explain, deferred taxes and crisis deals, and why the edge was hard to copy and faded.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Explain what insurance float is, and the mechanism by which its cost can be negative. What single number tells you, for a given year, whether float was cheaper than free?
+2. Berkshire's leverage was only about 1.6 to 1, a fraction of what LTCM ran. Explain why the terms of that leverage mattered more than its size, and connect your answer to why LTCM failed while Berkshire survived a 44 percent drawdown against a rising market.
+3. Explain the mechanism behind the betting-against-beta anomaly, starting from investors who cannot borrow. Then explain why an investor with cheap, uncallable leverage is the natural one to exploit it.
+4. In the Buffett's Alpha paper, adding two factors cut his alpha roughly in half and made it statistically insignificant. Give one reason this does not show Buffett lacked skill, and one reason a skeptic might say the factors explain less than they appear to.
+5. Why was the cost advantage of float worth much more to Berkshire in the early eighties than in the 2010s, even if the float cost the same? And why does deferring capital gains tax make such a large difference over long horizons, even at the same tax rate?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/042-buffetts-actual-edge.mp3" length="7858173" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-042-buffetts-actual-edge</guid>
+      <pubDate>Sun, 06 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:21:49</itunes:duration>
+      <itunes:episode>42</itunes:episode>
+    </item>
+    <item>
       <title>AM 041. How a modern CPU executes: pipelines, branch prediction, caches and Spectre</title>
       <description>Why the fetch-execute picture of a processor has been false for decades: the iron law and pipelining, branch predictors from two-bit counters to perceptrons and TAGE, Tomasulo's out-of-order engine and the reorder buffer, the memory wall and Little's law, and how Spectre and Meltdown turned speculation into a side channel.
 
