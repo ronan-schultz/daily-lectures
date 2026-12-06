@@ -598,5 +598,20 @@
       "When the Fed began quantitative tightening in 2022, reserves barely fell at first, even as its balance sheet shrank. Why, and why did that change once the reverse repo facility was nearly empty?",
       "Critics say ending interest on reserves would save taxpayers roughly a trillion dollars. Defenders say it would cost the Fed control of short term rates. Walk through the mechanism the defenders describe, and name one compromise that tries to keep control while cutting the payments."
     ]
+  },
+  {
+    "number": 41,
+    "slug": "041-how-a-cpu-executes",
+    "title": "How a modern CPU executes: pipelines, branch prediction, caches and Spectre",
+    "series": "morning",
+    "date": "2026-12-06",
+    "summary": "Why the fetch-execute picture of a processor has been false for decades: the iron law and pipelining, branch predictors from two-bit counters to perceptrons and TAGE, Tomasulo's out-of-order engine and the reorder buffer, the memory wall and Little's law, and how Spectre and Meltdown turned speculation into a side channel.",
+    "questions": [
+      "A two-bit saturating counter predicts a loop branch much better than a one-bit predictor. Explain the mechanism, then explain why no counter of any width can predict a branch that strictly alternates between taken and not taken, and what kind of predictor can.",
+      "Deeper pipelines let the clock run faster, yet very deep designs like the late Pentium 4 fell out of favor. Using the iron law, explain what deepening the pipeline does to each factor, and why branch mispredictions are the main reason the trade stops paying off.",
+      "Register renaming removes some dependencies but not others. Explain the difference between a true dependency and a false one, why false dependencies exist in the first place, and why renaming can eliminate only the false kind.",
+      "A big out-of-order window helps a loop that sums a large array but does almost nothing for a loop that walks a linked list scattered across memory. Use Little's law and memory-level parallelism to explain why.",
+      "In Spectre, the processor rolls back every speculative instruction perfectly, so no register or memory location ever holds the stolen secret. Explain how the secret still leaks, what survives the rollback, and why this makes Spectre a flaw in the gap between architecture and microarchitecture rather than an ordinary bug."
+    ]
   }
 ]

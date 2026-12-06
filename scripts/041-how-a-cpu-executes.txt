@@ -1,0 +1,127 @@
+Here is a puzzle that has been asked, in one form or another, by thousands of programmers. You have an array of a few tens of thousands of random integers. You loop over it, and for every element at or above some threshold, you add it to a running sum. Now you sort the array first and run the exact same loop. Same data, same number of additions, same instructions. The sorted version runs several times faster.
+
+Nothing about the algorithm changed. What changed is that the processor could guess what your code was going to do next.
+
+That one fact, that a modern CPU is a machine for guessing, is the thread through tonight's lecture. The textbook picture of a processor, fetch an instruction, do it, fetch the next, has been false for decades. A modern core is a speculative, out-of-order engine with hundreds of instructions in flight, betting constantly on the future and quietly undoing its losses. That machinery is why your code is fast. It is also why it is sometimes inexplicably slow. And in January of twenty eighteen, it turned out to be a security hole built into almost every high-performance chip on Earth.
+
+Here is the roadmap. First, the iron law of performance and the pipeline, the assembly line that started all this. Second, branch prediction: why guessing is unavoidable, and how predictors went from simple counters to something close to machine learning. Third, out-of-order execution, Tomasulo's algorithm and the reorder buffer, which let a core work around stalls. Fourth, the memory wall: caches, why a cache miss costs hundreds of cycles, and how that shapes everything from data structures to trading systems. And fifth, Spectre and Meltdown, where all that speculation came back to bite.
+
+Part one. The iron law and the pipeline.
+
+Start with a piece of accounting that Hennessy and Patterson made famous. The time a program takes equals the number of instructions it executes, times the average number of clock cycles per instruction, times the length of one clock cycle. Instructions, times cycles per instruction, times seconds per cycle. Every trick in computer architecture attacks one of those three factors, and usually trades against another.
+
+For a long stretch, the easy win was the third factor. Shrink the transistors, raise the clock. That ended in the mid two thousands with the end of Dennard scaling, which we covered back in episode nine: power density hit a wall, and clock speeds flattened out around a few gigahertz. So the action moved to the middle factor, cycles per instruction. The goal became doing more than one instruction per cycle.
+
+The first step is the pipeline, and the analogy really is an assembly line. Executing an instruction has stages. The classic teaching design has five: fetch the instruction from memory, decode it to figure out what it is and which registers it needs, execute it in the arithmetic unit, access data memory if it is a load or a store, and write the result back to a register. If you do these one instruction at a time, each instruction takes five steps and you finish one every five cycles. But each stage is separate hardware. So while instruction one is executing, instruction two can be decoding and instruction three can be fetching. Once the pipe is full, you finish one instruction per cycle, even though each one still takes five cycles from start to end.
+
+Notice that pipelining does not make any single instruction faster. What it improves is throughput, not latency. That distinction is going to matter all night.
+
+And pipelines can go further. Split each stage into smaller stages, and each stage does less work, so the clock can tick faster. That was the strategy behind Intel's Pentium 4. Its later versions had a pipeline of roughly thirty stages, chasing very high clock speeds. Here is the catch. A deeper pipeline only pays off if you can keep it full. And there are two things that empty it out.
+
+The first is dependencies. If instruction two needs the result of instruction one, it has to wait for it, and a load from memory can take a long time.
+
+The second, and the one that defines the modern CPU, is branches.
+
+Part two. Branch prediction.
+
+Roughly one instruction in five or six in typical code is a branch: an if statement, a loop condition, a function return. A branch decides which instruction comes next. But the branch is not resolved until it reaches the execute stage, many stages down the pipe. Meanwhile, the fetch stage needs to know, right now, what to fetch next. It cannot wait. Waiting means leaving a bubble in every stage between fetch and execute, every single branch.
+
+So the processor guesses. It predicts which way the branch will go and starts fetching and executing down that path. If the guess was right, nothing was lost. If the guess was wrong, every instruction fetched after the branch is garbage. The processor flushes them and restarts from the correct path. That flush is the misprediction penalty, and on a modern high-performance core it is somewhere in the range of fifteen to twenty cycles.
+
+Here is why that matters. Suppose one instruction in five is a branch, and you mispredict five percent of them. Then one instruction in a hundred is a misprediction. Multiply by a penalty of twenty cycles, and you have added a fifth of a cycle to the average cost of every instruction. Now remember that a modern core wants to retire four or more instructions per cycle, which means its ideal cycles per instruction is a quarter or less. A fifth of a cycle of overhead almost doubles it. At that width, a five percent miss rate is a disaster. Predictors need to be right well over ninety-five percent of the time, and in practice, on ordinary code, good ones are right closer to ninety-nine.
+
+How do you get there? The history is a nice progression.
+
+The simplest dynamic predictor keeps a small counter for each branch, indexed by the low bits of the branch's address. Jim Smith studied these in nineteen eighty-one. A two-bit saturating counter has four states: strongly not taken, weakly not taken, weakly taken, strongly taken. Each time the branch goes one way, nudge the counter toward that side. Predict according to which half you are in. Why two bits instead of one? Think about a loop that runs ten times and then exits. A one-bit predictor mispredicts twice per loop: once at the exit, and once more when the loop starts again, because it just learned "not taken." The two-bit counter absorbs the single exit as a blip and stays on "taken." That bit of hysteresis halves the error.
+
+But a counter only learns a bias. It cannot learn a pattern. A branch that alternates taken, not taken, taken, not taken looks like fifty-fifty to a counter, yet it is perfectly predictable. The next leap, from Yeh and Patt in the early nineteen nineties, was to use history. Keep a shift register of the outcomes of the last several branches, and use that history pattern, often combined with the branch address, to select which counter to use. Scott McFarling's gshare design hashed the global history together with the address using an exclusive-or. Now the predictor is effectively asking, given the last dozen branch outcomes, what did this branch do the last time we were in this situation? Branches in real code are correlated. If you just checked whether a pointer was null, the branch that dereferences it is not independent.
+
+Then it literally becomes machine learning. In two thousand one, Daniel Jiménez and Calvin Lin proposed a perceptron predictor: a vector of weights, one per bit of history, predicting by the sign of the dot product of weights and history, and trained by nudging the weights when wrong. Its cost grows linearly with history length rather than exponentially, so it can look much further back, and neural-style predictors have shipped in commercial chips. The other dominant family is called TAGE, from André Seznec and Pierre Michaud, which keeps several tables indexed by geometrically increasing history lengths, from a handful of branches up to hundreds, and trusts the longest history that has a confident match. Short histories learn fast; long histories catch rare, deep correlations.
+
+Now back to the sorted array. In the unsorted case, the branch "is this element above the threshold" is a coin flip on random data. No amount of history helps, because there is no pattern. The predictor is wrong about half the time, and you pay the penalty constantly. Sort the data, and the branch goes "no, no, no, no," then "yes, yes, yes, yes." The predictor is wrong roughly once. That is the entire speedup.
+
+There is a practical lesson here for anyone writing low-latency code. One fix is to remove the branch. Compute the comparison as a zero or a one, and multiply, or use a conditional move instruction, which selects between two values without changing the flow of control. That is called branchless code. Compilers will often do this for you, which is why that famous sorted-array benchmark sometimes stops reproducing at higher optimization levels. And branchless is not always better: if a branch is highly predictable, a well-predicted branch is nearly free, while the branchless version always pays for computing both sides. The right question is never "is there a branch," it is "is the branch predictable on my actual data."
+
+Part three. Out-of-order execution.
+
+Pipelining and prediction keep instructions flowing. But dependencies still stall the line. If one instruction is waiting on a slow load, an in-order pipeline stops everything behind it, even instructions that have nothing to do with that load.
+
+The obvious idea is to let independent instructions go around the stalled one. The hard part is doing it without breaking the program's meaning, and the classic solution is older than most people expect. Robert Tomasulo designed it in nineteen sixty-seven for the floating-point unit of the IBM System 360 Model 91.
+
+Tomasulo's algorithm has two key ideas. The first is reservation stations. Instead of issuing an instruction straight into a functional unit, you park it in a waiting area along with tags saying which results it needs. When a result is produced, it is broadcast on a common bus, and every waiting instruction that needs it grabs it. As soon as an instruction has all its inputs, it fires, regardless of program order. In effect the hardware discovers the dataflow graph of your program on the fly, a window at a time, and executes it as fast as the dependencies allow.
+
+The second idea is register renaming, and it addresses a subtler problem. Programs reuse register names constantly, because the instruction set only has a few of them. Suppose instruction one reads register three, and instruction five later writes a new value into register three. There is no real data flowing between them, but if instruction five runs early, it clobbers the value instruction one still needs. That is a false dependency, an artifact of having too few names. Renaming fixes it by mapping each architectural register onto a much larger pool of physical registers. Every new write gets a fresh physical register. Instruction one and instruction five now refer to different storage, and the false dependency disappears. Only the true dependencies, where one instruction actually consumes another's result, remain.
+
+But Tomasulo's original design had a problem that matters enormously once you combine it with speculation. If instructions finish out of order, what happens when something goes wrong? A mispredicted branch, or an instruction that faults, say a division by zero or an access to memory you are not allowed to touch. Some later instructions may already have finished and written results. The machine state no longer corresponds to any point in the sequential program.
+
+The fix, developed in the nineteen eighties, is the reorder buffer. Think of it as a queue that holds every instruction in its original program order. Instructions can execute in any order, but they commit, they retire, only from the head of the queue, strictly in order. A result is not made architecturally visible until every older instruction has retired cleanly. If a branch turns out mispredicted, or an instruction faults, you simply discard everything in the buffer behind it. Nothing it did becomes official.
+
+This is the central bargain of the modern core. Execute out of order and speculatively, but retire in order. To the programmer, the machine looks exactly sequential. Underneath, it is running a window of several hundred instructions of the future in parallel.
+
+Hold onto the phrase "nothing it did becomes official." Architecturally, that is true. Registers and memory are restored. But the speculative instructions did run. They touched hardware. Part five is about what they leave behind.
+
+Part four. The memory wall.
+
+Why do you need a window of hundreds of instructions? Mostly, to hide memory.
+
+Over a few decades, processor speed improved far faster than memory latency. In nineteen ninety-five, William Wulf and Sally McKee wrote a short paper titled "Hitting the Memory Wall," arguing that if the trends continued, performance would end up bounded entirely by memory. They were broadly right. Today, a trip to main memory takes on the order of eighty to a hundred nanoseconds. At a few gigahertz, that is a few hundred cycles. In the time it takes to fetch one value from main memory, a four-wide core could have retired a thousand or more instructions.
+
+The answer is a hierarchy of caches. A small level-one cache, tens of kilobytes, right next to the core, answers in around four or five cycles. A larger level-two cache, around a megabyte, in roughly a dozen or so. A shared level-three cache, many megabytes, in perhaps forty to fifty or more cycles. Only after missing all three do you pay the full trip to main memory.
+
+A useful way to reason about this is average memory access time. It equals the hit time, plus the miss rate times the miss penalty, applied recursively down the levels. Suppose level one hits in four cycles and misses three percent of the time, and a miss that goes all the way to main memory costs three hundred cycles. Three percent of three hundred is nine. Your average access is thirteen cycles, more than three times the level one hit time, from a ninety-seven percent hit rate. The miss rate dominates. That is why tiny changes in access pattern can swing performance by integer multiples.
+
+Caches work because of locality. Temporal locality: what you touched recently, you will probably touch again. Spatial locality: what is next to what you touched, you will probably touch soon. Caches exploit the second by moving data in fixed blocks called cache lines, sixty-four bytes on most current chips. Read one byte, and you get its sixty-three neighbors for free.
+
+This has direct consequences for how you lay out data. Walk an array sequentially and you use every byte of every line, and the hardware prefetcher, which watches your access stream, will spot the stride and fetch lines before you ask. Chase pointers through a linked list scattered across memory and every node is a potential miss, with no way to prefetch, because you do not know the next address until you load the current node. That is why, for many workloads, a plain array beats a linked list or a tree even when the textbook complexity says otherwise. Big-O notation counts operations. It does not count cache misses, and cache misses are often the cost that actually matters.
+
+There is a nice queueing argument hiding here too, and it explains why out-of-order windows keep growing. Little's law says the average number of items in a system equals arrival rate times time in system. Apply it to memory: the bandwidth you achieve equals the number of memory requests in flight divided by the latency of each one. Latency is basically fixed by physics. So the only way to get more throughput from memory is to have more misses outstanding at once. That is called memory-level parallelism, and it is exactly what a big reorder buffer buys you. While one load is waiting on main memory, the core runs ahead, finds other independent loads, and issues them too. A dependent chain, like pointer chasing, defeats this completely, because each load needs the previous result. Independent accesses overlap. Dependent accesses serialize.
+
+Multiple cores add one more trap. Caches must stay coherent, so when one core writes to a line, copies in other cores' caches are invalidated. Now suppose two threads update two different counters that happen to sit in the same sixty-four-byte line. They share no data logically, yet the line bounces back and forth between cores on every write. That is false sharing, and it can make a parallel program slower than a serial one. The fix is to pad hot variables onto separate lines.
+
+If you work near trading systems, all of this is daily life. Low-latency shops care about cache residency to the point of keeping their hot path warm, exercising the order-sending code path even when there is nothing to send, so that when a real signal arrives the instructions, the branch history and the data are all already sitting in cache and in the predictor's tables. A cold path can be many times slower than a warm one, on identical code.
+
+Part five. Spectre and Meltdown.
+
+Now we put the pieces together. Speculation runs code that may turn out to be on the wrong path. The reorder buffer guarantees that wrong-path results never become architecturally visible. But the caches are not part of the architectural state. If a speculative load brings a line into the cache, and the load is then squashed, the line stays in the cache.
+
+Why does that matter? Because cache state can be measured. Timing is a side channel. Access an address: if it comes back in a few cycles, it was cached; if it takes hundreds, it was not. A standard technique called Flush plus Reload, described by Yuval Yarom and Katrina Falkner in twenty fourteen, flushes a line out of the cache, lets the victim run, then reloads the line and times it. A fast reload means someone touched it.
+
+Spectre, disclosed publicly in early January twenty eighteen, found independently by Jann Horn at Google's Project Zero and by a group including Paul Kocher, chains these together. Here is the cleanest variant, called bounds check bypass. Imagine a function that checks whether an index is less than an array's length, and only if so, reads that array element and uses the value to index a second array. Perfectly safe code.
+
+The attacker first calls it many times with valid indices, training the branch predictor that the bounds check passes. Then they flush the second array from the cache and call it with an index far out of bounds, pointing at a secret byte somewhere in the victim's memory. The bounds check depends on the array length, which the attacker has also arranged to be uncached, so the comparison takes a while to resolve. Meanwhile, the predictor, trained to expect "in bounds," guesses the branch is taken. The core speculatively reads the secret byte, and then speculatively reads the second array at a position determined by that secret value. That brings one specific line of the second array into cache.
+
+Eventually the bounds check resolves. Mispredicted. The core squashes everything. No register holds the secret; no exception fired. Architecturally, nothing happened. But one line of the second array is now warm. The attacker times reads of all the possible positions, finds the fast one, and that position is the secret byte. Repeat for the next byte.
+
+Here is what made Spectre so unsettling. Every component did what it was designed to do. The leak lives in the gap between the architectural contract, which says what results you can observe, and the microarchitecture, which has timing that the contract never promised to hide. And because speculative execution is how every fast processor gets its speed, the class of bug was everywhere: Intel, AMD, ARM, IBM.
+
+Meltdown, disclosed at the same time and also found independently by several groups, including Horn and a team at Graz University of Technology, was more specific and in some ways worse. On many Intel chips, a user program's speculative load from kernel memory would return the real data to dependent instructions before the permission check caused the fault. The fault arrived at retirement, too late. The transient instructions had already encoded the kernel byte into cache state. That let an ordinary program read the operating system's memory.
+
+The fixes show the cost of the bargain. For Meltdown, operating systems stopped mapping kernel memory into user processes at all, which adds work on every system call, and syscall-heavy workloads slowed measurably. For the bounds check variant of Spectre there is no clean general fix: you insert speculation barriers in sensitive code, and browsers isolated sites into separate processes and coarsened their timers so a script could not tell a hit from a miss.
+
+The deeper lesson is about abstractions. For decades, the instruction set was a contract that said: here are the results you will see; how fast you get them is our business. Spectre showed that how fast is itself information. Any time you optimize by doing work that might be thrown away, the residue of that work is observable to someone with a stopwatch.
+
+Let me recap.
+
+When clocks stopped rising, architects attacked cycles per instruction, starting with the pipeline, which raises throughput, not latency.
+
+Branches threaten the pipeline because the front end must fetch before the branch resolves. So the core predicts, and at modern widths and depths even a few percent of mispredictions nearly doubles the cost per instruction. Predictors evolved from two-bit counters, to global history and gshare, to perceptrons and TAGE. Unpredictable branches on random data are what make sorted data faster, and branchless code helps only when the branch is actually unpredictable.
+
+Out-of-order execution, from Tomasulo's nineteen sixty-seven design, lets independent instructions flow around stalls, with reservation stations discovering the dataflow and register renaming removing false dependencies. The reorder buffer adds precise, in-order retirement, which is what makes speculation safe architecturally.
+
+Memory is the real bottleneck. A main-memory access costs hundreds of cycles, so caches, locality, cache lines and prefetching decide performance. Average access time is dominated by the miss rate. Little's law says memory throughput needs many misses in flight, which is why windows grow, and why pointer chasing is so slow.
+
+And Spectre and Meltdown showed that squashed speculative work still leaves footprints in the cache, which a timing attack can read, turning the core's central performance trick into a side channel.
+
+Now, the quiz. Five questions. Take your time with each.
+
+Question one. A two-bit saturating counter predicts a loop branch much better than a one-bit predictor. Explain the mechanism. And then explain why no counter of any width can predict a branch that strictly alternates between taken and not taken, and what kind of predictor can.
+
+Question two. Pipelining a processor into more stages lets the clock run faster, yet very deep pipelines like the late Pentium 4 fell out of favor. Using the iron law, explain what deepening the pipeline does to each factor, and why branch mispredictions are the main reason the trade stops paying off.
+
+Question three. Register renaming removes some dependencies but not others. Explain the difference between a true dependency and a false one, why false dependencies exist in the first place, and why renaming can eliminate only the false kind.
+
+Question four. A big out-of-order window helps a loop that sums a large array, but does almost nothing for a loop that walks a linked list scattered across memory. Use Little's law and the idea of memory-level parallelism to explain why.
+
+Question five. In Spectre, the processor rolls back every speculative instruction perfectly, so no register or memory location ever holds the stolen secret. Explain how the secret still leaks, what specifically survives the rollback, and why this makes Spectre a flaw in the gap between the architecture and the microarchitecture rather than an ordinary bug.
+
+Reply with your answers whenever you are ready. That is it for this morning.

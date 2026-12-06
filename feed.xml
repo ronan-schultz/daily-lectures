@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 041. How a modern CPU executes: pipelines, branch prediction, caches and Spectre</title>
+      <description>Why the fetch-execute picture of a processor has been false for decades: the iron law and pipelining, branch predictors from two-bit counters to perceptrons and TAGE, Tomasulo's out-of-order engine and the reorder buffer, the memory wall and Little's law, and how Spectre and Meltdown turned speculation into a side channel.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A two-bit saturating counter predicts a loop branch much better than a one-bit predictor. Explain the mechanism, then explain why no counter of any width can predict a branch that strictly alternates between taken and not taken, and what kind of predictor can.
+2. Deeper pipelines let the clock run faster, yet very deep designs like the late Pentium 4 fell out of favor. Using the iron law, explain what deepening the pipeline does to each factor, and why branch mispredictions are the main reason the trade stops paying off.
+3. Register renaming removes some dependencies but not others. Explain the difference between a true dependency and a false one, why false dependencies exist in the first place, and why renaming can eliminate only the false kind.
+4. A big out-of-order window helps a loop that sums a large array but does almost nothing for a loop that walks a linked list scattered across memory. Use Little's law and memory-level parallelism to explain why.
+5. In Spectre, the processor rolls back every speculative instruction perfectly, so no register or memory location ever holds the stolen secret. Explain how the secret still leaks, what survives the rollback, and why this makes Spectre a flaw in the gap between architecture and microarchitecture rather than an ordinary bug.</description>
+      <itunes:summary>Why the fetch-execute picture of a processor has been false for decades: the iron law and pipelining, branch predictors from two-bit counters to perceptrons and TAGE, Tomasulo's out-of-order engine and the reorder buffer, the memory wall and Little's law, and how Spectre and Meltdown turned speculation into a side channel.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A two-bit saturating counter predicts a loop branch much better than a one-bit predictor. Explain the mechanism, then explain why no counter of any width can predict a branch that strictly alternates between taken and not taken, and what kind of predictor can.
+2. Deeper pipelines let the clock run faster, yet very deep designs like the late Pentium 4 fell out of favor. Using the iron law, explain what deepening the pipeline does to each factor, and why branch mispredictions are the main reason the trade stops paying off.
+3. Register renaming removes some dependencies but not others. Explain the difference between a true dependency and a false one, why false dependencies exist in the first place, and why renaming can eliminate only the false kind.
+4. A big out-of-order window helps a loop that sums a large array but does almost nothing for a loop that walks a linked list scattered across memory. Use Little's law and memory-level parallelism to explain why.
+5. In Spectre, the processor rolls back every speculative instruction perfectly, so no register or memory location ever holds the stolen secret. Explain how the secret still leaks, what survives the rollback, and why this makes Spectre a flaw in the gap between architecture and microarchitecture rather than an ordinary bug.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/041-how-a-cpu-executes.mp3" length="8061789" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-041-how-a-cpu-executes</guid>
+      <pubDate>Sun, 06 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:22:23</itunes:duration>
+      <itunes:episode>41</itunes:episode>
+    </item>
+    <item>
       <title>PM 040. How the Fed actually sets rates: reserves, repo and the floor system</title>
       <description>Why the textbook story of the Fed moving rates by changing the money supply stopped being true in 2008: the scarce-reserves system, interest on reserves and the leaky floor, the ladder of administered rates, the 2019 and 2025 repo squeezes, and the fight in Congress over paying interest on reserves.
 
