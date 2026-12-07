@@ -1,0 +1,131 @@
+In the twelfth century, a merchant in Genoa or Venice who wanted to trade across the Mediterranean had a problem. He had the nerve and the knowledge, but not the money. Somebody else had the money, but had no wish to spend six months on a ship. So they signed a contract called a commenda. The stay-at-home partner put up the capital. The travelling partner put up the voyage. If the ship came back, the investor typically took about three quarters of the profit and the traveller took about a quarter. And if it sank? The investor lost what he put in, and nothing more.
+
+A passive investor with limited liability. An active manager paid in profits, not salary. That is a hedge fund, and a venture fund. Eight hundred years later, the shape is almost unchanged.
+
+Today's lecture is about how investment funds are actually built as legal objects. Not the strategies. The wiring. Why nearly every fund is a limited partnership. Which three federal statutes a private fund spends its whole life avoiding, and the exact exemptions it threads through. Why a hedge fund's fee is really a call option, and what that does to behavior. How a venture fund's distribution waterfall works, including the catch-up that most people get wrong. And finally, how carried interest is taxed, and what each side of that fight argues.
+
+One caveat before we start. This is how the system works, not legal advice. These thresholds move, and when real money is involved, a fund lawyer earns their fee.
+
+Part one. Why a partnership?
+
+A typical American private fund is a Delaware limited partnership. It has two kinds of partners. The limited partners are the investors. They contribute capital, they have no say in running the fund, and their liability is capped at what they put in. Then there is the general partner, which manages the partnership and, in principle, has unlimited liability for its debts.
+
+Here is the first trick. Nobody wants unlimited liability. So the general partner is not a person. It is itself a limited liability company, owned by the principals. The unlimited liability lands on an empty box.
+
+And there is usually a third entity. The management company, a separate company that employs the staff, signs the office lease, and serves as the registered investment adviser. It receives the management fee. The general partner, meanwhile, receives the profit share. Why split them? Because the two income streams are taxed differently, and because the adviser is the entity regulators care about. Keeping them apart keeps each one clean.
+
+Now, why a partnership at all, rather than a corporation? Tax. A corporation pays tax on its income, and then its shareholders pay tax again when it distributes. A partnership pays nothing. It is a pass-through. Every item of income, gain, loss and deduction is allocated to the partners, who report it on their own returns, with its character intact. A long-term capital gain inside the fund is a long-term capital gain on your return.
+
+That pass-through has a second gift, which matters a lot for funds. Each partner has their own capital account. The partnership agreement can allocate profits differently to different partners, depending on when they came in, what fees they negotiated, and what they are owed. That flexibility is the reason fund lawyers love partnerships, and you will see it pay off when we get to hedge fund fees.
+
+Part two. The three statutes.
+
+A private fund is, legally speaking, an exercise in not being something. Specifically, it is trying not to be three things.
+
+The first is a public offering under the Securities Act of 1933. An interest in a fund is a security. Selling a security to the public requires registration: a prospectus, audited disclosure, liability for misstatements, months of process. Private funds avoid this through the private placement exemption, and in practice through Regulation D, Rule 506.
+
+Rule 506 has two flavors. Under 506 b, you sell to accredited investors you already know, and you cannot advertise. Then, in 2012, the JOBS Act told the S E C to create 506 c. Under 506 c you can advertise publicly, tweet about your fund, put it on a website. The price is that every single buyer must be accredited, and you must take reasonable steps to verify it, not just accept a checkbox. For years that verification meant collecting tax returns and bank statements, which scared managers off. In March 2025 the S E C staff loosened it: a high minimum investment, two hundred thousand dollars for an individual, plus a written representation that the money isn't borrowed, can count as a reasonable step. The logic is that people who can write that check are very likely accredited.
+
+What is an accredited investor? For an individual, roughly: income above two hundred thousand dollars in each of the last two years, or three hundred thousand jointly with a spouse, or net worth above one million dollars not counting your home. In 2020 the S E C added a route based on knowledge rather than wealth: holders of certain securities licenses, the Series seven, sixty-five and eighty-two, qualify regardless of money. So do knowledgeable employees of the fund itself.
+
+The second statute is the big one. The Investment Company Act of 1940. If you are an issuer that is primarily in the business of investing in securities, you are an investment company, and an investment company must register, the way a mutual fund does. Registration means daily liquidity rules, strict limits on leverage, limits on trading with affiliates, a board with independent directors, and, crucially, a near-ban on performance fees. For a hedge fund, registration would destroy the business model.
+
+So private funds rely on two exemptions. Section three c one says you are not an investment company if your securities are owned by no more than one hundred beneficial owners and you make no public offering. Section three c seven says you are not an investment company if every owner is a qualified purchaser, which for an individual means owning at least five million dollars in investments, and for most institutions, twenty-five million.
+
+The hundred-person count in three c one has teeth. Suppose a fund of funds owns ten percent or more of your fund's voting securities, and that fund of funds is itself an investment company or a private fund. Then you must look through it and count its investors as your own. And any vehicle created specifically to pool people into your fund is looked through too. You can't dodge the cap by wrapping a thousand people in one LLC.
+
+The third statute regulates the manager rather than the fund. The Investment Advisers Act of 1940. And this one has a story.
+
+For decades, a manager with fewer than fifteen clients was exempt from registration, and the rule counted each fund as one client. So a manager running fourteen funds with billions of dollars could stay unregistered. In 2004 the S E C tried to close that by requiring managers to look through the fund and count the investors as clients. A hedge fund manager named Phillip Goldstein sued, and in 2006 the D C Circuit threw the rule out. The court's reasoning: the adviser advises the fund, not the investors. The fund is the client.
+
+What the S E C couldn't do by rule, Congress did by statute. Dodd-Frank in 2010 eliminated the fewer-than-fifteen-clients exemption entirely. Now, an adviser to private funds with over a hundred and fifty million dollars of assets under management in the United States must register with the S E C. Below that, it can be an "exempt reporting adviser", filing a thinner public form. Pure venture capital advisers got their own exemption of any size, with "venture" defined narrowly: little leverage, no redemption rights for investors, and most of the money in qualifying private companies. And small advisers, generally under about a hundred million, mostly register with their state instead.
+
+Here is the catch that ties statutes two and three together. The Advisers Act has its own performance fee rule. An adviser may generally charge a fee based on capital gains only to "qualified clients", which today means roughly someone with a little over a million dollars under management with that adviser, or a net worth of a little over two million. A three c seven fund is exempt from that rule because its investors are richer still. But a three c one fund that charges a performance fee must look through the fund and ensure every investor is a qualified client. The accredited investor bar is not enough. A lot of first-time managers learn this late.
+
+So the gatekeeping is a ladder. Accredited investors to get through the door of a private placement. Qualified clients if the manager wants a share of profits. Qualified purchasers if the fund wants to escape the hundred-person cap.
+
+Part three. Hedge funds: open-ended, and a fee that is an option.
+
+A hedge fund is open-ended. Investors subscribe and redeem periodically, monthly or quarterly, at net asset value. That simple fact generates most of the legal machinery.
+
+Start with the fee. Classic hedge fund terms were "two and twenty": an annual management fee of about two percent of assets, and an incentive fee of twenty percent of profits. Today's averages are lower, while the big multi-manager platforms often charge something else entirely: a pass-through of their actual costs, which can exceed the old two percent, plus the profit share.
+
+The incentive fee comes with a high-water mark. The manager only earns the twenty percent on gains above the fund's previous peak value for that investor. If your account goes from one hundred to eighty, the manager earns nothing until it climbs back above one hundred.
+
+Now look at that payoff the way an options trader would. At each measurement date, the manager receives twenty percent of the maximum of zero and the net asset value minus the high-water mark. That is twenty percent of a call option on the fund, struck at the high-water mark. William Goetzmann, Jonathan Ingersoll and Stephen Ross analyzed fee contracts this way in 2003 and showed how much of a fund's value the fee contract quietly transfers to the manager.
+
+Once you see it as a call option, two behavioral predictions fall out. First, call options are worth more when volatility is higher. So a manager has an incentive to take more risk, especially when the option is near or out of the money. Second, when the fund is deep below its high-water mark, the option is nearly worthless, so the manager's best move may be to close the fund and launch a new one with a fresh strike. Here is the honest version: the second prediction shows up clearly in the data, funds well below their marks do close at high rates. The first is weaker than the theory suggests. The evidence on risk-shifting is mixed, because managers also own a lot of their own fund, worry about reputation, and face investors who redeem after losses. That doesn't kill the option view, but it means you can't just plug the fee into Black-Scholes and predict behavior.
+
+Next, a puzzle that comes from being open-ended. Investors arrive at different times. Suppose the fund is up from one hundred to one hundred and twenty, and a new investor buys in at one hundred and twenty. If the fee were computed on the fund as a whole, the newcomer would end up paying a fee on gains that happened before they arrived, or the old investor would escape a fee they owed. This is called the equalization problem.
+
+In a partnership, it solves itself. Each limited partner has a separate capital account and their own high-water mark, and the incentive is taken as an allocation from each account individually. That is the flexibility I mentioned in part one paying off.
+
+But the offshore fund is typically a corporation, with one class of shares and one price per share. There, the fix is engineering. Either the fund issues a new series of shares each month, each with its own high-water mark, and periodically rolls winning series together, or it uses equalization credits and adjustments to charge each investor fairly. If you ever read an offshore fund's offering memorandum and find twenty pages on equalization, this is why.
+
+Which raises the question: why is there an offshore fund at all?
+
+Part four. Master-feeder, and the investors who can't use a partnership.
+
+The common hedge fund structure is a master-feeder. The trading happens in one master fund. Two feeders invest in it. A Delaware limited partnership for American taxable investors. And a Cayman Islands company for everyone else.
+
+Who is everyone else? Two groups. Foreign investors, who don't want to be partners in an American partnership, receiving American tax forms and potentially filing American returns. And, more surprisingly, American tax-exempt investors: university endowments, foundations, pension plans.
+
+Why would a tax-exempt investor care? Because tax-exempt organizations are taxed on something called unrelated business taxable income. And income from debt-financed property counts. A hedge fund that uses leverage generates debt-financed income, and because a partnership passes everything through, that income would land on the endowment's doorstep as taxable. The Cayman company acts as a blocker. It is a corporation, so nothing flows through. The endowment simply owns shares and receives dividends or gains on the shares, which are not debt-financed income to it. And Cayman imposes no corporate income tax, so the blocker doesn't add a layer of tax either.
+
+Why not put the American taxable investors in the Cayman company too? Because for them, owning a foreign corporation that holds passive investments triggers the passive foreign investment company rules, which are punitive. So each type of investor gets the wrapper that is best for its own tax position, and all the money still trades as one pool in the master.
+
+Part five. Venture and private equity: closed-end, and the waterfall.
+
+Venture and buyout funds are built differently because their assets are illiquid. You cannot redeem out of a stake in a startup. So these funds are closed-end. Investors don't hand over money on day one. They sign a commitment, say ten million dollars, and the fund calls the capital in pieces as it finds deals, usually over a three to five year investment period. The fund then has a fixed life, typically about ten years, with extensions.
+
+That commitment is a legally binding promise, and the penalties for defaulting on a capital call are deliberately brutal: forced sale of the defaulting investor's interest at a deep discount, or forfeiture of part of it. Why so harsh? Because the fund has made promises to companies based on capital it expects to call. One investor's default would otherwise be borne by everyone else.
+
+Now the waterfall. This is the order in which cash coming out of the fund is split between the investors and the general partner. There are two families.
+
+The American, or deal-by-deal, waterfall computes the carry on each investment as it is sold. The European, or whole-fund, waterfall says: the investors get all of their contributed capital back across the entire fund, plus a preferred return, before the general partner sees any carry. European is more investor-friendly, and it has become the standard for venture and most buyout funds in the US too, though deal-by-deal survives at some firms.
+
+A typical European waterfall has four tiers. First, return of capital: everything goes to the limited partners until they have their money back. Second, the preferred return, or hurdle: everything goes to the limited partners until they have earned, say, eight percent a year on their capital. Third, the catch-up. Fourth, the split: eighty percent to the limited partners and twenty to the general partner.
+
+The catch-up is where intuition fails. Let's make it concrete with simple numbers. A fund invests one hundred dollars, and, ignoring time for a moment, imagine the hurdle is eight dollars of profit. The fund ends up returning two hundred dollars, a profit of one hundred.
+
+Tier one: the investors get their hundred back. Tier two: the investors get eight dollars of hurdle. Tier three: with a full catch-up, one hundred percent of the next dollars go to the general partner until the general partner has twenty percent of all profits distributed so far. The investors have eight. The general partner needs two, because two is twenty percent of ten. So the next two dollars go to the general partner. Tier four: the remaining ninety dollars split eighty-twenty, seventy-two to the investors and eighteen to the general partner.
+
+Add it up. The general partner gets two plus eighteen, twenty dollars. Exactly twenty percent of the hundred dollars of profit. The investors get eighty.
+
+So what did the hurdle do? With a full catch-up, nothing, as long as the fund does well. A hurdle with a full catch-up is not a deduction from the carry. It is a threshold. It only bites in the middle zone, when the fund's profit is just above the hurdle, where the general partner gets less than its full twenty percent. If profit had been nine dollars, the investors would get eight and the general partner one. That's why sophisticated investors care whether the catch-up is one hundred percent or something partial like fifty percent.
+
+Part six. The tax treatment of carried interest, and the fight over it.
+
+Here is the mechanism. When a general partner receives its twenty percent, it isn't paid a fee. It holds a "profits interest" in the partnership, an interest in future profits but not in the capital already there. Under longstanding IRS guidance, receiving a profits interest in exchange for services is generally not taxable on receipt. Then, as the partnership earns income, the carry partner is allocated its share, and because partnerships preserve character, if the fund sells a stock it held for years, the carry is long-term capital gain, taxed at the lower capital gains rate, rather than as ordinary income, at the top wage rate.
+
+The 2017 tax law added Section ten sixty-one. For carried interest, the holding period required for long-term capital gain treatment is three years, not the usual one. Gains on assets held between one and three years that flow to a carried interest are recharacterized as short-term. Proposals to go further, for example to five years or to treat carry as ordinary income outright, have come up repeatedly, including a provision dropped from the final 2022 Inflation Reduction Act.
+
+Notice who this actually affects. A hedge fund that trades actively generates mostly short-term gains, which are taxed as ordinary income anyway. For hedge funds, the carried interest preference is often worth little. The fight is really about private equity, venture and real estate, where holding periods run for years.
+
+What does each side argue? Those who want carry taxed as ordinary income argue that it is compensation for labor. The manager risks little of its own capital on the carry itself; it is being paid for managing other people's money, which is what a salary is for. They point to fairness: a fund manager can pay a lower rate on millions than a salaried professional pays on a fraction of that. And they argue that profits-interest treatment is a historical accident of partnership tax, not a deliberate policy choice.
+
+Those who defend the current treatment argue that carry is entrepreneurial return. It is contingent, it can be zero for a decade, and it is economically similar to founder's stock, where an entrepreneur who builds a company with sweat rather than cash gets capital gains when it is sold. They argue that changing it would distort partnership tax rules used far beyond finance, by real estate developers and family businesses. And some argue that the revenue at stake is modest relative to the attention, while the effect on the incentive to start funds and companies could be larger.
+
+That's the shape of it. It is a contest over whether carry is wages or ownership, and the honest technical point is that it has features of both.
+
+Recap.
+
+A private fund is a commenda with a Delaware filing: limited partners with limited liability, a general partner that is itself a limited liability company taking a profits interest, and a management company that collects the fee and is the regulated adviser. The partnership is chosen for pass-through tax and for capital accounts tailored partner by partner.
+
+The fund threads three statutes. Rule 506 to sell privately. Three c one or three c seven to avoid being an investment company. And the Advisers Act, where Dodd-Frank closed the fifteen-client loophole and the qualified client rule decides who can pay a performance fee.
+
+Hedge funds are open-ended, so the fee is a call option struck at the high-water mark, equalization needs engineering, and master-feeder structures give each investor the right tax wrapper. Venture and buyout funds are closed-end, and a full catch-up turns the hurdle into a threshold. And carry is capital gain because a partnership passes through the character of its gains, which is exactly what the policy fight is about.
+
+Now, your five questions.
+
+Question one. A first-time manager launches a three c one fund for accredited investors and charges a twenty percent performance fee. Which rule might she be violating, which statute does it come from, and why does a three c seven fund not have the same problem?
+
+Question two. Explain why a hedge fund's incentive fee with a high-water mark behaves like a call option. What two behaviors does that view predict when the fund is deep below its high-water mark, and why might real managers not take as much extra risk as the option model suggests?
+
+Question three. A university endowment wants to invest in a leveraged hedge fund. Why would it prefer the Cayman feeder over the Delaware feeder, and why would an American taxable investor prefer the opposite?
+
+Question four. In a European waterfall with an eight percent hurdle and a one hundred percent catch-up, the fund does very well. Explain why the general partner still ends up with exactly twenty percent of the profits, and describe the range of outcomes where the hurdle actually reduces the general partner's share.
+
+Question five. Why is a carried interest taxed as a long-term capital gain rather than ordinary income, mechanically? And why does the carried interest debate matter much less for an actively trading hedge fund than for a buyout fund?
+
+That's the lecture. Reply with your answers whenever you like.

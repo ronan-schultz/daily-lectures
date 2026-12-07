@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 044. How a fund is legally built: LPs, the 1940 Act exemptions, waterfalls and carry</title>
+      <description>From the medieval commenda to the Delaware LP: how private funds thread Reg D, the Investment Company Act's 3(c)(1) and 3(c)(7) exemptions and the Advisers Act; why a high-water-mark fee is a call option; master-feeder blockers; the European waterfall and catch-up; and how carried interest is taxed and argued over.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A first-time manager launches a 3(c)(1) fund for accredited investors and charges a twenty percent performance fee. Which rule might she be violating, which statute does it come from, and why does a 3(c)(7) fund not have the same problem?
+2. Explain why a hedge fund's incentive fee with a high-water mark behaves like a call option. What two behaviors does that view predict when the fund is deep below its high-water mark, and why might real managers not take as much extra risk as the option model suggests?
+3. A university endowment wants to invest in a leveraged hedge fund. Why would it prefer the Cayman feeder over the Delaware feeder, and why would an American taxable investor prefer the opposite?
+4. In a European waterfall with an eight percent hurdle and a one hundred percent catch-up, the fund does very well. Explain why the general partner still ends up with exactly twenty percent of the profits, and describe the range of outcomes where the hurdle actually reduces the general partner's share.
+5. Why is a carried interest taxed as a long-term capital gain rather than ordinary income, mechanically? And why does the carried interest debate matter much less for an actively trading hedge fund than for a buyout fund?</description>
+      <itunes:summary>From the medieval commenda to the Delaware LP: how private funds thread Reg D, the Investment Company Act's 3(c)(1) and 3(c)(7) exemptions and the Advisers Act; why a high-water-mark fee is a call option; master-feeder blockers; the European waterfall and catch-up; and how carried interest is taxed and argued over.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A first-time manager launches a 3(c)(1) fund for accredited investors and charges a twenty percent performance fee. Which rule might she be violating, which statute does it come from, and why does a 3(c)(7) fund not have the same problem?
+2. Explain why a hedge fund's incentive fee with a high-water mark behaves like a call option. What two behaviors does that view predict when the fund is deep below its high-water mark, and why might real managers not take as much extra risk as the option model suggests?
+3. A university endowment wants to invest in a leveraged hedge fund. Why would it prefer the Cayman feeder over the Delaware feeder, and why would an American taxable investor prefer the opposite?
+4. In a European waterfall with an eight percent hurdle and a one hundred percent catch-up, the fund does very well. Explain why the general partner still ends up with exactly twenty percent of the profits, and describe the range of outcomes where the hurdle actually reduces the general partner's share.
+5. Why is a carried interest taxed as a long-term capital gain rather than ordinary income, mechanically? And why does the carried interest debate matter much less for an actively trading hedge fund than for a buyout fund?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/044-how-funds-are-legally-built.mp3" length="7781997" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-044-how-funds-are-legally-built</guid>
+      <pubDate>Mon, 07 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:21:36</itunes:duration>
+      <itunes:episode>44</itunes:episode>
+    </item>
+    <item>
       <title>AM 043. Martingales and optional stopping: why you can't time a fair game</title>
       <description>What a martingale really is (no predictable drift given an information set), how the optional stopping theorem solves the gambler's ruin in a line, why doubling systems and stop-loss rules reshape risk without creating edge, the martingale's real home under the risk-neutral measure and local-martingale bubbles, and why peeking breaks p-values while Ville's inequality makes anytime-valid testing possible.
 

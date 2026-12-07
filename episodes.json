@@ -643,5 +643,20 @@
       "In continuous time, doubling can be squeezed into one second to produce an arbitrage. What restriction on strategies rules this out, and what is the mechanism, in terms of local martingales and supermartingales, that makes it work?",
       "Explain why checking a classical p-value every day and stopping when it first falls below five percent drives the false positive rate toward one. Then explain why stopping when a likelihood ratio first exceeds twenty keeps the false positive rate at or below five percent, no matter how often you look."
     ]
+  },
+  {
+    "number": 44,
+    "slug": "044-how-funds-are-legally-built",
+    "title": "How a fund is legally built: LPs, the 1940 Act exemptions, waterfalls and carry",
+    "series": "afternoon",
+    "date": "2026-12-07",
+    "summary": "From the medieval commenda to the Delaware LP: how private funds thread Reg D, the Investment Company Act's 3(c)(1) and 3(c)(7) exemptions and the Advisers Act; why a high-water-mark fee is a call option; master-feeder blockers; the European waterfall and catch-up; and how carried interest is taxed and argued over.",
+    "questions": [
+      "A first-time manager launches a 3(c)(1) fund for accredited investors and charges a twenty percent performance fee. Which rule might she be violating, which statute does it come from, and why does a 3(c)(7) fund not have the same problem?",
+      "Explain why a hedge fund's incentive fee with a high-water mark behaves like a call option. What two behaviors does that view predict when the fund is deep below its high-water mark, and why might real managers not take as much extra risk as the option model suggests?",
+      "A university endowment wants to invest in a leveraged hedge fund. Why would it prefer the Cayman feeder over the Delaware feeder, and why would an American taxable investor prefer the opposite?",
+      "In a European waterfall with an eight percent hurdle and a one hundred percent catch-up, the fund does very well. Explain why the general partner still ends up with exactly twenty percent of the profits, and describe the range of outcomes where the hurdle actually reduces the general partner's share.",
+      "Why is a carried interest taxed as a long-term capital gain rather than ordinary income, mechanically? And why does the carried interest debate matter much less for an actively trading hedge fund than for a buyout fund?"
+    ]
   }
 ]
