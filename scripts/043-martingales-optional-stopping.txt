@@ -1,0 +1,149 @@
+First, a short callback to episode one, and a quiz answer that came back half finished.
+
+A GPS signal is slowed by the ionosphere, the layer of charged gas high in the atmosphere. The delay is not the same at every radio frequency. It scales with one over the frequency squared. The receiver doesn't know the delay, but it knows the law. So broadcast on two frequencies, and you get two range measurements, each equal to the true range plus a delay, with the two delays tied together by that known ratio. Two equations, two unknowns. Solve, and the ionosphere drops out.
+
+When you can't measure a nuisance, give it a structure and eliminate it. Tonight's topic runs on a cousin of that idea: find a quantity that cannot drift, and use it to solve problems that look impossible.
+
+Okay. New topic.
+
+Here is a betting system that has been sold for about three hundred years. Bet one dollar on a fair coin. Win, and you stop, one dollar up. Lose, and you double to two dollars. Lose again, bet four. Then eight. The moment you win, you recover every loss plus one dollar, and walk away.
+
+A fair coin comes up heads eventually, with probability one. So this system wins a dollar with probability one. And yet it's a fair game, and you can't get something from nothing in a fair game.
+
+Which is it?
+
+The answer is the optional stopping theorem. The object at its center, the martingale, is arguably the most useful idea in modern probability. It's how we price derivatives. It's why exit rules can't create edge. It's why peeking at an A/B test is dangerous, and it's the basis of a newer statistics that lets you peek safely.
+
+The roadmap. Part one: what a martingale is, and why it's a statement about information, not randomness. Part two: the optional stopping theorem, and how it turns the gambler's ruin into two lines of algebra. Part three: the fine print, where the doubling system breaks, and what that says about stop losses. Part four: martingales in pricing, including a popular claim about efficient markets that is oversimplified. Part five: why peeking breaks p-values, and how a nineteen thirty-nine inequality fixes it.
+
+Part one. What a martingale is.
+
+The word originally named that doubling system, in eighteenth-century France. Its earlier origin is murky. Jean Ville brought it into probability in his nineteen thirty-nine thesis, and Joseph Doob built most of the general theory in the nineteen forties.
+
+The definition is short. A process is a martingale if, given everything you know now, your best forecast of any future value is today's value. Equivalently, the expected next step, conditional on the past, is zero.
+
+Notice what that doesn't say. It doesn't say the steps are independent. Today's step size can depend on everything before it. You can have calm stretches and violent ones. Only predictable drift is ruled out. A random walk with independent, mean-zero steps is a martingale, but it's the boring special case.
+
+And here's the part people miss. A martingale is defined relative to an information set. The same price series can be a martingale to someone who sees only past prices, and not to someone with extra information. That flow of information has a name, a filtration, and almost every subtle result here comes down to being careful about it.
+
+A few examples. Your running winnings in a fair game: martingale.
+
+Less obvious: take a fair coin walk, square its position, and subtract the number of steps so far. Also a martingale. Each step adds plus or minus one. When you square the new position, the cross term averages to zero and the squared step is always one. So the square grows by exactly one per step on average, and subtracting the step count kills the drift. Hold on to that one. It's going to measure time for us.
+
+Another: your Bayesian posterior. If you update a belief with Bayes' rule as data arrive, your posterior probability is a martingale. Your best forecast of tomorrow's belief is today's belief. If you could predict which way your own belief would move, you should have moved it already.
+
+And one that surprises people: Pólya's urn. Start with one red ball and one blue. Draw one at random, return it with another of the same color, repeat. The fraction of red is a martingale. Whichever color is ahead is more likely to be drawn, but by exactly enough that the expected fraction stays put.
+
+Where does it end up? The martingale convergence theorem says a martingale that stays suitably bounded must settle to a limit. The fraction is trapped between zero and one, so it converges. But the limit is random. With one ball of each color to start, the long-run fraction is uniform between zero and one. Run the urn twice, get two different worlds, each locked in. It's a toy model of path dependence: early luck, amplified, then frozen.
+
+Part two. The optional stopping theorem.
+
+Here's the natural question. If a martingale has no drift at fixed times, can I create drift by choosing when to stop?
+
+That's what every betting system tries. You can't change the odds on one spin, so you try to change when you leave. Quit while ahead. Quit after a losing streak.
+
+First, the rules. A stopping time is a rule for when to stop that uses only information available at that moment. "Stop the first time I'm up ten dollars" is a stopping time. "Stop at the peak of my winnings" is not, because you only know it was the peak in hindsight.
+
+The theorem says: stop a martingale at a stopping time, and if things are tame enough, the expected value when you stop equals the starting value. Fair stays fair, however clever the exit rule.
+
+Tame enough means one of a few conditions. The stopping time is bounded, so you're guaranteed to stop by a fixed deadline. Or the process stays inside a bounded range until you stop. Or the expected stopping time is finite and each individual step is bounded. Remember those. The doubling system violates all three.
+
+But first, use it. The gambler's ruin. You start with some stake, bet one dollar at a time on a fair coin, and stop when you go broke or reach a target. What's the chance you reach the target?
+
+The classical approach solves a difference equation over every wealth level. The martingale approach takes one line. Wealth is a martingale. Until you stop, it's trapped between zero and the target, so the theorem applies. Expected final wealth equals your starting stake. But final wealth is either zero or the target. So the probability of success times the target equals the stake. The probability of success is your stake divided by the target. Start with ten, aim for a hundred: one time in ten.
+
+How long does it take? Use the second martingale, position squared minus time. Its starting value is your stake squared. Apply optional stopping, compute the expected final square from the probabilities you already have, and rearrange. The expected duration comes out as your stake times the distance from stake to target. Ten times ninety: nine hundred rounds on average. Time grows like a product of distances, which is the square-root scaling of random walks from episode thirty-nine, seen from the other side.
+
+What about an unfair game, like roulette? Wealth now drifts down and isn't a martingale. But Abraham de Moivre found the trick in the early seventeen hundreds. Take the ratio of the losing probability to the winning probability, and raise it to the power of your current wealth. That is a martingale. The exponential reweighting exactly cancels the drift. Apply optional stopping, and you get the ruin probability for any biased game in closed form.
+
+The punchline is grim. With even a small house edge, the chance of reaching a distant target falls exponentially in the distance. In a fair game, aiming ten times higher costs a factor of ten. In a slightly unfair game, it can cost orders of magnitude. If you must play a negative-edge game, bold play is least bad: bet big and get it over with, so the edge has fewer rounds to grind you down.
+
+One more tool: Wald's identity. Add up independent, identical steps until a stopping time, and the expected total is the expected number of steps times the mean step. That sounds obvious, but it isn't, because the number of steps depends on the outcomes. It falls straight out of optional stopping. Abraham Wald will come back in part five.
+
+Part three. The fine print.
+
+Back to the doubling system. It stops at the first win, with probability one, exactly one dollar up. That contradicts the theorem. So which condition failed?
+
+Is the stopping time bounded? No: you might lose twenty times in a row. Is wealth confined to a range before stopping? No: after a long streak you're down an unbounded amount. Are the steps bounded? No: bets double without limit. Interestingly, the expected stopping time is finite. On average you stop on the second flip. It's the unbounded bets that break the theorem.
+
+Now the honest accounting. Give yourself a finite bankroll that survives ten straight losses. That takes about a thousand dollars, since one plus two plus four up through five hundred twelve is one thousand twenty-three. Now there's a deadline, and the theorem applies again. With probability about one in a thousand, you lose ten times running and lose all one thousand twenty-three dollars. With probability about nine hundred ninety-nine in a thousand, you win one dollar. Multiply out: expected profit, exactly zero.
+
+The doubling system doesn't create money. It reshapes the distribution: a very high chance of a tiny gain, paired with a tiny chance of a catastrophic loss.
+
+You should recognize a lot of real strategies in that shape. Selling far out-of-the-money options. Averaging down into a loser. Refusing to close a position until it comes back. Many carry trades. All produce long runs of small wins punctuated by rare, enormous losses. If the underlying game is roughly fair, their expectation is roughly zero, but the track record looks fantastic for years. That's why a high win rate says almost nothing about skill. You have to see the size of the rare losses, and usually the sample hasn't shown you one yet.
+
+The same theorem says something unglamorous about stop losses and profit targets. Suppose a position's profit and loss is a martingale, meaning your entry had no edge. Put a take-profit at plus one unit and a stop at minus ten. By the gambler's ruin, you hit the target ten times out of eleven. You'll feel brilliant. But the one time in eleven you get stopped out costs ten, and the expected value is precisely zero. Flip it, tight stop and wide target, and you win one time in eleven, but big. Expected value: zero again.
+
+Exit rules can't create edge. They choose the shape of your distribution. That shape matters a lot for risk, funding, and survival, but if a backtest says adding a stop turned a zero-edge signal profitable, something else is going on. Usually it's a sample that missed the bad tail, or a forbidden stopping time: the code peeks one bar ahead, or uses a closing price to decide a trade at that same close. Optional stopping only protects you when the rule uses information you actually had. Allow hindsight, and you can beat any fair game.
+
+Part four. Martingales and pricing.
+
+In nineteen sixty-five Paul Samuelson published a paper titled Proof That Properly Anticipated Prices Fluctuate Randomly. His argument was about futures. If everyone uses all available information, today's futures price should be the market's expectation of tomorrow's, or else a predictable profit is sitting on the table. So futures prices should be martingales.
+
+That fed into the efficient markets hypothesis, often summarized as "efficient prices follow a random walk." Here's where the popular version is oversimplified.
+
+Stephen LeRoy in nineteen seventy-three, and Robert Lucas in nineteen seventy-eight, showed that with risk-averse investors, prices need not be martingales under real-world probabilities, even if everyone is rational and fully informed. Risky assets must offer a risk premium, so expected returns are positive, and that premium can vary over time with the economy and with risk appetite. A time-varying premium makes returns partly predictable, with no free lunch at all. So finding some predictability doesn't by itself refute efficiency. That's the joint hypothesis problem: every test of efficiency is also a test of some model of the risk premium.
+
+So where does the martingale property really live? Under a different set of probabilities.
+
+That's the fundamental theorem of asset pricing, from Michael Harrison and David Kreps in nineteen seventy-nine, and Harrison and Stanley Pliska in nineteen eighty-one. A market has no arbitrage if and only if there's an equivalent probability measure, the risk-neutral measure, under which every price, measured in units of the risk-free account, is a martingale.
+
+Equivalent means the new measure agrees with reality about what's possible. It can make crashes more likely and booms less likely, but it can't turn the impossible possible. Under it, every asset's expected return is the risk-free rate. The risk premium hasn't vanished; it's been absorbed into the reweighted probabilities.
+
+The second half: the market is complete, so every payoff can be replicated by trading, if and only if that measure is unique. In Black-Scholes there's one. Add jumps or stochastic volatility and there are many, and you need market option prices or some extra principle to pick.
+
+Once you have the measure, pricing is optional stopping in disguise. The discounted replicating portfolio is a martingale, so the price is the risk-neutral expected discounted payoff. An American option, exercisable any time, is a stopping problem: its price is the best expected discounted payoff over all legitimate stopping times. The no-hindsight rule is exactly why you can't exercise at the best point after the fact.
+
+Here's the catch, and it's the doubling system again. In continuous time you can trade infinitely often, so you can compress doubling. Bet in the first half second, double in the next quarter, again in the next eighth, and so on. All of it fits in one second, and you've built an arbitrage inside a perfectly fair model.
+
+The fix is an admissibility rule: only strategies whose wealth stays bounded below are allowed. No unlimited credit during a losing streak. Why does that work? Your trading gains are a stochastic integral, which in general is only a local martingale: something that behaves like a martingale up to a sequence of stopping times, but may fail to be one overall. Doubling is the classic example. But a local martingale bounded below is automatically a supermartingale, a process that can only drift down on average. That's a consequence of Fatou's lemma. So with a credit limit, fair-market gains can't have positive expectation, and the arbitrage dies.
+
+The cleanest version is Freddy Delbaen and Walter Schachermayer's in nineteen ninety-four. In continuous time, the right condition is slightly stronger than plain no arbitrage; they called it no free lunch with vanishing risk, and with it the equivalence to a martingale measure holds in full generality.
+
+Local martingales also give a rigorous model of bubbles. If a discounted price is a strict local martingale under the risk-neutral measure, a local martingale that isn't a true one, then its expected future value is strictly below today's price. The asset is worth more now than the expectation of anything it will ever deliver. The textbook example is one over the distance from the origin of a three-dimensional Brownian motion, whose expectation decays over time. Cox and Hobson, and Jarrow, Protter and Shimbo, built this into a theory of bubbles, with odd consequences: put-call parity can fail, and standard formulas misprice calls.
+
+Part five. Martingales and statistics.
+
+Here's a mistake probably being made on some experimentation platform right now. You run an A/B test, check the p-value every morning, and the moment it drops below five percent you declare a winner.
+
+Your false positive rate isn't five percent. If you check often enough under a true null, the probability that the p-value eventually dips below five percent goes to one. The law of the iterated logarithm guarantees a standardized random walk keeps making ever-larger excursions, beyond any fixed threshold. A fixed significance cutoff is a fixed threshold. Keep looking, and you'll cross it.
+
+That's a stopping rule manufacturing an edge from a fair game. It works here because the naive test statistic isn't the right martingale to stop.
+
+The fix starts with Abraham Wald, who during the Second World War developed the sequential probability ratio test. Compute the likelihood ratio: how much more probable the data so far are under the alternative than under the null. Under the null, that ratio is a martingale with expected value one at every step, because each new factor has expectation one under the null. And it's never negative.
+
+Now Jean Ville's inequality, from that same nineteen thirty-nine thesis. For a nonnegative martingale starting at one, the probability it ever rises above some level, at any time over the entire infinite future, is at most one over that level.
+
+So pick five percent. One over five percent is twenty. Reject the first time the likelihood ratio crosses twenty. Under the null, the chance that ever happens, however often you look and whenever you stop, is at most five percent. Peeking without penalty.
+
+There's a lovely way to read this, from Glenn Shafer and Vladimir Vovk, and developed recently by Peter Grünwald, Aaditya Ramdas and others. Testing is betting against the null. Start with one dollar and place bets that are fair if the null is true. Your wealth is a nonnegative martingale under the null. If it ever reaches twenty dollars, you've earned the right to reject at five percent, because a fair game rarely multiplies money twenty-fold. That wealth is called an e-value, and confidence statements that stay valid at every stopping time are called anytime-valid inference.
+
+For a quant this is a natural frame. Want to know whether a live signal is real, checking daily? Take the null "this signal has zero edge," build a nonnegative martingale under it, and stop the moment the evidence is strong, without the hidden multiple-testing problem of watching a t-statistic. The betting view connects to Kelly sizing too: betting against the null in a growth-optimal way gives the most powerful test in a long-run sense.
+
+The cost? At any single fixed sample size, these tests are somewhat less powerful than a classical test designed for that size. You pay a small premium for the option to stop whenever you like. A finance person should recognize that trade.
+
+Let's recap.
+
+A martingale has no predictable drift given a specified flow of information. Steps can be dependent and their sizes can change; only the conditional mean is pinned at zero.
+
+The optional stopping theorem says you can't create drift by choosing when to stop, provided your rule uses only past information and things are tame: bounded time, bounded range, or bounded steps with finite expected time. That solves the gambler's ruin in a line, gives the duration from the squared walk minus time, and handles biased games with de Moivre's exponential martingale.
+
+The doubling system breaks those conditions with unbounded bets. With a finite bankroll it's exactly fair: frequent tiny wins, rare catastrophic losses. Stops and targets work the same way: they reshape the distribution and never create edge.
+
+In pricing, Samuelson's martingale idea fails under real-world probabilities because risk premia can make returns predictable without arbitrage. The fundamental theorem puts the martingale under the risk-neutral measure. Continuous-time doubling is blocked by requiring wealth bounded below, which turns local martingales into supermartingales, and strict local martingales model bubbles.
+
+In statistics, peeking at a fixed p-value threshold eventually rejects every true null. The likelihood ratio is a nonnegative martingale under the null, and Ville's inequality lets you stop anytime with error control intact.
+
+Now, five questions.
+
+Question one. The doubling system wins one dollar with probability one, yet optional stopping says a fair game stopped at a stopping time keeps its starting value. Which conditions does the doubling system violate? And with a finite bankroll, what does its payoff distribution look like, and why is its expected value exactly zero?
+
+Question two. A trader with no real edge sets a profit target close to entry and a stop loss far away, and reports a ninety percent win rate. Using the gambler's ruin, explain why the win rate is high, why it says nothing about skill, and what a backtest is probably doing wrong if adding this exit rule turned a zero-edge signal profitable.
+
+Question three. Samuelson argued that properly anticipated prices should be martingales. Explain why, with risk-averse investors, prices need not be martingales under real-world probabilities, and under which probabilities the martingale property does hold, according to the fundamental theorem of asset pricing.
+
+Question four. In continuous time, doubling can be squeezed into one second to produce an arbitrage. What restriction on strategies rules this out, and what is the mechanism, in terms of local martingales and supermartingales, that makes it work?
+
+Question five. Explain why checking a classical p-value every day and stopping when it first falls below five percent drives the false positive rate toward one. Then explain why stopping when a likelihood ratio first exceeds twenty keeps the false positive rate at or below five percent, no matter how often you look.
+
+Reply in the chat with your answers whenever you're ready, and I'll grade them.

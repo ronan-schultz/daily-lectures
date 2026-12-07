@@ -628,5 +628,20 @@
       "In the Buffett's Alpha paper, adding two factors cut his alpha roughly in half and made it statistically insignificant. Give one reason this does not show Buffett lacked skill, and one reason a skeptic might say the factors explain less than they appear to.",
       "Why was the cost advantage of float worth much more to Berkshire in the early eighties than in the 2010s, even if the float cost the same? And why does deferring capital gains tax make such a large difference over long horizons, even at the same tax rate?"
     ]
+  },
+  {
+    "number": 43,
+    "slug": "043-martingales-optional-stopping",
+    "title": "Martingales and optional stopping: why you can't time a fair game",
+    "series": "morning",
+    "date": "2026-12-07",
+    "summary": "What a martingale really is (no predictable drift given an information set), how the optional stopping theorem solves the gambler's ruin in a line, why doubling systems and stop-loss rules reshape risk without creating edge, the martingale's real home under the risk-neutral measure and local-martingale bubbles, and why peeking breaks p-values while Ville's inequality makes anytime-valid testing possible.",
+    "questions": [
+      "The doubling system wins one dollar with probability one, yet optional stopping says a fair game stopped at a stopping time keeps its starting value. Which conditions does the doubling system violate? With a finite bankroll, what does its payoff distribution look like, and why is its expected value exactly zero?",
+      "A trader with no real edge sets a profit target close to entry and a stop loss far away, and reports a ninety percent win rate. Using the gambler's ruin, explain why the win rate is high, why it says nothing about skill, and what a backtest is probably doing wrong if adding this exit rule turned a zero-edge signal profitable.",
+      "Samuelson argued that properly anticipated prices should be martingales. Explain why, with risk-averse investors, prices need not be martingales under real-world probabilities, and under which probabilities the martingale property does hold, according to the fundamental theorem of asset pricing.",
+      "In continuous time, doubling can be squeezed into one second to produce an arbitrage. What restriction on strategies rules this out, and what is the mechanism, in terms of local martingales and supermartingales, that makes it work?",
+      "Explain why checking a classical p-value every day and stopping when it first falls below five percent drives the false positive rate toward one. Then explain why stopping when a likelihood ratio first exceeds twenty keeps the false positive rate at or below five percent, no matter how often you look."
+    ]
   }
 ]

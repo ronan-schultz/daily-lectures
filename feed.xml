@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 043. Martingales and optional stopping: why you can't time a fair game</title>
+      <description>What a martingale really is (no predictable drift given an information set), how the optional stopping theorem solves the gambler's ruin in a line, why doubling systems and stop-loss rules reshape risk without creating edge, the martingale's real home under the risk-neutral measure and local-martingale bubbles, and why peeking breaks p-values while Ville's inequality makes anytime-valid testing possible.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The doubling system wins one dollar with probability one, yet optional stopping says a fair game stopped at a stopping time keeps its starting value. Which conditions does the doubling system violate? With a finite bankroll, what does its payoff distribution look like, and why is its expected value exactly zero?
+2. A trader with no real edge sets a profit target close to entry and a stop loss far away, and reports a ninety percent win rate. Using the gambler's ruin, explain why the win rate is high, why it says nothing about skill, and what a backtest is probably doing wrong if adding this exit rule turned a zero-edge signal profitable.
+3. Samuelson argued that properly anticipated prices should be martingales. Explain why, with risk-averse investors, prices need not be martingales under real-world probabilities, and under which probabilities the martingale property does hold, according to the fundamental theorem of asset pricing.
+4. In continuous time, doubling can be squeezed into one second to produce an arbitrage. What restriction on strategies rules this out, and what is the mechanism, in terms of local martingales and supermartingales, that makes it work?
+5. Explain why checking a classical p-value every day and stopping when it first falls below five percent drives the false positive rate toward one. Then explain why stopping when a likelihood ratio first exceeds twenty keeps the false positive rate at or below five percent, no matter how often you look.</description>
+      <itunes:summary>What a martingale really is (no predictable drift given an information set), how the optional stopping theorem solves the gambler's ruin in a line, why doubling systems and stop-loss rules reshape risk without creating edge, the martingale's real home under the risk-neutral measure and local-martingale bubbles, and why peeking breaks p-values while Ville's inequality makes anytime-valid testing possible.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The doubling system wins one dollar with probability one, yet optional stopping says a fair game stopped at a stopping time keeps its starting value. Which conditions does the doubling system violate? With a finite bankroll, what does its payoff distribution look like, and why is its expected value exactly zero?
+2. A trader with no real edge sets a profit target close to entry and a stop loss far away, and reports a ninety percent win rate. Using the gambler's ruin, explain why the win rate is high, why it says nothing about skill, and what a backtest is probably doing wrong if adding this exit rule turned a zero-edge signal profitable.
+3. Samuelson argued that properly anticipated prices should be martingales. Explain why, with risk-averse investors, prices need not be martingales under real-world probabilities, and under which probabilities the martingale property does hold, according to the fundamental theorem of asset pricing.
+4. In continuous time, doubling can be squeezed into one second to produce an arbitrage. What restriction on strategies rules this out, and what is the mechanism, in terms of local martingales and supermartingales, that makes it work?
+5. Explain why checking a classical p-value every day and stopping when it first falls below five percent drives the false positive rate toward one. Then explain why stopping when a likelihood ratio first exceeds twenty keeps the false positive rate at or below five percent, no matter how often you look.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/043-martingales-optional-stopping.mp3" length="7433661" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-043-martingales-optional-stopping</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:20:38</itunes:duration>
+      <itunes:episode>43</itunes:episode>
+    </item>
+    <item>
       <title>PM 042. Buffett's actual edge: float, cheap leverage, and the folklore</title>
       <description>Days after Buffett's death, a look past the obituary version: insurance float as a loan that pays you, uncallable leverage of about 1.6 to 1, what the Buffett's Alpha paper's betting-against-beta and quality factors do and don't explain, deferred taxes and crisis deals, and why the edge was hard to copy and faded.
 
