@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 045. Consensus: FLP impossibility, Paxos and Raft</title>
+      <description>How replicated machines agree on one log: state machine replication, why FLP makes guaranteed consensus impossible and the three loopholes, Paxos and majority intersection, Raft's elections, log matching and the earlier-term commit trap, and CAP, Spanner, gray failures and Byzantine quorums in production.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The FLP result says consensus is impossible with one crash in an asynchronous system, yet etcd and Spanner reach consensus all day. Explain exactly which assumption they relax, and which of the three consensus properties they're willing to temporarily lose.
+2. In Paxos phase two, why must a proposer adopt the value from the highest-numbered previously accepted proposal it hears about, instead of its own value? Walk through what could go wrong if it ignored that rule.
+3. Why does Raft randomize election timeouts, and what failure would you expect to see if every server used the same fixed timeout?
+4. A Raft leader finds that an entry from an earlier term is now stored on a majority of servers. Why can't it declare that entry committed yet, and how does it get that entry committed safely?
+5. Crash-tolerant consensus needs a majority, two times the number of failures plus one machines. Explain why tolerating the same number of lying, Byzantine machines requires three times that number plus one.</description>
+      <itunes:summary>How replicated machines agree on one log: state machine replication, why FLP makes guaranteed consensus impossible and the three loopholes, Paxos and majority intersection, Raft's elections, log matching and the earlier-term commit trap, and CAP, Spanner, gray failures and Byzantine quorums in production.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The FLP result says consensus is impossible with one crash in an asynchronous system, yet etcd and Spanner reach consensus all day. Explain exactly which assumption they relax, and which of the three consensus properties they're willing to temporarily lose.
+2. In Paxos phase two, why must a proposer adopt the value from the highest-numbered previously accepted proposal it hears about, instead of its own value? Walk through what could go wrong if it ignored that rule.
+3. Why does Raft randomize election timeouts, and what failure would you expect to see if every server used the same fixed timeout?
+4. A Raft leader finds that an entry from an earlier term is now stored on a majority of servers. Why can't it declare that entry committed yet, and how does it get that entry committed safely?
+5. Crash-tolerant consensus needs a majority, two times the number of failures plus one machines. Explain why tolerating the same number of lying, Byzantine machines requires three times that number plus one.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/045-consensus-paxos-raft.mp3" length="7493565" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-045-consensus-paxos-raft</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:20:48</itunes:duration>
+      <itunes:episode>45</itunes:episode>
+    </item>
+    <item>
       <title>PM 044. How a fund is legally built: LPs, the 1940 Act exemptions, waterfalls and carry</title>
       <description>From the medieval commenda to the Delaware LP: how private funds thread Reg D, the Investment Company Act's 3(c)(1) and 3(c)(7) exemptions and the Advisers Act; why a high-water-mark fee is a call option; master-feeder blockers; the European waterfall and catch-up; and how carried interest is taxed and argued over.
 

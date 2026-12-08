@@ -658,5 +658,20 @@
       "In a European waterfall with an eight percent hurdle and a one hundred percent catch-up, the fund does very well. Explain why the general partner still ends up with exactly twenty percent of the profits, and describe the range of outcomes where the hurdle actually reduces the general partner's share.",
       "Why is a carried interest taxed as a long-term capital gain rather than ordinary income, mechanically? And why does the carried interest debate matter much less for an actively trading hedge fund than for a buyout fund?"
     ]
+  },
+  {
+    "number": 45,
+    "slug": "045-consensus-paxos-raft",
+    "title": "Consensus: FLP impossibility, Paxos and Raft",
+    "series": "morning",
+    "date": "2026-12-08",
+    "summary": "How replicated machines agree on one log: state machine replication, why FLP makes guaranteed consensus impossible and the three loopholes, Paxos and majority intersection, Raft's elections, log matching and the earlier-term commit trap, and CAP, Spanner, gray failures and Byzantine quorums in production.",
+    "questions": [
+      "The FLP result says consensus is impossible with one crash in an asynchronous system, yet etcd and Spanner reach consensus all day. Explain exactly which assumption they relax, and which of the three consensus properties they're willing to temporarily lose.",
+      "In Paxos phase two, why must a proposer adopt the value from the highest-numbered previously accepted proposal it hears about, instead of its own value? Walk through what could go wrong if it ignored that rule.",
+      "Why does Raft randomize election timeouts, and what failure would you expect to see if every server used the same fixed timeout?",
+      "A Raft leader finds that an entry from an earlier term is now stored on a majority of servers. Why can't it declare that entry committed yet, and how does it get that entry committed safely?",
+      "Crash-tolerant consensus needs a majority, two times the number of failures plus one machines. Explain why tolerating the same number of lying, Byzantine machines requires three times that number plus one."
+    ]
   }
 ]

@@ -1,0 +1,149 @@
+Picture three copies of an order book, on three machines, in two data centers. They exist so that if one machine dies, trading doesn't stop and no fill is lost. Now one of the three goes quiet. Its last message was two hundred milliseconds ago.
+
+Is it dead? Or just slow?
+
+You can't tell. And that single, embarrassing fact, that a crashed computer and a slow computer look identical from the outside, is the root of one of the deepest results in computer science, and of the algorithms that keep almost every serious database, cloud and coordination service on Earth consistent.
+
+Tonight is about consensus. How a group of machines, any of which can crash, and connected by a network that can delay or drop any message, agree on one thing. Then on the next thing. Then on a few billion things in order.
+
+Here is the roadmap. Part one: what problem we are actually solving, the replicated state machine. Part two: a proof that the problem, stated naively, is impossible, and the three loopholes everyone uses. Part three: Paxos, the algorithm, and the strange story of how it was published. Part four: Raft, the algorithm designed to be understood, and the one subtle rule people still get wrong. Part five: what goes wrong in production, what the CAP theorem really says, and what changes when the machines can lie.
+
+Part one. The replicated state machine.
+
+Start with a simple observation. A deterministic program, started in the same state and fed the same inputs in the same order, ends in the same state. Every time. Your matching engine is like that, if you're careful. So is a database. So is a bank ledger.
+
+So here's the trick for fault tolerance. Don't copy the state. Copy the inputs. Run the same program on several machines, and make sure they all see the same sequence of commands. If they agree on the log, they agree on everything. Leslie Lamport laid out this idea in the late nineteen seventies, and Fred Schneider wrote the classic tutorial on it in nineteen ninety. It's called state machine replication.
+
+Which turns the whole problem into this: agree on what goes in slot one of the log. Then slot two. Then slot three. Each slot is one instance of consensus.
+
+What does "agree" mean, precisely? Three properties. Agreement: no two correct machines decide different values. Validity: the decided value was actually proposed by someone, so you can't cheat by always deciding "nothing". And termination: every correct machine eventually decides.
+
+The first two are safety properties. They say nothing bad ever happens. The third is a liveness property. It says something good eventually happens. Hold on to that split, because the whole field turns on it.
+
+And notice what agreement does not mean. It doesn't mean picking the best value, or the first value. Any proposed value will do, as long as everyone picks the same one, and nobody ever changes their mind.
+
+Part two. The impossibility.
+
+In nineteen eighty-five, Michael Fischer, Nancy Lynch and Michael Paterson published a result now known by their initials, F L P. It says: in a fully asynchronous system, meaning no bound on how long a message takes or how slow a machine runs, no deterministic algorithm can guarantee consensus if even one machine may crash.
+
+Not "it's hard". Impossible. One crash, and you can't have all three properties at once.
+
+Here's the intuition, without the full proof.
+
+Think about the state of the whole system at some moment, everything every machine knows plus every message in flight. Call a state "undecided" if, depending on what happens next, the system could still end up deciding zero or could still end up deciding one. The proof shows two things.
+
+First, some starting configuration is undecided. Line up the starting configurations so neighbors differ in one machine's input. At one end, everyone proposes zero, so the result must be zero. At the other end, everyone proposes one. Somewhere in between, flipping one machine's input flips the outcome. Now crash that machine before it says anything. The others can't tell which of the two neighbors they're in, so at least one of those two configurations must be able to go either way.
+
+Second, and this is the heart of it, from any undecided state, the adversary, meaning the network's scheduling, can always deliver messages in an order that leads to another undecided state. The decisive step can always be postponed. Why? Because the step that would tip the system to a decision is a message to, or from, some particular machine. And the adversary can make that machine look crashed by simply delaying it. Everyone else must either wait, possibly forever, or proceed without it, and proceeding without it leaves the outcome open.
+
+So there's an infinite execution that never decides. No crash even has to happen. The mere possibility of a crash, combined with the inability to tell slow from dead, is enough.
+
+Here's the catch, and it's important. F L P does not say consensus fails in practice. It says no algorithm can guarantee termination in every possible schedule. Real systems escape through one of three loopholes.
+
+Loophole one: partial synchrony. In nineteen eighty-eight, Cynthia Dwork, Nancy Lynch and Larry Stockmeyer modeled a network that may misbehave for a while but eventually settles down, with messages arriving within some bound that you don't know in advance. In that model, you can have it all: never violate safety, ever, even in the chaos, and make progress once things calm down. That's the deal Paxos and Raft take. Safety always. Liveness when the network is reasonably behaved.
+
+Loophole two: randomization. Michael Ben-Or showed in nineteen eighty-three that if machines flip coins, you can terminate with probability one. The adversary can't steer a coin it can't predict.
+
+Loophole three: failure detectors. Tushar Chandra and Sam Toueg formalized, in the nineties, how little information about who has crashed you need. The answer: a detector that is eventually right about some single correct machine is enough. Which is, in effect, an eventually stable leader. Remember that, because it's exactly what Paxos and Raft rely on.
+
+Part three. Paxos.
+
+Lamport wrote Paxos up around nineteen ninety as a story about a fictional parliament on the Greek island of Paxos, whose part-time legislators kept wandering out of the chamber, yet somehow passed consistent laws. The reviewers found the archaeology act distracting and the paper went nowhere for years. It was finally published in nineteen ninety-eight as "The Part-Time Parliament". In two thousand one, he wrote "Paxos Made Simple", whose abstract is one sentence: the Paxos algorithm, when presented in plain English, is very simple. Readers have disagreed ever since. Lamport received the Turing Award in twenty thirteen, with this work among the reasons.
+
+Let's actually do it, for a single value.
+
+There are proposers, who want a value chosen, and acceptors, who vote. Usually every machine plays both roles. A value is chosen once a majority of acceptors have accepted it.
+
+Why a majority? Because any two majorities of the same group overlap in at least one machine. With five acceptors, any three and any other three share someone. That overlapping machine is the witness that carries information from one round to the next. This intersection property is the whole foundation. Everything else is bookkeeping to make sure the witness gets heard.
+
+Each attempt to choose a value carries a ballot number, unique and totally ordered. You can make them unique by pairing a counter with the machine's ID.
+
+Phase one, prepare. A proposer picks a ballot number and sends "prepare" to the acceptors. An acceptor that receives it, if it hasn't already promised a higher ballot, replies with a promise: I will never accept anything from a ballot lower than yours. And, crucially, it attaches the highest-numbered proposal it has already accepted, if any, with that proposal's value.
+
+Phase two, accept. If the proposer gets promises from a majority, it now has to choose what to propose. And here is the rule that makes Paxos work. If any of those promises reported a previously accepted value, the proposer must propose the value from the highest-numbered one. Not its own value. Only if none of them had accepted anything is it free to propose what it wanted. Then it sends "accept" with its ballot and that value, and an acceptor accepts unless it has promised a higher ballot in the meantime.
+
+Why is this safe? Suppose some value was chosen at ballot seven, meaning a majority accepted it. Any later proposer, say at ballot nine, must collect promises from a majority. That majority overlaps the ballot-seven majority in at least one acceptor, who reports that it accepted the value at ballot seven. Could someone report a higher-numbered accepted value, say at ballot eight, with a different value? Only if ballot eight's proposer was allowed to pick a different value. But ballot eight's proposer faced the same constraint, by the same argument. Induction on ballot numbers does the rest. Once a value is chosen, every higher ballot proposes that same value. It can never be un-chosen.
+
+Notice what this costs. A proposer frequently gives up its own value to finish someone else's. That's the humility at the core of consensus. You're not trying to win. You're trying to make sure there is exactly one answer.
+
+Now, liveness. Two proposers can duel. A prepares at ballot ten. B prepares at ballot eleven, so acceptors refuse A's accept. A retries at twelve, which kills B's accept. Forever. This is F L P showing its face: the algorithm is never wrong, but it may never finish.
+
+The cure is a leader. Elect one distinguished proposer, and only it proposes. If it seems dead, someone else takes over with a higher ballot. Since you can't reliably tell slow from dead, you'll sometimes have two leaders briefly. That's fine. Safety never depended on there being one leader. Only progress does.
+
+And then the practical version, Multi-Paxos. For a whole log, a stable leader runs phase one once, for all future slots at once, and then each new command needs only phase two: one round trip to a majority. That's about the best you can do. Google's Chubby lock service, described in two thousand six, ran on Paxos, and its engineers wrote a famous paper, "Paxos Made Live", about how far the clean algorithm is from working code: disk corruption, membership changes, snapshots, and testing.
+
+Part four. Raft.
+
+In twenty fourteen, Diego Ongaro and John Ousterhout at Stanford published "In Search of an Understandable Consensus Algorithm". The algorithm was Raft. Its explicit design goal was not speed. It was understandability. They even ran a user study, teaching students both algorithms, and students did better on the Raft quiz. Raft is now inside etcd, which stores the state for Kubernetes, and inside CockroachDB, Consul, TiKV and many others.
+
+Raft is not magic and isn't fundamentally different from Multi-Paxos. It's the same idea, with the leader made central and the freedoms removed. Three pieces.
+
+Piece one: terms and elections. Time is divided into terms, numbered consecutively, and each term has at most one leader. The term number plays the role of the Paxos ballot. A follower that hasn't heard from a leader within its election timeout becomes a candidate, increments the term, votes for itself, and asks everyone else for votes. Each server votes for at most one candidate per term, first come first served. A majority wins.
+
+What about split votes, two candidates each getting half? Raft's answer is beautifully cheap: randomize the timeouts. The paper suggests something like a hundred and fifty to three hundred milliseconds. Whoever times out first usually collects a majority before anyone else wakes up. That's Ben-Or's coin, smuggled in as a timer. It doesn't defeat F L P. It just makes the bad schedules overwhelmingly unlikely.
+
+Piece two: log replication. The leader takes client commands, appends them to its log, and sends them to followers. Each entry carries the term in which it was created. And every "append" message carries the index and term of the entry just before the new ones. A follower refuses unless it has a matching entry there.
+
+That one check gives the log matching property: if two logs have an entry with the same index and the same term, they're identical in every entry up to that point. It's an induction, like a hash chain. When a follower refuses, the leader backs up and retries earlier, until it finds where they agree, and then overwrites the follower's divergent tail. Leaders never delete or overwrite their own entries. Followers get corrected.
+
+Piece three, and this is where the safety lives: the election restriction. A server refuses to vote for a candidate whose log is less up to date than its own. "Up to date" means: compare the term of the last entry, higher wins; if equal, longer wins. Since an entry is committed only after it's stored on a majority, and a candidate needs votes from a majority, the two majorities overlap. The overlapping voter has the committed entry and won't vote for anyone missing it. So every new leader already holds every committed entry. Same witness argument as Paxos. Same intersection.
+
+Now the subtle rule. The one that trips people up.
+
+You'd think a leader could declare an entry committed as soon as it's on a majority. For entries from its own current term, yes. But for an entry left over from an earlier term, no. Even if it's on a majority, it can still be overwritten.
+
+Here's the shape of the counterexample from the paper. A leader in term two writes an entry to a couple of servers, then crashes. Another server becomes leader in term three, writes a different entry locally, and crashes. The first comes back, is elected for term four, and copies its old term-two entry onto a majority. Is it committed? Suppose the leader says yes. Now it crashes again. The server holding the term-three entry can win an election, because its last entry, term three, is "more up to date" than term two. It becomes leader and overwrites the term-two entry everywhere. A value that was declared committed has vanished.
+
+The fix: a leader only commits by counting replicas of entries from its current term. Once one of those is on a majority, everything before it is committed indirectly, by log matching. In practice, a fresh leader immediately appends a no-op entry in its own term, to flush this through.
+
+Here's the lesson. The algorithm fits on one page, and the correctness argument is about a single sentence in that page. Raft's authors wrote a formal specification in T L A plus, Lamport's specification language, and many production teams now model check their protocol designs before writing code. Amazon has written publicly about doing this for years.
+
+Part five. The real world.
+
+First, the CAP theorem, which is usually oversimplified. The popular version: consistency, availability, partition tolerance, pick two. Eric Brewer stated it as a conjecture in two thousand, and Seth Gilbert and Nancy Lynch proved a formal version in two thousand two.
+
+But "pick two" is misleading. Partitions aren't something you choose. Networks partition whether you like it or not. The real statement is narrower: during a partition, a system that promises linearizability, meaning it behaves like a single copy where every read sees the latest completed write, cannot also answer every request at every non-failed node. A node on the minority side has to either refuse, or answer with possibly stale data.
+
+Raft and Paxos choose consistency. The minority side stops serving writes, and, if done right, stops serving linearizable reads too. Many systems pick the other side, availability, and reconcile later.
+
+Daniel Abadi pointed out the bigger everyday trade-off, which he called PACELC. If there's a partition, choose between availability and consistency. Else, even when everything is fine, choose between latency and consistency. Because every consistent write needs a round trip to a majority, and if your majority spans continents, that's tens of milliseconds, every time. That's the cost you actually pay, all day, not just during the rare partition.
+
+Second, reads. A naive leader that answers reads from its own memory can be wrong. It might have been deposed a moment ago by a partition it hasn't noticed, while a new leader has accepted new writes. The fixes: run the read through the log, or have the leader confirm with a majority that it's still leader before replying, or use leases, which assume clocks don't drift too much.
+
+That last option is where time sneaks back in. Google's Spanner, published in twenty twelve, runs Paxos groups, but adds a clock API called TrueTime that returns not a time but an interval, backed by GPS receivers and atomic clocks in each data center. Before a transaction's commit becomes visible, Spanner waits out the uncertainty, the so-called commit wait. Smaller clock uncertainty means less waiting. Clocks don't make consensus safe, but good ones make it fast.
+
+Third, partial failures. The textbook model says a machine is either up or crashed. Reality is grayer. In November twenty twenty, Cloudflare published a post-mortem titled "A Byzantine failure in the real world". A partially failed network switch left some machines in an etcd cluster able to reach some peers but not others. The cluster kept churning through elections, and dependent systems suffered for hours. No message was forged. But asymmetric reachability is exactly the kind of fault that crash-only reasoning doesn't anticipate. Later Raft implementations added a "pre-vote" phase, where a candidate first checks whether it could win, so a node cut off from the leader can't keep bumping the term and disrupting a healthy cluster.
+
+And there's Jepsen, Kyle Kingsbury's project, which puts real databases under partitions and clock skew and checks whether the histories they produce are actually linearizable. A long list of products claiming strong consistency have been caught violating it. The usual lesson: the algorithm was fine, the implementation took a shortcut.
+
+Finally, what if machines can lie? A crashed machine says nothing. A Byzantine machine, named for the nineteen eighty-two paper by Lamport, Robert Shostak and Marshall Pease, can say anything, including different things to different peers.
+
+The quorum math changes. With crash faults, tolerating some number of failures needs twice that number plus one machines, so a majority always overlaps. With Byzantine faults, you need three times the number of faulty machines, plus one. Why three? You must be able to proceed after hearing from all but the faulty number, because the faulty ones may stay silent. But some of the ones you did hear from may be liars. So any two quorums must overlap in more than the faulty number of machines, to guarantee at least one honest witness in the overlap. Work out the arithmetic, and you need total size greater than three times the faulty count.
+
+Miguel Castro and Barbara Liskov showed in nineteen ninety-nine, with Practical Byzantine Fault Tolerance, that this can be done fast enough to be useful. And blockchains are, in this light, Byzantine consensus with an open membership. Bitcoin can't count votes, because identities are free to create, so it weights votes by computational work instead, and it gives up deterministic finality for probabilistic finality: each extra block makes reversal exponentially less likely, but never impossible. Proof-of-stake systems bring back explicit quorums, weighted by stake, and with them the familiar two-thirds thresholds from classical Byzantine agreement.
+
+Let's recap.
+
+State machine replication turns fault tolerance into agreeing on a log. Consensus means agreement, validity and termination: two safety properties and one liveness property.
+
+F L P says that in a fully asynchronous system with even one possible crash, no deterministic algorithm can guarantee all three, because a slow machine and a dead one look the same, so the decisive step can always be postponed. Real systems escape through partial synchrony, randomization, or an eventually reliable leader.
+
+Paxos rests on majority intersection. Phase one collects promises and reports earlier acceptances. Phase two proposes the value from the highest-numbered acceptance, or a free choice if there was none. Once chosen, a value can't be un-chosen. Liveness needs a leader, and Multi-Paxos gets each command down to one round trip.
+
+Raft is the same core made explicit: terms, randomized election timeouts, log matching by checking the previous entry, the election restriction, and the rule that leaders only commit by counting entries from their own term.
+
+CAP really says that under a partition, linearizable systems must refuse some requests. The everyday cost is latency to a majority. Clocks can speed things up. Gray failures and implementation shortcuts are what actually bite. And with lying machines, you need more than three times the number of liars.
+
+Now, five questions. Take your time with each.
+
+Question one. The F L P result says consensus is impossible with one crash in an asynchronous system, yet etcd and Spanner reach consensus all day. Explain exactly which assumption they relax, and which of the three consensus properties they're willing to temporarily lose.
+
+Question two. In Paxos phase two, why must a proposer adopt the value from the highest-numbered previously accepted proposal it hears about, instead of its own value? Walk through what could go wrong if it ignored that rule.
+
+Question three. Why does Raft randomize election timeouts, and what failure would you expect to see if every server used the same fixed timeout?
+
+Question four. A Raft leader finds that an entry from an earlier term is now stored on a majority of servers. Why can't it declare that entry committed yet, and how does it get that entry committed safely?
+
+Question five. Crash-tolerant consensus needs a majority, two times the number of failures plus one machines. Explain why tolerating the same number of lying, Byzantine machines requires three times that number plus one.
+
+Reply with your answers whenever you're ready.
