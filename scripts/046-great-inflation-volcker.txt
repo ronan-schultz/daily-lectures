@@ -1,0 +1,121 @@
+In March of 1980, consumer prices in the United States were rising at close to fifteen percent a year. A dollar in your pocket was losing a seventh of its value annually. Mortgage rates were heading toward the high teens. Builders mailed two-by-fours to the Federal Reserve in protest, and farmers drove tractors around the Fed's building in Washington.
+
+Three years later, inflation was under four percent. And it has never seriously returned to those levels since, not even in the 2022 surge.
+
+So two questions. How does a rich country with a modern central bank lose control of its own price level for fifteen years? And what actually got it back? The popular answer to the second question is one word: Volcker. He raised rates to twenty percent, caused a brutal recession, and broke inflation's back. That story is not wrong. But it is badly incomplete, and the incomplete parts are the interesting ones.
+
+Here is the roadmap. Part one: the idea that made the inflation possible, the Phillips curve, and how Friedman and Phelps tore it apart. Part two: the Burns years, and why a smart, inflation-hating Fed chairman let prices run. Part three: what Volcker did on October sixth, 1979, and why the famous monetarist experiment was partly a piece of theater. Part four: the cost, and the role of credibility, expectations and the bond market. Part five: the academic fight over what actually ended the Great Inflation, good policy or good luck. Then a recap and five questions.
+
+Part one. The menu.
+
+In 1958, a New Zealand economist named Bill Phillips published a chart. He plotted a century of British data, wage growth against unemployment, and found a clean downward-sloping curve. When unemployment was low, wages rose fast. When unemployment was high, wages rose slowly.
+
+That much is a fact about data. The trouble started when Paul Samuelson and Robert Solow, two of the best economists alive, looked at American data in 1960 and drew a version of the curve for prices. Their paper was actually careful. They warned the relationship might shift. But what policymakers took from it was a menu. Pick a point. You want three percent unemployment? You can have it, at the price of perhaps four or five percent inflation. Want stable prices? Accept more joblessness. Policy, on this view, is choosing a dish.
+
+Here is the catch. A menu only works if the prices on it do not change when you order.
+
+In December of 1967, Milton Friedman gave his presidential address to the American Economic Association. Edmund Phelps had made a closely related argument the same year. The argument goes like this. Workers and firms do not care about nominal wages. They care about real wages, what the paycheck buys. Suppose the central bank pushes demand up. Prices rise. For a while, workers have not noticed, so they accept wage deals that are, in real terms, cheaper for employers than they look. Firms hire more. Unemployment falls. That is the Phillips curve working.
+
+But people learn. Once workers expect three percent inflation, they build three percent into every wage contract. Now the stimulus that used to fool them does nothing. To keep unemployment below its natural level, the central bank has to deliver inflation above what people expect. Then expectations catch up again. So the bank has to go higher again.
+
+Put it in words as an equation. Inflation equals expected inflation, minus some sensitivity times the gap between unemployment and its natural rate. The menu people thought they had is only a short-run menu, and it slides upward every time you order from it. In the long run, the curve is vertical. You get the natural rate of unemployment no matter what, and the only thing policy chooses is the inflation rate.
+
+Friedman's paper is often described as a prediction that was then confirmed by the 1970s, when inflation and unemployment rose together, the thing called stagflation. That is roughly right, and it is one of the cleanest cases in economics of theory getting ahead of data. But notice what it implies. If the theory is right, the cure for high inflation requires lowering expected inflation. And expectations are not something a central bank can just set. That turns out to be the whole game.
+
+Part two. Arthur Burns, and why he let it happen.
+
+Arthur Burns chaired the Fed from 1970 to early 1978. He was not a populist. He was a distinguished business-cycle economist, Friedman's own former teacher, and in public he spoke constantly about the evils of inflation. And yet under him, inflation went from around five or six percent to above twelve percent in 1974, fell back, and then started climbing again.
+
+Why? There are several explanations, and the honest answer is that they all contributed.
+
+The first is politics. The Nixon tapes are not subtle. Nixon believed he lost the 1960 election because of a recession, and he leaned on Burns hard for easy money before 1972. Burns had his own reasons to accommodate as well, but the pressure was real, and money growth was fast going into that election.
+
+The second is that Burns did not really believe monetary policy caused inflation of this kind. He thought it came from cost-push forces: union wage demands, corporate pricing power, and later, oil. If inflation is driven by unions and cartels, then tightening money just causes unemployment without fixing the cause. The right tool, in his view, was incomes policy, meaning wage and price controls. He actually pushed for them. In August of 1971, Nixon closed the gold window, ending the dollar's convertibility, and in the same speech announced a ninety-day freeze on wages and prices. Controls in various phases lasted until 1974. When they came off, prices that had been held down jumped.
+
+The third explanation is subtler, and to my mind the most important for a quant. It is measurement. Athanasios Orphanides, an economist at the Fed, went back and reconstructed the data that policymakers actually had at the time, not the revised data we have now. He found that in real time, the Fed's estimates of the output gap, how far the economy was running below its potential, were wildly too pessimistic. Productivity growth had slowed sharply after about 1973, but nobody knew that yet. So the Fed thought the economy had lots of spare capacity, when in fact it had little. If you think there is slack, stimulus looks safe. Orphanides argued that a Fed following a reasonable rule, fed with the data it actually had, would have done roughly what the Burns Fed did.
+
+That is a humbling result. It means the error was not just weak will. It was a model running on a bad input, specifically an unobserved state variable, potential output, that had shifted without anyone seeing it. The policy rule is only as good as its estimate of the hidden variable.
+
+And then there was oil. In late 1973 the Arab oil embargo roughly quadrupled the price of crude. In 1979, the Iranian revolution roughly doubled it again. Oil shocks are a textbook supply shock. They raise prices and lower output at the same time, the worst possible combination for a central bank. Accommodate the shock, and the one-time price jump can become ongoing inflation. Fight it, and you deepen the recession.
+
+Here is where the popular story oversimplifies. People often say the Great Inflation was caused by oil. But inflation was already elevated well before 1973. It was rising from the mid-1960s, through the Vietnam War spending and the Great Society, at a time when oil prices were flat. And economists Robert Barsky and Lutz Kilian made a provocative argument in 2002: that causation partly ran the other way. Loose global monetary conditions in the early 1970s pushed up commodity prices in general, and that environment made the OPEC price hikes more likely to stick. You do not have to fully buy their story to see the point. Oil was an accelerant, but the fire was already going.
+
+In 1979, Burns gave a lecture in Belgrade with the wonderful title "The Anguish of Central Banking." His argument was essentially that the Fed could have stopped inflation at any time, but the political and social climate would not let it, that it would have been, in effect, overruled. It is a fascinating document. It is part confession and part self-defense, and economists still argue about how much to believe it.
+
+Part three. Volcker, and the Saturday night special.
+
+Burns was replaced in 1978 by G. William Miller, a business executive. Miller lasted about a year and a half. Inflation kept rising, the dollar was sliding on currency markets, and gold was soaring. In the summer of 1979, President Carter reshuffled his cabinet, moved Miller to Treasury, and appointed Paul Volcker, then president of the New York Fed, as chairman. Volcker took office in August.
+
+He moved fast. On Saturday, October sixth, 1979, after a secret meeting of the Federal Open Market Committee, Volcker held an unusual evening press conference. The Fed announced it was changing its operating procedure. Instead of targeting the federal funds rate, the overnight interbank rate, it would now target the quantity of reserves, specifically nonborrowed reserves, the reserves banks hold that did not come from borrowing at the Fed's discount window. The goal was to control the growth of the money supply, and the Fed would let the federal funds rate go wherever it had to go.
+
+If you listened to the episode on how the Fed sets rates, this connects directly. In the scarce-reserves world of 1979, the Fed could choose a price, the interest rate, or a quantity, the reserves, but not both. For the whole postwar period it had chosen the price. Volcker switched to quantity.
+
+Now, why? Taken at face value, this was a monetarist experiment. Friedman had argued for years that the Fed should target money growth. And there is a real economic case. The Fed had a bad habit of moving rates too little, too late, because every rate hike was a visible decision with a visible villain. If inflation rose, the right nominal rate was rising too, and the Fed kept lagging behind it.
+
+Here is the catch, and it's a revealing one. Many historians and Fed insiders, including people who were in the room, have argued that the switch to reserves targeting was in large part a political shield. Under a reserves target, the Fed was no longer announcing that it had raised the funds rate to fifteen or eighteen percent. Rates were, in the official framing, being set by the market. That gave the committee cover to tolerate rate increases far beyond anything it could have voted for explicitly. Volcker himself later acknowledged that the new procedure made it easier to get the committee to accept high and volatile rates. It was a commitment device as much as an economic theory.
+
+And the monetarist part did not work very well on its own terms. Money growth under the new regime was actually more volatile than before, not less. One reason was financial innovation and deregulation. New kinds of accounts, such as money market funds and interest-bearing checking, were blurring the line between money and savings, so the relationship between the money measures the Fed targeted and the economy started breaking down. If the thing you are targeting stops meaning what it used to mean, hitting the target does not help much.
+
+There was also a misstep early on. In March of 1980, the Carter administration invoked a law allowing credit controls, and the Fed administered restrictions on consumer credit. The public reacted much more strongly than expected. People stopped using credit cards, some even mailing in cut-up cards. Spending collapsed, the economy fell into a sharp, short recession, and the Fed let rates fall quickly. Controls were lifted by the summer. Rates dropped, then had to be pushed back up. Volcker later regarded this whole episode as a mistake, because it looked like the Fed had blinked, and it cost credibility.
+
+After that, the Fed went back in hard. The federal funds rate reached about twenty percent at points around the turn of 1980 into 1981, and again in mid-1981. The prime rate peaked above twenty percent. A second, much deeper recession began in mid-1981.
+
+By the autumn of 1982, the formal experiment was quietly wound down. The Fed de-emphasized the main money aggregate it had been targeting, and drifted back toward managing interest rates, though with a nominal borrowed-reserves procedure for some years. Rates came down substantially. So the monetarist period lasted about three years. Its legacy was not the operating procedure. It was what the procedure let the Fed do.
+
+Part four. The cost, and the battle for expectations.
+
+The 1981 to 1982 recession was the worst in the United States between the Great Depression and 2008. Unemployment peaked near eleven percent at the end of 1982. Manufacturing towns were devastated. Farmers faced crushing debt. Latin American governments that had borrowed in dollars at floating rates could not pay, and the debt crisis of the 1980s began in Mexico in August of 1982. That is a reminder that a Fed decision is a global decision when the world borrows in dollars.
+
+Inflation did fall. It dropped from double digits to around four percent by 1983. So the question becomes: was this a good trade?
+
+Economists measure this with something called the sacrifice ratio: how many percentage-point-years of excess unemployment you pay for each percentage point of inflation you remove. Estimates for the Volcker disinflation vary depending on how you count, but they are generally in the range that standard models predicted. Which brings us to a deep disagreement.
+
+Thomas Sargent, in a 1982 paper called "The Ends of Four Big Inflations," looked at the post-World War One hyperinflations in Austria, Hungary, Germany and Poland. In each case, inflation stopped almost overnight, with far less output loss than a Phillips curve would suggest. His explanation: these were regime changes. The governments made credible, institutional commitments, balanced budgets, independent central banks, and expectations jumped immediately to the new regime. If people believe you, disinflation can be nearly costless, because the expected inflation term in the Phillips curve drops right away.
+
+This is the rational expectations view, and it is tied to the Lucas critique of 1976. Robert Lucas argued that the parameters of an econometric model, like the slope of a Phillips curve, are not structural. They depend on the policy regime. Change the policy, and people change their behavior, so the old estimated relationship becomes useless for predicting what the new policy will do. That is exactly what happened to the original Phillips curve menu.
+
+So why was the Volcker disinflation so expensive, if credibility can make it cheap? Because Volcker did not have credibility at the start. He had to earn it. After fifteen years of Fed chairmen promising to fight inflation and then backing off, why should anyone believe this one? The 1980 credit-control reversal made that skepticism look justified.
+
+The best real-time evidence for this comes from the bond market. Marvin Goodfriend at the Richmond Fed wrote about what he called inflation scares. Long-term Treasury yields carry the market's expectation of future inflation. In 1980 and 1981, even as the Fed tightened, long rates kept rising. The ten-year Treasury yield went above fifteen percent in the autumn of 1981. Think about what that means. Short rates were near twenty percent, and investors were still demanding fifteen percent to lend for ten years. The market was saying: we do not believe this will last. We think you'll cave again.
+
+The turning point, by this reading, came when the Fed held firm through a recession with double-digit unemployment, in a midterm election year, with members of Congress calling for Volcker's impeachment. Only after that demonstration did long rates come down in a sustained way. Credibility was not announced. It was bought, and the price was the recession.
+
+There is a theory that formalizes why the purchase was necessary. In 1977, Finn Kydland and Edward Prescott published a paper on time inconsistency, and Robert Barro and David Gordon applied it to monetary policy in 1983. The idea: a central bank that can always choose policy freshly, each period, faces a temptation. Once wages are set, a little surprise inflation buys a little extra employment. Workers know the bank faces this temptation. So they expect inflation high enough that the bank no longer wants to surprise them. The equilibrium has higher inflation and no employment gain. Everyone would be better off if the bank could bind itself to low inflation, but it cannot, because promises are cheap.
+
+The solutions the theory suggests are exactly what the world built over the following two decades. Kenneth Rogoff argued in 1985 for appointing a conservative central banker, someone who cares more about inflation than society does. Others argued for legal independence, explicit inflation targets, and rules. New Zealand adopted formal inflation targeting in 1990, and dozens of countries followed. The Fed only adopted an explicit two percent target in 2012. In a sense, Volcker's personal reputation substituted for institutions that did not yet exist.
+
+Part five. Good policy, or good luck?
+
+So far I've told the story as a story about policy. But there is a serious academic debate about whether policy is the main reason the Great Inflation ended and the calm era that followed, the so-called Great Moderation, began.
+
+On the good policy side, the key paper is by Richard Clarida, Jordi Galí and Mark Gertler, published in 2000. They estimated the Fed's reaction function, essentially a Taylor-style rule, before and after Volcker. The crucial number is how much the Fed raises the nominal interest rate when expected inflation goes up by one point.
+
+Here is why that number matters. If inflation expectations rise by one point and the Fed raises the nominal rate by less than one point, then the real interest rate, the nominal rate minus expected inflation, actually falls. Policy gets easier exactly when inflation is rising. That feeds more demand, which feeds more inflation. It is a positive feedback loop. The principle that the response must be greater than one for one is called the Taylor principle, after John Taylor.
+
+Clarida, Galí and Gertler found that before 1979, the Fed's estimated response was below one. It violated the Taylor principle. After 1979, the response was well above one, around two. In their model, the pre-Volcker rule also left the economy open to self-fulfilling bursts of inflation, driven by expectations alone. Volcker changed the rule, and that changed the dynamics of the whole system.
+
+On the good luck side, Christopher Sims and Tao Zha, among others, estimated models that allowed both the policy rule and the size of the shocks hitting the economy to change over time. They found that much of the improvement after the early 1980s came from smaller shocks, not a different rule. The 1970s just had a terrible run of oil shocks, food price shocks and productivity slowdowns. The calm of the late 1980s and 1990s also had help: better inventory management, deeper financial markets, and fewer big supply shocks.
+
+How do you reconcile these? Honestly, the debate is not fully settled. Estimates of reaction functions are sensitive to whether you use real-time or revised data, which brings back Orphanides's point. Using real-time data, some of the measured difference between Burns and Volcker shrinks. And identification is hard. A Fed that credibly anchors expectations will see smaller inflation shocks, which looks like good luck in the data but is partly caused by good policy. Most economists today would say both mattered: the policy regime changed, and the shocks also got smaller. The size of each share is where the argument is.
+
+One more correction to the standard story. If you look at old CPI figures, you will see the peak near fifteen percent in 1980. But the CPI of that era had a known flaw in how it treated housing. It included mortgage interest rates and house prices directly in the cost of owner-occupied housing. So when the Fed raised rates to fight inflation, the measured inflation rate went up, because mortgage costs are interest rates. The cure showed up in the thermometer as the disease. The Bureau of Labor Statistics switched to a rental-equivalence method in 1983. Research series that apply the modern method backward show the 1980 peak a few points lower. That does not change the basic story. Inflation was very high. But it does mean that the most famous number overstates it, and that the Fed was fighting a reading partly inflated by its own policy.
+
+What about today? The 2021 to 2023 surge is the obvious comparison, and people argue about it in both directions. One side says the Fed learned the lessons of the 1970s, because long-term inflation expectations stayed fairly anchored, and inflation came down without anything like a Volcker recession. That is exactly what the credibility theory predicts: anchored expectations make disinflation cheap. The other side says the Fed repeated the 1970s error by calling inflation transitory and moving late, and that it was lucky supply chains healed on their own. Each side has evidence. What is not in dispute is that the anchoring of long-run expectations, the thing Volcker paid so much to buy, was the asset everyone was watching.
+
+Recap.
+
+The Phillips curve was read as a menu, but Friedman and Phelps showed it shifts with expected inflation, so in the long run you cannot buy lower unemployment with higher inflation. Under Burns, inflation rose from a mix of political pressure, a cost-push worldview that favored wage and price controls, oil shocks, and, maybe most important, real-time data that badly overstated how much slack the economy had. Volcker's October 1979 switch to targeting reserves was partly economics and partly a shield that let the Fed tolerate twenty percent rates. The money targets themselves worked poorly, and the 1980 credit-control episode cost credibility. The deep 1981 to 1982 recession broke inflation, but the price was high because credibility had to be earned, and the bond market showed doubt into late 1981. Time-inconsistency theory explains why promises alone were not enough, and the inflation-targeting institutions that followed were built to make Volcker's personal credibility unnecessary. And the debate over whether good policy or good luck ended the Great Inflation still runs, with the Taylor principle on one side and smaller shocks on the other.
+
+Now, five questions. Pause after each one and answer out loud.
+
+Question one. According to Friedman and Phelps, why can a central bank lower unemployment with inflation in the short run but not in the long run? Explain the mechanism, in terms of what workers and firms expect.
+
+Question two. Orphanides argued the Burns Fed's mistakes came partly from bad real-time data. Which hidden variable was mismeasured, why did it lead to overly easy policy, and why is this a different explanation from weak will?
+
+Question three. Why did switching from a federal funds rate target to a reserves target help the Fed tighten, even though the money targets themselves were hit poorly?
+
+Question four. Explain the Taylor principle. If expected inflation rises one point and the Fed raises its rate by only half a point, what happens to the real rate, and why does that create a feedback loop?
+
+Question five. Sargent found that some hyperinflations ended almost costlessly, yet the Volcker disinflation required a deep recession. Using the ideas of credibility and time inconsistency, explain the difference, and say what the ten-year Treasury yield in 1981 was telling the Fed.
+
+That's the lecture. Safe drive home.

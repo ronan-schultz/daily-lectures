@@ -673,5 +673,20 @@
       "A Raft leader finds that an entry from an earlier term is now stored on a majority of servers. Why can't it declare that entry committed yet, and how does it get that entry committed safely?",
       "Crash-tolerant consensus needs a majority, two times the number of failures plus one machines. Explain why tolerating the same number of lying, Byzantine machines requires three times that number plus one."
     ]
+  },
+  {
+    "number": 46,
+    "slug": "046-great-inflation-volcker",
+    "title": "The Great Inflation and Volcker: losing control of prices, and buying it back",
+    "series": "afternoon",
+    "date": "2026-12-08",
+    "summary": "How the US lost control of inflation from the mid-1960s to 1980 and got it back: the Phillips curve and Friedman-Phelps, Burns, controls, oil and bad real-time output-gap data, Volcker's 1979 reserves-targeting switch as economics and political shield, the 1981-82 recession and bond-market credibility, time inconsistency, and the good-policy vs good-luck debate.",
+    "questions": [
+      "According to Friedman and Phelps, why can a central bank lower unemployment with inflation in the short run but not in the long run? Explain the mechanism in terms of what workers and firms expect.",
+      "Orphanides argued the Burns Fed's mistakes came partly from bad real-time data. Which hidden variable was mismeasured, why did it lead to overly easy policy, and why is that different from weak will?",
+      "Why did switching from a federal funds rate target to a reserves target help the Fed tighten, even though the money targets themselves were hit poorly?",
+      "Explain the Taylor principle. If expected inflation rises one point and the Fed raises its rate by only half a point, what happens to the real rate, and why does that create a feedback loop?",
+      "Sargent found some hyperinflations ended almost costlessly, yet the Volcker disinflation needed a deep recession. Using credibility and time inconsistency, explain the difference, and say what the ten-year Treasury yield in 1981 was telling the Fed."
+    ]
   }
 ]

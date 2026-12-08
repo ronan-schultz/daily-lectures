@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 046. The Great Inflation and Volcker: losing control of prices, and buying it back</title>
+      <description>How the US lost control of inflation from the mid-1960s to 1980 and got it back: the Phillips curve and Friedman-Phelps, Burns, controls, oil and bad real-time output-gap data, Volcker's 1979 reserves-targeting switch as economics and political shield, the 1981-82 recession and bond-market credibility, time inconsistency, and the good-policy vs good-luck debate.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. According to Friedman and Phelps, why can a central bank lower unemployment with inflation in the short run but not in the long run? Explain the mechanism in terms of what workers and firms expect.
+2. Orphanides argued the Burns Fed's mistakes came partly from bad real-time data. Which hidden variable was mismeasured, why did it lead to overly easy policy, and why is that different from weak will?
+3. Why did switching from a federal funds rate target to a reserves target help the Fed tighten, even though the money targets themselves were hit poorly?
+4. Explain the Taylor principle. If expected inflation rises one point and the Fed raises its rate by only half a point, what happens to the real rate, and why does that create a feedback loop?
+5. Sargent found some hyperinflations ended almost costlessly, yet the Volcker disinflation needed a deep recession. Using credibility and time inconsistency, explain the difference, and say what the ten-year Treasury yield in 1981 was telling the Fed.</description>
+      <itunes:summary>How the US lost control of inflation from the mid-1960s to 1980 and got it back: the Phillips curve and Friedman-Phelps, Burns, controls, oil and bad real-time output-gap data, Volcker's 1979 reserves-targeting switch as economics and political shield, the 1981-82 recession and bond-market credibility, time inconsistency, and the good-policy vs good-luck debate.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. According to Friedman and Phelps, why can a central bank lower unemployment with inflation in the short run but not in the long run? Explain the mechanism in terms of what workers and firms expect.
+2. Orphanides argued the Burns Fed's mistakes came partly from bad real-time data. Which hidden variable was mismeasured, why did it lead to overly easy policy, and why is that different from weak will?
+3. Why did switching from a federal funds rate target to a reserves target help the Fed tighten, even though the money targets themselves were hit poorly?
+4. Explain the Taylor principle. If expected inflation rises one point and the Fed raises its rate by only half a point, what happens to the real rate, and why does that create a feedback loop?
+5. Sargent found some hyperinflations ended almost costlessly, yet the Volcker disinflation needed a deep recession. Using credibility and time inconsistency, explain the difference, and say what the ten-year Treasury yield in 1981 was telling the Fed.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/046-great-inflation-volcker.mp3" length="8598765" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-046-great-inflation-volcker</guid>
+      <pubDate>Tue, 08 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:23:53</itunes:duration>
+      <itunes:episode>46</itunes:episode>
+    </item>
+    <item>
       <title>AM 045. Consensus: FLP impossibility, Paxos and Raft</title>
       <description>How replicated machines agree on one log: state machine replication, why FLP makes guaranteed consensus impossible and the three loopholes, Paxos and majority intersection, Raft's elections, log matching and the earlier-term commit trap, and CAP, Spanner, gray failures and Byzantine quorums in production.
 
