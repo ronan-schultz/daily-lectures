@@ -1,0 +1,141 @@
+On Monday, October nineteenth, nineteen eighty-seven, the Dow Jones Industrial Average fell about twenty-two and a half percent in a single session. Before that day, the index's typical daily move was on the order of one percent. So measured in standard deviations, the crash was a move of more than twenty.
+
+Under a normal distribution, how rare is a twenty standard deviation day? The probability is roughly ten to the minus eighty-nine. Run a market every day since the Big Bang, in a trillion trillion parallel universes, and you still wouldn't expect to see one.
+
+Twenty years later, in August two thousand seven, Goldman Sachs's chief financial officer told the Financial Times that its quant funds were seeing twenty-five standard deviation moves, several days in a row.
+
+There are two ways to read that. Either the universe was spectacularly unlucky, repeatedly. Or the model that turns a move into a probability was wrong, specifically and badly wrong, in exactly the part of the distribution that matters most.
+
+Tonight is about that part of the distribution. The tail. The mathematics that describes it is called extreme value theory. Its surprise is that you do not need to know the whole distribution to say how its extremes behave. There are only a few possible shapes for the far tail, and the data can tell you which one you're in.
+
+Here's the roadmap. Part one: what "fat tails" actually means, and the oversimplified story about Mandelbrot that most people tell. Part two: the extremal types theorem, the central limit theorem for maxima, and where it came from, which involves cotton yarn and Dutch dikes. Part three: peaks over threshold, the generalized Pareto distribution, and how you actually estimate a tail. Part four: what this does to risk measures, value at risk and expected shortfall. And part five: where fat tails come from in markets, why extremes come in clusters, and what extreme value theory cannot do for you.
+
+Part one. Thin tails, fat tails.
+
+Start with a precise idea. The tail of a distribution is the function that tells you the probability of exceeding some level, as that level goes to infinity. The only question that matters is how fast that probability dies.
+
+For the normal distribution, it dies like the exponential of minus the level squared over two. That squared term in the exponent is brutal. Go from two standard deviations to four, and the probability doesn't halve, it drops by a factor of about seven hundred. Go to six and it drops by another factor of about thirty thousand. The normal tail isn't just thin. It falls off a cliff.
+
+Now compare a power law. Here the probability of exceeding a level decays like the level raised to minus some constant. That constant is called the tail index. If the tail index is three, then doubling the level makes the event eight times rarer. Two cubed. Ten times the level, a thousand times rarer.
+
+Here's the catch about the tail index. It controls which moments exist. A moment is the average of the variable raised to some power. The mean is the first moment, the variance comes from the second, kurtosis from the fourth. Every moment of order below the tail index is finite, and every moment at or above it is infinite. Tail index three: finite mean, finite variance, infinite fourth moment. Infinite kurtosis.
+
+That's not a technicality. It means the sample kurtosis you compute from returns never settles down. Add more data and it doesn't converge; it jumps every time a big day arrives. In long histories of the S and P five hundred, a single day, October nineteenth, nineteen eighty-seven, accounts for a large share of the measured kurtosis. When a statistic is dominated by one data point, it isn't measuring a property of the distribution. It's measuring your luck.
+
+Now the history, and the oversimplified version of it. The usual story goes: in nineteen sixty-three, Benoit Mandelbrot looked at cotton prices, discovered fat tails, and showed that finance's normal distribution was wrong. That last part is right. But the specific model he proposed is usually left out, and it didn't hold up.
+
+Mandelbrot proposed that price changes follow what are called stable distributions, with a tail index around one point seven. A stable distribution is one where sums of independent copies have the same shape as the original. The normal is the only stable law with finite variance. All the others have tail index below two, and therefore infinite variance. Eugene Fama's dissertation supported the idea. For a few years it looked like finance would be rebuilt on infinite variance.
+
+Then the evidence came in. If daily returns were stable with tail index one point seven, then weekly and monthly returns, which are sums of daily ones, should be just as fat-tailed, with the same index. They aren't. Monthly returns look much closer to normal than daily returns do. That pattern, sometimes called aggregational Gaussianity, is what you'd expect if the variance is finite, so the ordinary central limit theorem slowly kicks in.
+
+And when people estimated the tail index directly, through the nineteen nineties, they kept finding numbers between about three and five, often near three. Physicists at Boston University, working with Gene Stanley, called it the inverse cubic law for stock returns. So the right version is: Mandelbrot was right that tails are power laws, and wrong about the exponent. Variance exists. Kurtosis, very plausibly, doesn't.
+
+Part two. The central limit theorem for maxima.
+
+The central limit theorem says sums of many independent copies of almost anything, centered and scaled, look normal. Ask the same question about the maximum instead of the sum. Take many independent copies, take the largest, center and rescale it. Is there a limiting shape, and is it universal?
+
+The answer is yes, and the possible limits are remarkably few. That's the extremal types theorem. Ronald Fisher and Leonard Tippett found the three limit families in nineteen twenty-eight. Boris Gnedenko proved it rigorously in nineteen forty-three.
+
+Tippett's motivation was cotton yarn. A thread breaks at its weakest point, so its strength is a minimum over many small segments. Minimums and maximums are the same problem with a sign flipped.
+
+Why only a few shapes? Here's the intuition, and it's the same trick as for the central limit theorem. Suppose a limiting distribution exists. Take a sample twice as large. Its maximum is just the larger of the maxima of its two halves. So the limit has to be a distribution where the maximum of two independent copies has the same shape as one copy, just shifted and stretched. That's called max-stability. It's an equation for the distribution, a functional equation, and it has only three families of solutions.
+
+The Gumbel family, with an exponentially decaying tail, is the limit for parents whose tails die faster than any power: the normal, the lognormal, the exponential. The Fréchet family, with a power-law tail, is the limit for power-law parents, with the same tail index. And the reversed Weibull family is the limit when there's a hard upper bound, so the largest observations pile up against it.
+
+In the nineteen fifties these were unified into a single family, the generalized extreme value distribution, with one shape parameter. Shape zero is Gumbel. Positive shape is Fréchet, and the shape is one over the tail index. So a tail index of three means a shape of one third. Negative shape is the bounded Weibull case. Fit one model and let the data choose the sign.
+
+Notice the theorem only cares about the tail: you give up modeling the body of the distribution in exchange for a rigorous handle on the extremes. And one subtlety about the normal. It sits in the Gumbel domain, but its maximum grows like the square root of two times the log of the sample size. Painfully slow. And its convergence to the Gumbel limit is also slow, with an error that shrinks only like one over the log of the sample size. In practice, a Gumbel fit to normal maxima can look slightly heavy-tailed for a long time. The theory is asymptotic, and the asymptotics aren't always generous.
+
+Now the most consequential application of all this was not in finance. It was in water.
+
+On the night of January thirty-first, nineteen fifty-three, a North Sea storm surge broke the dikes of the southwestern Netherlands. About eighteen hundred people died. The Dutch government set up the Delta Committee, and one of its tasks was a question of pure extreme value theory: how high must a dike be so that it's overtopped, on average, once in ten thousand years?
+
+They had maybe a century of reliable water-level records. They were being asked for a level that would be exceeded once in a hundred centuries. That is extrapolation by two orders of magnitude, and the only way to do it with any discipline is to assume the extremes follow one of these limiting families and fit its parameters. The mathematician David van Dantzig went further and framed it economically: balance the cost of building higher against the expected flood damage avoided. The answer for the central, most densely populated part of the coast was a design standard of one in ten thousand per year.
+
+That's the template for everything that follows. The phrase "a hundred-year flood" is a return level: the level exceeded with probability one in a hundred in any given year. It does not mean it happens once a century. Over a thirty-year mortgage, the chance of at least one hundred-year flood is about one in four.
+
+Part three. Peaks over threshold.
+
+Fitting only the largest value of each year is wasteful: a year's second-worst day may beat most other years' worst.
+
+The fix is a second theorem, from August Balkema and Laurens de Haan in nineteen seventy-four, and James Pickands in nineteen seventy-five. Pick a high threshold. Look at every observation that exceeds it, and record by how much. The theorem says that for essentially any distribution that has an extreme value limit, the distribution of those excesses converges to a single family: the generalized Pareto distribution. Same shape parameter as before. Shape zero gives an exponential. Positive shape gives a power law. Negative shape gives a bounded tail.
+
+Fit two parameters, a scale and a shape, and you have a model of the entire tail beyond the threshold. A diagnostic falls out of this that says something deep about disasters. It's the mean excess function, and it asks: given that a loss has already exceeded some level, how much further do you expect it to go?
+
+For the exponential, the answer is the same at every level. That's memorylessness. Knowing you're past the threshold tells you nothing about how much further you'll go.
+
+For the normal, the expected excess shrinks as the threshold rises. It goes roughly like the variance divided by the threshold. Deep in a normal tail, if you're past the level, you're barely past it. The normal says: things that are already bad will stop soon.
+
+For a power law, the expected excess grows in proportion to the threshold. With a tail index of three, given that a loss exceeds some level, the expected loss is one and a half times that level. Given it exceeds ten million, expect fifteen. Given it exceeds a hundred million, expect a hundred and fifty. The worse it already is, the worse you should expect it to end up.
+
+For a risk manager, that's the key sentence. In a fat-tailed world, a large loss in progress is evidence of a larger loss, not a signal that the worst is behind you. And the plot of mean excess against threshold is a practical test: if it slopes up linearly, you're looking at a power-law tail; if it's flat, exponential; if it slopes down, something thinner.
+
+How do you estimate the tail index itself? The classic tool is the Hill estimator, from Bruce Hill in nineteen seventy-five. Sort your data from largest down. Decide how many of the top observations you'll treat as the tail; call the smallest of them the cutoff. Take the logarithm of each top value divided by the cutoff, and average. That average estimates one over the tail index.
+
+Why does that work? Because if the tail is exactly a Pareto, then the logarithm of the ratio of an exceedance to the threshold is exponentially distributed, and its mean is exactly one over the tail index. The log turns a power law into an exponential, and the mean of an exponential is easy to estimate.
+
+Here is the catch, and it's the central practical problem of the whole field. How many observations go in the tail? Use too few observations, and the estimate is noisy. Use too many, and you start including data from the body of the distribution, where the power law doesn't hold, and the estimate is biased. That's a classic bias-variance trade-off, and there's no free answer. Practitioners plot the estimate against that count and look for a stable region. Sometimes there is one. Sometimes the plot wanders the entire time, and statisticians, with dark humor, call that a Hill horror plot.
+
+Part four. What it does to risk measures.
+
+Value at risk at the ninety-nine percent level is the loss you'll exceed on one day in a hundred. It's a quantile. And extreme value theory hands you a formula for it: fit the generalized Pareto above a threshold, and you can read off quantiles well beyond the range of your data.
+
+But value at risk has two famous problems. The first is that it says nothing about how bad things are beyond it. It tells you where the cliff edge is, not how deep the drop.
+
+The second problem is subtler. In nineteen ninety-nine, Philippe Artzner, Freddy Delbaen, Jean-Marc Eber and David Heath wrote down axioms for what they called a coherent risk measure. The key one is subadditivity: the risk of a combined portfolio should be no more than the sum of the risks of the parts. Diversification shouldn't hurt. Value at risk can violate this. The standard example: two bonds, each with a small default probability just under one percent. Each alone has a ninety-nine percent value at risk of zero, because default is rarer than one in a hundred. Hold both, and the probability that at least one defaults rises above one percent, so the value at risk jumps. Splitting a position up can make value at risk look smaller than the true risk.
+
+The fix is expected shortfall: the average loss, given that you're beyond the value at risk. It is coherent. And it is where extreme value theory gives a beautifully clean result.
+
+For a power-law tail, expected shortfall divided by value at risk converges, deep in the tail, to one over one minus the shape parameter. Equivalently, the tail index divided by the tail index minus one. That's the mean excess result again, wearing a different hat. With a tail index of three, the ratio is one and a half. Your average bad day, beyond the cutoff, is fifty percent worse than the cutoff itself.
+
+Now do the same for the normal. As you go further into the tail, the ratio of expected shortfall to value at risk goes to one. The normal says: once you're past the cliff edge, you're standing right at the edge.
+
+So a risk system built on the normal doesn't just underestimate the probability of extreme losses. It also underestimates their size, conditional on their happening. Two errors, compounding in the same direction.
+
+This is part of why the Basel Committee's Fundamental Review of the Trading Book, finalized in its current form in twenty nineteen, replaced ninety-nine percent value at risk with expected shortfall at ninety-seven and a half percent for bank market risk capital. Under a normal the two numbers come out similar; under fat tails the shortfall is noticeably bigger. That's the point.
+
+Part five. Where fat tails come from, and what the theory misses.
+
+So far I've talked as if returns were independent draws. They aren't, and the way they fail to be independent turns out to explain the fat tails.
+
+Here's a surprising fact. Take a model where every day's shock is drawn from a perfectly normal distribution, but the volatility of that shock depends on recent history: big moves yesterday raise today's variance. That's a GARCH model, the workhorse of volatility modeling since Robert Engle and Tim Bollerslev in the nineteen eighties. Every single innovation is normal. Yet the long-run distribution of returns from this model has a power-law tail.
+
+Why? Because the variance follows a random multiplicative recursion. Today's variance is a constant plus yesterday's variance multiplied by a random factor that depends on yesterday's shock. Harry Kesten showed in nineteen seventy-three that recursions of exactly that form, random multiplications plus a constant, generically produce power-law tails. The mechanism is intuitive: occasionally, the random multiplier is above one several times in a row, the variance compounds, and you get a burst of large moves. The tail index is set by how often the multiplier exceeds one and by how much. For typical estimated parameters, the implied tail index lands in the same broad range people measure in data.
+
+So fat tails don't need exotic shocks. They can come from ordinary shocks plus feedback. Volatility begets volatility.
+
+The same feedback has a second consequence: extremes cluster. The Goldman quote, "several days in a row," wasn't an unlucky coincidence. Big days follow big days. Extreme value theory handles this with the extremal index, a number between zero and one. One means extremes arrive alone. Below one means they come in clusters, and the average cluster size is roughly one over the extremal index. An extremal index of one half means bad days come in pairs on average.
+
+The practical answer, from Alexander McNeil and Rüdiger Frey in two thousand, is to combine the two ideas. Fit a volatility model first. Divide each return by its predicted volatility, so you're left with standardized residuals that are much closer to independent. Then fit the generalized Pareto to the tail of those residuals. Now the tail scales with the current regime. A static tail model says the risk of a crash is the same on a quiet August afternoon as in the middle of a crisis. The conditional model says otherwise, and it's right.
+
+Now go from one asset to many. The question becomes: when one asset has an extreme day, how likely is it that another does too? That's called tail dependence. And here's where a mathematical property caused real damage.
+
+The Gaussian copula is a way to glue together individual distributions using the correlation structure of a multivariate normal. It became the standard tool for pricing collateralized debt obligations after David Li's two thousand paper on default correlation. It has a property that's easy to miss: for any correlation less than one, its tail dependence is exactly zero. As you go further into the joint tail, extreme events become asymptotically independent. Conditional on one mortgage pool suffering a catastrophic loss, the model says the chance that another does too fades away the more extreme you look.
+
+That is precisely the wrong assumption for a nationwide housing downturn, where the whole point is that everything goes bad together. A Student-t copula, by contrast, has positive tail dependence: extremes stay linked no matter how far out you go. It's an oversimplification to say one copula caused the two thousand eight crisis; incentives, ratings, leverage, and plain bad house-price assumptions did most of the work. But the zero-tail-dependence property meant the models were structurally blind to the scenario that happened.
+
+Last, the limits. Extreme value theory rests on assumptions: that the tail has a stable shape, and that the past tail is a guide to the future tail. Both can fail. Leverage and crowding build, and a diversifying trade becomes the thing everyone owns. The physicist Didier Sornette calls some of the resulting events dragon kings: extremes so large they sit above even the power-law tail, generated by a different mechanism, a self-reinforcing cascade, rather than drawn from the same distribution as everything else. The nineteen ninety-eight collapse of Long-Term Capital Management, from episode thirty-six, fits the pattern. Its losses were created by its own size and by crowding, not drawn from a stationary tail.
+
+Extreme value theory is the right tool for asking how bad things get if the world keeps generating extremes the way it has. It can't tell you when the world changes the rules.
+
+Let's recap.
+
+Tails are classified by how fast exceedance probabilities die. The normal falls off like the exponential of minus a square; a power law falls off only like the level to minus the tail index. Stock returns have tail indexes near three, not Mandelbrot's one point seven, so variance is finite but kurtosis likely isn't.
+
+The extremal types theorem is the central limit theorem for maxima: max-stability forces three families, unified with one shape parameter. Excesses over a high threshold follow a generalized Pareto with that same shape. That's how the Dutch built dikes for a one-in-ten-thousand-year sea.
+
+In a power-law tail, the worse a loss already is, the worse you should expect it to get, so expected shortfall runs about one and a half times value at risk at tail index three, while under the normal the ratio goes to one.
+
+And fat tails and clustering can both come from ordinary shocks plus volatility feedback. Condition on volatility first, watch tail dependence, and remember the theory assumes a stable world.
+
+Now, five questions. Take your time with each.
+
+Question one. Under a power law with tail index three, given that a loss has already exceeded some level, the expected loss is one and a half times that level. Under the normal, the expected excess shrinks toward zero as the level rises. Explain why these two behaviors differ, and what it implies for a risk manager watching a large loss unfold.
+
+Question two. Mandelbrot proposed stable distributions with a tail index below two. What does that imply about how the tails of weekly and monthly returns should compare with daily returns, and what did the data show instead? What does that tell you about whether variance is finite?
+
+Question three. Explain the max-stability argument: why must any limiting distribution for a normalized maximum have the property that the maximum of two independent copies has the same shape as one copy? And why is that enough to restrict the limit to a few families?
+
+Question four. The Hill estimator requires choosing how many of the largest observations count as the tail. Explain what goes wrong if you choose too few, and what goes wrong if you choose too many.
+
+Question five. A GARCH model with perfectly normal daily shocks produces returns whose long-run distribution has a power-law tail, and whose extreme days come in clusters. Explain the mechanism behind both, and why it means you should fit a volatility model before fitting a tail.

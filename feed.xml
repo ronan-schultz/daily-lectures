@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 047. Extreme value theory: fat tails, and what the worst day tells you about the next</title>
+      <description>Why the normal distribution fails in the tails and what replaces it: power-law tails and the tail index (Mandelbrot's stable-law claim vs the inverse cubic law), the extremal types theorem and max-stability, Dutch dikes after 1953, peaks over threshold and the generalized Pareto, mean excess and the Hill estimator, expected shortfall vs value at risk, GARCH as a Kesten process, clustering, and the Gaussian copula's zero tail dependence.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Under a power law with tail index three, given that a loss has already exceeded some level, the expected loss is one and a half times that level. Under the normal, the expected excess shrinks toward zero as the level rises. Explain why these behaviors differ, and what it implies for a risk manager watching a large loss unfold.
+2. Mandelbrot proposed stable distributions with a tail index below two. What does that imply about how the tails of weekly and monthly returns should compare with daily returns, what did the data show instead, and what does that say about whether variance is finite?
+3. Explain the max-stability argument: why must any limiting distribution for a normalized maximum have the property that the maximum of two independent copies has the same shape as one copy, and why does that restrict the limit to a few families?
+4. The Hill estimator requires choosing how many of the largest observations count as the tail. What goes wrong if you choose too few, and what goes wrong if you choose too many?
+5. A GARCH model with perfectly normal daily shocks produces returns with a power-law tail and clustered extreme days. Explain the mechanism behind both, and why it means you should fit a volatility model before fitting a tail.</description>
+      <itunes:summary>Why the normal distribution fails in the tails and what replaces it: power-law tails and the tail index (Mandelbrot's stable-law claim vs the inverse cubic law), the extremal types theorem and max-stability, Dutch dikes after 1953, peaks over threshold and the generalized Pareto, mean excess and the Hill estimator, expected shortfall vs value at risk, GARCH as a Kesten process, clustering, and the Gaussian copula's zero tail dependence.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Under a power law with tail index three, given that a loss has already exceeded some level, the expected loss is one and a half times that level. Under the normal, the expected excess shrinks toward zero as the level rises. Explain why these behaviors differ, and what it implies for a risk manager watching a large loss unfold.
+2. Mandelbrot proposed stable distributions with a tail index below two. What does that imply about how the tails of weekly and monthly returns should compare with daily returns, what did the data show instead, and what does that say about whether variance is finite?
+3. Explain the max-stability argument: why must any limiting distribution for a normalized maximum have the property that the maximum of two independent copies has the same shape as one copy, and why does that restrict the limit to a few families?
+4. The Hill estimator requires choosing how many of the largest observations count as the tail. What goes wrong if you choose too few, and what goes wrong if you choose too many?
+5. A GARCH model with perfectly normal daily shocks produces returns with a power-law tail and clustered extreme days. Explain the mechanism behind both, and why it means you should fit a volatility model before fitting a tail.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/047-extreme-value-theory.mp3" length="7706541" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-047-extreme-value-theory</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:21:24</itunes:duration>
+      <itunes:episode>47</itunes:episode>
+    </item>
+    <item>
       <title>PM 046. The Great Inflation and Volcker: losing control of prices, and buying it back</title>
       <description>How the US lost control of inflation from the mid-1960s to 1980 and got it back: the Phillips curve and Friedman-Phelps, Burns, controls, oil and bad real-time output-gap data, Volcker's 1979 reserves-targeting switch as economics and political shield, the 1981-82 recession and bond-market credibility, time inconsistency, and the good-policy vs good-luck debate.
 

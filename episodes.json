@@ -688,5 +688,20 @@
       "Explain the Taylor principle. If expected inflation rises one point and the Fed raises its rate by only half a point, what happens to the real rate, and why does that create a feedback loop?",
       "Sargent found some hyperinflations ended almost costlessly, yet the Volcker disinflation needed a deep recession. Using credibility and time inconsistency, explain the difference, and say what the ten-year Treasury yield in 1981 was telling the Fed."
     ]
+  },
+  {
+    "number": 47,
+    "slug": "047-extreme-value-theory",
+    "title": "Extreme value theory: fat tails, and what the worst day tells you about the next",
+    "series": "morning",
+    "date": "2026-12-09",
+    "summary": "Why the normal distribution fails in the tails and what replaces it: power-law tails and the tail index (Mandelbrot's stable-law claim vs the inverse cubic law), the extremal types theorem and max-stability, Dutch dikes after 1953, peaks over threshold and the generalized Pareto, mean excess and the Hill estimator, expected shortfall vs value at risk, GARCH as a Kesten process, clustering, and the Gaussian copula's zero tail dependence.",
+    "questions": [
+      "Under a power law with tail index three, given that a loss has already exceeded some level, the expected loss is one and a half times that level. Under the normal, the expected excess shrinks toward zero as the level rises. Explain why these behaviors differ, and what it implies for a risk manager watching a large loss unfold.",
+      "Mandelbrot proposed stable distributions with a tail index below two. What does that imply about how the tails of weekly and monthly returns should compare with daily returns, what did the data show instead, and what does that say about whether variance is finite?",
+      "Explain the max-stability argument: why must any limiting distribution for a normalized maximum have the property that the maximum of two independent copies has the same shape as one copy, and why does that restrict the limit to a few families?",
+      "The Hill estimator requires choosing how many of the largest observations count as the tail. What goes wrong if you choose too few, and what goes wrong if you choose too many?",
+      "A GARCH model with perfectly normal daily shocks produces returns with a power-law tail and clustered extreme days. Explain the mechanism behind both, and why it means you should fit a volatility model before fitting a tail."
+    ]
   }
 ]
