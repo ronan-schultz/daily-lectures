@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 049. ACCTG 5110 Exam 3 review (one-off)</title>
+      <description>One-off exam prep for ACCTG 5110 Exam 3: revenue recognition and percentage of completion, discontinued operations, inventory (ownership, lower of cost or NRV, FIFO/LIFO), cash, allowance for doubtful accounts, PP&amp;E costs, depreciation and disposals, intangibles and R&amp;D, business combinations and goodwill.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why does net income not change when a component is reclassified as discontinued operations?
+2. Under percentage of completion, why does a rise in the cost estimate hit only the current period?
+3. How do you get from an aging schedule to bad debt expense under the percent-of-receivables method?
+4. Why do perpetual and periodic FIFO always agree, while LIFO can differ?
+5. Why is goodwill recognized only in an acquisition, and why is it tested for impairment instead of amortized?</description>
+      <itunes:summary>One-off exam prep for ACCTG 5110 Exam 3: revenue recognition and percentage of completion, discontinued operations, inventory (ownership, lower of cost or NRV, FIFO/LIFO), cash, allowance for doubtful accounts, PP&amp;E costs, depreciation and disposals, intangibles and R&amp;D, business combinations and goodwill.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why does net income not change when a component is reclassified as discontinued operations?
+2. Under percentage of completion, why does a rise in the cost estimate hit only the current period?
+3. How do you get from an aging schedule to bad debt expense under the percent-of-receivables method?
+4. Why do perpetual and periodic FIFO always agree, while LIFO can differ?
+5. Why is goodwill recognized only in an acquisition, and why is it tested for impairment instead of amortized?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/049-acctg-5110-exam-3-review.mp3" length="4508157" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-049-acctg-5110-exam-3-review</guid>
+      <pubDate>Wed, 09 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:12:31</itunes:duration>
+      <itunes:episode>49</itunes:episode>
+    </item>
+    <item>
       <title>PM 048. Archegos: total return swaps, hidden leverage, and the race to the exit</title>
       <description>How a family office turned total return swaps into some $160 billion of hidden exposure: swap mechanics and why a hedged bank still loses, leverage outside Reg T, invisibility under 13D and 13F, Credit Suisse's static margin and breached limits, the March 2021 unwind as a prisoner's dilemma, Hwang's conviction, and the swap-disclosure rule that was proposed and withdrawn.
 
