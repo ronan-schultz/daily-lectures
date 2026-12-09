@@ -703,5 +703,20 @@
       "The Hill estimator requires choosing how many of the largest observations count as the tail. What goes wrong if you choose too few, and what goes wrong if you choose too many?",
       "A GARCH model with perfectly normal daily shocks produces returns with a power-law tail and clustered extreme days. Explain the mechanism behind both, and why it means you should fit a volatility model before fitting a tail."
     ]
+  },
+  {
+    "number": 48,
+    "slug": "048-archegos-total-return-swaps",
+    "title": "Archegos: total return swaps, hidden leverage, and the race to the exit",
+    "series": "afternoon",
+    "date": "2026-12-09",
+    "summary": "How a family office turned total return swaps into some $160 billion of hidden exposure: swap mechanics and why a hedged bank still loses, leverage outside Reg T, invisibility under 13D and 13F, Credit Suisse's static margin and breached limits, the March 2021 unwind as a prisoner's dilemma, Hwang's conviction, and the swap-disclosure rule that was proposed and withdrawn.",
+    "questions": [
+      "A prime broker that writes a total return swap and buys the underlying shares has no market risk on paper. Explain exactly how it can still lose billions when the client defaults, and why the size of the position relative to daily trading volume matters so much.",
+      "Under static margin, explain why a rising stock price can make the bank's position riskier rather than safer, and how Archegos's own buying turned that into a self-reinforcing loop.",
+      "Why did cash-settled swaps let Archegos hold stakes far above five percent without filing a 13D, and without the positions showing in its own 13F? Whose filings did show the shares, and why didn't that reveal the risk?",
+      "On the Thursday before the collapse, the banks discussed a standstill. Explain why it failed using the logic of a prisoner's dilemma, and why the banks that sold first lost the least.",
+      "Dynamic margining protected some banks, but it could not have fully solved the problem. What information was missing from any single bank's dynamic margin model, and what proposed rule was meant to supply it?"
+    ]
   }
 ]

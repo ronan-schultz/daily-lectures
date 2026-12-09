@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 048. Archegos: total return swaps, hidden leverage, and the race to the exit</title>
+      <description>How a family office turned total return swaps into some $160 billion of hidden exposure: swap mechanics and why a hedged bank still loses, leverage outside Reg T, invisibility under 13D and 13F, Credit Suisse's static margin and breached limits, the March 2021 unwind as a prisoner's dilemma, Hwang's conviction, and the swap-disclosure rule that was proposed and withdrawn.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A prime broker that writes a total return swap and buys the underlying shares has no market risk on paper. Explain exactly how it can still lose billions when the client defaults, and why the size of the position relative to daily trading volume matters so much.
+2. Under static margin, explain why a rising stock price can make the bank's position riskier rather than safer, and how Archegos's own buying turned that into a self-reinforcing loop.
+3. Why did cash-settled swaps let Archegos hold stakes far above five percent without filing a 13D, and without the positions showing in its own 13F? Whose filings did show the shares, and why didn't that reveal the risk?
+4. On the Thursday before the collapse, the banks discussed a standstill. Explain why it failed using the logic of a prisoner's dilemma, and why the banks that sold first lost the least.
+5. Dynamic margining protected some banks, but it could not have fully solved the problem. What information was missing from any single bank's dynamic margin model, and what proposed rule was meant to supply it?</description>
+      <itunes:summary>How a family office turned total return swaps into some $160 billion of hidden exposure: swap mechanics and why a hedged bank still loses, leverage outside Reg T, invisibility under 13D and 13F, Credit Suisse's static margin and breached limits, the March 2021 unwind as a prisoner's dilemma, Hwang's conviction, and the swap-disclosure rule that was proposed and withdrawn.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A prime broker that writes a total return swap and buys the underlying shares has no market risk on paper. Explain exactly how it can still lose billions when the client defaults, and why the size of the position relative to daily trading volume matters so much.
+2. Under static margin, explain why a rising stock price can make the bank's position riskier rather than safer, and how Archegos's own buying turned that into a self-reinforcing loop.
+3. Why did cash-settled swaps let Archegos hold stakes far above five percent without filing a 13D, and without the positions showing in its own 13F? Whose filings did show the shares, and why didn't that reveal the risk?
+4. On the Thursday before the collapse, the banks discussed a standstill. Explain why it failed using the logic of a prisoner's dilemma, and why the banks that sold first lost the least.
+5. Dynamic margining protected some banks, but it could not have fully solved the problem. What information was missing from any single bank's dynamic margin model, and what proposed rule was meant to supply it?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/048-archegos-total-return-swaps.mp3" length="8152653" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-048-archegos-total-return-swaps</guid>
+      <pubDate>Wed, 09 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:22:38</itunes:duration>
+      <itunes:episode>48</itunes:episode>
+    </item>
+    <item>
       <title>AM 047. Extreme value theory: fat tails, and what the worst day tells you about the next</title>
       <description>Why the normal distribution fails in the tails and what replaces it: power-law tails and the tail index (Mandelbrot's stable-law claim vs the inverse cubic law), the extremal types theorem and max-stability, Dutch dikes after 1953, peaks over threshold and the generalized Pareto, mean excess and the Hill estimator, expected shortfall vs value at risk, GARCH as a Kesten process, clustering, and the Gaussian copula's zero tail dependence.
 

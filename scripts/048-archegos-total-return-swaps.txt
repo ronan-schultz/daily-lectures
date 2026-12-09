@@ -1,0 +1,127 @@
+On Friday, March twenty-sixth, twenty twenty-one, something strange happened in the stock market. Billions of dollars of shares in ViacomCBS, Discovery, Baidu, Tencent Music and a handful of other companies hit the market in enormous blocks, sold by Goldman Sachs and Morgan Stanley to anyone who would take them. Nothing had happened at these companies that morning. No earnings miss, no scandal. ViacomCBS fell by roughly a quarter in a day.
+
+The seller wasn't really Goldman or Morgan Stanley. It was a man most of Wall Street had never heard of, running a family office most people couldn't name. His name was Bill Hwang, his firm was Archegos Capital Management, and in about two days he lost a personal fortune of roughly twenty billion dollars. It is widely described as one of the fastest destructions of personal wealth on record. The banks that lent to him lost more than ten billion dollars between them. Credit Suisse alone lost about five and a half billion.
+
+Here is the puzzle. Archegos didn't own most of those shares. The banks did. And the banks were hedged. So how does a perfectly hedged bank lose five billion dollars?
+
+Before we answer that, a quick callback, because it turns out to be the same idea. Back in the very first episode, on GPS, one question asked what happens when every satellite clock shares a common error. The answer you half-had was this: the receiver doesn't try to ignore the common offset. It adds the offset as one more unknown, its own clock bias, and solves for it alongside position. That is why you need four satellites, not three. The lesson generalizes. When there is a hidden variable that touches every measurement, you cannot reason about each measurement alone. You have to name the hidden thing and solve for it. Hold on to that. Archegos is the story of half a dozen banks who each measured their own slice of one client, and none of whom solved for the hidden common variable, which was the client's total leverage and concentration across all of them.
+
+Here's the roadmap. First, what a total return swap actually is, and why a bank is happy to write one. Second, why Hwang used swaps: leverage, and invisibility, and how the disclosure rules worked. Third, the risk problem from the prime broker's side, static margin versus dynamic margin, and why rising prices can make a loan riskier. Fourth, the week it broke, and the game theory of the exit. Fifth, the law and the aftermath: the criminal case, the rules that were proposed, and the ones that quietly died.
+
+Part one. What is a total return swap?
+
+Strip away the jargon and a total return swap is a way to rent a stock's performance without owning the stock. Two parties agree on a reference asset, say a hundred million dollars' worth of some company's shares. That hundred million is the notional amount. Nobody exchanges it. Instead they exchange two streams of payments.
+
+The client, in this case Archegos, receives the total return on the notional. If the shares go up ten percent, the bank pays the client ten million dollars. Dividends get passed through too. If the shares go down ten percent, the client pays the bank ten million. In the other direction, the client pays the bank a financing charge: a floating benchmark rate plus a spread, on the full notional, for as long as the swap is open.
+
+Look at what that adds up to. The client has exactly the profit and loss of someone who borrowed a hundred million dollars at the benchmark plus a spread and bought the stock. Economically, it's a leveraged long position. Legally, it is a bilateral contract with a bank.
+
+Now, how much of its own money does the client put up? That's set by the margin. The client posts initial margin, collateral up front, as a percentage of notional. Then, as the stock moves, variation margin flows back and forth daily to settle the mark-to-market. If initial margin is twenty percent, the client controls five dollars of stock for every dollar posted. At ten percent, ten dollars. At seven and a half percent, about thirteen.
+
+So why does the bank do this? Here's the part people miss. The bank does not want to bet on the stock. As soon as it writes the swap, it hedges by buying the underlying shares itself. It is now long the shares and short the swap, so on paper its market risk is zero. Stock goes up, the bank gains on the shares and pays the same amount to the client. Stock goes down, the bank loses on the shares and collects from the client. The bank earns the financing spread, it gets to use its balance sheet efficiently, and it wins the client's other business.
+
+So what risk is left? Counterparty credit risk, combined with liquidity risk. The hedge only works if the client actually pays when the stock falls. If the stock falls by more than the margin and the client can't pay, the bank is left holding shares it no longer has a customer for. Then it has to sell them. And here is the catch. The bank doesn't get the screen price. It gets whatever price it can achieve when dumping a position that may be many days of normal trading volume, into a market where everyone knows a forced seller is out there. The loss is the gap between the collateral it holds and the liquidation value of the hedge. Not the mark-to-market value. The liquidation value.
+
+That's the answer to the opening puzzle, in compressed form. A hedged bank can't lose money on the stock. It loses money on the client, and the size of that loss depends on how concentrated and illiquid the hedge is.
+
+Part two. Why Archegos used swaps.
+
+Some background on Hwang first. He came up at Julian Robertson's Tiger Management, one of the great hedge fund families, and in two thousand one launched his own fund, Tiger Asia, one of the so-called Tiger Cubs. In twenty twelve, Tiger Asia settled insider trading charges with the SEC, and the firm pleaded guilty to wire fraud, over trading in Chinese bank shares around confidential share placements. Hong Kong later banned him from trading there for four years. He returned outside capital and reopened as Archegos, a family office managing his own money, starting with roughly half a billion dollars according to Credit Suisse's later investigation.
+
+That structure matters. After Dodd-Frank, most advisers to private funds had to register with the SEC. But the SEC's twenty eleven family office rule carved family offices out of the definition of an investment adviser entirely. No outside clients, the reasoning went, so no investors to protect. A family office files no Form A D V, no Form P F, the confidential risk report hedge funds file with regulators. After the collapse, some in Congress pushed to make large family offices register or file confidential risk reports; those efforts didn't become law.
+
+Now, why swaps instead of simply buying stock on margin? Two reasons: leverage and invisibility.
+
+Leverage first. If you buy stock with a broker loan in the United States, the Federal Reserve's Regulation T caps the initial loan at half the purchase price, for most customers. You can get more through portfolio margining at a prime broker, but there are limits. A swap is not a loan to buy securities in that sense, so Reg T doesn't bind. The margin is whatever the bank negotiates. And as we'll see, the banks negotiated it down.
+
+Now invisibility, which has two layers.
+
+The first layer is a disclosure rule called Section thirteen D. Anyone who becomes the beneficial owner of more than five percent of a public company's voting stock must file publicly, revealing the stake. But beneficial ownership is defined by voting power or investment power over the shares. A cash-settled total return swap gives you neither. The bank owns the shares and votes them. You only have a contract paying you their return. So a swap holder can have the economic exposure of a large shareholder without, in the ordinary case, being a beneficial owner. There was a famous fight over this in two thousand eight, when the hedge fund T C I built a big swap position in the railroad C S X, and a federal judge in New York suggested that using swaps as part of a plan to evade disclosure could itself count. But the general rule stood: plain cash-settled swaps, no thirteen D.
+
+The second layer is Form thirteen F. Large institutional managers, including family offices above a hundred million dollars in listed equities, file quarterly holdings reports. But thirteen F lists the stocks you own, and swaps are not on the list. So Archegos's own filings showed little. Where did the shares show up? In the banks' thirteen F filings, because the banks held the hedges. Analysts in early twenty twenty-one could see that several investment banks had become oddly large holders of ViacomCBS and Discovery. What they couldn't see was that it was one client behind all of them.
+
+And then the multiplication. Archegos didn't use one prime broker. It used many: Credit Suisse, Nomura, Morgan Stanley, Goldman Sachs, UBS, Deutsche Bank, Wells Fargo, Mitsubishi U F J, Mizuho and others. Each bank saw only its own book. Each knew Archegos was concentrated, and each had reason to suspect Archegos traded elsewhere. But none saw the total. According to prosecutors, Archegos's capital grew from about one and a half billion dollars in March twenty twenty to roughly thirty-five billion a year later, supporting total exposure of around one hundred sixty billion. In a handful of companies, its combined economic stake ran to tens of percent of the shares outstanding. Far above the five percent disclosure line, and essentially invisible.
+
+That's the GPS problem in a suit. Every bank was taking a measurement contaminated by a common hidden variable, and none of them added it as an unknown.
+
+Part three. The prime broker's risk problem.
+
+Let's look inside Credit Suisse, because we have unusual detail. After the collapse, Credit Suisse hired the law firm Paul Weiss to investigate, and published the report. It is one of the most candid documents a bank has ever released about itself.
+
+Start with the margin. Before twenty nineteen, Archegos's swaps at Credit Suisse carried initial margin of fifteen to twenty-five percent, averaging around twenty. In twenty nineteen, partly because Archegos's book there was then tilted short, the bank cut the standard swap margin to seven and a half percent. By September twenty twenty, after the book had swung heavily long, the average margin on Archegos's swaps was about five point nine percent. That's roughly seventeen to one leverage on the swap book, in concentrated, volatile stocks.
+
+Now the crucial mechanism: static versus dynamic margin.
+
+Under static margin, the initial margin is set as a percentage of the notional when each swap is opened, and then it stays put. Under dynamic margin, the requirement is recomputed continually, from the current size of the position, its volatility, how concentrated the book is, and how many days of trading volume it would take to unwind.
+
+Here's why that distinction is everything. Suppose Archegos opens a swap and the stock then doubles. The client's gain flows to it as variation margin. Under static margin, the initial margin is still a percentage of the original notional, so it's now half as large relative to the current exposure. And the client can withdraw the gains. So as the stock rises, the bank's collateral, measured against what it would need to cover a crash, falls. Rising prices de-collateralize the book.
+
+And there's a worse twist. Archegos was not a small buyer. It was often the marginal buyer in these stocks. Its buying pushed prices up. Rising prices generated gains, the gains freed up margin, the freed margin financed more buying. A loop. The positions got larger as a share of the company, harder to liquidate, more volatile. Every one of those facts should have raised the margin requirement. Under static margin, none of them did.
+
+Paul Weiss found that the risk systems saw this. Credit Suisse had a limit on a measure called potential exposure, roughly the loss the bank could suffer in a bad scenario after collateral. The limit for Archegos was twenty million dollars. In August twenty twenty, the measured number was just under five hundred thirty million. The limit was breached, for months, by a factor of more than twenty. Scenario limits were breached too. Committees met. In late February twenty twenty-one, the bank sent Archegos a proposal to move to dynamic margining, which would have required billions more in collateral. Archegos ignored it and cancelled follow-up calls. In early March a risk committee ordered the move to happen within weeks. And then, between March eleventh and nineteenth, the bank paid Archegos about two point four billion dollars of what the static terms counted as excess margin. Money went out the door days before the collapse.
+
+The report's verdict was a fundamental failure of management and controls. Not a lack of information. A culture in which the business side wanted the revenue, the risk side was understaffed and junior, and the escalations went nowhere. That's worth sitting with. This wasn't a model that failed to see the risk. The model saw it. The people didn't act.
+
+Let me add a caveat so the story isn't too neat. Other banks also ran large Archegos books on generous terms. Some had already moved Archegos onto dynamic margin, and that is a big part of why they lost less. But dynamic margin is not magic. It only covers the client's position at your own bank. It still can't see the hidden common variable.
+
+Part four. The week it broke.
+
+By March twenty twenty-one, ViacomCBS shares had roughly tripled in a few months, to around a hundred dollars. The company, wanting to fund its streaming push, did the rational thing: it sold new stock while the price was high. On Monday, March twenty-second, it announced an offering of about three billion dollars, common stock plus convertible preferred. The offering priced around eighty-five dollars, and the shares fell hard through the week. At the same time, Chinese American depositary shares, which Archegos also held heavily, were under pressure; Tencent Music fell about twenty percent on Wednesday the twenty-fourth.
+
+Now run the leverage arithmetic. If you are long five dollars of stock for every dollar of equity, a twenty percent fall in your book wipes you out. And because Archegos was concentrated in a few names, it didn't need the whole market to fall twenty percent. It needed its names to. Worse, leverage rises as equity falls. On Thursday the twenty-fifth, Archegos told its banks on a call that it had about one hundred twenty billion dollars of gross exposure and only nine or ten billion of equity left. That's over twelve to one, and climbing with every downtick.
+
+Credit Suisse made margin calls of several billion dollars across the twenty-fourth and twenty-fifth. Archegos couldn't meet them. On that Thursday call, the banks discussed a standstill: everyone holds off, and the positions are unwound slowly and in an orderly way, so prices don't crater.
+
+Here's the game theory. And it's the oldest game in finance.
+
+All the banks held hedges in the same handful of stocks. If everyone waits and sells slowly, the collective loss is smallest. But for any one bank, the best move is to sell first, at prices that haven't yet absorbed everyone else's selling. The bank that sells last sells into the crater the others made. It's a prisoner's dilemma, and structurally it's a bank run: an orderly outcome everyone prefers, and an equilibrium in which each player's individually rational move is to run. A standstill only holds if it's binding, and nobody had signed anything.
+
+So Friday morning, Goldman and Morgan Stanley, having declared Archegos in default, sold enormous blocks, reportedly many billions of dollars' worth across that day. Prices collapsed. Credit Suisse and Nomura moved more slowly, and sold the following week into much lower prices. The final tally was roughly five and a half billion dollars for Credit Suisse, nearly three billion for Nomura, just under a billion for Morgan Stanley, close to nine hundred million for UBS, a few hundred million for Mitsubishi U F J, and little or nothing for Goldman, Deutsche Bank and Wells Fargo.
+
+Notice the pattern. The losses weren't distributed by how much each bank lent. They were distributed by margin terms and by speed. Dynamic margin meant more collateral in hand. Speed meant a better liquidation price.
+
+One more point about this week, because it's often told wrong. People say the ViacomCBS offering caused Archegos to fail. It was the trigger, not the cause. The cause was a book levered several times over, concentrated in a few illiquid names, financed by lenders who each saw a fraction of it. Something was going to tip it over. If it hadn't been an equity offering, it would have been a bad earnings day or a rule on Chinese listings. When a structure is this fragile, the specific trigger tells you very little.
+
+Part five. The law and the aftermath.
+
+Start with the criminal case. In April twenty twenty-two, federal prosecutors in Manhattan charged Hwang and his chief financial officer, Patrick Halligan, with racketeering conspiracy, securities fraud, market manipulation and wire fraud. The government's theory had two parts. First, manipulation: that Hwang used the swaps to buy aggressively, including trading near the close and at prices designed to push stocks up, with the intent of moving prices rather than just expressing a view. Second, fraud on the banks: that Archegos lied to its counterparties about how concentrated and how liquid its portfolio was, to keep credit flowing and margin low.
+
+In July twenty twenty-four, a jury convicted Hwang on ten of eleven counts. In November, he was sentenced to eighteen years in prison, with the judge calling the case a national calamity. Halligan received eight years in January twenty twenty-five.
+
+There are real legal arguments on the defense side, and they're worth knowing because they matter beyond this case. The manipulation theory here relied mostly on open-market trades, real purchases at real prices, not wash trades or fake orders. The defense argued that buying a stock you believe in, even buying a lot of it, even pushing its price up, isn't a crime, and that criminalizing ordinary trades based on the trader's intent sets a vague line. The defense also argued the banks were sophisticated lenders who chose their terms. The government answered that intent is exactly what separates manipulation from investing, that the lies to the banks were concrete, and that the jury heard the evidence. That debate about open-market manipulation is still alive in securities law generally.
+
+For Credit Suisse, Archegos landed in the same month as the collapse of Greensill Capital, another client failure. It was one of several blows to confidence that culminated, two years later, in the bank's emergency takeover by U B S in March twenty twenty-three. It would be too simple to say Archegos killed Credit Suisse. It's fair to say it exposed the risk culture that did.
+
+Now the regulatory response. Here, the story is interesting mostly for what didn't happen.
+
+In December twenty twenty-one, the SEC proposed a rule, ten B dash one, that would have required anyone holding a large security-based swap position, above certain thresholds, to report it publicly. That was the direct fix for the invisibility problem: make the hidden variable visible to everyone. It was never adopted. In June twenty twenty-five, under new leadership, the SEC withdrew it along with a batch of other pending proposals, saying any future action would need a new proposal.
+
+Separately, in October twenty twenty-three, the SEC finalized amendments to the thirteen D rules. It shortened the filing deadline for crossing five percent from ten days to five business days, and it gave guidance that cash-settled swaps can, in some circumstances, make the holder a beneficial owner, for instance when used to influence control. But it stopped short of a bright-line rule that swaps simply count.
+
+Each side of this debate has a real argument. Supporters of more disclosure say the market as a whole suffered from not knowing that one actor controlled huge stakes in several companies; prices were distorted, and banks, regulators and other investors could not see the concentration. They point out that the banks each saw a slice, and only public or regulatory aggregation can reveal the whole. Opponents argue that the banks had the contractual right to ask for, and to demand, more information and more margin, and simply didn't use it; that the failure was in bank risk management, which the bank supervisors already oversee; and that forcing public disclosure of large positions invites front-running and penalizes legitimate investors. Both sides agree on one thing, which is that the prime brokerage industry itself changed. Banks broadly moved concentrated clients to dynamic margining and started asking harder questions about exposures held elsewhere.
+
+Let me recap.
+
+A total return swap gives a client the full economic return of a stock, financed by a bank, without owning the shares. The bank hedges by buying the stock, so its real exposure is to the client, and its loss in a default is the gap between collateral and the liquidation value of a hedge that may be huge relative to trading volume.
+
+Archegos used swaps for leverage, since margin was negotiated rather than set by Regulation T, and for invisibility, since swaps didn't trigger thirteen D in the ordinary case and didn't appear in its own thirteen F. The shares showed up in the banks' filings instead, spread across many dealers, none of whom saw the total.
+
+Static margin let rising prices drain the bank's protection, and Archegos's own buying fed the loop. Credit Suisse's risk numbers saw it; nobody acted.
+
+When the trigger came, the exit was a prisoner's dilemma: an orderly unwind would have been best for the group, but each bank's dominant move was to sell first. Losses went to the slow and the under-margined.
+
+And the law punished the man, eighteen years, while the most direct disclosure fix, public reporting of large swap positions, was proposed and then withdrawn. The lesson from the GPS callback stands: when a common hidden variable touches every measurement, you have to name it and solve for it. Six banks each measured their own slice, and nobody solved for the client.
+
+Now, five questions. Pause after each one and answer out loud.
+
+Question one. A prime broker that writes a total return swap and buys the underlying shares has no market risk on paper. Explain exactly how it can still lose billions when the client defaults, and why the size of the position relative to daily trading volume matters so much.
+
+Question two. Under static margin, explain why a rising stock price can make the bank's position riskier rather than safer, and how Archegos's own buying turned that into a self-reinforcing loop.
+
+Question three. Why did cash-settled swaps let Archegos hold stakes far above five percent without filing a thirteen D, and without the positions showing in its own thirteen F? Whose filings did show the shares, and why didn't that reveal the risk?
+
+Question four. On the Thursday before the collapse, the banks discussed a standstill. Explain why it failed using the logic of a prisoner's dilemma, and why the banks that sold first lost the least.
+
+Question five. Dynamic margining protected some banks, but it could not have fully solved the problem. What information was missing from any single bank's dynamic margin model, and what proposed rule was meant to supply it?
+
+That's the episode. Reply with your answers whenever you're ready.
