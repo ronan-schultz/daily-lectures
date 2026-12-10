@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 051. Insider trading law: duty, deception, and the personal benefit test</title>
+      <description>Why insider trading is a crime of deception and duty rather than information: Rule 10b-5's origins, Chiarella and Dirks, O'Hagan's misappropriation theory, the Newman-Salman tipping fight, and the modern frontier of 10b5-1 plans, shadow trading and alternative data, plus the microstructure case for and against the rules.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In Chiarella, the printer clearly knew the information was secret and clearly profited from it. Why wasn't his silence fraud under Rule 10b-5, and what single change in the facts would have made it fraud under the classical theory?
+2. Under the misappropriation theory in O'Hagan, who is deceived, and why does that mean disclosing your plan to trade to the source, rather than to the market, can defeat liability?
+3. Why does Dirks require a personal benefit to the tipper at all? What is the benefit test a proxy for, and why does a gift to a trading friend count?
+4. How could insiders abuse Rule 10b5-1 plans before the 2022 amendments, and how do the cooling-off period and the ban on overlapping plans each address a different abuse?
+5. In a Kyle or Glosten-Milgrom market, why does insider trading act as a tax on uninformed traders, and why does the Bhattacharya-Daouk finding about the first prosecution, rather than the law's passage, fit that story?</description>
+      <itunes:summary>Why insider trading is a crime of deception and duty rather than information: Rule 10b-5's origins, Chiarella and Dirks, O'Hagan's misappropriation theory, the Newman-Salman tipping fight, and the modern frontier of 10b5-1 plans, shadow trading and alternative data, plus the microstructure case for and against the rules.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In Chiarella, the printer clearly knew the information was secret and clearly profited from it. Why wasn't his silence fraud under Rule 10b-5, and what single change in the facts would have made it fraud under the classical theory?
+2. Under the misappropriation theory in O'Hagan, who is deceived, and why does that mean disclosing your plan to trade to the source, rather than to the market, can defeat liability?
+3. Why does Dirks require a personal benefit to the tipper at all? What is the benefit test a proxy for, and why does a gift to a trading friend count?
+4. How could insiders abuse Rule 10b5-1 plans before the 2022 amendments, and how do the cooling-off period and the ban on overlapping plans each address a different abuse?
+5. In a Kyle or Glosten-Milgrom market, why does insider trading act as a tax on uninformed traders, and why does the Bhattacharya-Daouk finding about the first prosecution, rather than the law's passage, fit that story?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/051-insider-trading-law.mp3" length="8612733" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-051-insider-trading-law</guid>
+      <pubDate>Thu, 10 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:23:55</itunes:duration>
+      <itunes:episode>51</itunes:episode>
+    </item>
+    <item>
       <title>AM 050. Reinforcement learning, from Bellman's equation to AlphaGo</title>
       <description>Bellman's equation and why value iteration converges (contraction), TD learning and dopamine, Q-learning and maximization bias, the deadly triad and DQN's fixes, policy gradients and the baseline (GPS clock-bias callback), AlphaGo and its game-four loss, AlphaGo Zero as policy iteration, and why markets are harder than Go.
 

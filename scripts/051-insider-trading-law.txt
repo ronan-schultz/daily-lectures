@@ -1,0 +1,137 @@
+Here is a strange fact about the most famous crime in finance. There is no federal statute that defines insider trading. None. Congress has set the penalties for it, raised them twice, and passed bounty rules for catching it. But if you go looking for the sentence in the United States Code that says what insider trading actually is, you will not find it.
+
+So what is illegal? Is it trading on information other people don't have? No. That describes half the hedge fund industry, and arguably the whole point of research. Is it trading on corporate secrets? Sometimes. A printer who decoded secret takeover targets walked free at the Supreme Court. A lawyer who did nearly the same thing went to prison. A hacker who stole earnings numbers was treated differently from both. And two hedge fund managers, convicted by a jury of trading on leaked Dell and Nvidia earnings, had their convictions thrown out.
+
+Tonight is about the logic that sorts those cases. Once you see it, the law stops looking arbitrary. It is not a rule about information. It is a rule about deception and duty. And that distinction matters a great deal for anyone who runs a fund, buys alternative data, or talks to experts.
+
+Here is the roadmap. First, how a one-paragraph anti-fraud rule from 1942 got stretched into an insider trading regime. Second, how the Supreme Court cut it back to a theory built on duty. Third, the misappropriation theory, which covers outsiders who steal information. Fourth, the tipping wars, from Galleon through Newman and Salman. Fifth, the frontier that matters to a quant: trading plans, shadow trading, and alternative data. And last, the economists' question. Should this be illegal at all?
+
+Part one. The rule that wasn't written for this.
+
+In 1934 Congress passed the Securities Exchange Act. Section ten b makes it unlawful to use, in connection with buying or selling a security, any manipulative or deceptive device in contravention of rules the Securities and Exchange Commission writes. Notice the structure. The statute itself prohibits nothing concrete. It hands the pen to the agency.
+
+For eight years the agency didn't use it much. Then, in 1942, the Boston office reported a company president who was buying his own company's stock from shareholders while telling them the business was doing badly. The existing fraud rule covered sellers who lied, not buyers. A staff lawyer named Milton Freeman later recalled drafting a fix in an afternoon, borrowing language from the 1933 Act. He said the commissioners approved it with almost no discussion, and that one commissioner remarked, "Well, we are against fraud, aren't we?" That rule is Rule ten b five. It forbids any scheme to defraud, any untrue statement or misleading omission of a material fact, and any act that operates as a fraud, in connection with a securities trade.
+
+Treat that origin story as a recollection, not a transcript. But the substance is right. Rule ten b five was a general anti-fraud rule, and nobody in 1942 thought they were writing an insider trading code.
+
+The turn came in 1961, in an SEC case called Cady, Roberts. A director of Curtiss-Wright, who also worked at a brokerage, learned in a board meeting that the company was cutting its dividend. Before the news hit the tape, a partner at his brokerage sold Curtiss-Wright shares for clients. The SEC, under chairman William Cary, said this was fraud. Why? Because an insider has a relationship with the company's shareholders, and it is unfair to exploit inside access against them. The remedy was a simple rule: disclose or abstain. Either tell the market what you know, or don't trade.
+
+Then came Texas Gulf Sulphur. In late 1963 the company hit an extraordinary ore deposit near Timmins, Ontario. Management kept it quiet while insiders bought stock and calls, and in April 1964 the company even issued a gloomy release downplaying rumors, days before announcing a major strike. In 1968 the federal appeals court in New York held the insiders liable, and the opinion used sweeping language: anyone in possession of material inside information must disclose it or abstain. That sounds like a parity of information rule. Everyone trading should have roughly equal access.
+
+Here is the catch. Parity of information is not what the statute says. Section ten b is about deception. And the Supreme Court was about to notice.
+
+Part two. The Supreme Court says: duty, not possession.
+
+Vincent Chiarella was a markup man at a financial printing firm in New York. He handled documents announcing takeover bids. The target names were blanked out or coded, but he could often work them out. He bought target shares before the announcements and made around thirty thousand dollars. He was convicted under ten b five.
+
+In 1980 the Supreme Court reversed. Justice Powell's reasoning is the backbone of the modern law, so it's worth getting exactly. Silence is not fraud unless you have a duty to speak. A corporate insider has such a duty, because insiders are fiduciaries of the shareholders they trade with. Chiarella was not. He worked for a printer hired by the acquiring companies. He owed nothing to the target's shareholders, and they had never placed any trust in him. So the mere possession of non-public information, even information he knew was secret, did not make his silence deceptive.
+
+That kills the parity theory. Information asymmetry is not a crime. The crime is breaching a duty by trading.
+
+Chief Justice Burger dissented, and his dissent matters for later. He argued Chiarella had stolen the information from his employer and its clients, and that misappropriating information should itself be fraud. The majority declined to rule on that because the jury hadn't been instructed on it. Keep that idea in your pocket.
+
+Three years later, the Court had to handle tips. Ray Dirks was a securities analyst. In 1973 a former officer of Equity Funding, an insurance company, told him it was a massive fraud with fake policies on the books. Dirks investigated, and along the way told clients, some of whom sold before the collapse. The SEC censured him.
+
+The Supreme Court, again through Powell, reversed in 1983, and built the tipper-tippee test. A tippee, someone who receives information from an insider, has no independent duty. The tippee's liability is derivative. It exists only if the insider breached a duty by making the tip, and the tippee knew or should have known it.
+
+So when does tipping breach the insider's duty? Powell's answer: when the insider gets a personal benefit, directly or indirectly, from the disclosure. Money counts. A reputational benefit that will translate into future earnings counts. And, crucially, making a gift of confidential information to a trading relative or friend counts, because that is like trading yourself and handing over the profits.
+
+Why a personal benefit? Because the theory is about loyalty. A fiduciary who discloses information to expose a fraud, as the Equity Funding whistleblower did, is not using shareholder property for himself. A fiduciary who tips a buddy for a kickback is. The benefit test is a proxy for disloyalty.
+
+One footnote in Dirks did a lot of work. Outsiders who legitimately get confidential information while working for the company, like its lawyers, accountants, underwriters and consultants, become temporary insiders. They inherit the duty. So the company's outside law firm can't trade on the merger it's papering.
+
+Part three. Misappropriation: fraud on the source.
+
+After Chiarella and Dirks, there was a hole. What about an outsider who owes nothing to the shareholders he trades with, but who steals information from someone he does owe a duty to?
+
+The Wall Street Journal case tested it first. R. Foster Winans wrote the paper's Heard on the Street column, which could move stocks. He leaked the column's contents to traders before publication. In 1987 the Supreme Court split four to four on the securities fraud theory, which left his conviction standing without a ruling. But the Court unanimously upheld his mail and wire fraud convictions, holding that the Journal's confidential business information was property, and he had taken it.
+
+The real answer came in 1997, in United States versus O'Hagan. James O'Hagan was a partner at the Minneapolis law firm Dorsey and Whitney. The firm was advising Grand Metropolitan on a possible tender offer for Pillsbury. O'Hagan wasn't working on the deal, but he learned about it and bought Pillsbury call options and stock. When the bid was announced he made more than four million dollars.
+
+Under the classical theory, he's clean. He owed nothing to Pillsbury's shareholders. His firm represented the buyer. But the Court, in an opinion by Justice Ginsburg, adopted the misappropriation theory. A person commits securities fraud when he misappropriates confidential information for trading, in breach of a duty owed to the source of the information. The deception is on the source. O'Hagan pretended to be a loyal agent of his firm and its client while secretly using their information for himself. That feigned fidelity is the deceptive device.
+
+Now look at what this theory does and does not cover. Here is the subtle part, and it's the kind of thing that shows up on exams and in real legal memos.
+
+Because the fraud is on the source, the theory has a strange gap. If O'Hagan had gone to his firm and to Grand Met and said, plainly, "I am going to trade on this," there would be no deception. He might be liable for breach of contract or breach of fiduciary duty under state law, but under the logic of O'Hagan, there's no ten b five fraud. Commentators call this the brazen misappropriator problem. Full disclosure to the source cures the deception, even though the market counterparties are no better off.
+
+Notice the asymmetry with the classical theory. Under the classical theory, disclosing to the market cures it. Under misappropriation, disclosing to the source cures it. The two theories protect different people.
+
+O'Hagan also upheld a separate rule, Rule fourteen e three, that covers tender offers specifically. Under that rule, once someone has taken substantial steps toward a tender offer, anyone who trades on non-public information about it that came from the bidder or the target is liable, with no duty or benefit required. It is the one corner of US law that looks like a true possession rule, and it exists because tender offers were where the abuse was concentrated.
+
+In 2000 the SEC filled in another hole with Rule ten b five two, which says when family and personal relationships create a duty of trust. If you regularly share confidences with a spouse, parent, child or sibling, there is a presumption of a duty. Tell your spouse about a pending deal, and your spouse trades, and that is misappropriation.
+
+And a pure thief, a hacker who owes no one anything? In the 2009 Dorozhko case, a hacker stole an earnings release before publication and bought puts. The New York appeals court said a duty is needed only when the theory is deceptive silence. A hacker who affirmatively lies, say by posing as an authorized user, has committed a deceptive act, and that can be fraud with no duty at all.
+
+So step back. The map is: classical insiders and temporary insiders, who owe the shareholders; misappropriators, who owe the source; tippees, whose liability rides on someone else's breach; the tender offer rule, which is closer to a possession rule; and the deceptive outsider. Everything else, including superior research, careful analysis and lucky guesses, is legal.
+
+Part four. The tipping wars.
+
+In the 2000s, federal prosecutors in Manhattan went after hedge funds. The headline case was Raj Rajaratnam of the Galleon Group. For the first time in a major insider trading case, the government used wiretaps, the tool normally used for organized crime. Jurors heard Rajaratnam on tape. He was convicted in 2011 and sentenced to eleven years.
+
+Then came the expert network and analyst chain cases, and here the Dirks benefit test started to bite. Information didn't go from insider to trader. It went from an insider at Dell, to an analyst, to another analyst, to a portfolio manager. Each link further from the original breach.
+
+Todd Newman and Anthony Chiasson were portfolio managers at two different funds. They traded on Dell and Nvidia earnings information that had traveled down chains like that. They were three and four steps removed from the insiders. A jury convicted them.
+
+In December 2014, the Second Circuit vacated the convictions in United States versus Newman. Two holdings. First, a remote tippee is guilty only if he knew the insider got a personal benefit. Not just that the information was confidential. That the insider was paid in some sense. Second, the court tightened what a benefit is. Mere friendship, career advice between casual acquaintances, was not enough. If the theory is a gift, it requires a meaningfully close personal relationship and an exchange that is objective, consequential, and represents at least a potential gain of a pecuniary or similarly valuable nature.
+
+The effect was immediate. Prosecutors dropped cases and some guilty pleas were unwound. The Supreme Court declined to hear the government's appeal.
+
+But two years later the Court took a different case from the West Coast. Maher Kara was an investment banker at Citigroup. He gave deal information to his brother Michael, who passed it to Bassam Salman, Maher's brother-in-law, who traded. Salman argued, citing Newman, that Maher got nothing tangible from tipping his brother.
+
+In Salman versus United States, in 2016, a unanimous Court, in an opinion by Justice Alito, said Dirks already answered this. Giving confidential information to a trading relative or friend is a benefit, because it's the same as trading yourself and giving the cash as a gift. To the extent Newman required the tipper to receive something of a pecuniary or similarly valuable nature in exchange for a gift to family, Newman was wrong.
+
+Then the Second Circuit, in the case of Mathew Martoma of SAC Capital, read Salman as knocking out Newman's meaningfully close relationship requirement too. Martoma had traded on confidential results from a clinical trial of an Alzheimer's drug, bapineuzumab, developed by Elan and Wyeth, learned from a doctor on the trial's safety committee. The trades produced on the order of a quarter of a billion dollars in gains and avoided losses. He got nine years. SAC Capital itself pleaded guilty in 2013 and paid about one point eight billion dollars in total penalties. Steven Cohen was never criminally charged. The SEC brought a civil failure-to-supervise case that ended in a settlement barring him from managing outside money for two years.
+
+What survives in practice? The benefit test is real, but it is easy to satisfy when tipper and tippee are friends or family, and the remote tippee still needs to know, or consciously avoid knowing, that the source was breaching a duty for a benefit. Conscious avoidance matters a lot here. A portfolio manager who gets suspiciously precise numbers and carefully doesn't ask where they came from is not safe.
+
+Part five. The frontier that matters if you run money.
+
+Start with trading plans. Insiders always face a problem. They are almost always aware of something non-public. How can an executive ever sell stock? In 2000 the SEC adopted Rule ten b five one. It defines trading on the basis of inside information as trading while aware of it, which settled a split between courts that wanted proof the information caused the trade. Awareness is a much easier standard for the government. But the rule also gives an affirmative defense: if you adopted a written plan before you learned the information, and the plan fixes the amounts, prices and dates or a formula for them, and you don't influence it afterward, your trades under the plan are protected.
+
+You can see the exploit. Adopt a plan the day before bad news. Or run several overlapping plans and cancel the ones that look bad, since canceling isn't a trade. Academic studies found plan trades beat the market more than scheduling alone would explain.
+
+In December 2022 the SEC tightened the rule. Directors and officers now face a cooling-off period before the first trade: the later of ninety days, or two business days after the company files its next quarterly or annual report, capped at one hundred twenty days. Most other people get thirty days. Overlapping plans are mostly banned, single-trade plans are limited to one per year, directors and officers must certify they aren't aware of material non-public information when they adopt a plan, and companies must disclose plan adoptions.
+
+And the first criminal case built purely on plan abuse has now been tried. Terren Peizer, the chairman of a health care company called Ontrak, set up plans and sold shares while, according to the government, he knew the company's largest customer was about to leave. The government said he avoided about twelve and a half million dollars of losses. He was convicted in 2024 and sentenced in 2025 to forty-two months. The lesson: the plan is a defense only if it was adopted in good faith.
+
+Next, shadow trading. Matthew Panuwat was a business development executive at Medivation, a biotech. In 2016 he learned Pfizer was about to buy Medivation. Within minutes, the SEC said, he bought short-dated, out-of-the-money call options not on Medivation, but on Incyte, a different biotech he thought was comparable. When the Medivation deal was announced, Incyte's stock jumped, and he profited.
+
+Is that insider trading? He never traded his own company's stock. The SEC used the misappropriation theory. Medivation's insider trading policy barred employees from using its confidential information to trade securities of any public company, not just Medivation. So he breached a duty to the source. And the information was material to Incyte because, in a thin market of mid-sized cancer biotechs, a big acquisition of one signals that the others are takeover candidates. A California jury found him liable in 2024, and the judge imposed a penalty of about three times his profit, which was on the order of a hundred thousand dollars. The case went up to the Ninth Circuit. Treat it as one district court verdict, not settled law. But notice the mechanism. The breadth of the company's own policy helped define the duty.
+
+For a quant, think about what shadow trading implies. Economically linked securities, competitors, suppliers, customers, sector ETFs, are exactly what a statistical model would trade. If someone at your fund holds confidential information about one name, trading a correlated name is not automatically safe. The question is still: was there a breach of duty to the source, and was the information material to what you traded?
+
+Then alternative data. Credit card panels, app downloads, satellite images of parking lots, web scraping. The law here is the same law. Data is not illegal because it's non-public; superior information is fine. The questions are whether it was obtained by breaching someone's duty or by deception. In 2021 the SEC brought its first case against an alternative data vendor, App Annie, and its co-founder. App Annie told the app companies whose data it collected that it would only use the data in aggregated, anonymized form. It told trading firms its data came from statistical models. According to the SEC, it actually used the companies' confidential data to tune the estimates it sold to traders. That's deception of the source, the misappropriation structure again. The company and founder paid about ten million dollars combined.
+
+The practical upshot for a fund: diligence how each vendor's data was obtained and whether the sources consented, keep a restricted list, and with expert networks, log the calls and have experts confirm they aren't sharing employer secrets.
+
+One contrast is worth a sentence. Section sixteen b of the 1934 Act is a blunt, strict-liability rule: officers, directors and ten percent holders must give back any profit from a purchase and sale within six months, regardless of what they knew. A bright line instead of a mental state.
+
+Part six. Should insider trading be illegal at all?
+
+In 1966, Henry Manne, a law professor, published Insider Trading and the Stock Market, arguing it should be allowed. Two arguments. First, insiders trading moves prices toward the truth faster, so markets become more efficient. Second, letting managers profit from good news is a cheap form of incentive pay. Some economists still take versions of this seriously.
+
+The case against is market microstructure, which you know. In Glosten and Milgrom, and in Kyle's 1985 model, a market maker who knows some order flow is informed protects herself, with a wider spread or a steeper price impact. Who pays? The uninformed traders, trading for liquidity reasons. So insider trading works like a tax on liquidity. And the incentive-pay argument has a hole: insiders profit on bad news too, and may even prefer volatility or delayed disclosure.
+
+What does the evidence say? The most cited cross-country study, by Utpal Bhattacharya and Hazem Daouk, published in 2002, found that by the late 1990s about a hundred countries had insider trading laws, but only around a third had ever prosecuted anyone under them. The law's existence alone didn't change the cost of equity. The first prosecution did. After enforcement began, the cost of equity fell significantly. The interpretation is that enforced rules make outside investors demand less compensation for the risk of trading against insiders. That is evidence for the microstructure view, with the caveat that cross-country studies always face concerns about what else changed at the same time.
+
+There are live policy fights too. In 2021 the House passed, by a wide bipartisan margin, a bill to finally define insider trading in statute, replacing the personal benefit test with a broader wrongful-use standard. It died in the Senate. Supporters say clear text beats forty years of judge-made doctrine. Opponents say a broader standard is vaguer and could chill ordinary research.
+
+The other fight is over members of Congress trading stocks. The STOCK Act of 2012 confirmed they owe a duty of trust over information from their jobs and required trade reporting. Ban advocates say disclosure hasn't stopped well-timed trading and the appearance of conflict erodes trust. Opponents say members shouldn't lose ordinary investing rights, and that evidence on whether members actually beat the market is mixed.
+
+Let's recap.
+
+Insider trading law grew out of a general anti-fraud rule. The early SEC leaned toward parity of information; Chiarella rejected it. Possession isn't the crime; breaching a duty is. Dirks made tippee liability derivative and required a benefit to the tipper. O'Hagan added fraud on the source. Newman tightened the benefit test; Salman restored the gift rule. The frontier is plan abuse, shadow trading and alternative data, and the same question decides all three: whose trust was deceived?
+
+Now, the quiz. Five questions.
+
+Question one. In Chiarella, the printer clearly knew the information was secret and clearly profited from it. Why wasn't his silence fraud under ten b five, and what single change in the facts would have made it fraud under the classical theory?
+
+Question two. Under the misappropriation theory in O'Hagan, who is deceived, and why does that mean disclosing your plan to trade to the source, rather than to the market, can defeat liability?
+
+Question three. Why does Dirks require a personal benefit to the tipper at all? Explain what the benefit test is a proxy for, and why a gift to a trading friend counts.
+
+Question four. A Rule ten b five one plan is supposed to show that a trade wasn't based on inside information. How could an insider abuse plans before the 2022 amendments, and how do the cooling-off period and the ban on overlapping plans each address a different abuse?
+
+Question five. In a Kyle or Glosten-Milgrom style market, explain why insider trading acts as a tax on uninformed traders, and why the Bhattacharya and Daouk finding about the first prosecution, rather than the law's passage, fits that story.
+
+Reply with your answers whenever you're ready.

@@ -748,5 +748,20 @@
       "Why does subtracting a baseline from the return leave the policy gradient unbiased, and why does it reduce variance? Connect it to the GPS clock bias.",
       "AlphaGo's first value network overfit when trained on all positions from whole games. What did it memorize, why did sampling one position per game fix it, and what is the analogous backtest mistake?"
     ]
+  },
+  {
+    "number": 51,
+    "slug": "051-insider-trading-law",
+    "title": "Insider trading law: duty, deception, and the personal benefit test",
+    "series": "afternoon",
+    "date": "2026-12-10",
+    "summary": "Why insider trading is a crime of deception and duty rather than information: Rule 10b-5's origins, Chiarella and Dirks, O'Hagan's misappropriation theory, the Newman-Salman tipping fight, and the modern frontier of 10b5-1 plans, shadow trading and alternative data, plus the microstructure case for and against the rules.",
+    "questions": [
+      "In Chiarella, the printer clearly knew the information was secret and clearly profited from it. Why wasn't his silence fraud under Rule 10b-5, and what single change in the facts would have made it fraud under the classical theory?",
+      "Under the misappropriation theory in O'Hagan, who is deceived, and why does that mean disclosing your plan to trade to the source, rather than to the market, can defeat liability?",
+      "Why does Dirks require a personal benefit to the tipper at all? What is the benefit test a proxy for, and why does a gift to a trading friend count?",
+      "How could insiders abuse Rule 10b5-1 plans before the 2022 amendments, and how do the cooling-off period and the ban on overlapping plans each address a different abuse?",
+      "In a Kyle or Glosten-Milgrom market, why does insider trading act as a tax on uninformed traders, and why does the Bhattacharya-Daouk finding about the first prosecution, rather than the law's passage, fit that story?"
+    ]
   }
 ]
