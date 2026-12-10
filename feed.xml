@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 050. Reinforcement learning, from Bellman's equation to AlphaGo</title>
+      <description>Bellman's equation and why value iteration converges (contraction), TD learning and dopamine, Q-learning and maximization bias, the deadly triad and DQN's fixes, policy gradients and the baseline (GPS clock-bias callback), AlphaGo and its game-four loss, AlphaGo Zero as policy iteration, and why markets are harder than Go.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why does the Bellman operator shrink the gap between two value-function guesses by the discount factor, and what does that imply about how many sweeps value iteration needs as the discount factor approaches one?
+2. Q-learning bootstraps on a maximum over estimated action values. Why does that maximum overestimate, and how does double Q-learning remove the bias?
+3. Why can function approximation, bootstrapping and off-policy learning diverge together when a table would converge, and what do experience replay and the target network each do about it?
+4. Why does subtracting a baseline from the return leave the policy gradient unbiased, and why does it reduce variance? Connect it to the GPS clock bias.
+5. AlphaGo's first value network overfit when trained on all positions from whole games. What did it memorize, why did sampling one position per game fix it, and what is the analogous backtest mistake?</description>
+      <itunes:summary>Bellman's equation and why value iteration converges (contraction), TD learning and dopamine, Q-learning and maximization bias, the deadly triad and DQN's fixes, policy gradients and the baseline (GPS clock-bias callback), AlphaGo and its game-four loss, AlphaGo Zero as policy iteration, and why markets are harder than Go.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why does the Bellman operator shrink the gap between two value-function guesses by the discount factor, and what does that imply about how many sweeps value iteration needs as the discount factor approaches one?
+2. Q-learning bootstraps on a maximum over estimated action values. Why does that maximum overestimate, and how does double Q-learning remove the bias?
+3. Why can function approximation, bootstrapping and off-policy learning diverge together when a table would converge, and what do experience replay and the target network each do about it?
+4. Why does subtracting a baseline from the return leave the policy gradient unbiased, and why does it reduce variance? Connect it to the GPS clock bias.
+5. AlphaGo's first value network overfit when trained on all positions from whole games. What did it memorize, why did sampling one position per game fix it, and what is the analogous backtest mistake?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/050-reinforcement-learning-bellman-to-alphago.mp3" length="8590845" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-050-reinforcement-learning-bellman-to-alphago</guid>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:23:51</itunes:duration>
+      <itunes:episode>50</itunes:episode>
+    </item>
+    <item>
       <title>PM 049. ACCTG 5110 Exam 3 review (one-off)</title>
       <description>One-off exam prep for ACCTG 5110 Exam 3: revenue recognition and percentage of completion, discontinued operations, inventory (ownership, lower of cost or NRV, FIFO/LIFO), cash, allowance for doubtful accounts, PP&amp;E costs, depreciation and disposals, intangibles and R&amp;D, business combinations and goodwill.
 

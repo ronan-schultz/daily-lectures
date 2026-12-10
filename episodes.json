@@ -733,5 +733,20 @@
       "Why do perpetual and periodic FIFO always agree, while LIFO can differ?",
       "Why is goodwill recognized only in an acquisition, and why is it tested for impairment instead of amortized?"
     ]
+  },
+  {
+    "number": 50,
+    "slug": "050-reinforcement-learning-bellman-to-alphago",
+    "title": "Reinforcement learning, from Bellman's equation to AlphaGo",
+    "series": "morning",
+    "date": "2026-12-10",
+    "summary": "Bellman's equation and why value iteration converges (contraction), TD learning and dopamine, Q-learning and maximization bias, the deadly triad and DQN's fixes, policy gradients and the baseline (GPS clock-bias callback), AlphaGo and its game-four loss, AlphaGo Zero as policy iteration, and why markets are harder than Go.",
+    "questions": [
+      "Why does the Bellman operator shrink the gap between two value-function guesses by the discount factor, and what does that imply about how many sweeps value iteration needs as the discount factor approaches one?",
+      "Q-learning bootstraps on a maximum over estimated action values. Why does that maximum overestimate, and how does double Q-learning remove the bias?",
+      "Why can function approximation, bootstrapping and off-policy learning diverge together when a table would converge, and what do experience replay and the target network each do about it?",
+      "Why does subtracting a baseline from the return leave the policy gradient unbiased, and why does it reduce variance? Connect it to the GPS clock bias.",
+      "AlphaGo's first value network overfit when trained on all positions from whole games. What did it memorize, why did sampling one position per game fix it, and what is the analogous backtest mistake?"
+    ]
   }
 ]

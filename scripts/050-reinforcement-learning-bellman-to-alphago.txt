@@ -1,0 +1,139 @@
+Seoul, March 2016. Game two of five. A machine is playing Lee Sedol, one of the best Go players of his generation, and on its thirty-seventh move it places a stone on the fifth line from the edge, out in open space, early in the game. The commentators think it is a mistake. One of them literally says he thought it was a misclick. Lee Sedol gets up and leaves the room for several minutes.
+
+Later, DeepMind said something remarkable about that move. Their own network, the one trained to imitate strong human players, put the chance that a human would play it at roughly one in ten thousand. The machine played it anyway, because a different part of the system had concluded it was good. It was. AlphaGo won that game.
+
+So where did that judgment come from? Not from imitation. It came from an idea a mathematician wrote down in the nineteen fifties: that the value of where you are equals the best thing you can do right now plus the value of where that leaves you. Tonight is the story of that one recursive sentence, from Richard Bellman to AlphaGo, including the parts that do not work, and why trading is much harder than Go.
+
+Before we start, a quick callback, because it is a weak spot from the very first episode. In GPS, your receiver's clock is wrong by some unknown offset, and that offset is common to every satellite you hear. The receiver does not try to estimate it separately or cancel it with a trick. It promotes the offset to a fourth unknown, next to the three coordinates of position, and solves for all four at once using four or more satellites. Make the nuisance an explicit unknown, then let the equations eat it. Hold onto that phrase. It comes back tonight, in a very different costume, when we get to policy gradients and the baseline.
+
+Here is the roadmap. Part one, Bellman's equation and why it converges. Part two, learning without a model: temporal difference learning and Q-learning, plus a detour into dopamine. Part three, what happens when you add neural networks, why it blew up, and how DeepMind's Atari agent patched it. Part four, policy gradients, and that callback. Part five, AlphaGo itself, including the game it lost. And part six, AlphaGo Zero, the generalization, and an honest look at reinforcement learning in markets.
+
+Part one. Bellman.
+
+Richard Bellman worked at the RAND Corporation in the early nineteen fifties on multistage decision problems. Inventory, missile allocation, replacement of equipment. In his autobiography he tells a famous story about the name. The Secretary of Defense at the time, he says, had a pathological fear of the word research, so Bellman picked a phrase that sounded impressive and that no congressman could object to: dynamic programming. Programming meant planning, in the military sense, not code. It is a great story. Historians have noted the dates do not line up perfectly with who was secretary when, so treat it as Bellman's own retelling, possibly polished.
+
+The setting is what we now call a Markov decision process. There is a state, the situation you are in. You choose an action. The world hands you a reward and moves you to a new state, randomly, with probabilities that depend only on the current state and action, not on the history. That is the Markov part. You want to maximize the sum of rewards over time, usually discounted, so a reward one step in the future counts for a fraction of a reward now. Call that fraction the discount factor. Something like zero point nine nine.
+
+Now the key move. Define the value of a state as the best expected discounted total reward you can collect starting from it. Bellman's principle of optimality says: whatever your first action, the rest of an optimal plan must itself be optimal from wherever you land. So the value of a state equals the maximum, over actions, of the expected immediate reward plus the discount factor times the expected value of the next state.
+
+Notice what just happened. An infinite-horizon optimization, over sequences of actions, collapsed into a one-step equation that the value function must satisfy at every state simultaneously. The future has been folded into a single number per state.
+
+Why should you believe you can solve it? Here is the beautiful part. Think of the right-hand side as an operator. Feed it any guess for the value function, and it spits out a new guess. Call it the Bellman operator. Take two different guesses that disagree by at most some amount anywhere. After applying the operator once, they disagree by at most the discount factor times that amount. The immediate rewards are identical on both sides and cancel; only the discounted future differs, and taking a max cannot widen a gap. So the operator is a contraction, with contraction ratio equal to the discount factor, in the worst-case norm.
+
+And contractions have a unique fixed point, and repeated application converges to it geometrically. That is the Banach fixed point theorem. So value iteration, which is just "apply the Bellman operator again and again," converges to the true value function from any starting guess. The error shrinks by the discount factor every sweep.
+
+There is a cost hiding in that sentence. With a discount factor of zero point nine nine, each sweep removes only one percent of the error. Roughly speaking, the horizon you care about is one over one minus the discount factor, about a hundred steps, and that is about how many sweeps it takes to cut the error by a factor of e. Long horizons make the problem slow, not just big.
+
+A second algorithm, from Ronald Howard in nineteen sixty, is policy iteration. Pick a policy. Evaluate it exactly, by solving a linear system. Then improve it: in every state, switch to whichever action looks best given those values. The policy improvement theorem guarantees the new policy is at least as good everywhere. Repeat. In practice it converges in a handful of iterations. Remember the shape, evaluate then improve, because AlphaGo Zero is going to be exactly this, disguised.
+
+So why is this not the end of the story? Because Bellman also coined another phrase: the curse of dimensionality. Value iteration needs a number for every state. Describe the state with ten variables, each taking a hundred values, and you need ten to the twentieth numbers. Go has around ten to the one hundred seventy legal positions.
+
+One quick bridge to your world. Pricing an American option is a Bellman equation with two actions, exercise or continue. The value today is the larger of the exercise payoff and the discounted expected value of continuing. Longstaff and Schwartz in two thousand one made it practical in high dimensions by estimating that continuation value with a regression across simulated paths. That is approximate dynamic programming, and it is the same move the rest of tonight is about: when the table is too big, replace it with a fitted function.
+
+Part two. Learning without a model.
+
+Everything so far assumed you know the transition probabilities and rewards. Usually you don't. You can only act and watch what happens. How do you solve a Bellman equation you cannot write down?
+
+The idea is older than you might think. Arthur Samuel's checkers program, in the late nineteen fifties, adjusted its evaluation of a position toward the evaluation it computed a few moves later. Samuel is also credited with popularizing the phrase machine learning. Richard Sutton formalized the idea in nineteen eighty-eight as temporal difference learning.
+
+Here is the mechanism. You are in a state with some estimated value. You take a step, get a reward, and land in a new state with its own estimated value. Now you have two estimates of the same thing. The old one, and a new one: reward received plus the discount factor times the value of where you landed. The new one is slightly better informed, because it contains one real reward. The difference between them is the temporal difference error. Nudge the old estimate a small step toward the new one.
+
+This is called bootstrapping. You are updating a guess using another guess. It sounds circular, and it is a little dangerous, as we will see. But it is also why it learns fast: you do not wait until the end of the game to learn something. Every step carries information.
+
+Now the detour I promised. In the nineteen nineties, a neuroscientist named Wolfram Schultz, no relation as far as I know, recorded dopamine neurons in monkeys. When a juice reward came unexpectedly, the neurons fired. After the monkey learned that a light predicted juice, the neurons fired at the light, and no longer at the juice. And if the light came on and the juice did not arrive, firing dipped below baseline right when the juice should have come. In nineteen ninety-seven, Schultz, Peter Dayan and Read Montague pointed out that this is exactly the temporal difference error. Dopamine appears to signal not reward, but surprise about reward. The popular line that dopamine is the pleasure chemical is an oversimplification; the better-supported version is that it carries a prediction error, though neuroscientists still argue about how complete that picture is.
+
+Back to algorithms. Temporal difference learning estimates the value of following your current policy. To control, you want something that tells you which action to take. Enter Q-learning, from Chris Watkins's nineteen eighty-nine thesis. Instead of the value of a state, learn the value of a state and action pair: the expected return if you take this action here and then behave optimally afterward. The update target is the reward plus the discount factor times the maximum Q value available in the next state.
+
+That maximum is the clever part. It means Q-learning learns about the optimal policy even while you behave some other way, say, exploring randomly ten percent of the time. That property is called off-policy learning. Watkins and Peter Dayan proved in nineteen ninety-two that, in the table setting, it converges to the optimal values, provided every state-action pair keeps getting tried and the step sizes shrink at the right rate.
+
+Here is the catch, and it should feel familiar. Your Q values are noisy estimates. When you take the maximum over noisy estimates, you systematically pick the one whose noise happened to be positive. The max of the estimates is biased upward relative to the max of the true values. That is the winner's curse. It is also exactly why the best of a hundred backtests looks better than it will trade. In reinforcement learning it is called maximization bias. The fix, double Q-learning, from Hado van Hasselt around twenty ten, keeps two independent estimates: use one to choose the best action, and the other to score it. Selection and evaluation stop sharing the same noise. It is the same logic as an out-of-sample test.
+
+Part three. Neural networks, and the deadly triad.
+
+Tables do not scale, so replace the table with a function approximator, a neural network that takes the state and outputs values. The first spectacular success was Gerald Tesauro's TD-Gammon at IBM, in the early nineties. A small neural network learned backgammon values by temporal difference learning, playing against itself. Later versions reached roughly the level of the best human players, and some of its opening choices changed how experts actually played.
+
+So everyone tried it on everything, and it often blew up. Values diverged to infinity. Why? Sutton and Andrew Barto later named the cause the deadly triad: function approximation, bootstrapping, and off-policy learning. Any two are usually fine. All three together can diverge, and Leemon Baird built a small, clean counterexample in nineteen ninety-five showing that it can happen even with a simple linear approximator.
+
+The intuition goes like this. With a table, updating one state's value touches only that state. With a network, updating one state shifts nearby states too, because parameters are shared. Now bootstrapping means your target is your own estimate of the next state. So you push the current state up, which drags the next state up, which raises the target, which pushes the current state up again. You are chasing your own tail. On-policy, the states you train on are weighted the way the dynamics actually visit them, and that weighting happens to keep things stable. Off-policy, you lose that guarantee. The contraction argument from part one quietly breaks, because the composition of the Bellman operator and the network's projection is no longer a contraction.
+
+Fast forward to DeepMind's Atari work: a preprint in twenty thirteen, then the Nature paper in twenty fifteen. One network, given only screen pixels and the score, learned to play forty-nine Atari games, many at or above the level of a professional human tester. The algorithm was Q-learning with a deep network, the full deadly triad. So how did it survive?
+
+Two patches. First, experience replay. Store past transitions in a big buffer and train on random samples from it. Consecutive frames are almost identical, and training on them in order is like running a regression on heavily autocorrelated data. Shuffling breaks the correlation. Second, a target network. Compute the bootstrapped targets with a frozen copy of the network, and only update that copy every few thousand steps. That stops the target from moving every time you take a gradient step. It is not a proof of convergence. It is engineering that makes divergence rare.
+
+And notice where it failed. Montezuma's Revenge, a game where you must do a long, specific sequence of things before seeing any reward at all, got a score near zero. Random exploration almost never stumbles onto the first reward, so there is nothing to propagate back. Sparse reward is still one of the hard problems.
+
+Part four. Policy gradients, and the callback.
+
+There is a completely different approach. Forget values. Parameterize the policy directly: a network that takes a state and outputs a probability for each action. Then do gradient ascent on expected return.
+
+But how do you take a gradient of an expectation over trajectories, when the environment is a black box you cannot differentiate? Ronald Williams's REINFORCE algorithm, from nineteen ninety-two, uses the log-derivative trick. The gradient of expected return equals the expected value of the return times the gradient of the log-probability of the actions you took. In words: after an episode, raise the probability of every action you took in proportion to how well the episode went. Good outcomes get reinforced, bad ones suppressed. You never need to differentiate the environment, only your own policy.
+
+The problem is variance. Suppose every episode scores between ninety and a hundred. Then every action gets reinforced, just by different amounts, and the signal you actually want, the difference between ninety and a hundred, is buried under a huge common component.
+
+Here is the callback. Subtract a baseline. Instead of multiplying by the return, multiply by the return minus some reference level, ideally the expected return from that state. Does that bias the gradient? No, and the reason is clean. The expected value of the gradient of the log-probability, under the policy itself, is zero, because probabilities always sum to one, so their total change is zero. Any baseline that does not depend on the action therefore contributes zero on average. It changes the variance, not the mean.
+
+That is GPS all over again. A large common offset, shared across every measurement, swamps the signal. You do not ignore it. You name it, model it explicitly, and remove it. In GPS the common clock bias becomes the fourth unknown. In policy gradients the common level of return becomes the baseline, and what is left, return minus baseline, is called the advantage: how much better this action did than usual.
+
+If you learn that baseline with a value network, you get actor-critic methods. The actor is the policy; the critic is the value estimate. Proximal policy optimization, the workhorse behind the language model fine-tuning we covered in episode twenty-one, is an actor-critic method with a leash that stops each update from moving the policy too far. Same family tree.
+
+Part five. AlphaGo.
+
+Why was Go the holdout? Two reasons. Branching factor: a chess position has around thirty-five legal moves, a Go position around two hundred fifty. And evaluation: in chess, counting material gets you surprisingly far. In Go, nobody could write a decent function that looks at a board and says who is winning.
+
+The first crack came around two thousand six, from Monte Carlo tree search. Rémi Coulom's work, and the UCT algorithm of Levente Kocsis and Csaba Szepesvári. Here is the idea. To evaluate a position, play many fast random games from it to the end and count wins. Grow a search tree selectively, spending more simulations on moves that look promising but still giving some to moves that are under-explored. That balance comes from the bandit literature: pick the move with the highest average result plus a bonus that shrinks as you visit it more. Monte Carlo search took Go programs from weak to strong amateur. Not to professional.
+
+AlphaGo, published in Nature in January twenty sixteen, kept the tree search and replaced its weakest parts with networks. Four ingredients.
+
+First, a policy network trained by plain supervised learning on about thirty million positions from games played by strong amateurs on an internet server, learning to predict the human move. It reached about fifty-seven percent accuracy, well above previous programs.
+
+Second, that network was improved by reinforcement learning: play against earlier versions of itself, apply policy gradients, raise the probability of moves in games it won.
+
+Third, a value network: look at a board, output the probability of winning. And here is a detail I love, because it is about overfitting. Their first attempt trained on positions from complete games, and the network memorized. Why? Positions within a single game are nearly identical and share exactly the same outcome label. So the network learned to recognize which game a position came from and recalled its result. The fix was to sample only one position from each self-play game, which required generating about thirty million separate games. If you have ever had a model look brilliant because the training and test sets contained overlapping windows of the same time series, this is that bug.
+
+Fourth, tree search to combine them. The policy network acts as a prior, telling search which moves are worth considering, which cuts the effective branching factor enormously. Leaf positions are evaluated by a mix of the value network and a fast rollout.
+
+Now back to move thirty-seven. The prior from the human-imitation network said one in ten thousand. But search does not just obey the prior. It also explores, and once it looked at that move, the value estimates came back strong, and the visit counts flowed toward it. The prior said humans don't play this. The evaluation said it wins. Search let evaluation overrule imitation.
+
+The famous result: AlphaGo had already beaten the European champion Fan Hui five to zero in October twenty fifteen, and then beat Lee Sedol four games to one.
+
+But the one loss is the more interesting game. In game four, Lee played his own move seventy-eight, a wedge in the center that commentators called a divine move. AlphaGo's own estimate apparently put that move as very unlikely, so search had spent almost no simulations on it, and it had not seen the refutation coming. After it, AlphaGo's play deteriorated into moves that even amateurs could see were bad. What does that tell you? The prior that makes search efficient is also a blind spot. Pruning is a bet, and a low-probability branch that you never explore is a risk you are not measuring. That should sound like every tail-risk discussion we have had.
+
+Part six. Zero, and the honest part.
+
+In twenty seventeen, AlphaGo Zero threw away the human games entirely. One network with two heads, policy and value. Start from random play. Learn only from self-play.
+
+And here is why it works, in Bellman's language. Tree search, guided by the current network, produces a better move distribution than the raw network does. So search is a policy improvement operator. Then train the network's policy head to imitate the search's visit counts, and its value head to predict the game's actual winner. That is policy evaluation. Then search again with the better network. Evaluate, improve, repeat. It is Howard's policy iteration from nineteen sixty, with a neural network as the table and tree search as the improvement step.
+
+The result beat the version that defeated Lee Sedol one hundred games to zero, after about three days of training. AlphaZero then did the same for chess and shogi, and MuZero went further by learning its own model of the rules, planning inside a learned simulator.
+
+Now the cautionary coda. In twenty twenty-three, researchers trained an adversarial policy against KataGo, an open-source superhuman Go program. The adversary was not good at Go in any general sense, yet it found a strategy that tricked KataGo into blundering whole groups, by building a large circular structure the network misjudged. Then a strong amateur, Kellin Pelrine, learned the trick and beat top programs with it, by hand. Superhuman on average, exploitable in a specific corner of the state space nobody trained on. Sound familiar?
+
+So, finance. Why hasn't this conquered trading? Go has properties markets lack. First, a perfect simulator. AlphaGo Zero played millions of games for free; you get one history of the market, and you cannot replay it with a different action. Second, stationarity. Go's rules never change; market regimes do, and the past is a biased sample of the future. Third, your actions move the environment. A backtest assumes you trade without impact, and other participants adapt to your behavior, which turns the problem from a single-agent decision into a game. Fourth, signal to noise. A Go game ends with a clean win or loss. A daily return is mostly noise, so reward-driven learning has very little to learn from. Combine a flexible learner, a noisy reward, and one path, and you have built a machine for maximization bias.
+
+Where it does work is where you can build a credible simulator and the objective is local. Optimal execution, deciding how to slice a large order over time: Nevmyvaka, Feng and Kearns applied reinforcement learning to it in two thousand six, using real limit order book data. Market making in simulated order books. And deep hedging, from Buehler and coauthors in twenty nineteen, which learns hedging strategies under transaction costs where Black-Scholes delta is not optimal. In each case the task is closer to a well-specified Bellman problem and further from "predict the market."
+
+Let's recap.
+
+Bellman's equation says the value of a state is the best immediate reward plus the discounted value of where you land. The Bellman operator is a contraction with ratio equal to the discount factor, so value iteration converges, and policy iteration alternates evaluation and improvement. The curse of dimensionality forces approximation, and American option pricing by regression is one example.
+
+Temporal difference learning bootstraps from its own next-step estimate, and dopamine looks a lot like its error signal. Q-learning learns the optimal policy off-policy by bootstrapping on a maximum, and that maximum is biased upward, the winner's curse, fixed by double Q-learning.
+
+Function approximation, bootstrapping and off-policy learning together form the deadly triad. Deep Q-networks survived it with experience replay and target networks.
+
+Policy gradients raise the log-probability of actions in proportion to return, and a baseline cuts variance without adding bias, because the expected score function is zero. The GPS lesson in a new costume.
+
+AlphaGo combined imitation, self-play, a value network trained on one position per game, and tree search, which let evaluation overrule the prior on move thirty-seven. AlphaGo Zero turned search into a policy improvement operator: policy iteration, again. And markets lack the simulator, stationarity and clean reward that made all of that possible.
+
+Now, five questions. Take your time with each.
+
+Question one. Why does the Bellman operator shrink the gap between two value function guesses by the discount factor, and what does that imply about how many sweeps value iteration needs as the discount factor approaches one?
+
+Question two. Q-learning bootstraps on a maximum over estimated action values. Why does that maximum overestimate, and how does double Q-learning remove the bias?
+
+Question three. Why can function approximation, bootstrapping and off-policy learning diverge together when a table would converge, and what does each of experience replay and the target network do about it?
+
+Question four. Why does subtracting a baseline from the return leave the policy gradient unbiased, and why does it reduce variance? Connect it to the GPS clock bias.
+
+Question five. AlphaGo's first value network overfit when trained on all positions from whole games. What exactly did it memorize, why did sampling one position per game fix it, and what is the analogous mistake in a financial backtest?
+
+That's the lecture. Reply in the chat with your answers, and I'll grade them.
