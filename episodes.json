@@ -763,5 +763,20 @@
       "How could insiders abuse Rule 10b5-1 plans before the 2022 amendments, and how do the cooling-off period and the ban on overlapping plans each address a different abuse?",
       "In a Kyle or Glosten-Milgrom market, why does insider trading act as a tax on uninformed traders, and why does the Bhattacharya-Daouk finding about the first prosecution, rather than the law's passage, fit that story?"
     ]
+  },
+  {
+    "number": 52,
+    "slug": "052-markov-chain-monte-carlo",
+    "title": "Markov chain Monte Carlo: sampling from a distribution you cannot write down",
+    "series": "morning",
+    "date": "2026-12-11",
+    "summary": "Why high-dimensional integrals defeat grids and importance sampling, how the 1953 Metropolis rule cancels the normalizing constant, what convergence guarantees do and don't promise (mixing, autocorrelation, multimodality), how Hamiltonian Monte Carlo and NUTS use gradients and physics to scale, and how MCMC is diagnosed and used in quant finance.",
+    "questions": [
+      "In the Metropolis algorithm, why does the normalizing constant of the target distribution never need to be computed, and why is that exactly the property that makes the method useful for Bayesian posteriors?",
+      "Detailed balance is the usual proof that the Metropolis chain targets the right distribution. Explain in words why balanced pairwise flows imply the distribution is stationary, and why detailed balance is sufficient but not necessary.",
+      "For random-walk Metropolis, why do both a very small step size and a very large step size produce a poor sampler, even though one gives a high acceptance rate and the other a low one? What quantity actually measures how good the sampler is?",
+      "Why does Hamiltonian Monte Carlo achieve high acceptance rates even while making large moves, and what role do the time-reversibility and volume preservation of the leapfrog integrator play in keeping the method exact?",
+      "Suppose four chains, started far apart, all report an R-hat very close to one. Why does that still not prove the sampler has converged to the true posterior? Describe a concrete situation in which every chain could agree and still be wrong."
+    ]
   }
 ]

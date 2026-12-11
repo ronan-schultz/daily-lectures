@@ -1,0 +1,129 @@
+Markov chain Monte Carlo: how to sample from a distribution you cannot even write down.
+
+A psychologist who worked with the California state prison system once walked into the drop-in statistical consulting service at Stanford. She was carrying coded messages that inmates had passed to each other. Short notes, written in a made-up alphabet of symbols. Could anyone read them?
+
+A graduate student named Marc Coram took the problem. He assumed it was a simple substitution cipher: each symbol stands for one letter. The trouble is the number of possible keys. Twenty-six letters can be assigned in twenty-six factorial ways, which is about four times ten to the twenty-six. You cannot try them all. You cannot even try a meaningful fraction of them.
+
+So he did something stranger. He took a long English text, War and Peace, and counted how often each letter follows each other letter. That gave him a score for any proposed key: decode the message, and ask how English-like the pairs of letters look. Then he started from a random key and took a random walk. At each step, swap two letters in the key. If the decoded text gets more English-like, accept the swap. If it gets less English-like, accept it anyway, sometimes, with a probability that shrinks the worse the swap is.
+
+Run long enough, the gibberish turned into readable text. A mix of English, Spanish and prison slang, as it happens, which helps explain why it had stumped people. On a test passage from Hamlet, the same method produced readable text in about two thousand steps. Persi Diaconis later opened a survey article with this story, and he called the method behind it a revolution.
+
+That method is Markov chain Monte Carlo. Tonight we will build it from the ground up: why we need it, the one-line trick that makes it work, why it is guaranteed to converge and why that guarantee is weaker than it sounds, how it breaks in high dimensions, and how Hamiltonian Monte Carlo fixed much of that by borrowing from physics. We will finish with how you know, or more honestly fail to know, that your chain has converged, and where this shows up in quantitative finance.
+
+Part one. The problem: integrals you cannot do.
+
+Start with the setting that made this matter for statistics. You have a model with parameters, and you have data. Bayes' rule says the posterior distribution of the parameters is proportional to the likelihood times the prior. Proportional. To make it an actual probability distribution, you divide by a normalizing constant, which is the integral of likelihood times prior over every possible parameter value.
+
+For one parameter, that integral is easy. Put down a grid of a hundred points and add up. For two parameters, ten thousand points. For fifty parameters, which is a modest hierarchical model, a grid of a hundred points per axis has ten to the hundred points. The grid is dead.
+
+And notice: it is not just the normalizing constant. Everything you want from a posterior is an integral. The posterior mean is an integral. The probability that a coefficient is positive is an integral. A predictive distribution for tomorrow's return is an integral. In finance it is the same story without the Bayesian language: an option price is an expectation under a pricing measure, which is an integral over paths.
+
+The classical answer is Monte Carlo. If you can draw independent samples from the distribution, the average of a function over those samples converges to its expectation, and the error shrinks like one over the square root of the number of samples. Here is the remarkable part. That rate does not depend on the dimension. A thousand samples gives you roughly three percent relative error whether the space has two dimensions or two thousand.
+
+Here is the catch. That only works if you can draw independent samples. And for a posterior known only up to a constant, in fifty dimensions, with a shape nobody has a formula for, you cannot.
+
+You might try importance sampling: draw from something easy, like a big Gaussian, and reweight each draw by the ratio of the target density to the easy density. In low dimensions, fine. In high dimensions, the weights collapse. One draw ends up with nearly all the weight and the rest are worthless. The reason is a geometric fact worth carrying around. In high dimensions, almost all of a distribution's mass sits in a thin shell, called the typical set, that is nowhere near the peak. For a standard Gaussian in a hundred dimensions, the density is highest at the origin, but almost no samples land near the origin. They land at a distance of about ten, the square root of the dimension, in a thin shell. Unless your easy distribution puts its own shell in exactly the same place with exactly the same shape, almost every draw lands where the target has essentially no mass.
+
+So we need a method that finds the typical set on its own and stays in it. That is what a Markov chain can do.
+
+Part two. The Metropolis trick.
+
+The idea is to design a random walk whose long-run distribution is the one you want. You do not sample the target directly. You wander, and you arrange the rules of wandering so that the fraction of time you spend in any region converges to that region's probability.
+
+The method comes from Los Alamos. In nineteen fifty-three, Nicholas Metropolis, Arianna and Marshall Rosenbluth, and Augusta and Edward Teller published a paper called Equation of State Calculations by Fast Computing Machines. The machine was the MANIAC, one of the early stored-program computers. The physics problem was a box of hard disks: what is the pressure of a liquid, given that configurations are weighted by the Boltzmann factor, e to the minus energy over temperature? Same structure as our posterior. The weight of each configuration is easy to compute. The normalizing constant, the partition function, is an integral over the positions of hundreds of particles. Impossible.
+
+A word on credit, because the name is a little unfair. Metropolis was first author and ran the computing group. By Marshall Rosenbluth's own later account, he and Arianna did most of the actual work, and Arianna wrote the code for the MANIAC. The algorithm still carries Metropolis's name.
+
+Here is the algorithm. You are at some point. Propose a move to a nearby point, using a symmetric proposal, say a small Gaussian step, so that proposing a move from here to there is exactly as likely as proposing the reverse. Now compute the ratio of the target density at the proposed point to the target density at the current point. If the ratio is bigger than one, the new point is more probable: move. If it is less than one, move with probability equal to the ratio. Otherwise, stay where you are, and count the current point again.
+
+Look at what that ratio does. The target density is likelihood times prior divided by the normalizing constant. In the ratio, the normalizing constant appears on top and on the bottom, and cancels. You never need it. That is the entire trick. The thing that made the problem impossible drops out of the algorithm.
+
+Why does this produce the right distribution? The standard argument is detailed balance. Imagine many walkers spread across the space according to the target distribution. Consider any two points, call them here and there. The flow of walkers from here to there is the density at here, times the chance of proposing there, times the chance of accepting. The flow back is the same expression with the roles swapped. Work through the acceptance rule and you find that the two flows are exactly equal. If every pairwise flow balances, the distribution of walkers never changes. The target is a stationary distribution of the chain.
+
+Two refinements followed. In nineteen seventy, W. K. Hastings, working at Toronto, showed how to use asymmetric proposals: multiply the density ratio by the ratio of reverse to forward proposal probabilities, and detailed balance still holds. That is the Metropolis-Hastings algorithm.
+
+The second refinement is the Gibbs sampler. Instead of moving all coordinates at once, update one coordinate at a time, drawing it exactly from its conditional distribution given all the others. In many models, those one-dimensional conditionals are standard distributions you can sample directly, even when the joint distribution is a mess. Gibbs sampling is a special case of Metropolis-Hastings in which every proposal is accepted. Stuart and Donald Geman named it in nineteen eighty-four, in a paper on restoring noisy images, after the physicist Josiah Willard Gibbs.
+
+Now a historical puzzle. The method existed in physics from nineteen fifty-three. Why did statistics take almost forty years to adopt it? The usual turning point is a nineteen ninety paper by Alan Gelfand and Adrian Smith showing statisticians that Gibbs sampling could compute posteriors for models they actually cared about. Computing power had caught up, and the two communities had barely been reading each other. Within a few years, Bayesian statistics went from a mostly philosophical position to a practical toolkit. The software package BUGS, Bayesian inference Using Gibbs Sampling, came out of Cambridge in the early nineties and put it on every applied statistician's desk.
+
+Part three. Why it converges, and why that is not enough.
+
+The convergence guarantee goes like this. If the chain has the target as its stationary distribution, and it is irreducible, meaning it can get from any region to any other, and aperiodic, meaning it does not cycle on a fixed schedule, then two things hold. The distribution of the chain's position converges to the target from any starting point. And the ergodic theorem for Markov chains says that time averages along a single run converge to expectations under the target. So you can average a function along your chain and get the integral you wanted.
+
+Here is a common oversimplification worth correcting. People often say the chain needs detailed balance. It does not. Detailed balance is sufficient for stationarity, not necessary. Some of the best modern samplers deliberately break it, keeping a sense of direction so they do not dither back and forth, while still preserving the target. The real requirement is that the target is stationary and the chain is ergodic.
+
+Now the weakness. That theorem is asymptotic. It says the chain converges eventually. It says nothing about how long eventually is. The question that matters in practice is the mixing time: how many steps until the chain's distribution is close to the target, no matter where it started?
+
+The cleanest example of a mixing time is shuffling cards. A riffle shuffle is a Markov chain on the fifty-two factorial orderings of a deck, and its stationary distribution is uniform. In nineteen ninety-two, Dave Bayer and Persi Diaconis worked out exactly how far from uniform the deck is after each shuffle. The answer has a striking shape. After four or five shuffles, the deck is still very far from random. Then, around six and seven, the distance drops sharply toward zero, and further shuffles barely help. That is where the folk rule of seven shuffles comes from. The sharp drop has a name, the cutoff phenomenon. A chain can look stuck, then mix almost all at once.
+
+Mixing time has a practical twin: autocorrelation. Successive states of a chain are not independent. Each one is a small perturbation of the last. So ten thousand draws carry less information than ten thousand independent draws. The effective sample size measures how much less. It is the number of draws divided by one plus twice the sum of the autocorrelations at every lag. A sticky chain, with autocorrelation that dies slowly, can turn ten thousand draws into an effective sample of a hundred. Your Monte Carlo error then behaves like one over the square root of a hundred, not ten thousand.
+
+This creates the central tuning problem for random-walk Metropolis. The step size. Take tiny steps, and almost every proposal is accepted, but you crawl, so successive draws are nearly identical. Take huge steps, and you propose wild jumps into regions of low density, so almost every proposal is rejected and you sit still, repeating the same point. Both extremes give high autocorrelation. The sweet spot is in between.
+
+There is a famous number here. In nineteen ninety-seven, Gareth Roberts, Andrew Gelman and Wally Gilks studied random-walk Metropolis on high-dimensional targets of a particular simple form, and showed that efficiency is maximized when about twenty-three point four percent of proposals are accepted. It is often quoted as a universal law. It is not. It is an asymptotic result for a specific class of targets. But it is a good rule of thumb, and it carries a lesson that surprises people: an efficient sampler rejects most of what it proposes.
+
+Then there is the failure mode no tuning fixes: multiple modes. Suppose the target has two peaks separated by a deep valley of low probability. A local random walk that finds one peak will almost never cross the valley, because every step into it is likely rejected. The chain looks perfectly converged. Its traces look stable. And it is reporting half of the distribution as if it were all of it. The standard remedies borrow temperature from physics: run several chains at higher temperatures, where the target is flattened and valleys are shallow, and let them swap states with the cold chain. That is parallel tempering. The same idea, used to find a single best point by slowly lowering the temperature, is simulated annealing, published by Kirkpatrick, Gelatt and Vecchi in nineteen eighty-three.
+
+Part four. The curse of dimension, and Hamiltonian Monte Carlo.
+
+Random-walk Metropolis has a scaling problem. As the dimension grows, the typical set becomes a thinner shell. A random step in a random direction almost always points partly off the shell, into low density. To keep the acceptance rate reasonable, the step size has to shrink like one over the square root of the dimension. And a random walk with small steps covers distance only like the square root of the number of steps. Put those together, and the number of steps needed to traverse the distribution grows roughly in proportion to the dimension. That sounds polite, but correlated, badly scaled targets make it much worse, and real posteriors are correlated and badly scaled.
+
+The fix is to stop guessing directions. Use the gradient. And use it in a particular way that came, again, from physics.
+
+In nineteen eighty-seven, Simon Duane, Anthony Kennedy, Brian Pendleton and Duncan Roweth introduced Hybrid Monte Carlo for lattice quantum chromodynamics. Radford Neal brought it to statistics, where it is now called Hamiltonian Monte Carlo. Here is the picture.
+
+Think of the negative log of the target density as a landscape, with valleys where probability is high. Place a frictionless puck on that landscape. Give it a random kick: draw a momentum from a Gaussian. Now let physics run. The puck rolls downhill, speeds up, coasts through the valley, climbs the other side, slows, turns around. Total energy, potential plus kinetic, is conserved. Follow the trajectory for a while, stop, and take wherever the puck ended up as your proposal. Then draw a fresh random kick and repeat.
+
+Why is that a good proposal? Because the trajectory follows the shape of the distribution. It moves along the typical set rather than stepping randomly off it. A single trajectory can carry you to the far side of the distribution, so successive draws are nearly uncorrelated. And because energy is conserved, the proposed point has almost the same total energy as the starting point, which means the acceptance probability is close to one.
+
+There is a subtlety that makes the whole thing work. You cannot solve the equations of motion exactly, so you simulate them with discrete time steps. Most numerical integrators would slowly drift and destroy the method. Hamiltonian Monte Carlo uses the leapfrog integrator: half a step of momentum, a full step of position, another half step of momentum. Leapfrog has two properties that matter here. It is time-reversible, and it preserves volume in the joint space of positions and momenta. Those are exactly the properties you need for a simple Metropolis correction to be valid. The integrator makes small energy errors, the accept-reject step corrects for them, and the result is still exact in the long run, not an approximation.
+
+The payoff is in the scaling. Under the same kind of idealized analysis that gave twenty-three point four percent, the cost of Hamiltonian Monte Carlo grows only like the dimension to the one-quarter power, versus roughly linear for the random walk. Optimal acceptance there is around sixty-five percent.
+
+The remaining pain was tuning. How long should each trajectory run? Too short and you are back to a random walk. Too long and the puck makes a U-turn and comes back toward where it started, wasting computation. In twenty fourteen, Matthew Hoffman and Andrew Gelman published the No-U-Turn Sampler, which runs the trajectory until it starts to double back, and does so in a way that still preserves the target. That algorithm became the default engine of Stan, and of most modern probabilistic programming.
+
+Hamiltonian Monte Carlo also gave us a diagnostic the random walk never had. Consider Neal's funnel: a hierarchical model where one parameter controls the scale of the others. When that scale parameter is large, the other parameters spread widely. When it is small, they are squeezed into a narrow neck. A sampler with one step size cannot handle both the mouth and the neck. A random walk simply fails to enter the neck and gives biased answers silently. Hamiltonian Monte Carlo fails loudly: in the neck, the leapfrog integrator becomes unstable, and the energy error blows up. That event is called a divergence, and Stan reports it. A divergence is not a nuisance warning. It means part of the distribution is not being explored. The usual cure is to rewrite the model, the non-centered parameterization, so the sampler sees a friendlier geometry, without changing the model itself.
+
+Part five. Did it converge? And where quants use it.
+
+Here is the honest answer about convergence: you cannot prove it from the output. You can only detect failure. A chain stuck in one mode of a two-mode distribution produces output indistinguishable, from the inside, from a chain that converged to a one-mode distribution.
+
+So the practice is to look for disagreement. Run several chains from widely dispersed starting points. If they have all found the same distribution, their within-chain variation should match the variation between chains. Andrew Gelman and Donald Rubin turned that into a statistic in nineteen ninety-two, now called R-hat: roughly, the square root of the ratio of total variance to within-chain variance. If the chains agree, it is close to one. The old rule of thumb accepted anything below one point one. A twenty twenty-one revision by Aki Vehtari and coauthors made the statistic more robust to heavy tails and recommended a stricter threshold of one point zero one.
+
+Another popular habit deserves scrutiny: burn-in. People throw away the first chunk of a chain to forget the starting point. That is reasonable, but it is not magic, and some statisticians, Charles Geyer most vocally, argue it is overrated. If you start in the typical set, there is nothing to forget. If you start far away, burn-in helps, but no fixed number of discarded draws certifies anything. The real questions are still mixing and effective sample size.
+
+Now, finance. Where does this earn its keep?
+
+The classic example is stochastic volatility. In a stochastic volatility model, the log of variance follows its own random process, and you never observe it. You only see returns. The likelihood requires integrating over every possible hidden volatility path: one latent variable per day, so thousands of dimensions. In nineteen ninety-four, Eric Jacquier, Nicholas Polson and Peter Rossi showed how to fit these models by MCMC, treating each day's hidden volatility as a parameter and sampling it alongside the rest. That opened a whole line of work: jumps in returns and in volatility, regime switches, models where the hidden state is the point.
+
+A second use is parameter uncertainty. A portfolio optimizer fed point estimates of expected returns treats those estimates as truth, and as we discussed with random matrix theory in episode thirty-five, it ends up maximizing estimation error. A Bayesian treats expected returns and covariances as uncertain. The predictive distribution of next period's return then integrates over that uncertainty, which fattens the tails and typically pulls the optimal portfolio toward caution. MCMC is how you compute that predictive distribution when the model is richer than a textbook conjugate prior.
+
+A third is hierarchical shrinkage. Estimating alphas for two thousand stocks, or the skill of five hundred fund managers, or a factor's premium across forty countries, you want each estimate to borrow strength from the group. The amount of borrowing should itself be learned from the data. That is a hierarchical model, and it is exactly the funnel geometry we just described. This is a case where the tool and its failure modes arrive together.
+
+And a contrast worth keeping clear. Fitting by optimization gives you one point, the mode. Sampling gives you the whole distribution, which lets you report uncertainty honestly and average over it. But the mode can be an atypical point in high dimensions, for the same reason the Gaussian's peak at the origin is atypical. In a hundred dimensions, the most likely single point is not where the probability is.
+
+Let me recap.
+
+The problem is integrals in high dimensions: posterior means, predictive distributions, prices. Grids die exponentially. Plain Monte Carlo would be fine, with error falling like one over the square root of the sample size regardless of dimension, but you cannot draw independent samples from a distribution known only up to a constant, and importance sampling collapses because the mass lives in a thin typical set away from the peak.
+
+Metropolis and colleagues in nineteen fifty-three built a random walk whose stationary distribution is the target. Their acceptance rule uses only a ratio of densities, so the normalizing constant cancels. Detailed balance shows the target is stationary. Hastings generalized the proposals, and Gibbs sampling updates one coordinate at a time from its exact conditional. Gelfand and Smith brought it into statistics in nineteen ninety.
+
+Convergence is guaranteed asymptotically, but mixing time and autocorrelation decide whether your answer is any good. Effective sample size measures the damage. Step size trades acceptance against movement, with twenty-three point four percent as a rule of thumb. Multiple modes defeat local samplers silently, and tempering helps.
+
+Hamiltonian Monte Carlo uses gradients and a simulated physical trajectory to move along the typical set, with a leapfrog integrator whose reversibility and volume preservation keep the method exact. NUTS automates trajectory length, and divergences flag geometry the sampler cannot handle.
+
+You can never prove convergence from output, only detect failure, which is why we run multiple chains and check R-hat. In finance, MCMC fits stochastic volatility, integrates over parameter uncertainty, and powers hierarchical shrinkage.
+
+Now, five questions. Take your time with each.
+
+Question one. In the Metropolis algorithm, why does the normalizing constant of the target distribution never need to be computed, and why is that exactly the property that makes the method useful for Bayesian posteriors?
+
+Question two. Detailed balance is the usual proof that the Metropolis chain targets the right distribution. Explain in words why balanced pairwise flows imply the distribution is stationary, and why detailed balance is sufficient but not necessary.
+
+Question three. For random-walk Metropolis, why do both a very small step size and a very large step size produce a poor sampler, even though one gives a high acceptance rate and the other a low one? What quantity actually measures how good the sampler is?
+
+Question four. Why does Hamiltonian Monte Carlo achieve high acceptance rates even while making large moves, and what role do the time-reversibility and volume preservation of the leapfrog integrator play in keeping the method exact?
+
+Question five. Suppose four chains, started far apart, all report an R-hat very close to one. Why does that still not prove the sampler has converged to the true posterior? Describe a concrete situation in which every chain could agree and still be wrong.
+
+That is the lecture. Reply with your answers whenever you are ready.

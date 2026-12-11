@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 052. Markov chain Monte Carlo: sampling from a distribution you cannot write down</title>
+      <description>Why high-dimensional integrals defeat grids and importance sampling, how the 1953 Metropolis rule cancels the normalizing constant, what convergence guarantees do and don't promise (mixing, autocorrelation, multimodality), how Hamiltonian Monte Carlo and NUTS use gradients and physics to scale, and how MCMC is diagnosed and used in quant finance.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In the Metropolis algorithm, why does the normalizing constant of the target distribution never need to be computed, and why is that exactly the property that makes the method useful for Bayesian posteriors?
+2. Detailed balance is the usual proof that the Metropolis chain targets the right distribution. Explain in words why balanced pairwise flows imply the distribution is stationary, and why detailed balance is sufficient but not necessary.
+3. For random-walk Metropolis, why do both a very small step size and a very large step size produce a poor sampler, even though one gives a high acceptance rate and the other a low one? What quantity actually measures how good the sampler is?
+4. Why does Hamiltonian Monte Carlo achieve high acceptance rates even while making large moves, and what role do the time-reversibility and volume preservation of the leapfrog integrator play in keeping the method exact?
+5. Suppose four chains, started far apart, all report an R-hat very close to one. Why does that still not prove the sampler has converged to the true posterior? Describe a concrete situation in which every chain could agree and still be wrong.</description>
+      <itunes:summary>Why high-dimensional integrals defeat grids and importance sampling, how the 1953 Metropolis rule cancels the normalizing constant, what convergence guarantees do and don't promise (mixing, autocorrelation, multimodality), how Hamiltonian Monte Carlo and NUTS use gradients and physics to scale, and how MCMC is diagnosed and used in quant finance.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In the Metropolis algorithm, why does the normalizing constant of the target distribution never need to be computed, and why is that exactly the property that makes the method useful for Bayesian posteriors?
+2. Detailed balance is the usual proof that the Metropolis chain targets the right distribution. Explain in words why balanced pairwise flows imply the distribution is stationary, and why detailed balance is sufficient but not necessary.
+3. For random-walk Metropolis, why do both a very small step size and a very large step size produce a poor sampler, even though one gives a high acceptance rate and the other a low one? What quantity actually measures how good the sampler is?
+4. Why does Hamiltonian Monte Carlo achieve high acceptance rates even while making large moves, and what role do the time-reversibility and volume preservation of the leapfrog integrator play in keeping the method exact?
+5. Suppose four chains, started far apart, all report an R-hat very close to one. Why does that still not prove the sampler has converged to the true posterior? Describe a concrete situation in which every chain could agree and still be wrong.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/052-markov-chain-monte-carlo.mp3" length="8363469" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-052-markov-chain-monte-carlo</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:23:13</itunes:duration>
+      <itunes:episode>52</itunes:episode>
+    </item>
+    <item>
       <title>PM 051. Insider trading law: duty, deception, and the personal benefit test</title>
       <description>Why insider trading is a crime of deception and duty rather than information: Rule 10b-5's origins, Chiarella and Dirks, O'Hagan's misappropriation theory, the Newman-Salman tipping fight, and the modern frontier of 10b5-1 plans, shadow trading and alternative data, plus the microstructure case for and against the rules.
 
