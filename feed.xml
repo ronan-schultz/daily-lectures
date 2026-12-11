@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 053. How money is created: loans make deposits, and the multiplier myth</title>
+      <description>Why most money is bank deposits, where the textbook money multiplier gets causality backwards, how a loan creates a deposit and what actually limits bank money creation, how quantitative easing, Treasury flows and bank runs fit the picture, and the century-long debate over full reserve banking from the Chicago Plan to stablecoins.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. When a bank makes a new loan, explain in balance sheet terms why new money is created, and why repaying that loan destroys money. What happens on each side of the bank's balance sheet?
+2. The textbook money multiplier says broad money equals the monetary base times one over the reserve ratio. Give two pieces of evidence against treating that as a mechanical relationship, and explain the deeper reason it fails: what do central banks actually control?
+3. If an individual bank creates a deposit when it lends, why can't a single bank expand lending without limit, while the banking system as a whole does not face the same constraint? Explain the role of reserves and interbank settlement.
+4. Why does quantitative easing create broad money when the central bank buys bonds from a pension fund, but not when it buys them from a bank? And how does this explain why the measured multiplier collapsed after 2008?
+5. Explain the core trade-off in the full reserve banking debate. What does combining liquid deposits with illiquid loans buy the economy, according to opponents of narrow banking, and why do critics expect money-like claims to migrate to shadow banks if that combination is banned?</description>
+      <itunes:summary>Why most money is bank deposits, where the textbook money multiplier gets causality backwards, how a loan creates a deposit and what actually limits bank money creation, how quantitative easing, Treasury flows and bank runs fit the picture, and the century-long debate over full reserve banking from the Chicago Plan to stablecoins.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. When a bank makes a new loan, explain in balance sheet terms why new money is created, and why repaying that loan destroys money. What happens on each side of the bank's balance sheet?
+2. The textbook money multiplier says broad money equals the monetary base times one over the reserve ratio. Give two pieces of evidence against treating that as a mechanical relationship, and explain the deeper reason it fails: what do central banks actually control?
+3. If an individual bank creates a deposit when it lends, why can't a single bank expand lending without limit, while the banking system as a whole does not face the same constraint? Explain the role of reserves and interbank settlement.
+4. Why does quantitative easing create broad money when the central bank buys bonds from a pension fund, but not when it buys them from a bank? And how does this explain why the measured multiplier collapsed after 2008?
+5. Explain the core trade-off in the full reserve banking debate. What does combining liquid deposits with illiquid loans buy the economy, according to opponents of narrow banking, and why do critics expect money-like claims to migrate to shadow banks if that combination is banned?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/053-how-money-is-created.mp3" length="8787549" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-053-how-money-is-created</guid>
+      <pubDate>Fri, 11 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:24:24</itunes:duration>
+      <itunes:episode>53</itunes:episode>
+    </item>
+    <item>
       <title>AM 052. Markov chain Monte Carlo: sampling from a distribution you cannot write down</title>
       <description>Why high-dimensional integrals defeat grids and importance sampling, how the 1953 Metropolis rule cancels the normalizing constant, what convergence guarantees do and don't promise (mixing, autocorrelation, multimodality), how Hamiltonian Monte Carlo and NUTS use gradients and physics to scale, and how MCMC is diagnosed and used in quant finance.
 

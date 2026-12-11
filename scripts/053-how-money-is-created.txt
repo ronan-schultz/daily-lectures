@@ -1,0 +1,139 @@
+In 2013, an economist named Richard Werner walked into a small cooperative bank in a Bavarian village called Wartenberg and asked to borrow two hundred thousand euros. The loan itself was not the point. The point was the paperwork. Werner had the bank's permission to watch its internal accounts, line by line, while the loan was booked, because he wanted to settle a question that economists had been arguing about for a hundred years. When a bank makes a loan, where does the money come from?
+
+There are three possible answers. One: the bank lends out money that savers deposited earlier. It is a middleman. Two: the bank system as a whole creates money, but any single bank only lends out reserves it already has, and the creation happens in a chain, bank to bank. That is the money multiplier, the version in most introductory textbooks. Three: each individual bank creates new money at the moment it lends, by typing a number into the borrower's account.
+
+Werner watched. The bank did not move funds from some other account to his. It did not borrow from another bank first. It simply recorded a new loan on its asset side and a new deposit of two hundred thousand euros in Werner's name on its liability side. The deposit appeared because the loan was made. He published the result in 2014.
+
+Now, here is the honest framing. Central bankers were not shocked. The Bank of England had published an article that same year, titled "Money creation in the modern economy," saying essentially the same thing, and saying bluntly that the textbook multiplier gets the causality backwards. So this was less a discovery than a public correction. But it is a correction with real consequences, for how you think about bank lending, quantitative easing, inflation, bank runs, and every proposal to redesign money.
+
+Here is the roadmap. Part one: what money actually is, in balance sheet terms, and the hierarchy of money. Part two: the textbook money multiplier, and exactly where it goes wrong. Part three: how a loan really creates a deposit, and what happens when that deposit leaves the bank. Part four: if banks can create money by typing, what stops them? Part five: what this view explains, from quantitative easing to Silicon Valley Bank. And part six: the proposals to take money creation away from banks entirely, and the arguments on both sides.
+
+Part one. What is money, really?
+
+Forget coins for a moment. In a modern economy, almost all money is somebody's liability. A dollar bill is a liability of the Federal Reserve. A balance in your checking account is a liability of your bank. When you say you "have money in the bank," what you actually have is an IOU from the bank, a promise to pay you on demand, either in cash or by transferring a claim to someone else's bank.
+
+So think of money as a hierarchy, a pyramid of promises.
+
+At the top is central bank money. That comes in two forms: physical currency, and reserves, which are deposit accounts that commercial banks hold at the central bank. Reserves are how banks pay each other. Ordinary people and companies cannot hold reserves. Only banks and a few other institutions can.
+
+Below that is commercial bank money: the deposits you and I hold. This is what most people mean by money, and it is by far the biggest layer. In the United Kingdom, the Bank of England's 2014 article put bank deposits at roughly ninety seven percent of the money circulating in the economy, with notes and coins making up the small remainder. The United States is similar in spirit: the broad money measure, M2, runs in the tens of trillions of dollars, and physical currency is a small slice of it.
+
+Here is the key thing about the hierarchy. Each layer promises convertibility into the layer above. Your deposit promises to become cash, or to become a reserve transfer when you pay someone at another bank. And the promise is only as good as the bank's ability to get hold of the higher-layer money when asked. Keep that in mind. It is the whole story of bank runs.
+
+So, the question of how money is created is mostly the question of how bank deposits are created. Because bank deposits are most of the money.
+
+Part two. The textbook money multiplier.
+
+The textbook story goes like this. The central bank supplies a fixed amount of reserves. Suppose banks are required to hold ten percent of their deposits as reserves. Someone deposits a hundred dollars of new cash. The bank keeps ten as reserves and lends out ninety. That ninety gets spent and deposited at another bank, which keeps nine and lends out eighty one. And so on. Add up the geometric series and the hundred dollars of new reserves supports a thousand dollars of deposits. The multiplier is one over the reserve ratio. Ten percent gives you ten.
+
+In this telling, causality runs from the top of the pyramid down. The central bank chooses the quantity of reserves. The reserve requirement fixes the multiplier. And the quantity of money follows mechanically. Banks are passive. They wait for deposits, then lend them out.
+
+The intellectual lineage is respectable. The formal multiplier analysis goes back to Chester Phillips's 1920 book on bank credit, and it was central to monetarism. Milton Friedman and Anna Schwartz used the relationship between the monetary base and broader money to analyze the Great Depression. It is a clean model. It gives you a lever.
+
+So where does it break?
+
+It breaks in at least three places.
+
+First, central banks do not target a quantity of reserves. They target an interest rate. Recall episode forty on how the Fed sets rates. Before 2008, the Fed's trading desk adjusted reserves every day to keep the federal funds rate near its target. If banks needed more reserves to meet requirements, because they had made more loans and created more deposits, the Fed supplied them, because refusing would have pushed the policy rate above target. So reserves accommodated lending. They did not constrain it. The causality ran from the bottom of the pyramid up, not the other way. Economists in the so-called endogenous money tradition, like Nicholas Kaldor and later Basil Moore, had been saying this for decades. Moore's 1988 book called the two camps the horizontalists and the verticalists, after whether you draw the reserve supply curve flat at the policy rate or vertical at a fixed quantity.
+
+Second, reserve requirements in many countries are tiny or zero. The United Kingdom has had no binding reserve requirement for a long time. Canada abolished them in the early nineteen nineties. And in March 2020, the Federal Reserve cut US reserve requirements to zero. If the multiplier is one over the reserve ratio, then a zero requirement implies an infinite multiplier. Obviously, the money supply did not become infinite. So the requirement was never the thing doing the work.
+
+Third, and this is the cleanest evidence, the multiplier collapsed when it was tested. After 2008, the Fed's quantitative easing increased bank reserves from tens of billions of dollars to trillions. The monetary base more than quadrupled within about six years. If the multiplier were a stable mechanical relationship, broad money should have exploded by a factor of several. It did not. M2 grew at a fairly ordinary pace. The ratio of broad money to the base, the measured multiplier, simply fell. Japan ran the same experiment earlier, with its quantitative easing from 2001 to 2006, and got the same result: piles of reserves, sluggish lending.
+
+Here is the catch, though. The textbook is not wrong as accounting. In any given period, you can always divide broad money by the base and get a number. The error is in treating that ratio as a structural constant that the central bank can exploit, rather than as an outcome of bank and borrower behavior. James Tobin made exactly this argument in a 1963 essay called "Commercial banks as creators of money." He said the multiplier treats banks like a mechanical widow's cruse, a jar of oil that refills itself, and that the real limits on bank money are economic: what borrowers want, what depositors are willing to hold, and what is profitable.
+
+Part three. How a loan actually creates a deposit.
+
+Let's do the double-entry bookkeeping slowly, because it is short and it is the whole mechanism.
+
+A bank's balance sheet has assets on one side: loans, securities, reserves. And it has liabilities and equity on the other: deposits, borrowings, and shareholders' capital. The two sides must always balance.
+
+A company asks for a one-million-dollar loan, and the bank approves it. The bank does two things at the same instant. On the asset side, it records a new loan, a claim on the company for one million dollars plus interest. On the liability side, it credits the company's checking account with a new deposit of one million dollars. Both sides grew by a million. The balance sheet still balances. And the economy now contains a million dollars of money that did not exist a moment ago.
+
+Notice what did not happen. The bank did not need anyone else's deposit first. It did not need reserves first. It did not lend out savings. Lending is the act that creates the deposit, not the other way around. "Loans create deposits" is the slogan.
+
+And the reverse is also true. When the company repays the loan, its deposit goes down and the bank's loan asset goes down. Money is destroyed. A large share of new lending every year simply replaces the money being destroyed by repayments. Net money creation is the difference.
+
+Now here is the obvious objection. The company did not borrow a million dollars to admire it. It is going to spend it. Say it pays a supplier who banks somewhere else. What happens then?
+
+When the company pays, its deposit at Bank A is debited. The supplier's deposit at Bank B is credited. And to settle, Bank A must transfer one million dollars of reserves to Bank B, through the central bank's books. So Bank A loses both the deposit and the reserves. It still has the loan on its asset side. Its balance sheet is now funded differently: it needs to replace that million.
+
+This is the point the textbook was half right about. An individual bank cannot create deposits without limit, because the deposits it creates tend to leave, and when they leave, they take reserves with them. So the individual bank has to fund its lending: by attracting deposits from other banks, by borrowing in the interbank or repo markets, by issuing bonds, or by borrowing from the central bank.
+
+But look at the system as a whole. The money did not leave the banking system. It moved from Bank A to Bank B. Bank B now has extra deposits and extra reserves, and it is happy to lend those reserves back to Bank A overnight, at a price. Every day, in aggregate, banks are both losing and gaining deposits as payments flow around. A bank expanding much faster than its competitors will hemorrhage reserves. A bank expanding in step with the others will roughly see payments in and out net to zero.
+
+So the right statement is this. Banks, collectively, create money when they lend. Each bank individually faces a funding constraint, and the price of funding is set, ultimately, by the central bank's policy rate. That is why the policy rate is the lever, not the quantity of reserves.
+
+Part four. If banks can create money by typing, what stops them?
+
+This is the question that matters most, and where a lot of popular writing goes off the rails. You will often hear "banks create money out of nothing" said with the implication that they can do it without limit, or for free. Neither is true. There are at least five constraints, and they are real.
+
+The first constraint is profitability. Every loan is a bet. The bank earns the interest spread but bears the credit risk. A loan that defaults does not just disappear; the bank's loan asset is written down, and since the deposit it created is still out there as a liability, the loss comes straight out of equity. Banks lend when the expected spread compensates for expected losses and the cost of funding. That is a real price signal, not a printing press.
+
+The second is the price of funding, which links back to the central bank. As we saw, an individual bank must fund the deposits it loses. The marginal cost of that funding is tied to the policy rate. When the central bank raises rates, borrowing gets more expensive, lending spreads must rise, fewer projects clear the bar, and loan demand falls. That is the channel through which monetary policy restrains money creation. It works through prices, not quantities.
+
+The third is capital regulation. Under the Basel framework, banks must hold equity proportional to their risk-weighted assets. Since every new loan adds a risk-weighted asset, every new loan requires more equity behind it. Equity is expensive to raise. So capital requirements put a ceiling on balance sheet growth, and that ceiling binds far more often than reserves ever did. In a real sense, capital, not reserves, is the modern constraint.
+
+The fourth is liquidity regulation. After 2008, the Basel three rules added the liquidity coverage ratio, which requires banks to hold enough high-quality liquid assets, such as reserves and government bonds, to survive thirty days of stressed outflows. This revives a reserve-like constraint, but in a different form. It is about surviving a run, not about a fixed fraction of deposits, and the liquid assets can be bonds as well as reserves.
+
+The fifth constraint is the one Tobin stressed, and it is subtle. The public has to be willing to hold the deposits. If banks create more deposits than people and companies want to hold at current interest rates, the excess gets used: to pay down other loans, which destroys money, or to buy bonds and other assets, which pushes up asset prices and pushes down yields, or to buy goods, which can push up prices. Money creation is not a one-way valve. There is a reflux mechanism. Deposits people don't want tend to drain away.
+
+And underneath all five, of course, there has to be someone who wants to borrow. A bank cannot force a loan on a company with no profitable project. That is precisely why quantitative easing did not trigger a lending boom in 2009: the reserves were there, but creditworthy borrowers who wanted credit at the prevailing terms were scarce.
+
+So how much does the "banks create money" framing really change? Here is where economists genuinely disagree, and it is worth hearing both sides.
+
+The endogenous money camp, and economists like Zoltan Jakab and Michael Kumhof at the Bank of England, argue it changes a lot. In a 2015 paper titled, pointedly, "Banks are not intermediaries of loanable funds," they built models where banks create purchasing power directly, and found that this makes credit booms and busts much sharper. Lending can expand fast in good times without waiting for anyone to save first, and contract fast in a crisis. Their argument is that standard models, which treat banks as middlemen channeling a pool of savings, understate how pro-cyclical bank lending can be.
+
+The other side argues that this is mostly a difference in description. In equilibrium, they say, deposits must be willingly held, banks compete for funding at market rates, and the policy rate pins down the cost of credit. So the loanable funds framework, read correctly as a story about prices and willingness to hold claims, gets the macro answers roughly right even if its mechanics are folksy. On this view, "banks create money" is true, important for understanding plumbing, and frequently oversold as a revelation.
+
+A fair summary: at the level of mechanics, the creation view is simply correct, and central banks endorse it. At the level of macroeconomic consequences, how much it matters is an open research question.
+
+Part five. What this view explains.
+
+Let's put the framework to work on three episodes.
+
+First, quantitative easing. When the central bank buys a government bond from a bank, it simply swaps one asset for another on the bank's balance sheet: less bonds, more reserves. No new deposit for the public. But when the central bank buys a bond from a non-bank, say a pension fund, the money has to travel through a bank. The central bank credits the pension fund's bank with new reserves, and the bank credits the pension fund's account with a new deposit. So quantitative easing purchased from non-banks directly creates broad money, in the form of deposits, regardless of whether anyone borrows. That is why broad money grew during quantitative easing even while bank lending was weak. The new money came in through the asset purchases, not through loans. And it's also why the multiplier collapsed: reserves rose by trillions, but reserves are not something the public can spend.
+
+Second, government spending. The US Treasury keeps its account at the Fed, in what is called the Treasury General Account. When the Treasury pays a contractor, money leaves the Treasury's account at the Fed, the contractor's bank receives new reserves, and the contractor's deposit goes up. Spending adds deposits and reserves to the private sector. Taxes do the reverse. Treasury borrowing from the public pulls deposits back in. So the government's flows are a second engine of deposit creation and destruction, alongside bank lending. This is the kind of plumbing that various camps, from mainstream economists to modern monetary theorists, describe in largely the same way, even though they draw very different conclusions from it about deficits. That debate is for another episode.
+
+Third, bank runs. Remember the hierarchy: your deposit is a promise to deliver a higher layer of money. A bank holds only a fraction of its deposits in reserves, because its assets are mostly loans and securities. So if depositors all ask at once, the bank must sell assets or borrow against them. That works if the assets are liquid and worth their face value. It fails when they are not.
+
+Silicon Valley Bank in March 2023 is the textbook modern case. It had funded long-dated bonds with deposits that were heavily concentrated among venture-backed companies, mostly above the insurance limit. When rates rose, those bonds lost value. When depositors noticed, roughly forty two billion dollars was withdrawn in a single day, March ninth, and the bank failed the next morning. The deposits had been created and accepted as money. But the promise of convertibility depended on asset values that had already fallen. A run is simply the moment the market tests whether a layer of the money hierarchy is really worth par.
+
+And notice the role of deposit insurance and the central bank's lender-of-last-resort function. They exist to make that promise credible, so that bank deposits trade at par with central bank money even though they are backed by risky, illiquid loans. That credibility is what makes private bank money workable. It is also, critics say, a public subsidy to private money creation.
+
+Part six. Should banks create money at all?
+
+Once you see that most money is created by private banks, and that the arrangement is held together by public guarantees, an old question returns. Why not separate the two? Why not make money a purely public thing, and let banks only lend money that savers have actually handed over?
+
+This idea has a distinguished history. In 1933, in the depths of the Depression, a group of University of Chicago economists, including Henry Simons and Frank Knight, circulated a memo proposing what became known as the Chicago Plan: one hundred percent reserve banking. Banks would have to back every dollar of demand deposits with a dollar of central bank money. Lending would be done by separate institutions funded by equity or long-term debt. Irving Fisher at Yale championed a version in his 1935 book "One Hundred Percent Money." Their argument was that fractional banking had amplified the Depression: when banks failed and called in loans, the money supply collapsed, and with it prices and output. Friedman later supported a version of the idea as well.
+
+The idea has had modern revivals. In 2012, Jaromir Benes and Michael Kumhof at the International Monetary Fund published "The Chicago Plan Revisited," a model suggesting that full reserve banking could dampen credit cycles, eliminate bank runs, and reduce public and private debt. In Switzerland, a citizens' initiative for so-called sovereign money, Vollgeld, forced a national referendum in June 2018. It would have required that all sight deposits be backed by Swiss National Bank money. Swiss voters rejected it decisively, with roughly three quarters voting no. The Swiss National Bank and the government had opposed it, arguing it would be an untested experiment that could raise borrowing costs and destabilize the banking system.
+
+Here are the arguments on each side, stated as fairly as I can.
+
+Supporters of full reserve or narrow banking argue as follows. Bank runs would become impossible for payment money, because every deposit would be fully backed. Deposit insurance and implicit bailouts, which they see as a subsidy to banks, would become unnecessary for payment accounts. Credit booms would be tamer, because lending would require real funding from investors who know they bear the risk. And the seigniorage, the profit from creating money, would go to the public rather than to banks.
+
+Opponents argue as follows. Banks' ability to create liquid deposits backed by illiquid loans is not a bug; it is the service. Combining the two lets the economy hold safe, liquid claims while financing long-term risky projects, an insight associated with Douglas Diamond and Philip Dybvig, who shared the 2022 economics Nobel with Ben Bernanke. Strip that out, and credit could become scarcer and more expensive. Second, demand for money-like assets would not disappear; it would migrate to shadow banks. Money market funds, repo, and other near-money would grow outside the regulated perimeter, and the runs would happen there instead. Many economists read 2008 exactly this way: the run was largely on shadow-bank money, not insured deposits. Third, the transition itself, converting trillions of deposits, would be enormously risky.
+
+And here's an interesting twist. A version of narrow banking is arriving through the back door. Stablecoins regulated under the US GENIUS Act of 2025 must be backed one for one by safe, liquid assets like cash and short Treasury bills. That is a narrow bank by another name: money that cannot lend. Similarly, central bank digital currency proposals raise the question of whether households would move deposits out of banks into a direct claim on the central bank. Whether that would strengthen the system or drain bank funding at the worst moment is exactly the debate the Chicago economists started in 1933.
+
+Let's recap.
+
+Most money is not currency. It is bank deposits, which are promises by private banks to deliver central bank money on demand. The textbook money multiplier says the central bank sets reserves and banks multiply them by one over the reserve ratio. That gets the causality backwards. Central banks set interest rates and supply whatever reserves the system needs at that rate, which is why zero reserve requirements did not mean infinite money, and why more than quadrupling the monetary base after 2008 did not produce a matching surge in broad money.
+
+Instead, banks create deposits when they lend, and destroy them when loans are repaid. An individual bank faces a funding constraint when its new deposits leave, but the banking system collectively keeps those deposits. What actually limits money creation is profitability, the price of funding set by the policy rate, capital and liquidity regulation, the public's willingness to hold deposits, and the existence of creditworthy borrowers. Quantitative easing and government spending create deposits through a second channel, independent of lending. And bank runs are what happens when the promise at the heart of private money, convertibility at par, is tested and found doubtful. Proposals from the 1933 Chicago Plan to the 2018 Swiss referendum to today's regulated stablecoins all revolve around the same question: should money creation be tied to risky lending at all?
+
+Now the quiz. Five questions. Pause after each one if you like.
+
+Question one. When a bank makes a new loan, explain in balance sheet terms why new money is created, and why repaying that loan destroys money. What happens on each side of the bank's balance sheet?
+
+Question two. The textbook money multiplier says broad money equals the monetary base times one over the reserve ratio. Give two pieces of evidence against treating that as a mechanical relationship, and explain the deeper reason it fails: what do central banks actually control?
+
+Question three. If an individual bank creates a deposit when it lends, why can't a single bank expand lending without limit, while the banking system as a whole does not face the same constraint? Explain the role of reserves and interbank settlement.
+
+Question four. Why does quantitative easing create broad money when the central bank buys bonds from a pension fund, but not when it buys them from a bank? And how does this explain why the measured multiplier collapsed after 2008?
+
+Question five. Explain the core trade-off in the full reserve banking debate. What does combining liquid deposits with illiquid loans buy the economy, according to opponents of narrow banking, and why do critics expect money-like claims to migrate to shadow banks if that combination is banned?
+
+That's the episode. Send your answers whenever you like.

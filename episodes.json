@@ -32,14 +32,14 @@
   {
     "number": 3,
     "slug": "003-godel-incompleteness",
-    "title": "G\u00f6del's incompleteness theorems: what they actually say",
+    "title": "Gödel's incompleteness theorems: what they actually say",
     "series": "morning",
     "date": "2026-11-17",
-    "summary": "Opens with a callback on GPS clock bias. Hilbert's program, G\u00f6del numbering and the diagonal lemma, both incompleteness theorems, the halting-problem route via Turing, and what the theorems don't say (nonstandard models, Presburger arithmetic, Gentzen, Lucas-Penrose).",
+    "summary": "Opens with a callback on GPS clock bias. Hilbert's program, Gödel numbering and the diagonal lemma, both incompleteness theorems, the halting-problem route via Turing, and what the theorems don't say (nonstandard models, Presburger arithmetic, Gentzen, Lucas-Penrose).",
     "questions": [
-      "If the system is consistent, why must the G\u00f6del sentence be true in the ordinary natural numbers, and why isn't it a contradiction that we can see it is true while the system can't prove it?",
-      "G\u00f6del also proved first-order logic is complete. How can logic be complete while arithmetic is incomplete? What role do nonstandard models play?",
-      "If you add the G\u00f6del sentence or the consistency sentence as a new axiom, why doesn't that rescue completeness?",
+      "If the system is consistent, why must the Gödel sentence be true in the ordinary natural numbers, and why isn't it a contradiction that we can see it is true while the system can't prove it?",
+      "Gödel also proved first-order logic is complete. How can logic be complete while arithmetic is incomplete? What role do nonstandard models play?",
+      "If you add the Gödel sentence or the consistency sentence as a new axiom, why doesn't that rescue completeness?",
       "How does the unsolvability of the halting problem imply incompleteness, and where does the argument use the fact that the axioms are mechanically checkable?",
       "Gentzen proved Peano arithmetic consistent. Why doesn't that contradict the second incompleteness theorem, and why doesn't it fully deliver what Hilbert wanted?"
     ]
@@ -365,7 +365,7 @@
     "title": "mRNA vaccines: the easy part is the RNA, the hard part is the fat",
     "series": "morning",
     "date": "2026-11-28",
-    "summary": "Why messenger RNA should never have worked as a drug: fragility, charge, and the interferon loop that destroys the very message you injected. Karik\u00f3 and Weissman's pseudouridine fix, the end-to-end engineering of the construct and the pre-fusion spike splint, then the real technology: the four-lipid nanoparticle, the ionizable lipid's pKa just above six, endosomal escape at a few percent, and the apolipoprotein E corona that sends everything to the liver.",
+    "summary": "Why messenger RNA should never have worked as a drug: fragility, charge, and the interferon loop that destroys the very message you injected. Karikó and Weissman's pseudouridine fix, the end-to-end engineering of the construct and the pre-fusion spike splint, then the real technology: the four-lipid nanoparticle, the ionizable lipid's pKa just above six, endosomal escape at a few percent, and the apolipoprotein E corona that sends everything to the liver.",
     "questions": [
       "The ionizable lipid has a pKa a little above six rather than being permanently positively charged. Explain what goes right at three separate pH values because of that choice, and explain specifically why a permanently cationic lipid fails.",
       "Replacing uridine with a modified base does more than reduce inflammation. Explain the mechanistic loop that makes the inflammation itself lethal to the drug's function, not just unpleasant for the patient.",
@@ -572,15 +572,15 @@
   {
     "number": 39,
     "slug": "039-ito-calculus",
-    "title": "Stochastic calculus: from random walks to It\u00f4's lemma",
+    "title": "Stochastic calculus: from random walks to Itô's lemma",
     "series": "morning",
     "date": "2026-12-05",
-    "summary": "Brownian motion built from coin flips, why its squared moves add up to time (quadratic variation), why integrating against noise forces the It\u00f4-versus-Stratonovich choice, It\u00f4's lemma and volatility drag, the It\u00f4 and Doeblin story, and how the curvature term produces Black-Scholes and makes a delta-hedged option a bet on realized variance.",
+    "summary": "Brownian motion built from coin flips, why its squared moves add up to time (quadratic variation), why integrating against noise forces the Itô-versus-Stratonovich choice, Itô's lemma and volatility drag, the Itô and Doeblin story, and how the curvature term produces Black-Scholes and makes a delta-hedged option a bet on realized variance.",
     "questions": [
       "Over many short intervals, the sum of absolute Brownian moves blows up, but the sum of squared moves converges to elapsed time with no randomness left. Explain why each happens, in terms of how the size and variability of each piece scale with the interval length.",
       "Integrating Brownian motion against itself gives one half the final value squared minus one half T with left endpoints, but one half the final value squared with midpoints. Why does the evaluation point matter here when it never does in ordinary calculus, and why is the left endpoint right for trading gains?",
-      "Using It\u00f4's lemma on the log of a geometric Brownian motion, explain why the median price grows more slowly than the expected price, and why adding leverage eventually lowers the typical growth rate.",
-      "In the Black-Scholes derivation, the stock's expected return disappears. Which step makes it cancel, and what role does the curvature term from It\u00f4's lemma play in the equation that is left?",
+      "Using Itô's lemma on the log of a geometric Brownian motion, explain why the median price grows more slowly than the expected price, and why adding leverage eventually lowers the typical growth rate.",
+      "In the Black-Scholes derivation, the stock's expected return disappears. Which step makes it cancel, and what role does the curvature term from Itô's lemma play in the equation that is left?",
       "A trader buys an option, delta-hedges continuously, and realized volatility over the option's life exactly equals the implied volatility she paid. Why can she still make or lose money, and what would price jumps do to her hedge?"
     ]
   },
@@ -777,6 +777,21 @@
       "For random-walk Metropolis, why do both a very small step size and a very large step size produce a poor sampler, even though one gives a high acceptance rate and the other a low one? What quantity actually measures how good the sampler is?",
       "Why does Hamiltonian Monte Carlo achieve high acceptance rates even while making large moves, and what role do the time-reversibility and volume preservation of the leapfrog integrator play in keeping the method exact?",
       "Suppose four chains, started far apart, all report an R-hat very close to one. Why does that still not prove the sampler has converged to the true posterior? Describe a concrete situation in which every chain could agree and still be wrong."
+    ]
+  },
+  {
+    "number": 53,
+    "slug": "053-how-money-is-created",
+    "title": "How money is created: loans make deposits, and the multiplier myth",
+    "series": "afternoon",
+    "date": "2026-12-11",
+    "summary": "Why most money is bank deposits, where the textbook money multiplier gets causality backwards, how a loan creates a deposit and what actually limits bank money creation, how quantitative easing, Treasury flows and bank runs fit the picture, and the century-long debate over full reserve banking from the Chicago Plan to stablecoins.",
+    "questions": [
+      "When a bank makes a new loan, explain in balance sheet terms why new money is created, and why repaying that loan destroys money. What happens on each side of the bank's balance sheet?",
+      "The textbook money multiplier says broad money equals the monetary base times one over the reserve ratio. Give two pieces of evidence against treating that as a mechanical relationship, and explain the deeper reason it fails: what do central banks actually control?",
+      "If an individual bank creates a deposit when it lends, why can't a single bank expand lending without limit, while the banking system as a whole does not face the same constraint? Explain the role of reserves and interbank settlement.",
+      "Why does quantitative easing create broad money when the central bank buys bonds from a pension fund, but not when it buys them from a bank? And how does this explain why the measured multiplier collapsed after 2008?",
+      "Explain the core trade-off in the full reserve banking debate. What does combining liquid deposits with illiquid loans buy the economy, according to opponents of narrow banking, and why do critics expect money-like claims to migrate to shadow banks if that combination is banned?"
     ]
   }
 ]
