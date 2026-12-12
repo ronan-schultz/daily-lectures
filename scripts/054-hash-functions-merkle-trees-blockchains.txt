@@ -1,0 +1,133 @@
+Hash functions, Merkle trees, and what a blockchain actually guarantees.
+
+In February twenty seventeen, a team from Google and the CWI research institute in Amsterdam published two PDF files. They looked different. One had a blue banner, the other a red one. And yet, when you fed each file into SHA-1, a hash function that had been a pillar of internet security for twenty years, the two files produced exactly the same output. The same one hundred and sixty bits.
+
+Finding that pair took about nine quintillion SHA-1 evaluations. Google described it as roughly sixty-five hundred years of single-CPU computation plus a hundred and ten years of single-GPU computation. Expensive, yes. But not impossible. And that is the whole story of cryptographic hashing in one event: these functions are not secure because collisions don't exist. Collisions must exist. They are secure only as long as finding one costs more than anyone will pay.
+
+Tonight is about that idea and what gets built on it. We will start with what a cryptographic hash function promises, and why the promises come in three different strengths. Then the birthday bound, which sets the price of a collision. Then how real hash functions are built, and a structural flaw in the classic design that bit real companies. Then Merkle trees, which let you prove one item belongs to a set of a billion with a few dozen hashes. And finally blockchains: what they actually guarantee, what they don't, and why the honest answer is "much less than the marketing, but something genuinely new."
+
+Part one. What a hash function promises.
+
+A hash function takes an input of any length and returns a fixed-length output, the digest. SHA-256 returns two hundred and fifty-six bits no matter whether you feed it one byte or a terabyte. So by simple counting, infinitely many inputs map to each output. Collisions are not a bug. They are guaranteed by the pigeonhole principle.
+
+What a cryptographic hash promises is that those collisions are hard to find. And "hard" comes in three flavors, which people constantly blur together.
+
+The first is preimage resistance. Given a digest, you cannot find any input that produces it. This is the one-way property. It is what makes it safe to store password hashes instead of passwords, at least in principle.
+
+The second is second preimage resistance. Given a specific input, you cannot find a different input with the same digest. This is what protects a signed document: I sign the hash of my contract, and you cannot produce a different contract that matches my signature.
+
+The third is collision resistance. You cannot find any two inputs, both of your choosing, that share a digest. This is the strongest requirement, because the attacker gets total freedom over both sides.
+
+Why does the distinction matter? Because they break at different prices. For an ideal hash with a digest of some number of bits, call it the output length, finding a preimage by brute force costs about two to the output length tries. Finding a collision costs only about two to the half of the output length. For SHA-256, that is two to the two hundred fifty-six versus two to the one hundred twenty-eight. And that square root is not a quirk of a particular function. It is a law of probability.
+
+Part two. The birthday bound.
+
+Here is the classic puzzle. How many people do you need in a room before there is a better than even chance that two share a birthday? With three hundred sixty-five days, the answer is only twenty-three. People find that shocking, because they instinctively compare each person to themselves. But the question is about any pair, and twenty-three people form two hundred fifty-three pairs.
+
+Now generalize. Suppose you draw values at random from a space with some huge number of possible outputs. After you have drawn a certain number of values, the number of pairs is roughly that count squared over two. Each pair collides with probability one over the size of the space. So the expected number of collisions is about the count squared, divided by twice the size of the space. Set that near one and solve: you expect your first collision once your count reaches roughly the square root of the size of the space.
+
+So a hash with one hundred and sixty bits of output, like SHA-1, has a generic collision cost of about two to the eighty. That alone was always uncomfortably close to feasible for a nation-state. But the real attacks on SHA-1 did much better than generic, because they exploited the internal structure. Xiaoyun Wang and her collaborators showed in two thousand five that SHA-1 collisions could be found far below the birthday bound. The SHAttered result in twenty seventeen was the first actual collision, at a cost around two to the sixty-three. And in twenty twenty, Gaëtan Leurent and Thomas Peyrin produced a chosen-prefix collision for SHA-1 for well under a hundred thousand dollars of rented GPU time.
+
+Chosen-prefix matters. An identical-prefix collision gives you two inputs that share a beginning and differ in a carefully crafted middle block. A chosen-prefix collision lets you start from two arbitrary, meaningful documents and append junk to each until they collide. That is the version that forges certificates. And it has been done in the wild: in twenty twelve, the Flame espionage malware used a chosen-prefix collision in the older MD5 hash to forge a Microsoft code-signing certificate and spread itself through Windows Update. Four years earlier, academic researchers had used a cluster of about two hundred PlayStation 3 consoles to forge a rogue certificate authority with an MD5 collision, specifically to prove the point before someone malicious did.
+
+Here is the lesson I want you to keep. The birthday bound says that if you want a security level of a hundred and twenty-eight bits against collisions, you need at least two hundred and fifty-six bits of output. That is why SHA-256 has the length it has. And any time you see a system truncating a hash to save space, ask whether it needs collision resistance or only second preimage resistance, because truncation halves your effective security in the first case and not in the second.
+
+Part three. How hash functions are built, and the length extension trap.
+
+You cannot design a function that eats a terabyte in one bite. So hash functions are built by iterating a small fixed-size component. The classic recipe, used by MD5, SHA-1 and the whole SHA-2 family including SHA-256, is the Merkle-Damgård construction, published independently by Ralph Merkle and Ivan Damgård in nineteen eighty-nine.
+
+It works like this. Pad the message to a whole number of blocks, and put the message length into the padding. Start with a fixed initial value, the chaining state. Feed the first block and the chaining state into a compression function, which outputs a new chaining state of the same size. Feed that, with the second block, into the compression function again. Repeat until the message is consumed. The final chaining state is the hash.
+
+The elegant part is the proof. Merkle and Damgård showed that if the compression function is collision resistant, then the whole hash is collision resistant. A collision in the long chain can always be traced back to a collision in a single compression call. You reduce the security of the infinite-input object to the security of one small, analyzable box.
+
+Here is the catch. The output of the hash is the full internal state at the end. So if I give you the hash of some secret message, I have handed you the exact state the machine was in after processing it. You can load that state and keep going. Without knowing the secret, you can compute the hash of the secret, plus its padding, plus any suffix you like. This is called a length extension attack.
+
+Does that matter? It matters the moment someone builds a message authentication code the naive way: hash of a secret key followed by the message. That looks like it should prove the sender knew the key. But an attacker who sees one valid pair of message and tag can forge a tag for that message with extra data appended, without ever learning the key. In two thousand nine, the researchers Thai Duong and Juliano Rizzo showed that Flickr's API signed requests exactly this way, which let them forge authenticated requests.
+
+The fixes are instructive. One is HMAC, which wraps the key around the hash twice, in an inner and an outer call, so the attacker never sees a raw internal state that can be extended. HMAC is what you should use, and its security proof is one of the quietly great results of applied cryptography. The other fix is to change the construction itself. SHA-3, which won a public NIST competition in twenty twelve and was standardized in twenty fifteen, is built as a sponge. A sponge has a large internal state, absorbs input into only part of it, and squeezes output from only part of it. The hidden part, called the capacity, never leaves the machine. Because the output is not the whole state, there is nothing to extend.
+
+One small footnote while we are here. Bitcoin hashes everything with SHA-256 applied twice. That double hashing does block length extension, though Satoshi Nakamoto never wrote down why it was chosen, and you will find confident explanations online that are really guesses.
+
+Part four. Merkle trees: proving membership with a handful of hashes.
+
+Now let's use the hash as a building block. Ralph Merkle again. In nineteen seventy-nine he filed a patent on a way to authenticate a huge number of one-time signature keys with a single public value. The structure he used is now everywhere, from Git to the certificate system that protects your browser.
+
+Take a list of items. Hash each one: those are the leaves. Pair the leaves up, concatenate each pair, and hash again. Now you have half as many hashes. Pair those up and hash again. Keep going until a single hash remains: the Merkle root.
+
+The root is a commitment to the entire list. Change one byte in one item, and its leaf hash changes, which changes its parent, which changes its parent, all the way up. Unless you can find a hash collision somewhere along that path, a different list cannot produce the same root.
+
+But the real power is the membership proof. Suppose I hold only the root, thirty-two bytes, and you want to convince me that a particular transaction is in the list. You send me the transaction, plus the sibling hash at each level on the path from that leaf to the root. I hash the transaction, combine it with the first sibling, hash, combine with the next sibling, hash, and so on. If I land on the root I hold, the transaction is in the list.
+
+How many siblings? One per level, and the number of levels is the base-two logarithm of the number of items. A list of a thousand items needs about ten hashes. A million items, about twenty. A billion items, about thirty. Thirty times thirty-two bytes is under a kilobyte, to prove membership in a set you could not even download. That logarithm is why Merkle trees appear wherever someone has to verify a big dataset they don't fully hold.
+
+Some places you have already used them. Git names every file, directory and commit by its hash, and a commit hash commits to the entire history behind it: a Merkle structure, though a graph rather than a strict tree. Amazon's Dynamo paper from two thousand seven described replicas comparing Merkle trees of their key ranges, so two machines can find which few keys differ by walking down only the branches whose hashes disagree, instead of shipping everything. And Certificate Transparency, which since twenty eighteen Chrome has required for publicly trusted certificates, puts every issued certificate into public, append-only Merkle logs, so that a rogue certificate like the ones from the MD5 attacks cannot be issued quietly. Anyone can ask a log for a short proof that a certificate is included, and a short proof that today's log extends yesterday's without rewriting it.
+
+Now, a subtle trap, because the clean picture hides one. In a naive Merkle tree, an internal node is just the hash of sixty-four bytes: two child hashes concatenated. What if someone presents those sixty-four bytes as if they were a leaf? Then a tree with fewer leaves can claim the same root as a larger tree. That is a second preimage attack on the tree, even though the hash function itself is fine. Certificate Transparency's specification closes it with domain separation: leaves are hashed with a zero byte prefixed, internal nodes with a one byte prefixed, so a leaf can never be mistaken for a node.
+
+Bitcoin has its own scar here. When a level has an odd number of hashes, Bitcoin duplicates the last one to make a pair. That means a list ending in one transaction, and the same list with that last transaction repeated, can produce the same Merkle root. In twenty twelve this was disclosed as a denial of service bug: an attacker could relay a mutated copy of a valid block, with a duplicated transaction, which nodes would reject as invalid and then remember as invalid, even though the real block with the same header was fine. Nodes were patched to treat that particular kind of rejection differently. The point to carry away is that a Merkle tree's security is not just the hash's security. The encoding of leaves, nodes and padding is part of the cryptography.
+
+Part five. The blockchain: hash pointers plus a way to agree.
+
+Put the pieces together. A block contains a list of transactions, summarized by their Merkle root, and a header. The header holds that root, a timestamp, and crucially the hash of the previous block's header. Each block points back to its parent by hash. Change anything in an old block, and its hash changes, so the next block's pointer is wrong, so you must rewrite that block too, and every block after it.
+
+That idea is older than Bitcoin. Stuart Haber and Scott Stornetta published "How to Time-Stamp a Digital Document" in nineteen ninety-one, linking documents into a hash chain, and they added Merkle trees soon after to batch many documents into one link. Their company, starting in the mid-nineties, published the latest hash in the classified ads of the New York Times each week, so that the chain was anchored to something millions of people held on paper. The Bitcoin white paper cites Haber and Stornetta three times. Of its eight references, that is three.
+
+So a hash chain gives you tamper evidence. But notice what it does not give you. It does not stop someone from building an entirely different chain from scratch. Tamper evidence tells you that two histories differ. It does not tell you which one is the real one. Haber and Stornetta solved that by having a trusted service and a newspaper. Nakamoto's problem, in twenty oh eight, was to solve it with no trusted party at all, among strangers who can create unlimited fake identities.
+
+We met the general version of this in the consensus episode. Classical Byzantine agreement needs a known set of participants and counts votes, with a two-thirds threshold. In an open network, identities are free, so votes are meaningless. Nakamoto's move was to weight votes by computation instead. That is proof of work.
+
+The idea came from anti-spam research. Cynthia Dwork and Moni Naor proposed in nineteen ninety-two making senders solve a moderately hard puzzle before sending mail, and Adam Back's Hashcash in nineteen ninety-seven made the puzzle a partial hash preimage. Bitcoin's version: a block is valid only if the double SHA-256 of its header, read as a number, is below a target. Since the hash is effectively random, the only strategy is to try header after header, changing a nonce field, until one lands under the target. Lower the target and you need more tries on average.
+
+Every two thousand and sixteen blocks, the network resets the target so that blocks arrive about every ten minutes on average, whatever the total computing power. And that computing power is now staggering: on the order of ten to the twenty-first hashes per second, one zettahash, across the network.
+
+Because each try is an independent long-shot, block discovery is very close to a Poisson process. The time between blocks is roughly exponential with a ten minute mean. Which means a one-hour gap is not that rare, and two blocks found seconds apart by different miners happens regularly. When that happens, the network briefly has two competing tips. The rule is: follow the chain with the most accumulated work. Ties resolve as soon as someone extends one branch.
+
+Part six. What is actually guaranteed.
+
+Here is where we have to be precise, because this is where most popular claims go wrong. People say the blockchain is immutable. It is not. What it offers is probabilistic finality, priced in energy and hardware.
+
+Model it the way Nakamoto did in section eleven of the white paper. Say the honest miners hold some fraction of the hash power, and an attacker holds the rest, a smaller fraction. A merchant accepts a payment after it is buried some number of blocks deep. The attacker, meanwhile, is secretly building an alternative chain where that payment never happened. Each new block is a race step: it goes to the honest side with probability equal to the honest fraction, and to the attacker otherwise.
+
+You may recognize this. It is the gambler's ruin from the martingales episode. The attacker's deficit is a biased random walk drifting in the wrong direction. And the probability that a walk with an unfavorable drift ever climbs up a given number of steps is the ratio of the attacker's fraction to the honest fraction, raised to the power of the number of blocks behind. It falls off exponentially with depth.
+
+Nakamoto tabulated it. With ten percent of the hash power, an attacker's chance of catching up from five blocks behind is under a tenth of one percent. With thirty percent, you need about twenty-four blocks for the same assurance. With forty-five percent, you need hundreds. And when the attacker reaches half, the ratio hits one, the walk has no drift against them, and they eventually win with certainty. That is the fifty-one percent threshold, and you can see it is not a cliff from nothing to everything. It is the point where an exponential decay turns into a sure thing. Later analyses, Meni Rosenfeld's in particular, corrected some of the probability arithmetic in the white paper, because the attacker's progress during the waiting period was approximated. The numbers move a little. The exponential shape survives.
+
+Now three honest qualifications.
+
+First, honest is the wrong word. Bitcoin's security argument is that following the rules is the most profitable strategy, not that miners are virtuous. And Ittay Eyal and Emin Gün Sirer showed in twenty thirteen that the rules are not quite incentive compatible. In their selfish mining strategy, a pool withholds the blocks it finds and releases them strategically to waste the honest miners' work. A pool with roughly a third of the hash power can earn more than its fair share, and less if it is good at winning races to propagate blocks. So "majority is enough" is false. Their paper title was literally "Majority is not enough."
+
+Second, the security is only as large as the hash power behind it. Small chains that share a mining algorithm with a big one can be attacked with rented hardware. Bitcoin Gold suffered double spends from a deep reorganization in twenty eighteen, and Ethereum Classic suffered several in twenty nineteen and twenty twenty, one of them thousands of blocks deep. Nothing in the cryptography failed. The price of rewriting history was simply lower than the value of rewriting it.
+
+Third, and the deepest one: immutability is ultimately social. In August twenty ten, a bug let someone create about one hundred eighty-four billion bitcoin in a single transaction, against a planned cap of twenty-one million. Developers shipped a fix, and miners built a new chain that abandoned the block with the bad transaction. In twenty sixteen, after about three point six million ether was drained from a smart contract called the DAO, Ethereum's community chose to hard fork, rewriting the state to return the funds. A minority refused, kept the original chain, and that chain is Ethereum Classic. In both cases, history was rewritten because enough people agreed it should be. The cryptography made it visible. It did not make it impossible.
+
+So what does a blockchain actually guarantee? Let me state it carefully. Given a block header you trust, Merkle proofs guarantee that a transaction is or is not committed to by that header, assuming the hash function holds. Hash pointers guarantee that any change to history is detectable by anyone who held the old tip. And proof of work makes the cost of rewriting the last several blocks grow with depth, so finality becomes a function of how long you wait and how much the attacker would have to burn.
+
+And what is not guaranteed? Correctness of what goes in. A blockchain will faithfully preserve a lie. If a token is supposed to represent a warehouse of copper, the chain proves the token moved, not that the copper exists. This is called the oracle problem, and every real-world asset project lives or dies on the off-chain trust it smuggles back in.
+
+For finance, here is the sharpest contrast. Conventional payment systems offer legal settlement finality: at a defined moment, by statute or rulebook, the payment is irrevocable, and a court will enforce that. A proof of work chain offers a probability that decays with each block. Neither is strictly better. Legal finality is binary but depends on institutions. Probabilistic finality needs no institution but is never quite one. Exchanges handle it by waiting for a number of confirmations that scales with the size of the deposit, which is exactly Nakamoto's table turned into a risk policy.
+
+One more thing, because it explains a lot of current engineering. Nakamoto's white paper also described simplified payment verification. A light client downloads only the eighty-byte block headers, not the transactions, checks the proof of work chain, and asks for Merkle proofs of the transactions it cares about. That is how a phone wallet can check a payment without storing hundreds of gigabytes. The weakness is that a light client trusts that the heaviest chain contains only valid transactions, because it never checks them. The modern push toward zero-knowledge proofs, where a short proof certifies that every transaction in a block was valid, is largely about closing that gap: replacing "most work, therefore probably valid" with "here is a proof it is valid."
+
+Recap.
+
+A cryptographic hash promises three different things at three different prices: preimage resistance, second preimage resistance, and collision resistance, with collisions costing only about the square root of the output space because of the birthday bound. That is why a hundred and twenty-eight bits of collision security needs a two hundred fifty-six bit digest.
+
+The Merkle-Damgård construction reduces a hash to a compression function, with a clean security proof, but exposes its final internal state, which allows length extension and broke naive key-then-message authentication. HMAC and the SHA-3 sponge both avoid it.
+
+Merkle trees commit to a whole list with one root and prove membership with a logarithmic number of hashes, which is why they run Git, Dynamo-style replication, and Certificate Transparency. Their security also depends on encoding details, like separating leaves from internal nodes, as Bitcoin's duplicate-transaction bug showed.
+
+A blockchain combines hash pointers, which give tamper evidence, with proof of work, which gives a way to choose between histories without identities. Its finality is probabilistic: an attacker's chance of catching up decays exponentially with depth, as a gambler's ruin, until the attacker holds half the hash power. Selfish mining, rented-hashpower attacks on small chains, and the twenty ten and twenty sixteen rewrites all show that the real guarantee is economic and social, sitting on top of the cryptographic one.
+
+Now, five questions. Take your time with each.
+
+Question one. Why does finding a collision for an ideal hash cost only about the square root of the number of possible outputs, while finding a preimage costs about the full number? Walk through the counting argument, and explain what it implies for how long a digest must be.
+
+Question two. Explain the length extension attack on Merkle-Damgård hashes. What property of the construction makes it possible, why does it break an authentication tag computed as the hash of a secret key followed by the message, and why does a sponge construction like SHA-3 not have the problem?
+
+Question three. Why does a Merkle membership proof need only about the logarithm of the number of items, and what exactly does the verifier compute? Then explain how failing to distinguish leaves from internal nodes lets an attacker produce a different list with the same root.
+
+Question four. Model a double-spend attempt as a race between an attacker with a minority of the hash power and the honest network. Why does the attacker's chance of catching up fall exponentially with the number of confirmations, and why does that chance jump to certainty once the attacker reaches half the hash power?
+
+Question five. A colleague says a blockchain makes records immutable and therefore trustworthy. Give two distinct reasons this is wrong: one about how history can still be rewritten, and one about what the chain cannot know. What does the chain actually guarantee instead?
+
+That is the lecture. Reply with your answers whenever you are ready.

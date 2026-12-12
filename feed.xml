@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 054. Hash functions, Merkle trees, and what a blockchain actually guarantees</title>
+      <description>The three security properties of cryptographic hashes and the birthday bound, real MD5 and SHA-1 collisions, Merkle-Damgård and length extension, Merkle trees and logarithmic membership proofs, and what proof-of-work blockchains really guarantee: probabilistic finality as a gambler's ruin, selfish mining, 51 percent attacks, and why immutability is ultimately social.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why does finding a collision for an ideal hash cost only about the square root of the number of possible outputs, while finding a preimage costs about the full number? Walk through the counting argument, and explain what it implies for how long a digest must be.
+2. Explain the length extension attack on Merkle-Damgård hashes. What property of the construction makes it possible, why does it break an authentication tag computed as the hash of a secret key followed by the message, and why does a sponge construction like SHA-3 not have the problem?
+3. Why does a Merkle membership proof need only about the logarithm of the number of items, and what exactly does the verifier compute? Then explain how failing to distinguish leaves from internal nodes lets an attacker produce a different list with the same root.
+4. Model a double-spend attempt as a race between an attacker with a minority of the hash power and the honest network. Why does the attacker's chance of catching up fall exponentially with the number of confirmations, and why does that chance jump to certainty once the attacker reaches half the hash power?
+5. A colleague says a blockchain makes records immutable and therefore trustworthy. Give two distinct reasons this is wrong: one about how history can still be rewritten, and one about what the chain cannot know. What does the chain actually guarantee instead?</description>
+      <itunes:summary>The three security properties of cryptographic hashes and the birthday bound, real MD5 and SHA-1 collisions, Merkle-Damgård and length extension, Merkle trees and logarithmic membership proofs, and what proof-of-work blockchains really guarantee: probabilistic finality as a gambler's ruin, selfish mining, 51 percent attacks, and why immutability is ultimately social.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why does finding a collision for an ideal hash cost only about the square root of the number of possible outputs, while finding a preimage costs about the full number? Walk through the counting argument, and explain what it implies for how long a digest must be.
+2. Explain the length extension attack on Merkle-Damgård hashes. What property of the construction makes it possible, why does it break an authentication tag computed as the hash of a secret key followed by the message, and why does a sponge construction like SHA-3 not have the problem?
+3. Why does a Merkle membership proof need only about the logarithm of the number of items, and what exactly does the verifier compute? Then explain how failing to distinguish leaves from internal nodes lets an attacker produce a different list with the same root.
+4. Model a double-spend attempt as a race between an attacker with a minority of the hash power and the honest network. Why does the attacker's chance of catching up fall exponentially with the number of confirmations, and why does that chance jump to certainty once the attacker reaches half the hash power?
+5. A colleague says a blockchain makes records immutable and therefore trustworthy. Give two distinct reasons this is wrong: one about how history can still be rewritten, and one about what the chain cannot know. What does the chain actually guarantee instead?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/054-hash-functions-merkle-trees-blockchains.mp3" length="8589837" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-054-hash-functions-merkle-trees-blockchains</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:23:51</itunes:duration>
+      <itunes:episode>54</itunes:episode>
+    </item>
+    <item>
       <title>PM 053. How money is created: loans make deposits, and the multiplier myth</title>
       <description>Why most money is bank deposits, where the textbook money multiplier gets causality backwards, how a loan creates a deposit and what actually limits bank money creation, how quantitative easing, Treasury flows and bank runs fit the picture, and the century-long debate over full reserve banking from the Chicago Plan to stablecoins.
 
