@@ -1,0 +1,117 @@
+At eleven minutes past five in the morning, Eastern time, on Thursday, January twenty-eighth, twenty twenty-one, an automated notice landed at Robinhood's clearing firm. It came from the National Securities Clearing Corporation, a utility most retail investors have never heard of. It said Robinhood owed about three billion dollars more in collateral, due before the market opened. Robinhood had about seven hundred million on deposit. It did not have three billion.
+
+A few hours later Robinhood stopped its customers from buying GameStop and a dozen other stocks. They could sell, but not buy. Millions of people concluded that the game was rigged, that hedge funds had called in a favor, and that the little guy had been locked out at the exact moment he was winning.
+
+That story is emotionally satisfying. It is also mostly wrong. The real story is stranger and more useful, because it runs through three pieces of market plumbing that you will deal with for the rest of your career: short selling and securities lending, payment for order flow, and the clearinghouse margin model. Tonight we follow a share of GameStop through all three.
+
+Here is the roadmap. First, the setup: how a company ended up with more shares sold short than it had shares available to trade, and what that number actually means. Second, what really drove the price, because the official data says it was not mainly a short squeeze, and almost certainly not a gamma squeeze. Third, payment for order flow: where your order goes when you tap buy on a free app, and why someone pays for it. Fourth, the clearinghouse, the margin call, and why Robinhood had to stop buying. And fifth, the aftermath: what changed, who actually won, and the debates that are still open.
+
+Part one. The setup.
+
+In twenty nineteen and twenty twenty, GameStop looked like a textbook short. It sold physical video game discs in malls, while games were moving to digital downloads. Revenue was falling, stores were closing, and the pandemic shut the malls. In the spring of twenty twenty the stock traded at a few dollars a share. All prices tonight are before the four-for-one split in twenty twenty-two.
+
+But a few people saw something else. A Reddit user named Keith Gill, who also posted on YouTube as Roaring Kitty, had built a position in twenty nineteen worth about fifty thousand dollars. His thesis was not crazy. The company had cash, a console cycle was coming, and the short interest was so large that any good news could force a scramble. In August twenty twenty, Ryan Cohen, the founder of the online pet retailer Chewy, disclosed a big stake. In January twenty twenty-one he joined the board. The stock started moving.
+
+Now the number everyone quoted: short interest above one hundred percent of the float. The Securities and Exchange Commission's staff later reported that GameStop's short interest reached about one hundred and twenty-three percent in January. How can more shares be sold short than exist?
+
+Here is the mechanism. When you short a stock, your broker borrows a share from someone who owns it, usually from a margin account or an institutional lending program, and you sell it. The buyer now owns a real share. Nothing stops that buyer's broker from lending it again. So one physical share can be lent, sold, bought, lent again, and sold again. Each sale adds to short interest. Meanwhile, the original lender still counts the share as theirs, because they hold a claim on the borrower. The economy now contains more long positions than shares issued, exactly matched by short positions. It nets out. This is not, by itself, evidence of fraud or so-called naked shorting.
+
+What the high number does tell you is crowding. If a large fraction of a company's tradable stock is owed back by short sellers, and those short sellers all face the same risk, they can all need to buy at the same moment. That is the squeeze scenario. And one fund was especially exposed: Melvin Capital, run by Gabe Plotkin, a well-regarded stock picker with a large GameStop short.
+
+On January nineteenth, the short seller Andrew Left of Citron Research said GameStop buyers were the suckers at the poker table and the stock was headed back to twenty dollars. The Reddit forum Wall Street Bets took that personally. Over the next week the stock went from around forty dollars to a closing high of about three hundred and forty-eight dollars on January twenty-seventh, and an intraday high of four hundred and eighty-three on the twenty-eighth. Melvin lost about fifty-three percent in January. Citadel and Point Seventy-Two put in two point seven five billion dollars to stabilize it. Melvin wound down in twenty twenty-two.
+
+So the shorts got squeezed. Right? Well. Partly.
+
+Part two. What actually drove the price.
+
+In October twenty twenty-one, the SEC staff published a report on the episode. They had something no one on Reddit had: the full order-level data, including which trades were marked as buys to cover a short. Their finding surprised a lot of people. Buying to cover was a small fraction of total buy volume. Short sellers did close positions, and that added fuel, but the staff concluded that what sustained a weeks-long run was positive sentiment: ordinary investors buying, and continuing to buy, because they wanted to own it.
+
+Think about why that matters. A pure short squeeze is a mechanical event. The shorts must buy, the price spikes, the shorts finish covering, and the price collapses. What happened in GameStop was a crowd that kept buying after the mechanical fuel was spent. That is a different phenomenon, closer to a coordinated bet, or a mania, or a protest trade, depending on your view.
+
+What about the gamma squeeze? This was the more sophisticated story, and it deserves a careful explanation, because the mechanism is real even if it did not drive this episode.
+
+Suppose retail investors buy a large number of short-dated, out-of-the-money call options. A market maker sells them those calls. The market maker does not want directional risk, so she hedges by buying shares. How many? The option's delta: the sensitivity of the option's value to a one-dollar move in the stock. For a call that is far out of the money, delta is small, so she buys only a few shares per contract. Now the stock rises. The calls move closer to the money and their delta rises. The rate at which delta rises with the stock price is called gamma, and short-dated, near-the-money options have enormous gamma. So as the price rises, the dealer must buy more shares to stay hedged. That buying pushes the price up further, which raises delta again, which forces more buying. A feedback loop, driven not by anyone's view but by a hedging rule.
+
+It is a beautiful story. Here is the catch. The SEC staff looked at the options data and did not find evidence of a gamma squeeze in GameStop in January. Call option volume grew, but modestly. Much of the growth in options activity was in puts. And in aggregate the market makers were buying calls on net, not writing them. If dealers are net long calls, their hedge runs the other way: they sell stock into rallies, which dampens the move rather than amplifying it.
+
+Some academics have pushed back on parts of the report, arguing that aggregate figures can hide concentrated positions at particular strikes and days, and that the staff's framing understated the feedback. That debate is fair. But the burden is now on the gamma story to show the data, and the headline public evidence does not support it as the main driver.
+
+So the picture is this. A heavily shorted, crowded position met a large, persistent wave of retail buying, and the short covering amplified it. To understand why the buying stopped so abruptly on January twenty-eighth, we have to follow the orders. Where did all those buy orders go?
+
+Part three. Payment for order flow.
+
+When you tap buy on a zero-commission app, your order almost certainly does not go to the New York Stock Exchange. It goes to a wholesaler, also called an off-exchange market maker. In twenty twenty-one the big names were Citadel Securities and Virtu, along with a few others. The SEC report found that in GameStop, about eighty percent of off-exchange trades were internalized, meaning filled by a dealer against its own inventory, and three wholesalers handled about eighty-eight percent of that internalized dollar volume.
+
+The wholesaler fills your order, usually at a price slightly better than the best quoted price on the exchanges, which is called the national best bid and offer. That gap is the price improvement. And then the wholesaler pays your broker a small fee for having sent the order. That fee is payment for order flow.
+
+Why would anyone pay to trade with you? Here is the key idea, and it ties back to the Glosten and Milgrom model from the insider trading episode. A market maker loses money to informed traders and makes it back from uninformed ones. On an exchange, she cannot tell the two apart, so she sets a spread wide enough to cover expected losses to the informed. Retail flow, on average, is not informed in the short-horizon sense that matters to a market maker. A retail buy order does not predict that the price will rise in the next few seconds. So a dealer who can segment retail flow from everyone else can quote it a tighter price, and still make money, and still have enough profit left over to pay the broker. Payment for order flow is the price of being allowed to trade with the least dangerous counterparties in the market.
+
+History, briefly. The practice was popularized in the nineteen eighties by a market-making firm run by Bernie Madoff, years before his fraud was exposed. Madoff's market-making business was legitimate; the Ponzi scheme sat in a separate advisory operation. For decades payment for order flow was a quiet part of discount brokerage. Then in twenty nineteen, Schwab and the other big brokers cut stock commissions to zero, following Robinhood, and order flow payments became the main business model for retail brokerage. Options flow pays far more per trade than stock flow, which is why options trading became so central to these apps.
+
+Now the debate, and both sides have real arguments.
+
+The defenders say: retail investors have never had better execution. Commissions went to zero. Fills come in at or better than the quoted price, often instantly. Execution quality statistics, published under SEC Rule six oh five, show real price improvement. And the payment is simply competition: wholesalers bid for flow, and that money funds the free trading.
+
+The critics make three points. First, conflict of interest. A broker paid per order has an incentive to route to whoever pays most, not whoever executes best, and to encourage more trading. The SEC charged Robinhood in December twenty twenty with misleading customers about its order flow revenue and with failing to get the best execution, and Robinhood paid sixty-five million dollars to settle. Second, the benchmark is soft. Price improvement is measured against the exchange quote. But if the least risky orders are pulled off the exchanges, the remaining exchange flow is more toxic, so exchange spreads widen. The wholesaler then beats a benchmark that its own business model helped to worsen. Third, concentration. A handful of wholesalers see most of the retail flow in the country, which raises questions about competition and resilience.
+
+The evidence is messy. A twenty twenty-two study by Schwarz, Barber, Huang, Jorion and Odean placed the same simultaneous trades through several retail brokers and found surprisingly large differences in execution costs across brokers, enough to matter, and not simply explained by whether the broker took order flow payments. In other words, routing matters, and the label alone does not tell you who is giving the best price.
+
+Regulators split. The United Kingdom effectively banned payment for order flow more than a decade ago. The European Union agreed to a ban in its twenty twenty-four rewrite of its markets rules, with a transition that let some countries, including Germany, keep it until the end of June twenty twenty-six; it is now fully in force. In the United States, the SEC under Gary Gensler proposed in twenty twenty-two a rule that would have forced many retail orders into auctions where other firms could compete to fill them, plus a formal best execution rule. In June twenty twenty-five, the SEC under new leadership withdrew those proposals, along with a dozen others. It did keep stronger execution quality disclosure, adopted in twenty twenty-four. So in the United States, the model survives, with more sunlight.
+
+Here is the part that matters for GameStop. Payment for order flow is how Robinhood earned money. It is not why Robinhood stopped buying. That came from somewhere else entirely.
+
+Part four. The clearinghouse and the margin call.
+
+When you buy a share, the trade happens instantly, but in twenty twenty-one the settlement, the actual exchange of cash for shares, happened two business days later. T plus two. During those two days, something must guarantee that both sides perform. That something is a central counterparty. For US equities it is the National Securities Clearing Corporation, part of the Depository Trust and Clearing Corporation.
+
+The clearinghouse steps into the middle of every trade through a legal process called novation. The buyer's broker now owes cash to the clearinghouse, and the seller's broker owes shares to the clearinghouse. Neither faces the other. This is enormously valuable: it means a broker failure does not cascade directly into the brokers it traded with. But it also means the clearinghouse is exposed to every member. If a broker fails between trade and settlement, the clearinghouse must complete its trades, and it eats any loss from the price having moved.
+
+So the clearinghouse collects collateral from each member into a clearing fund. The core of the requirement is a value at risk charge: roughly, how much could this broker's unsettled portfolio lose over the time it would take to close it out, at a high confidence level. That depends on three things. The size of the unsettled positions. The volatility of the stocks. And concentration: whether the positions all point the same way in the same names.
+
+Now look at Robinhood's book that week. Millions of customers buying the same handful of stocks. Enormous size, record volatility, and extreme concentration, all on the long side. Why does customer buying create risk for the broker? Because if Robinhood failed before settlement, the clearinghouse would have to pay for all those purchases and then hold or sell shares that might have fallen by half. The customer bought, but it is the broker that guarantees the cash.
+
+On top of the value at risk charge sits a rule called the excess capital premium. If a member's value at risk requirement exceeds its own net capital, the clearinghouse charges an additional premium. The logic is reasonable: a member whose risk is larger than its own capital is precisely the member most likely to fail, so it should post more. But notice the procyclicality. The worse things get, the more you must post, at exactly the moment you are least able to.
+
+Here are the numbers from Vlad Tenev's testimony to the House Financial Services Committee. Overnight, Robinhood's value at risk requirement rose to nearly one point three billion dollars, up from about seven hundred million. Because that exceeded Robinhood Securities' net capital, the excess capital premium triggered, at over two point two billion. Total requirement: about three point seven billion. On deposit: about seven hundred million. Hence the deficit of about three billion at eleven past five.
+
+Then a negotiation. The clearinghouse first cut the premium by more than half, and shortly after nine in the morning it waived it entirely, leaving a net requirement of about one point four billion. Robinhood deposited about seven hundred and thirty-seven million more and met it. But part of what made the clearinghouse comfortable was that Robinhood had restricted buying in the most volatile names. Restricting buying reduced the unsettled long exposure, which reduced the value at risk, which reduced the collateral. Selling, by contrast, reduces the broker's exposure. That is why customers could sell but not buy. Over the next few days Robinhood raised about three point four billion dollars from its investors.
+
+And Robinhood was not alone. On January twenty-seventh, the clearinghouse made intraday margin calls on thirty-six members totaling about six point nine billion dollars. Other brokers, including Interactive Brokers and firms clearing through Apex, restricted trading too.
+
+So was it a conspiracy? The theory says Citadel, which had invested in Melvin and also bought Robinhood's order flow, pressured Robinhood to stop buying to protect the shorts. Congress investigated, private lawsuits were filed, and the plaintiffs' conspiracy and antitrust claims were dismissed in federal court. The House committee staff report in twenty twenty-two pointed instead at the liquidity and capital problems and at the clearinghouse's discretion. The plumbing explanation is sufficient on its own: a thinly capitalized broker, a concentrated customer book, a value at risk model doing exactly what it was designed to do, and a capital rule that bites hardest when it is most painful.
+
+That does not mean the outcome was fair, and here is the honest critique. The excess capital premium waiver was a discretionary decision made in a few hours by the clearinghouse. Some risk managers argued that waiving it set a bad precedent: if a large member can negotiate its margin down when it matters, the rule is weaker than it looks. Others argued the discretion was exactly what you want, so a rigid rule does not force a solvent broker into default. Both concerns are real. And the retail customers, who had no idea their broker was thinly capitalized, bore the consequence of a risk they could not see.
+
+Part five. The aftermath and the open debates.
+
+The most concrete reform was speed. If the problem is exposure during the settlement window, shorten the window. In May twenty twenty-four, the United States moved stock settlement from two days to one, T plus one. Less time between trade and settlement means less price risk for the clearinghouse to cover, so less collateral. The cost is operational: less time to fix errors, to arrange currency for foreign investors, and to recall loaned shares.
+
+Who won? Here the folklore is especially unreliable. Melvin lost badly and eventually closed, but many other short sellers covered early or were not caught. Some retail investors who bought early made life-changing money. Many who bought near the top lost most of it, as the stock fell back below a hundred dollars within days. The quiet winner may have been GameStop itself. In twenty twenty-one the company sold new shares into the inflated price, raising roughly one point seven billion dollars and paying off its debt. That is textbook corporate finance: when the market prices your equity far above what you think it is worth, issue equity. The meme rally recapitalized a company that had been heading toward trouble. AMC did the same, more aggressively.
+
+Wholesalers profited from enormous volume. Robinhood went public that summer. And the clearinghouse did its job in the narrow sense: no member defaulted, and no loss was mutualized across the clearing fund.
+
+What remains genuinely debated? Three things.
+
+First, payment for order flow. Is it an efficient way to fund free trading and give uninformed investors better prices, or a conflict that degrades public price discovery? The UK and the EU chose to ban it. The United States chose disclosure. The empirical evidence suggests routing quality varies a lot, and that is the part investors can see least.
+
+Second, short selling transparency. GameStop prompted demands for faster public short interest data. Supporters say crowded shorts are a systemic risk and investors deserve to see them. Opponents say forced disclosure invites exactly the kind of targeted squeeze GameStop showed, and that short sellers provide valuable negative information, including on frauds, that markets need. The SEC adopted a short position reporting rule in twenty twenty-three, and it has faced legal challenges and delays, so its future is unsettled.
+
+Third, gamification and coordinated retail trading. Is a forum like Wall Street Bets a market manipulation risk, or just free speech plus a lot of people agreeing? The legal line for manipulation requires intent to mislead, and a crowd openly saying "I like the stock" is hard to fit into that frame. Regulators have mostly left it alone.
+
+Let us recap. Short interest above one hundred percent is possible because borrowed shares get resold and relent; it signals crowding, not necessarily fraud. The SEC's data says buying to cover was a small fraction of the buying, and found no evidence of a gamma squeeze; the rally was mostly sustained by persistent retail buying, with short covering as an accelerant. Retail orders mostly go to wholesalers, who pay for them because retail flow carries little short-term information; that buys tighter prices, at the cost of a conflict and a weaker public benchmark. The trading restrictions came from clearinghouse margin: a value at risk charge driven by size, volatility and concentration, plus an excess capital premium triggered when the requirement exceeded the broker's capital. Restricting buys shrank the exposure; selling did not add to it. And the lasting reform was faster settlement, from T plus two to T plus one.
+
+The deeper lesson is one that also ran through Long-Term Capital and Archegos. Risk does not live where the headlines say it lives. It lives in the collateral, in who must post cash to whom, and when. Follow the margin and you usually find the real story.
+
+Now, the quiz. Five questions. Take your time.
+
+Question one. Explain how a stock can have short interest above one hundred percent of its float without any naked shorting. Why does the total number of long positions then exceed the shares outstanding, and what does a high number actually tell you about risk?
+
+Question two. Describe the mechanism of a gamma squeeze, including why short-dated, near-the-money options matter. Then explain why, if dealers are net long calls rather than short, their hedging dampens a rally instead of amplifying it.
+
+Question three. Why would a wholesaler pay a broker for the right to fill retail orders? Explain using adverse selection, and then explain the critics' argument that price improvement is measured against a benchmark the practice itself may worsen.
+
+Question four. Why does a wave of customer buying create collateral obligations for the broker at the clearinghouse? Walk through what the value at risk charge depends on, why the excess capital premium is procyclical, and why restricting buys, but not sells, reduced Robinhood's requirement.
+
+Question five. Why does moving settlement from two days to one reduce the collateral the clearinghouse needs, and what does it cost? And why could issuing new shares during the rally be the smartest move GameStop's management made?
+
+That is the episode. Reply with your answers whenever you are ready.

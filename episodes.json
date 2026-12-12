@@ -808,5 +808,20 @@
       "Model a double-spend attempt as a race between an attacker with a minority of the hash power and the honest network. Why does the attacker's chance of catching up fall exponentially with the number of confirmations, and why does that chance jump to certainty once the attacker reaches half the hash power?",
       "A colleague says a blockchain makes records immutable and therefore trustworthy. Give two distinct reasons this is wrong: one about how history can still be rewritten, and one about what the chain cannot know. What does the chain actually guarantee instead?"
     ]
+  },
+  {
+    "number": 55,
+    "slug": "055-gamestop-pfof-clearing",
+    "title": "GameStop 2021: payment for order flow, the clearinghouse, and why Robinhood stopped buying",
+    "series": "afternoon",
+    "date": "2026-12-12",
+    "summary": "Follows a GameStop share through short lending, wholesaler routing and clearinghouse margin: why short interest topped one hundred percent, why the SEC found little buy-to-cover and no gamma squeeze, how payment for order flow works and is regulated, and how a value at risk charge plus the excess capital premium forced Robinhood's buy restrictions.",
+    "questions": [
+      "Explain how a stock can have short interest above one hundred percent of its float without any naked shorting. Why does the total number of long positions then exceed the shares outstanding, and what does a high number actually tell you about risk?",
+      "Describe the mechanism of a gamma squeeze, including why short-dated, near-the-money options matter. Then explain why, if dealers are net long calls rather than short, their hedging dampens a rally instead of amplifying it.",
+      "Why would a wholesaler pay a broker for the right to fill retail orders? Explain using adverse selection, and then explain the critics' argument that price improvement is measured against a benchmark the practice itself may worsen.",
+      "Why does a wave of customer buying create collateral obligations for the broker at the clearinghouse? Walk through what the value at risk charge depends on, why the excess capital premium is procyclical, and why restricting buys, but not sells, reduced Robinhood's requirement.",
+      "Why does moving settlement from two days to one reduce the collateral the clearinghouse needs, and what does it cost? And why could issuing new shares during the rally be the smartest move GameStop's management made?"
+    ]
   }
 ]

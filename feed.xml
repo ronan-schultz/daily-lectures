@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 055. GameStop 2021: payment for order flow, the clearinghouse, and why Robinhood stopped buying</title>
+      <description>Follows a GameStop share through short lending, wholesaler routing and clearinghouse margin: why short interest topped one hundred percent, why the SEC found little buy-to-cover and no gamma squeeze, how payment for order flow works and is regulated, and how a value at risk charge plus the excess capital premium forced Robinhood's buy restrictions.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Explain how a stock can have short interest above one hundred percent of its float without any naked shorting. Why does the total number of long positions then exceed the shares outstanding, and what does a high number actually tell you about risk?
+2. Describe the mechanism of a gamma squeeze, including why short-dated, near-the-money options matter. Then explain why, if dealers are net long calls rather than short, their hedging dampens a rally instead of amplifying it.
+3. Why would a wholesaler pay a broker for the right to fill retail orders? Explain using adverse selection, and then explain the critics' argument that price improvement is measured against a benchmark the practice itself may worsen.
+4. Why does a wave of customer buying create collateral obligations for the broker at the clearinghouse? Walk through what the value at risk charge depends on, why the excess capital premium is procyclical, and why restricting buys, but not sells, reduced Robinhood's requirement.
+5. Why does moving settlement from two days to one reduce the collateral the clearinghouse needs, and what does it cost? And why could issuing new shares during the rally be the smartest move GameStop's management made?</description>
+      <itunes:summary>Follows a GameStop share through short lending, wholesaler routing and clearinghouse margin: why short interest topped one hundred percent, why the SEC found little buy-to-cover and no gamma squeeze, how payment for order flow works and is regulated, and how a value at risk charge plus the excess capital premium forced Robinhood's buy restrictions.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Explain how a stock can have short interest above one hundred percent of its float without any naked shorting. Why does the total number of long positions then exceed the shares outstanding, and what does a high number actually tell you about risk?
+2. Describe the mechanism of a gamma squeeze, including why short-dated, near-the-money options matter. Then explain why, if dealers are net long calls rather than short, their hedging dampens a rally instead of amplifying it.
+3. Why would a wholesaler pay a broker for the right to fill retail orders? Explain using adverse selection, and then explain the critics' argument that price improvement is measured against a benchmark the practice itself may worsen.
+4. Why does a wave of customer buying create collateral obligations for the broker at the clearinghouse? Walk through what the value at risk charge depends on, why the excess capital premium is procyclical, and why restricting buys, but not sells, reduced Robinhood's requirement.
+5. Why does moving settlement from two days to one reduce the collateral the clearinghouse needs, and what does it cost? And why could issuing new shares during the rally be the smartest move GameStop's management made?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/055-gamestop-pfof-clearing.mp3" length="7903821" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-055-gamestop-pfof-clearing</guid>
+      <pubDate>Sat, 12 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:21:57</itunes:duration>
+      <itunes:episode>55</itunes:episode>
+    </item>
+    <item>
       <title>AM 054. Hash functions, Merkle trees, and what a blockchain actually guarantees</title>
       <description>The three security properties of cryptographic hashes and the birthday bound, real MD5 and SHA-1 collisions, Merkle-Damgård and length extension, Merkle trees and logarithmic membership proofs, and what proof-of-work blockchains really guarantee: probabilistic finality as a gambler's ruin, selfish mining, 51 percent attacks, and why immutability is ultimately social.
 
