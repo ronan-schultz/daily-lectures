@@ -1,0 +1,143 @@
+Convex optimization, and why it runs every serious portfolio.
+
+Before the new topic, a two-minute callback to a weak spot from the very first episode. In GPS, your receiver doesn't know its own clock error. Its cheap quartz clock might be off by a millisecond, and a millisecond of light travel is three hundred kilometers. The trick was not to estimate that error separately, and not to wish it away. The trick was to add the clock error as a fourth unknown, alongside the three position coordinates, and solve for all four at once from four or more satellites. Make the nuisance an unknown, and solve for it.
+
+Hold on to that move. Tonight it shows up twice in a place you might not expect: once in how a GPS receiver actually solves those equations, which is a least squares problem, and once in the single most useful trick in risk management optimization, which we will reach in part five. Same idea, different clothes.
+
+Now the hook. In nineteen fifty-two, a young graduate student at the University of Chicago named Harry Markowitz published a fourteen-page paper called "Portfolio Selection." It turned investing into an optimization problem: choose weights to minimize variance for a target expected return. It eventually won him a share of the nineteen ninety Nobel Prize. And when a journalist later asked how he allocated his own retirement account, Markowitz admitted he had not computed any efficient frontier at all. He pictured his regret if stocks soared and he was out, or crashed and he was all in, and he split his money fifty-fifty.
+
+Was that hypocrisy? Or did the inventor of the method understand something about it that his followers didn't? By the end of tonight, I want you to be able to argue that it was the second. And the argument runs straight through one mathematical property: convexity.
+
+Here's the roadmap. Part one: what convexity is, and why it divides optimization into easy and hard. Part two: Lagrange multipliers, the Karush-Kuhn-Tucker conditions, and duality, which tells you what every constraint is costing you. Part three: how convex problems are actually solved, from the simplex method to interior point methods. Part four: Markowitz as a convex program, and why the naive version is an error maximizer. Part five: the fixes, constraints and penalties as hidden shrinkage, and the expected shortfall trick. Part six: where convexity breaks, and what practitioners do then.
+
+Part one. Convexity, and the great watershed.
+
+A set is convex if, for any two points in it, the whole straight line segment between them stays inside. A disk is convex. A crescent moon is not. A function is convex if the line segment connecting any two points on its graph lies on or above the graph. Think of a bowl. A parabola opening upward is convex. A sine wave is not.
+
+A convex optimization problem means minimizing a convex function over a convex set. And here is the fact that makes the whole field work. For a convex problem, every local minimum is a global minimum.
+
+Why? Suppose you are sitting at a point that beats all its neighbors, but somewhere far away there's a strictly better point. Draw the line segment from where you are to that better point. Convexity says the function along that segment lies on or below the straight chord connecting the two values. The chord slopes downward from your value toward the better one. So even an inch along the segment, the function is already lower than where you sit. Which means you weren't a local minimum after all. Contradiction.
+
+That one argument is worth sitting with, because it explains why convexity matters more than smoothness, more than linearity, more than anything else. If a problem is convex, any procedure that keeps going downhill and can't go downhill anymore has found the answer. Not an answer. The answer. And you can certify it.
+
+The mathematician Terry Rockafellar put it in a line that gets quoted in every textbook. The great watershed in optimization, he wrote in nineteen ninety-three, isn't between linearity and nonlinearity, but between convexity and nonconvexity. Linear programs are a special case of convex programs. So are least squares, quadratic programs, and a whole family of problems involving norms, cones and logarithms. On the near side of the watershed, problems with millions of variables are routine. On the far side, problems with a few hundred can be hopeless.
+
+Notice the GPS receiver lives on the near side. Once you linearize the range equations around a guess, finding position plus clock bias is a least squares problem: minimize the sum of squared residuals. A sum of squared linear functions is a convex bowl. There's one bottom, the normal equations find it, and you iterate a few times. That's part of why the nuisance-variable trick costs nothing: adding the clock bias as an unknown adds a dimension to the bowl, but it stays a bowl.
+
+There's another reason convexity is natural in finance. Variance of a portfolio is a quadratic form: the weight vector, times the covariance matrix, times the weight vector again. A covariance matrix is positive semidefinite, meaning no portfolio can have negative variance. And a quadratic form built from a positive semidefinite matrix is exactly a convex bowl. Risk, measured as variance, is convex because diversification works. Mixing two portfolios never gives you more variance than the corresponding mix of their variances. That's diversification, written as convexity. Keep that in mind; it comes back when we hit a risk measure that breaks the rule.
+
+Part two. Multipliers, KKT, and what a constraint costs.
+
+Most interesting problems have constraints. Weights sum to one. No short sales. Sector exposure within five percent of the benchmark. How do you characterize an optimum when the bowl's bottom is fenced off?
+
+Lagrange's idea, from the late eighteenth century, handles equality constraints. At a constrained optimum, the gradient of the objective, the direction of steepest increase, must be a combination of the gradients of the constraints. If it weren't, there would be some direction that keeps you on the constraint surface while lowering the objective, and you'd take it. The coefficients in that combination are the Lagrange multipliers.
+
+Inequality constraints took longer. A master's student at the University of Chicago named William Karush worked out the conditions in nineteen thirty-nine, in a thesis nobody read. Harold Kuhn and Albert Tucker published them independently in nineteen fifty-one and got the fame, and now they're called the Karush-Kuhn-Tucker conditions, usually just KKT.
+
+The key new idea is called complementary slackness. Each inequality constraint gets a multiplier that must be nonnegative. And for each constraint, either the constraint is binding, or its multiplier is zero. Never both slack. Think about the no-short-sale constraint on one stock. If the optimizer wants to hold that stock anyway, the fence isn't touching you, and its multiplier is zero. If the optimizer would like to short it but can't, you're pressed against the fence, and the multiplier measures how hard you're pressing.
+
+For convex problems, under a mild condition, the KKT conditions are not just necessary but sufficient. Find a point and multipliers that satisfy them, and you've provably found the global optimum.
+
+Now, what is a multiplier, really? This is where duality comes in, and it's the most practically useful idea in the lecture.
+
+Take any minimization problem, call it the primal. Fold the constraints into the objective, each weighted by its multiplier, and minimize that over the variables freely. You get a lower bound on the true answer, as a function of the multipliers. Maximize that lower bound over the multipliers, and you have the dual problem. Weak duality says the dual's answer can never exceed the primal's. That's always true, convex or not. Strong duality says they're equal, with no gap. For convex problems, strong duality holds under a mild condition called Slater's condition: there exists a point that satisfies every inequality strictly. For nonconvex problems, there's usually a gap.
+
+Why should a portfolio manager care? Because at the optimum, each multiplier equals the rate at which the best achievable objective would improve if you loosened that constraint by one unit. It's a shadow price. Your compliance team says no single position above five percent. The multiplier on that cap tells you exactly how much expected utility the cap is costing per percentage point. If it's zero, the cap is irrelevant. If it's large, you have a quantitative argument for a conversation with compliance. Every solver hands you these numbers for free, and most people never look at them.
+
+Duality also gives you a certificate. If you have a feasible portfolio and a feasible set of dual multipliers whose values agree, you know you're optimal, without trusting the algorithm that produced them. The difference between primal and dual values, the duality gap, is the stopping criterion modern solvers actually use.
+
+Part three. How convex problems get solved.
+
+The story starts with linear programming. George Dantzig invented the simplex method in nineteen forty-seven, working on Air Force logistics. The feasible region of a linear program is a polyhedron, the optimum sits at a corner, and simplex walks from corner to adjacent corner, always improving. It is fast in practice. But in nineteen seventy-two, Victor Klee and George Minty built a squashed cube where simplex visits every one of exponentially many corners. So for years nobody knew whether linear programming could be solved in polynomial time at all.
+
+In nineteen seventy-nine, Leonid Khachiyan showed that it could, using the ellipsoid method. Trap the optimum inside an ellipsoid, cut it in half with a hyperplane, wrap a smaller ellipsoid around the surviving half, and repeat. The volume shrinks by a constant factor each step. A theoretical triumph, and in practice painfully slow.
+
+Then, in nineteen eighty-four, Narendra Karmarkar at Bell Labs published an algorithm that was both polynomial and practical, and it launched interior point methods. Instead of crawling along the edges of the polyhedron, you travel through its interior. Here's the mechanism. Replace each inequality constraint with a barrier, typically minus the logarithm of the slack, which blows up to infinity as you approach the wall. Add a small multiple of this barrier to the objective. Minimize. You land somewhere safely in the middle. Now shrink the weight on the barrier and minimize again, starting from where you were. The sequence of minimizers traces a smooth curve called the central path, which runs right into the true optimum.
+
+Each step uses Newton's method, which fits a quadratic bowl to the function locally and jumps to that bowl's bottom. In the early nineties, Yurii Nesterov and Arkadi Nemirovski showed why this works so well in general. Log barriers have a property they called self-concordance: the curvature doesn't change too fast relative to itself. For such functions, Newton's method converges with a number of iterations that depends only weakly on problem size. In practice, interior point solvers finish most problems in something like twenty to fifty Newton steps, whether you have a hundred variables or a hundred thousand. The cost is in each step, which means solving a large linear system.
+
+Their theory also covered much more than linear programs. Second-order cone programs, which handle norms. Semidefinite programs, which handle constraints that a matrix be positive semidefinite. That family covers an astonishing range of finance problems, as we'll see.
+
+Then there's the other family: first-order methods, which use only gradients. Gradient descent is the obvious one. Its speed is governed by the condition number, the ratio of the largest to the smallest curvature of the bowl. A long narrow valley makes gradient descent zigzag across the walls instead of running down the floor. And roughly speaking, the number of iterations scales with that condition number. Nesterov showed in nineteen eighty-three that with a momentum trick you can do better, scaling with the square root of the condition number, and that this matches a known lower bound: no method using only gradients can do better in general.
+
+Here's a connection to episode thirty-five. For a portfolio problem, the curvature of the bowl is the covariance matrix, and its condition number is the ratio of the largest eigenvalue to the smallest. Random matrix theory told us that sample covariance matrices have their smallest eigenvalues biased toward zero. So the estimated bowl is much more badly conditioned than the true one. Hold on to that, because it's the root of everything wrong with naive Markowitz.
+
+One more piece of infrastructure. In the two-thousands, Stephen Boyd's group at Stanford built modeling languages, first CVX and later CVXPY, based on an idea called disciplined convex programming. You write your problem using a library of atoms whose convexity is known, combined by rules that preserve convexity. The software verifies convexity mechanically, then translates your problem into cone form for a solver. If you've ever written a portfolio optimizer in a few lines of Python, you've used this machinery, and the reason it can promise you a global optimum is that it refuses to accept any problem it can't prove convex.
+
+Part four. Markowitz as a convex program, and the error maximizer.
+
+The classic mean-variance problem: choose portfolio weights to maximize expected return minus a risk aversion coefficient times variance, subject to the weights summing to one. It's a concave objective to maximize, which is the same thing as a convex one to minimize. One bowl, one bottom.
+
+Drop the budget constraint for a moment and you can solve it on paper. The optimal weights are proportional to the inverse of the covariance matrix times the vector of expected returns. Each weight is the expected return, adjusted for how that asset correlates with everything else, divided through by risk.
+
+Here's the catch. That formula contains a matrix inverse, and inverting a matrix divides by its eigenvalues. Think about what the eigenvectors of a covariance matrix are: portfolios. The largest eigenvalue belongs to something like the market. The smallest eigenvalues belong to long-short combinations that, in the sample, looked almost riskless. A long-short spread between two highly correlated stocks, say.
+
+When you invert, those tiny eigenvalues become enormous. So the optimizer piles leverage into exactly the portfolios that look safest. And random matrix theory told us those are the portfolios whose risk is most underestimated, because the smallest sample eigenvalues are biased downward. Then add the expected returns, which are estimated with even more noise than covariances. Any small spurious return difference along a low-variance direction gets multiplied by a huge number.
+
+Richard Michaud named it in nineteen eighty-nine: mean-variance optimization is an error maximizer. It systematically overweights assets with overestimated returns, underestimated variances, and underestimated correlations with everything else. It doesn't just tolerate estimation error. It hunts for it.
+
+Notice what this is not. It's not a failure of the optimization. The solver found the true global optimum of the problem you gave it. Convexity guarantees that. The problem is that you gave it a problem built from estimates, and the optimum of the estimated problem can be far from the optimum of the true one. Convexity gives you certainty about the answer, conditional on the inputs. It says nothing about the inputs.
+
+How bad is it in practice? In two thousand nine, Victor DeMiguel, Lorenzo Garlappi and Raman Uppal compared fourteen optimized strategies against the simple one-over-N portfolio, equal weights, across seven empirical datasets. None of the optimized strategies consistently beat equal weighting out of sample, by Sharpe ratio or certainty-equivalent return. And they estimated that for sample mean-variance to reliably beat one-over-N with twenty-five assets, you'd need on the order of three thousand months of data. That's two hundred and fifty years.
+
+So, back to Markowitz splitting his retirement fifty-fifty. One-over-N is what you get if you have no reliable information about expected returns and no reliable information about covariances, so you treat everything as symmetric. It's a portfolio with zero estimation error, because it estimates nothing. The question was never "optimize or not." The question is how much of your inputs you actually believe.
+
+Part five. Constraints as shrinkage, and the expected shortfall trick.
+
+The practical fix, long before anyone explained it, was to add constraints. No short sales. Position caps. Practitioners noticed the constrained portfolios performed better out of sample, which looked strange: constraints can only make the in-sample optimum worse.
+
+In two thousand three, Ravi Jagannathan and Tongshu Ma explained it with KKT. Take the minimum-variance problem with a no-short-sale constraint. Write out the KKT conditions. They showed that the constrained solution is exactly the unconstrained solution, computed with a modified covariance matrix. In the modified matrix, the covariances of the assets that hit the constraint are reduced, by amounts set by their Lagrange multipliers. And which assets hit the no-short fence? The ones the optimizer wanted to short, which are typically the ones whose estimated covariances with everything else came out high. The constraint quietly shrinks exactly the estimates most likely to be inflated. Their paper's title says it: imposing the wrong constraints helps.
+
+This is the first of a series of equivalences that I think is the deepest practical lesson in portfolio construction. Constraints, penalties and shrinkage are often the same thing seen from different sides, and duality is the bridge.
+
+Second example. Add a penalty on the sum of squared weights to the variance objective. Algebraically, that's identical to adding a constant times the identity matrix to the covariance matrix. Which lifts every eigenvalue by the same amount, so the smallest ones can no longer be near zero, so the inverse can no longer explode. That's ridge regularization, and it's a cousin of Ledoit-Wolf shrinkage from episode thirty-five. And by duality, a penalty with some weight is equivalent to a hard constraint on the sum of squared weights at some level. Pick whichever framing is easier to explain to your investment committee.
+
+Third. Penalize, or constrain, the sum of absolute values of the weights. That's a cap on gross exposure. The absolute value has a kink at zero, and kinks make solutions sparse: many weights land exactly at zero. Brodie, Daubechies and coauthors showed in two thousand nine that this gives sparse, stable portfolios, and that a tight enough gross exposure cap forces all weights nonnegative, recovering the no-short case.
+
+Fourth, uncertainty in expected returns themselves. Suppose instead of trusting your estimated returns, you say the true return vector lies somewhere in an ellipsoid around your estimate, sized by your estimation error. Then optimize for the worst case in that ellipsoid. You might expect that worst-case optimization over infinitely many scenarios is intractable. It isn't. The worst case over an ellipsoid has a closed form: your estimated return minus a constant times a weighted norm of your weights. That norm is a second-order cone constraint, so robust Markowitz is still a convex program. The robust version automatically penalizes bets along directions where your return estimates are least reliable.
+
+Now the expected shortfall trick, the second appearance of our GPS move.
+
+Value at risk is the loss threshold you exceed only, say, five percent of the time. Episode forty-seven showed it isn't subadditive: two portfolios can each have low value at risk while their combination has high value at risk. In optimization language, value at risk as a function of portfolio weights is not convex. Optimize it directly and you're on the wrong side of the watershed: many local minima, and the optimizer can learn to tuck losses just beyond the threshold, where value at risk doesn't look.
+
+Expected shortfall, the average loss in that worst five percent, is convex. But how do you compute an average over the worst tail inside an optimizer, when which scenarios count as the tail depends on the weights you're choosing?
+
+In two thousand, Terry Rockafellar, the same Rockafellar, and Stanislav Uryasev found the answer. Introduce an extra variable, a threshold. Define a function of the weights and the threshold: the threshold, plus one over five percent times the average of the losses above the threshold. Then minimize over both, jointly. They proved that minimizing over the threshold alone gives the expected shortfall, and the minimizing threshold is the value at risk. And the function is jointly convex. With historical or simulated scenarios, each "loss above threshold" term becomes a linear constraint with one auxiliary variable per scenario, and the whole problem is a linear program.
+
+Look at what happened. You didn't know the value at risk. It was a nuisance you needed in order to define the tail. So you made it an unknown, put it into the problem, and solved for it alongside everything else. That's the GPS clock bias, exactly. Make the nuisance an unknown, and solve for it. And as a free bonus, the optimal portfolio comes with its value at risk.
+
+Part six. Where convexity breaks.
+
+Real portfolios have features that aren't convex, and it's worth knowing which ones and why.
+
+Cardinality constraints: hold at most fifty names. The set of portfolios with at most fifty nonzero weights is a union of many subspaces, not a convex set. Mix two fifty-name portfolios with different names and you get a hundred names. Minimum position sizes, like "if you hold it at all, hold at least half a percent," break convexity the same way: zero is allowed, and half a percent and up is allowed, but nothing in between. Round lots, fixed per-trade fees. All of these need integer variables. Mixed-integer solvers are remarkable now, using branch and bound, where each node solves a convex relaxation and duality gives the bounds for pruning. But you lose the guarantee of solving fast, and in the worst case you're back in NP-hard territory from episode twenty-seven.
+
+Transaction costs are mostly friendly. Proportional costs, like half the bid-ask spread, are an absolute value of the trade size: convex, with a kink. And that kink has a beautiful consequence. Around your current holdings, there's a no-trade region. If the target moves a little, the marginal benefit of trading doesn't overcome the kink's marginal cost, so the optimal trade is exactly zero. Market impact is often modeled with the square-root law, where cost per share grows like the square root of your trade's size relative to volume, so total cost grows like the trade size to the three-halves power. That's convex too. Boyd and coauthors showed in two thousand seventeen how to fold costs like these into multi-period trading as a sequence of convex problems solved at each step, model predictive control applied to a portfolio.
+
+Risk parity is an interesting middle case. The goal is equal risk contribution from each asset. Written as a system of equations, it looks nonconvex. But there's a reformulation: minimize half the portfolio variance minus the sum of the logarithms of the weights, each log weighted by the target risk budget. That's convex, the logarithm is our old barrier friend, and its first-order conditions say exactly that each asset's risk contribution matches its budget. A problem that looked hard became easy by finding the right objective. That's a recurring pattern: before concluding a problem is nonconvex, look for a change of variables or a different objective whose optimum is the same point.
+
+And finally, the honest limit. Convexity guarantees you solved the problem you wrote down. It does nothing for a covariance matrix estimated from too little data, or expected returns that are mostly noise. The modern practice is to accept that, and to spend the effort on the inputs and on regularization, which convexity and duality let you reason about precisely.
+
+Recap.
+
+A convex problem has a bowl-shaped objective over a convex set, and every local minimum is global, because the chord to any better point would slope downhill right where you're standing. That's the great watershed. Portfolio variance is convex because covariance matrices are positive semidefinite, which is diversification in mathematical form.
+
+KKT conditions characterize constrained optima, with complementary slackness: a constraint is either binding or its multiplier is zero. Multipliers are shadow prices, telling you what each constraint costs. Duality gives lower bounds and certificates, and for convex problems the gap closes.
+
+Interior point methods follow the central path with Newton steps on log barriers and solve large problems in tens of iterations. First-order methods are governed by the condition number, which is exactly what sample covariance matrices make worse.
+
+Naive Markowitz inverts a badly conditioned, noisy matrix and maximizes estimation error. One-over-N is hard to beat out of sample. No-short constraints are equivalent to shrinking inflated covariances. Ridge penalties lift small eigenvalues. Gross exposure caps give sparsity. Robust ellipsoidal returns give a cone program. And expected shortfall becomes a linear program by making value at risk an extra unknown: the GPS move again.
+
+Cardinality and lot constraints break convexity and need integer methods. Proportional costs create a no-trade region. Risk parity becomes convex with a log barrier.
+
+Now, five questions. Pause after each one and answer out loud before moving on.
+
+Question one. Using only the definition of a convex function, explain why a local minimum of a convex problem must be a global minimum. Then explain why that's the property that makes it safe to trust a solver's output, and why it says nothing about whether the inputs were right.
+
+Question two. What does complementary slackness say about a no-short-sale constraint on one stock, in both the case where the optimizer wants to hold it and the case where it wants to short it? And what does the size of the multiplier tell a portfolio manager?
+
+Question three. Explain mechanically why unconstrained mean-variance optimization behaves as an error maximizer. Your answer should involve eigenvalues of the inverted covariance matrix and the downward bias of the smallest sample eigenvalues.
+
+Question four. Why does imposing a no-short-sale constraint often improve out-of-sample minimum-variance portfolios, even though it can only hurt the in-sample objective? Use the Jagannathan and Ma result in your answer, and say why the shrinkage it implies lands on the right estimates.
+
+Question five. Value at risk is nonconvex in the portfolio weights, but expected shortfall can be optimized as a linear program. Explain the Rockafellar-Uryasev construction, and say how it is the same move as solving for the clock bias in GPS.

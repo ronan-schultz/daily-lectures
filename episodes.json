@@ -823,5 +823,20 @@
       "Why does a wave of customer buying create collateral obligations for the broker at the clearinghouse? Walk through what the value at risk charge depends on, why the excess capital premium is procyclical, and why restricting buys, but not sells, reduced Robinhood's requirement.",
       "Why does moving settlement from two days to one reduce the collateral the clearinghouse needs, and what does it cost? And why could issuing new shares during the rally be the smartest move GameStop's management made?"
     ]
+  },
+  {
+    "number": 56,
+    "slug": "056-convex-optimization-portfolios",
+    "title": "Convex optimization, and why it runs every serious portfolio",
+    "series": "morning",
+    "date": "2026-12-13",
+    "summary": "Why convexity is the great watershed in optimization, how KKT multipliers and duality price every constraint, how interior point methods work, why naive Markowitz is an error maximizer, and how constraints, penalties and the Rockafellar-Uryasev expected shortfall trick act as hidden shrinkage.",
+    "questions": [
+      "Using only the definition of a convex function, explain why a local minimum of a convex problem must be a global minimum. Then explain why that's the property that makes it safe to trust a solver's output, and why it says nothing about whether the inputs were right.",
+      "What does complementary slackness say about a no-short-sale constraint on one stock, in both the case where the optimizer wants to hold it and the case where it wants to short it? And what does the size of the multiplier tell a portfolio manager?",
+      "Explain mechanically why unconstrained mean-variance optimization behaves as an error maximizer. Your answer should involve eigenvalues of the inverted covariance matrix and the downward bias of the smallest sample eigenvalues.",
+      "Why does imposing a no-short-sale constraint often improve out-of-sample minimum-variance portfolios, even though it can only hurt the in-sample objective? Use the Jagannathan and Ma result in your answer, and say why the shrinkage it implies lands on the right estimates.",
+      "Value at risk is nonconvex in the portfolio weights, but expected shortfall can be optimized as a linear program. Explain the Rockafellar-Uryasev construction, and say how it is the same move as solving for the clock bias in GPS."
+    ]
   }
 ]

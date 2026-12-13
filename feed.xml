@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 056. Convex optimization, and why it runs every serious portfolio</title>
+      <description>Why convexity is the great watershed in optimization, how KKT multipliers and duality price every constraint, how interior point methods work, why naive Markowitz is an error maximizer, and how constraints, penalties and the Rockafellar-Uryasev expected shortfall trick act as hidden shrinkage.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Using only the definition of a convex function, explain why a local minimum of a convex problem must be a global minimum. Then explain why that's the property that makes it safe to trust a solver's output, and why it says nothing about whether the inputs were right.
+2. What does complementary slackness say about a no-short-sale constraint on one stock, in both the case where the optimizer wants to hold it and the case where it wants to short it? And what does the size of the multiplier tell a portfolio manager?
+3. Explain mechanically why unconstrained mean-variance optimization behaves as an error maximizer. Your answer should involve eigenvalues of the inverted covariance matrix and the downward bias of the smallest sample eigenvalues.
+4. Why does imposing a no-short-sale constraint often improve out-of-sample minimum-variance portfolios, even though it can only hurt the in-sample objective? Use the Jagannathan and Ma result in your answer, and say why the shrinkage it implies lands on the right estimates.
+5. Value at risk is nonconvex in the portfolio weights, but expected shortfall can be optimized as a linear program. Explain the Rockafellar-Uryasev construction, and say how it is the same move as solving for the clock bias in GPS.</description>
+      <itunes:summary>Why convexity is the great watershed in optimization, how KKT multipliers and duality price every constraint, how interior point methods work, why naive Markowitz is an error maximizer, and how constraints, penalties and the Rockafellar-Uryasev expected shortfall trick act as hidden shrinkage.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Using only the definition of a convex function, explain why a local minimum of a convex problem must be a global minimum. Then explain why that's the property that makes it safe to trust a solver's output, and why it says nothing about whether the inputs were right.
+2. What does complementary slackness say about a no-short-sale constraint on one stock, in both the case where the optimizer wants to hold it and the case where it wants to short it? And what does the size of the multiplier tell a portfolio manager?
+3. Explain mechanically why unconstrained mean-variance optimization behaves as an error maximizer. Your answer should involve eigenvalues of the inverted covariance matrix and the downward bias of the smallest sample eigenvalues.
+4. Why does imposing a no-short-sale constraint often improve out-of-sample minimum-variance portfolios, even though it can only hurt the in-sample objective? Use the Jagannathan and Ma result in your answer, and say why the shrinkage it implies lands on the right estimates.
+5. Value at risk is nonconvex in the portfolio weights, but expected shortfall can be optimized as a linear program. Explain the Rockafellar-Uryasev construction, and say how it is the same move as solving for the clock bias in GPS.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/056-convex-optimization-portfolios.mp3" length="9295725" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-056-convex-optimization-portfolios</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:25:49</itunes:duration>
+      <itunes:episode>56</itunes:episode>
+    </item>
+    <item>
       <title>PM 055. GameStop 2021: payment for order flow, the clearinghouse, and why Robinhood stopped buying</title>
       <description>Follows a GameStop share through short lending, wholesaler routing and clearinghouse margin: why short interest topped one hundred percent, why the SEC found little buy-to-cover and no gamma squeeze, how payment for order flow works and is regulated, and how a value at risk charge plus the excess capital premium forced Robinhood's buy restrictions.
 
