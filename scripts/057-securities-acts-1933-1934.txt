@@ -1,0 +1,141 @@
+In December of 1980, Apple Computer went public. It was one of the hottest offerings in a decade, priced at twenty-two dollars a share, and it sold out within minutes. But if you lived in Massachusetts, you could not legally buy a single share in the offering. The state's securities regulator had reviewed the deal and decided it was too risky for ordinary residents. The price was too high relative to earnings, he said.
+
+Federal securities law has never worked that way. The federal regulator does not care whether a deal is good. It cares whether you were told the truth about it. That one design choice, disclosure instead of merit review, is the spine of the Securities Act of 1933 and the Securities Exchange Act of 1934. The IPO process, the quarterly report, the class action and the private placement all hang off it.
+
+Here is the roadmap. First, the world before 1933, and why the federal government chose disclosure over judgment. Second, the 1933 Act: what registration actually requires, the strange choreography of the quiet period, and the liability rule that makes underwriters nervous. Third, the escape hatches: what counts as a security at all, and how private offerings avoid registration. Fourth, the 1934 Act: the S E C, continuous reporting, and how a one-sentence rule became the engine of securities litigation. And fifth, the evidence. Does mandatory disclosure actually do anything? Economists have fought about that for sixty years, and the answer is more interesting than either side's slogan.
+
+Part one. The world before.
+
+Securities regulation in America started in the states. In 1911, Kansas passed the first comprehensive law, pushed by its banking commissioner, Joseph Dolley. Dolley's story was that farmers were being sold shares in mines, oil wells and land schemes that had, as the phrase went, nothing behind them but the blue sky. So these state statutes got the name blue sky laws.
+
+The Kansas model was merit review. A promoter had to get permission from the state before selling, and the state could refuse if it thought the deal was unfair or unsound. Dozens of states copied it within a few years, and in 1917 the Supreme Court upheld these laws in Hall versus Geiger-Jones. That is the tradition that blocked Apple in Massachusetts sixty-three years later.
+
+Then came the crash of 1929 and, a few years later, the Senate Banking Committee hearings run by its counsel, Ferdinand Pecora. The hearings showed bankers dumping bad bonds onto retail customers, preferred lists of insiders getting stock at below-market prices, and the head of the largest bank in the country shorting his own bank's stock. The public mood was ready for federal law.
+
+So what kind of law? Roosevelt had a choice. He could federalize merit review, and have Washington decide which securities were fit to sell. Or he could adopt the model of the British Companies Acts, which required a prospectus with specified information and left the buying decision to the buyer.
+
+He chose disclosure. The drafting went to three protégés of Felix Frankfurter at Harvard: James Landis, Benjamin Cohen, and Thomas Corcoran. They wrote the core of the bill in a frantic few days in the spring of 1933. Roosevelt signed it in May.
+
+The philosophy was captured in a line Louis Brandeis had written twenty years earlier: sunlight is said to be the best of disinfectants. The bet was that if issuers have to tell the truth, under real liability, then bad deals become hard to sell on their own. The government would not be in the business of picking winners. It would be in the business of making lying expensive.
+
+Part two. The 1933 Act and the choreography of an offering.
+
+The 1933 Act is about the distribution of securities, mostly when a company first sells them to the public. Its central command is Section 5. Stripped down, Section 5 says three things. You cannot sell a security unless a registration statement is in effect. You cannot even offer it until a registration statement has been filed. And the prospectus you use has to meet the statute's requirements.
+
+Those rules carve an offering into three periods.
+
+Before filing, you are in the pre-filing period, popularly called the quiet period. The company cannot offer the securities at all, and offer is defined very broadly. Anything that looks like it is conditioning the market, hyping the company to warm up demand, can count. Lawyers call a violation gun-jumping.
+
+The classic example is Google in 2004. During its quiet period, the founders gave an interview to Playboy magazine that was published just before the offering. That created a real gun-jumping problem. The fix was remarkable: Google put the entire interview into its prospectus as an appendix. Once it was in the prospectus, it was covered by prospectus liability, and the information was no longer outside the system.
+
+After filing, you are in the waiting period. Now oral offers are allowed, and this is when the roadshow happens. You can hand out a preliminary prospectus, traditionally called a red herring because of the red-ink legend on the cover warning that the document is not final. But you still cannot sell. Underwriters build a book of indications of interest, which are not binding.
+
+Then the S E C declares the registration statement effective, and you are in the post-effective period. The deal is priced, usually that evening, and the shares are allocated.
+
+Notice something important about the S E C's role. The staff reviews the filing and sends comment letters, often several rounds, asking for clearer risk factors, better accounting explanations, more detail. But when it declares the statement effective, it is not approving the deal. Every prospectus carries a legend saying the Commission has not approved or disapproved the securities or passed on the accuracy of the prospectus, and that saying otherwise is a crime.
+
+Now the part that gives the 1933 Act its teeth. Liability.
+
+Section 11 says that if a registration statement contains a material misstatement or omits a material fact, anyone who bought the registered securities can sue. And here is the catch for the issuer: the company's liability is essentially strict. The investor does not have to prove the company intended to deceive. The investor does not even have to prove they read the document or relied on it. A material error plus a purchase is enough, subject to some defenses on damages.
+
+Directors, the officers who sign, the underwriters, and the accountants for the parts they certify are also liable. But they get a defense the issuer does not: due diligence. If they can show that, after a reasonable investigation, they had reasonable grounds to believe the statements were true, they escape.
+
+Why the asymmetry? Think of it as allocating liability to the party who can catch the error most cheaply. The issuer knows the truth, so it bears the risk unconditionally. Everyone else is being paid to check, so they are liable only if they did not check properly.
+
+The case that made this real was Escott versus BarChris in 1968. BarChris built bowling alleys, and its prospectus overstated sales and understated liabilities. The court went defendant by defendant. Outside directors who had simply trusted management lost. Underwriters who had relied on management's answers without checking the documents lost. The lesson was that due diligence means actually investigating, not asking the CEO if everything is fine.
+
+The modern version was WorldCom. In 2004, the judge in that litigation held that underwriters could not simply rely on audited financials when there were red flags in them. The underwriters paid several billion dollars in settlements. That is why underwriters today demand comfort letters from auditors and negative-assurance letters from lawyers. The whole ritual exists because of Section 11.
+
+Part three. The escape hatches.
+
+All of this applies only to securities. So what is a security?
+
+The statute has a long list: stocks, bonds, notes, and then a catch-all, the investment contract. In 1946, the Supreme Court defined investment contract in SEC versus Howey. The Howey company sold strips of Florida citrus groves to out-of-state buyers, mostly tourists, along with a service contract under which Howey's affiliate tended and harvested the fruit and sent the buyer their share of the profits. Buyers never touched an orange.
+
+The Court said an investment contract is an investment of money, in a common enterprise, with an expectation of profits, from the efforts of others. Land is not a security. A service contract is not a security. But land plus a service contract, sold as a passive way to make money, is.
+
+What is the logic? The securities laws exist because a passive investor depends on information about a business they cannot see or control. Whenever that dependence exists, the form of the contract does not matter, which is why everything from chinchilla farms to crypto tokens has been tested against Howey.
+
+The crypto fight is a good illustration of how a functional test behaves under pressure. In the Ripple case in 2023, a federal judge held that Ripple's direct sales of its token to institutional buyers were investment contracts, because those buyers were betting on Ripple's efforts, but that anonymous sales on exchanges were not, because those buyers could not know they were buying from Ripple. Plenty of lawyers found that strange, since the token was the same. The doctrinal problem is real: Howey was written for an enterprise with a promoter, and some tokens fit that shape and some do not.
+
+The second escape hatch is the exemption. Registration is expensive and slow, so the 1933 Act exempts transactions that do not need its protection. The most important is what is now Section 4, paragraph a, clause 2: transactions by an issuer not involving any public offering.
+
+What is a public offering? In 1953, in SEC versus Ralston Purina, the company had offered stock to hundreds of employees, including clerks and loading-dock workers, and claimed it was a private offering. The Supreme Court said no. The test is not the number of people. It is whether the offerees need the protection of registration, whether they can fend for themselves because they have access to the kind of information registration would provide.
+
+Fend for themselves became the organizing idea for private markets. Regulation D, which we covered in the fund-structure episode, turned it into safe harbors keyed largely to accredited investors. Rule 144A, adopted in 1990, let large institutions trade unregistered securities among themselves, which built a huge private bond market.
+
+Here is the deep point. The exemptions mean that the 1933 Act effectively divides the world into two investor classes: people who get mandatory disclosure because they are presumed unable to fend for themselves, and people who are allowed into deals without it because they are presumed able. That line, mostly drawn by wealth and income, determines who gets access to private equity, venture capital and hedge funds. Critics argue it shuts ordinary investors out of the highest-growth stage of companies. Defenders argue it protects them from exactly the illiquid, opaque deals where fraud and bad outcomes concentrate. Both are describing the same mechanism from different sides.
+
+Part four. The 1934 Act and continuous disclosure.
+
+The 1933 Act governs the moment of sale. But most trading is not issuers selling to investors. It is investors trading with each other, every day, in the secondary market. The 1934 Act is about that market.
+
+It created the Securities and Exchange Commission. Roosevelt's first chairman was Joseph Kennedy, who had made money in the very kind of pools and speculation the law targeted. The quip usually attributed to Roosevelt was that it takes a thief to catch a thief. Whether or not he said it, Kennedy proved an effective first chairman.
+
+The Act also regulated exchanges, brokers and margin lending, and banned manipulative practices. But for disclosure, the key move was periodic reporting.
+
+Companies with securities listed on an exchange, and later, after 1964, larger companies traded over the counter, had to file regular reports. Today that means the annual 10-K, the quarterly 10-Q, and the 8-K for material events like a merger agreement, the departure of a CEO, or a bankruptcy filing.
+
+For decades, a company already filing those reports still had to write a full prospectus from scratch for every new offering. In the early nineteen-eighties the S E C integrated the two systems. The idea was that for a large, widely followed company, the market has already absorbed its periodic reports, so an offering document can simply incorporate those filings by reference. That enabled shelf registration under Rule 415, where a company registers securities in advance and takes them off the shelf whenever market conditions are good. Today a large bank can decide in the morning to issue bonds and price them that afternoon. Notice the economic claim buried in that: markets for big companies absorb public information efficiently. That same claim is about to show up in the courtroom.
+
+Now the litigation engine. In 1942, S E C lawyers in Philadelphia heard about a company president who was buying his own company's stock while telling shareholders that business was bad. There was a gap in the law, so they drafted a rule under Section 10, paragraph b, of the 1934 Act. Rule 10b-5 makes it unlawful, in connection with the purchase or sale of any security, to make an untrue statement of a material fact, or omit one that is needed to make the statements not misleading, or to engage in any scheme to defraud. The Commission adopted it with almost no discussion; one commissioner reportedly said, well, we are against fraud, aren't we?
+
+Nothing in Rule 10b-5 or Section 10b gives investors the right to sue. But in 1946 a federal court in Pennsylvania implied one, in Kardon versus National Gypsum, and the Supreme Court eventually accepted it. That private right of action is now the basis of most securities class actions.
+
+The plaintiff must show a material misstatement, scienter, meaning intent or at least recklessness, a connection to an actual purchase or sale, reliance, loss causation, and damages. Each is a battleground.
+
+Reliance is the interesting one. In a class action with a million shareholders, you cannot prove that each one read a particular press release. Without a shortcut, classes could never be certified. The shortcut came in 1988, in Basic versus Levinson, and it is pure finance. The Court adopted the fraud-on-the-market presumption: in an efficient market, the price reflects all public information, including the lie, so anyone who bought at the market price relied on the lie indirectly, through the price.
+
+That is the efficient markets hypothesis written into law. And here is what is odd about it. The presumption is strongest exactly where it seems least needed, in big, liquid, heavily covered stocks, where prices absorb information quickly.
+
+The Court revisited Basic in 2014, in the Halliburton case. Defendants asked it to overrule Basic, arguing that behavioral finance had undermined the efficient markets hypothesis. The Court declined, but let defendants rebut the presumption at the class certification stage by showing the misstatement had no price impact.
+
+So the battleground moved to event studies. Both sides hire financial economists to measure abnormal returns around disclosure dates. If you have ever run an event study in a class, that is the same tool, with tens of millions of dollars riding on the choice of estimation window.
+
+Congress also tightened the rules. The Private Securities Litigation Reform Act of 1995 responded to complaints that lawyers sued whenever a stock dropped. It required plaintiffs to plead facts giving a strong inference of scienter, created a safe harbor for forward-looking statements with meaningful cautionary language, and froze discovery until a motion to dismiss is decided. That last piece matters more than it sounds: without discovery, you have to show fraud before you can dig for it.
+
+Is the litigation system worth it? Critics point to the circularity problem: when a company pays a settlement, its current shareholders are paying former shareholders, and many diversified investors sit on both sides, so much of the money just moves from one pocket to the other, minus lawyers' fees. Defenders respond that the deterrent value matters more than the compensation, that private suits supplement a thinly staffed S E C, and that the threat of liability is what makes executives and auditors take disclosure seriously.
+
+Part five. Does any of this work?
+
+The founding bet was that mandatory disclosure improves markets. That is an empirical claim, so let us treat it like one.
+
+The first serious test came from George Stigler, the Chicago economist, in 1964. He compared the performance of new stock issues before the 1933 Act with new issues in the postwar era, and argued that investors in new issues did not do measurably better after the Act, relative to the market. His conclusion was that the S E C had not delivered what it promised. George Benston made a similar argument about the 1934 Act in 1973.
+
+These studies were attacked hard at the time, especially by Irwin Friend and Edward Herman, on methodology: small samples, different eras, and the problem that average returns are not even the right outcome to look at. Think about it. If disclosure works, why should the average return to buyers go up? In a competitive market, better information should mostly show up in prices, not in buyers earning excess returns. What disclosure should change is the dispersion of outcomes, how often buyers get blindsided by a dud.
+
+That is what later work found. Carol Simon, in 1989, revisited the 1933 Act and found that the dispersion of returns on new issues fell after the law, especially for less established issuers outside the New York Stock Exchange, where information problems were worst.
+
+The cleanest modern evidence comes from the 1964 amendments, which extended periodic disclosure to large over-the-counter companies that had previously escaped it. Michael Greenstone, Paul Oyer and Annette Vissing-Jorgensen used that as a natural experiment, comparing affected firms with similar exchange-listed firms that were already disclosing. They found that the affected firms earned significant positive abnormal returns, on the order of ten to twenty percent, between the time the law was proposed and the time it took effect, with larger gains for firms that had been disclosing the least. Their interpretation is that investors valued the coming disclosure, perhaps because it would constrain managers from diverting value. That is evidence that disclosure mattered, at least for that set of firms at that time.
+
+Now the theory, because economists also disagree on why a mandate is needed at all. Frank Easterbrook and Daniel Fischel argued that firms have strong incentives to disclose voluntarily. The mechanism is called unraveling, and it comes from work by Sanford Grossman and Paul Milgrom around 1981. Suppose investors know a firm has some quality, and the firm can credibly reveal it or stay silent. The best firm reveals. Then investors assume silence means not the best, so the next best reveals. Repeat, and every firm except the worst discloses. Silence becomes a confession.
+
+So why mandate anything? The responses are about where unraveling breaks. It needs disclosure to be credible and verifiable, which it often is not without liability. It breaks when disclosure costs money, or when the information helps competitors. And John Coffee argued that information has public-good features: one firm's disclosure helps investors evaluate its rivals, so firms underprovide it, and standardized formats make comparison cheaper for everyone. Mandatory, standardized disclosure with liability attached is one answer to all of those failures at once.
+
+The live debate today is about cost. The number of American listed companies has fallen by roughly half since the late nineteen-nineties. One side says the disclosure and litigation burden keeps companies private longer, handing early growth to accredited investors. The other side points to cheap private capital and more acquisitions of small companies, and says disclosure costs are a minor part of the story.
+
+The same tension shows up in quarterly reporting. Critics say quarterly earnings feed short-termism. In May of this year, the S E C proposed letting companies opt into semiannual reporting on a new form in place of the 10-Q. Supporters cite cost and management distraction, and note that the U K and the E U dropped mandatory quarterly reporting years ago. Opponents argue that less frequent disclosure widens the window in which insiders know more than the market, which feeds directly into insider-trading risk and wider bid-ask spreads. Both sides are arguing about the same trade-off Landis and his colleagues faced in 1933: how much truth to require, how often, and at what cost.
+
+Let me recap.
+
+Federal securities law chose disclosure over merit review. The government does not judge whether a deal is good; it makes lying expensive and lets buyers decide. State blue sky laws, like the one that kept Apple out of Massachusetts in 1980, are the merit-review tradition that lost.
+
+The 1933 Act governs offerings. Section 5 forces registration and creates the three-period choreography: quiet before filing, offers but no sales while waiting, sales after effectiveness. Section 11 makes the issuer strictly liable for material misstatements, and gives everyone else a due diligence defense, which is why underwriters run such careful investigations.
+
+Securities are defined functionally through Howey: money, a common enterprise, profits, and the efforts of others. Exemptions turn on whether investors can fend for themselves, which divides investors into those who get mandatory disclosure and those allowed into private deals.
+
+The 1934 Act governs trading. It created the S E C and continuous reporting, and integrated disclosure later merged the two systems so large companies can raise money off their periodic filings. Rule 10b-5 became an implied private right of action, and Basic turned the efficient markets hypothesis into the reliance requirement, making event studies the core of securities litigation.
+
+And the evidence: Stigler's skepticism was not the final word. Later studies found disclosure narrowed the dispersion of outcomes and raised the value of newly covered firms. The open questions now are about cost and frequency.
+
+Now, your five questions. Take your time with each.
+
+Question one. The federal securities laws chose disclosure instead of merit review. Explain the difference between the two systems, and explain why the S E C declaring a registration statement effective does not mean it has approved the deal.
+
+Question two. Section 11 makes the issuer essentially strictly liable, while underwriters and directors get a due diligence defense. Explain the logic of that asymmetry, and explain what the BarChris and WorldCom cases taught underwriters about what due diligence requires.
+
+Question three. Why does the Howey test define a security by function rather than form? Use the logic of the orange groves, and explain why private offerings exempt from registration turn on whether investors can fend for themselves.
+
+Question four. Explain the fraud-on-the-market presumption from Basic versus Levinson. Why was it necessary for securities class actions to exist, what financial theory does it rest on, and how did the Halliburton decision change the way these cases are fought?
+
+Question five. Explain the unraveling argument for why firms might disclose voluntarily without a mandate. Then give two reasons unraveling can fail, and explain why the later evidence focused on the dispersion of returns rather than the average return to buyers.

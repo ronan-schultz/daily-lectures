@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 057. The 1933 and 1934 Securities Acts: disclosure, liability, and the efficient market in court</title>
+      <description>Why federal securities law chose disclosure over merit review, how Section 5 and Section 11 shape every IPO, how Howey and the private-offering exemption draw the line around the system, how Rule 10b-5 and Basic turned the efficient markets hypothesis into a litigation rule, and what sixty years of evidence say about whether mandatory disclosure works.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The federal securities laws chose disclosure instead of merit review. Explain the difference between the two systems, and explain why the SEC declaring a registration statement effective does not mean it has approved the deal.
+2. Section 11 makes the issuer essentially strictly liable, while underwriters and directors get a due diligence defense. Explain the logic of that asymmetry, and what the BarChris and WorldCom cases taught underwriters about what due diligence requires.
+3. Why does the Howey test define a security by function rather than form? Use the logic of the orange groves, and explain why private offerings exempt from registration turn on whether investors can fend for themselves.
+4. Explain the fraud-on-the-market presumption from Basic v. Levinson. Why was it necessary for securities class actions to exist, what financial theory does it rest on, and how did Halliburton change the way these cases are fought?
+5. Explain the unraveling argument for why firms might disclose voluntarily without a mandate. Give two reasons unraveling can fail, and explain why the later evidence focused on the dispersion of returns rather than the average return to buyers.</description>
+      <itunes:summary>Why federal securities law chose disclosure over merit review, how Section 5 and Section 11 shape every IPO, how Howey and the private-offering exemption draw the line around the system, how Rule 10b-5 and Basic turned the efficient markets hypothesis into a litigation rule, and what sixty years of evidence say about whether mandatory disclosure works.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The federal securities laws chose disclosure instead of merit review. Explain the difference between the two systems, and explain why the SEC declaring a registration statement effective does not mean it has approved the deal.
+2. Section 11 makes the issuer essentially strictly liable, while underwriters and directors get a due diligence defense. Explain the logic of that asymmetry, and what the BarChris and WorldCom cases taught underwriters about what due diligence requires.
+3. Why does the Howey test define a security by function rather than form? Use the logic of the orange groves, and explain why private offerings exempt from registration turn on whether investors can fend for themselves.
+4. Explain the fraud-on-the-market presumption from Basic v. Levinson. Why was it necessary for securities class actions to exist, what financial theory does it rest on, and how did Halliburton change the way these cases are fought?
+5. Explain the unraveling argument for why firms might disclose voluntarily without a mandate. Give two reasons unraveling can fail, and explain why the later evidence focused on the dispersion of returns rather than the average return to buyers.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/057-securities-acts-1933-1934.mp3" length="8590845" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-057-securities-acts-1933-1934</guid>
+      <pubDate>Sun, 13 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:23:51</itunes:duration>
+      <itunes:episode>57</itunes:episode>
+    </item>
+    <item>
       <title>AM 056. Convex optimization, and why it runs every serious portfolio</title>
       <description>Why convexity is the great watershed in optimization, how KKT multipliers and duality price every constraint, how interior point methods work, why naive Markowitz is an error maximizer, and how constraints, penalties and the Rockafellar-Uryasev expected shortfall trick act as hidden shrinkage.
 
