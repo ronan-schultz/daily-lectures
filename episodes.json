@@ -853,5 +853,20 @@
       "Explain the fraud-on-the-market presumption from Basic v. Levinson. Why was it necessary for securities class actions to exist, what financial theory does it rest on, and how did Halliburton change the way these cases are fought?",
       "Explain the unraveling argument for why firms might disclose voluntarily without a mandate. Give two reasons unraveling can fail, and explain why the later evidence focused on the dispersion of returns rather than the average return to buyers."
     ]
+  },
+  {
+    "number": 58,
+    "slug": "058-information-theory-compression",
+    "title": "The information theory of compression: entropy, prediction, and why a good model is worth money",
+    "series": "morning",
+    "date": "2026-12-14",
+    "summary": "Shannon entropy and the pigeonhole limit on lossless compression, Huffman versus arithmetic coding, why compression is prediction (Lempel-Ziv, language models, Kolmogorov complexity and minimum description length), rate-distortion and reverse water-filling as PCA, and Kelly's result that the same divergences and mutual information set a bettor's growth rate.",
+    "questions": [
+      "Using a counting argument, explain why no lossless compressor can make every file smaller, and explain why that same argument means compression is really a bet about which files you'll encounter.",
+      "Huffman coding is provably optimal, yet on a source where one symbol has probability ninety-nine percent it can use more than ten times the entropy. What exactly is it optimal among, where does the waste come from, and how does arithmetic coding avoid it?",
+      "If you compress data using a model whose probabilities differ from the true distribution, how many extra bits per symbol do you pay, and why does that make a language model's training loss a compression rate? Then explain why the language-models-beat-PNG result can be misleading.",
+      "In rate-distortion theory for independent Gaussian components, what is reverse water-filling, and why does it amount to principal components analysis? Connect it to what we learned about small eigenvalues of sample covariance matrices.",
+      "In Kelly's horse race, why is your long-run growth rate determined by comparing your divergence from the truth with the market's, and why is a tip worth exactly its mutual information with the outcome? Explain why fractional Kelly is a rational response to model error rather than just caution."
+    ]
   }
 ]

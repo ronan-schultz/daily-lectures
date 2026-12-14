@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 058. The information theory of compression: entropy, prediction, and why a good model is worth money</title>
+      <description>Shannon entropy and the pigeonhole limit on lossless compression, Huffman versus arithmetic coding, why compression is prediction (Lempel-Ziv, language models, Kolmogorov complexity and minimum description length), rate-distortion and reverse water-filling as PCA, and Kelly's result that the same divergences and mutual information set a bettor's growth rate.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Using a counting argument, explain why no lossless compressor can make every file smaller, and explain why that same argument means compression is really a bet about which files you'll encounter.
+2. Huffman coding is provably optimal, yet on a source where one symbol has probability ninety-nine percent it can use more than ten times the entropy. What exactly is it optimal among, where does the waste come from, and how does arithmetic coding avoid it?
+3. If you compress data using a model whose probabilities differ from the true distribution, how many extra bits per symbol do you pay, and why does that make a language model's training loss a compression rate? Then explain why the language-models-beat-PNG result can be misleading.
+4. In rate-distortion theory for independent Gaussian components, what is reverse water-filling, and why does it amount to principal components analysis? Connect it to what we learned about small eigenvalues of sample covariance matrices.
+5. In Kelly's horse race, why is your long-run growth rate determined by comparing your divergence from the truth with the market's, and why is a tip worth exactly its mutual information with the outcome? Explain why fractional Kelly is a rational response to model error rather than just caution.</description>
+      <itunes:summary>Shannon entropy and the pigeonhole limit on lossless compression, Huffman versus arithmetic coding, why compression is prediction (Lempel-Ziv, language models, Kolmogorov complexity and minimum description length), rate-distortion and reverse water-filling as PCA, and Kelly's result that the same divergences and mutual information set a bettor's growth rate.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Using a counting argument, explain why no lossless compressor can make every file smaller, and explain why that same argument means compression is really a bet about which files you'll encounter.
+2. Huffman coding is provably optimal, yet on a source where one symbol has probability ninety-nine percent it can use more than ten times the entropy. What exactly is it optimal among, where does the waste come from, and how does arithmetic coding avoid it?
+3. If you compress data using a model whose probabilities differ from the true distribution, how many extra bits per symbol do you pay, and why does that make a language model's training loss a compression rate? Then explain why the language-models-beat-PNG result can be misleading.
+4. In rate-distortion theory for independent Gaussian components, what is reverse water-filling, and why does it amount to principal components analysis? Connect it to what we learned about small eigenvalues of sample covariance matrices.
+5. In Kelly's horse race, why is your long-run growth rate determined by comparing your divergence from the truth with the market's, and why is a tip worth exactly its mutual information with the outcome? Explain why fractional Kelly is a rational response to model error rather than just caution.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/058-information-theory-compression.mp3" length="8362461" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-058-information-theory-compression</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:23:13</itunes:duration>
+      <itunes:episode>58</itunes:episode>
+    </item>
+    <item>
       <title>PM 057. The 1933 and 1934 Securities Acts: disclosure, liability, and the efficient market in court</title>
       <description>Why federal securities law chose disclosure over merit review, how Section 5 and Section 11 shape every IPO, how Howey and the private-offering exemption draw the line around the system, how Rule 10b-5 and Basic turned the efficient markets hypothesis into a litigation rule, and what sixty years of evidence say about whether mandatory disclosure works.
 
