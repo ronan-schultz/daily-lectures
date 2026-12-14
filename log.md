@@ -9,6 +9,7 @@ The nightly run reads this before choosing a topic and appends to it after every
 - 2026-11-16: added an afternoon series for his commute home. Lanes he picked: skills, how institutions work, and big psychology or sociology ideas mixed with history or biography. Wants the lanes mixed, not one fixed theme.
 - 2026-11-17: the voice (am_michael) bores him; wants it less monotone. Switched to af_heart (AM) and bm_george (PM) at 1.2x speed; scripts now ~3,500 words with more varied rhythm.
 - 2026-12-02, after ep 34 (jury trials): wants the lectures to be about his fields: finance, CS, quant, investing, economics, and law that touches money (taxes etc). "Not very interested in jury." Backlogs rewritten below; old general-interest lanes retired.
+- 2026-12-14, on ep 58 (information theory of compression): "going a little too fast, I don't quite fully understand the topics." Clarified: too many ideas crammed in, not the narration speed (keep 1.2x). Episode 58 stays as is. From now on: 2-3 core ideas per episode built slowly with worked examples, fewer names, dates and tangents (see CLAUDE.md step 3).
 
 ## Topic backlog: afternoon series (finance, economics, law of money; pick, don't repeat; rotate lanes)
 Retired 2026-12-02: skills, general institutions, and psychology lanes (unused ideas there are dropped; don't pick them).
