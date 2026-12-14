@@ -868,5 +868,20 @@
       "In rate-distortion theory for independent Gaussian components, what is reverse water-filling, and why does it amount to principal components analysis? Connect it to what we learned about small eigenvalues of sample covariance matrices.",
       "In Kelly's horse race, why is your long-run growth rate determined by comparing your divergence from the truth with the market's, and why is a tip worth exactly its mutual information with the outcome? Explain why fractional Kelly is a rational response to model error rather than just caution."
     ]
+  },
+  {
+    "number": 59,
+    "slug": "059-golden-fetters",
+    "title": "Golden fetters: how the gold standard turned a crash into the Great Depression",
+    "series": "afternoon",
+    "date": "2026-12-14",
+    "summary": "How the gold standard's asymmetric adjustment, the flawed interwar rebuild and French and American gold hoarding spread deflation; Friedman-Schwartz bank panics, Fisher's debt deflation and Bernanke's credit channel; and why countries recovered in the order they left gold, including Roosevelt's devaluation and the Gold Clause Cases.",
+    "questions": [
+      "Under the gold standard's rules of the game, why did the burden of adjustment fall on deficit countries rather than surplus countries, and how did French and American behavior in the late twenties turn that asymmetry into worldwide deflation?",
+      "In 1931, nominal interest rates in America looked low, yet economists say policy was extremely tight. Why? And why did the Fed's October 1931 rate increase make sense under the gold standard while being disastrous at home?",
+      "Friedman and Schwartz explain the Depression mainly through the collapse of the money stock. What does Bernanke's credit channel add, and why would thousands of small bank failures hurt borrowers even if the money supply had somehow held steady?",
+      "If every country eventually devalues and the export advantage cancels out, why does leaving gold still help a country recover? What is the channel that survives?",
+      "In Perry versus United States, the government lost the constitutional argument but won the case. Explain the reasoning, and explain why gold clauses had to be overridden for devaluation to work at all."
+    ]
   }
 ]

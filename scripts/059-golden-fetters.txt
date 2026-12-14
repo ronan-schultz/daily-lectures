@@ -1,0 +1,137 @@
+Picture a bedroom in the White House in the autumn of 1933. The President is eating his breakfast eggs. Beside the bed sit Henry Morgenthau, who will soon run the Treasury, and Jesse Jones of the Reconstruction Finance Corporation. Every morning the three of them set the price the government will pay for gold. No formula. No model. One morning Roosevelt says to raise it by twenty-one cents. Why twenty-one? Because, he says, it is a lucky number. Three times seven.
+
+Morgenthau wrote in his diary that if anyone knew how they actually set the gold price, they would be frightened.
+
+And yet. This improvised, slightly absurd ritual was part of the most effective macroeconomic decision of the decade. Breaking the link between the dollar and gold did more to end the American depression than almost anything else in the New Deal. To see why, you need to understand what the gold standard was, why the world rebuilt it after the First World War, and how that rebuilt version turned a bad downturn into the worst collapse of the industrial age.
+
+Here is the roadmap. First, how the gold standard actually worked, and the asymmetry hidden inside it. Second, the flawed rebuild of the nineteen twenties. Third, the slide from nineteen twenty-nine to thirty-three, and a central bank that let the money supply collapse. Fourth, why it went so deep: debt deflation and the credit channel. Fifth, the exit, including a piece of the law of money most people have never heard of, the Gold Clause Cases. And last, the case for gold, made fairly.
+
+One warning first. The popular story is that the stock market crashed in October nineteen twenty-nine and the Depression followed. That is badly oversimplified. Plenty of economies have survived stock crashes. What made this one a catastrophe was the monetary regime underneath it.
+
+Part one. How the gold standard worked.
+
+Under the gold standard, a currency was a promise to deliver a fixed weight of gold. An ounce of gold cost twenty dollars and sixty-seven cents. The pound was defined in gold too. Divide one definition by the other and you get a fixed exchange rate, about four dollars eighty-six to the pound. Not by treaty. By arithmetic. If the market rate drifted too far, it paid to cash dollars in for gold, ship the gold across the Atlantic, and convert it into pounds.
+
+The textbook adjustment story goes back to David Hume. A country running a trade deficit pays in gold. Gold leaves, its money supply shrinks, prices fall, its exports get cheaper, and the deficit closes. The surplus country gets the gold, its prices rise, it buys more abroad. Symmetric and self-correcting.
+
+The real system worked differently. Central banks did not wait for prices to adjust. They moved interest rates. A country losing gold raised its discount rate to pull in capital. A country gaining gold was supposed to lower its rate and let the gold expand its money supply. These were called the rules of the game.
+
+Here is the catch. The two halves of that rule were not equally binding.
+
+A deficit country that keeps losing gold eventually runs out. It must contract, or break its promise. A surplus country faces no such pressure. It can sit on gold forever. It can sterilize the inflow, offsetting it with other operations so its money supply never rises. So the burden of adjustment falls on the debtor, and the whole system tilts toward deflation whenever the big surplus countries decide to hoard.
+
+You can say the same thing with the trilemma. A country can have a fixed exchange rate, free capital flows, and a monetary policy aimed at its own economy. Pick two. The gold standard picks the first two. When the economy at home is collapsing, a gold country must keep its interest rate wherever the defense of gold requires, even if that is exactly the wrong rate for jobs and output.
+
+Before nineteen fourteen, this worked tolerably, for a reason worth holding onto. Credibility. Markets believed the commitment so deeply that when sterling weakened, speculators bought it, sure the Bank of England would defend it. Capital flowed in the stabilizing direction. And with limited voting rights in much of the world, governments could tolerate painful deflation without losing office. The interwar system had neither luxury.
+
+Part two. The rebuild.
+
+The First World War broke the gold standard. Governments suspended convertibility, printed money for the war, and ended up with price levels far above prewar. Afterward, nearly every central banker agreed the respectable thing was to go back to gold. The question was at what rate.
+
+Britain chose the old one. In nineteen twenty-five, with Winston Churchill as Chancellor of the Exchequer, Britain returned at the prewar parity. But British prices had not come all the way back down, and by most estimates the pound was overvalued by something like ten percent. Keynes wrote a pamphlet called The Economic Consequences of Mr. Churchill, arguing this would force wages down through unemployment. He was largely right. Britain spent the late twenties with weak exports, chronic gold losses, and high interest rates.
+
+France made the opposite choice. Raymond Poincaré stabilized the franc in nineteen twenty-six, and fixed it legally in twenty-eight, at roughly a fifth of its prewar gold value. Undervalued. French goods were cheap, and gold poured in.
+
+And here is the decisive detail. The French monetary law of nineteen twenty-eight required the Bank of France to hold reserves in gold itself, not in sterling or dollar claims. So France converted its foreign exchange into bullion, pulling gold out of London and New York. Douglas Irwin has documented that France's share of the world's monetary gold rose from about seven percent in nineteen twenty-seven to about twenty-seven percent by nineteen thirty-two. A country with a small slice of world output held over a quarter of its gold, and sterilized much of it.
+
+The United States was the other great gold magnet, and the Federal Reserve also tended to sterilize inflows. In a paper titled, provocatively, Did France Cause the Great Depression, Irwin argues that the two countries absorbed and locked up so much gold that they imposed a large deflation on everyone else, with France somewhat more to blame. Treat that as a well-supported argument, not a settled verdict. But the mechanism is exactly the asymmetry from part one.
+
+One more weakness. There was not enough gold to back postwar prices, so countries were encouraged to hold reserves in pounds and dollars too. This gold-exchange standard economized on gold but built a pyramid of claims. If confidence wavered, holders of sterling would demand gold, and there was far less gold than claims. A run on the reserve currency was built into the design.
+
+Then the Fed made its own move. Worried about stock speculation, it tightened through nineteen twenty-eight and twenty-nine, taking the New York discount rate from three and a half percent up to six. James Hamilton argued that this pulled gold into America and forced other gold countries to tighten in response. The world economy was slowing before the crash.
+
+So by late nineteen twenty-nine: an overvalued pound, an undervalued franc, two hoarders, a fragile pyramid of claims, and a central bank fighting a stock bubble. The gun was loaded.
+
+Part three. The slide.
+
+The crash hit wealth and confidence, and spending on durable goods fell hard. Peter Temin argued that this drop in spending, not money, was the first mover, and that debate still runs. But nineteen thirty looked like a bad recession, not a catastrophe. What came next is the story Milton Friedman and Anna Schwartz told in their nineteen sixty-three Monetary History of the United States, in a chapter they called The Great Contraction.
+
+Their story is about banks. From late nineteen thirty, America suffered wave after wave of banking panics, ending with near-total collapse in early nineteen thirty-three. About nine thousand banks failed. There was no federal deposit insurance. When banks failed, depositors lost money, so depositors everywhere rationally pulled cash out of banks still standing.
+
+Follow the money. When the public holds more cash and fewer deposits, and when frightened banks hoard reserves instead of lending, a given base of reserves supports far less money. The American money stock fell by about a third between nineteen twenty-nine and thirty-three. Prices fell by roughly a quarter. Real output fell by about a quarter. Unemployment reached about a quarter of the labor force.
+
+The indictment: the Fed could have bought government securities on a large scale and replaced the reserves being drained. It largely did not.
+
+Why not? Partly ideas. Many officials believed that low borrowing and low nominal interest rates meant money was already easy. This is a classic trap. The real interest rate is the nominal rate minus expected inflation. With prices falling around ten percent a year, a two percent nominal rate is a real rate of roughly twelve percent. Money was not easy. It was brutally tight.
+
+But part of the reason was gold, and this is where Barry Eichengreen's book Golden Fetters reshaped the story. In September nineteen thirty-one, after a run that spread from Austria's Creditanstalt through Germany, Britain left gold. Speculators immediately asked whether the dollar was next, and started converting dollars to gold. How did the Fed respond, in the middle of a deflationary collapse? It raised rates. The New York Fed took its discount rate from one and a half percent to three and a half within about a week. Textbook gold defense. Exactly wrong for the domestic economy. Bank failures accelerated.
+
+So was the Fed truly constrained by gold, or did it just choose badly? In the spring of nineteen thirty-two, under pressure from Congress, the Fed did buy about a billion dollars of securities, from April to August, and then stopped. Chang-Tai Hsieh and Christina Romer studied that program and found markets showed little fear of devaluation during it. Their reading: the Fed had room and lacked the will. Eichengreen's reading stresses that the gold standard mentality shaped what officials believed they were allowed to do. Both can be true. A constraint that lives mainly in the minds of the people in charge is still a constraint.
+
+And the Smoot-Hawley tariff of nineteen thirty? It is often named as a major cause. Irwin's estimates suggest a modest role: the tariff itself cut imports by perhaps four to eight percent. There is a subtle twist, though. Many duties were a fixed number of cents per unit. As prices collapsed, that fixed duty became a larger percentage of the good's value, so deflation quietly raised the effective tariff further. Real damage. But trade fell mostly because incomes fell. Not the main engine.
+
+Part four. Why it went so deep.
+
+If the problem was a falling money stock, why was the damage so large and so persistent? Two answers.
+
+The first is Irving Fisher's. Fisher was the most famous American economist of the twenties, and just before the crash he said stocks looked to have reached a permanently high plateau. He lost a fortune. But his nineteen thirty-three paper, The Debt-Deflation Theory of Great Depressions, is far better than his forecasting.
+
+Fisher's argument is a feedback loop. Debts are fixed in dollars. When prices fall, the real burden of every debt rises. Farmers and firms see incomes fall while payments stay the same, so they sell assets and cut spending to pay down debt. That selling pushes prices down further, which raises real debt burdens again. In his words, the more the debtors pay, the more they owe. Each person acts sensibly. Together they drive everyone's balance sheet into the ground. And notice: the regime that forced deflation was also the regime that made every debt heavier.
+
+The second answer is Ben Bernanke's. In nineteen eighty-three he argued that bank failures did damage beyond shrinking money. Banks are not just warehouses for deposits. They are stores of information. A local bank knows which farmers and small firms are creditworthy, knowledge built over years. When thousands of banks failed, that information capital was destroyed. Borrowers who could not reach the bond market were simply cut off, and credit dried up even for sound projects. Bernanke showed that bank failures helped explain the output collapse beyond what money alone could.
+
+In twenty twenty-two he shared the Nobel prize with Douglas Diamond and Philip Dybvig, whose model explains why a run on a sound bank can be self-fulfilling. The pieces fit. Diamond and Dybvig explain the run. Bernanke explains why the failures hurt the real economy for years.
+
+So the full loop: the gold standard spreads deflation across countries. Deflation raises real debts. Debtors default, banks fail, depositors run. Money collapses and banking knowledge is destroyed. Each turn makes the next worse. And the central bank, bound by gold or by a gold mindset, stays out.
+
+Part five. The exit.
+
+If gold was the transmission belt, the prediction is simple. Countries that cut the belt earlier should recover earlier. Eichengreen and Jeffrey Sachs tested this in nineteen eighty-five, and Bernanke extended it later. The pattern is striking. Britain and Scandinavia, off gold in nineteen thirty-one, began recovering soon after. America, off in thirty-three, recovered from then. The gold bloc, France, Belgium, the Netherlands, Switzerland, clung on until thirty-five or thirty-six and stayed depressed longest.
+
+Why does leaving help, if everyone devalues eventually and the export advantage cancels out? Because the real channel is not competitiveness. It is that leaving gold frees the central bank to stop deflation, and changes what people expect. Peter Temin and Barrie Wigmore called it a regime change. Once people stop expecting prices to fall, real interest rates drop, real debt burdens stop rising, and spending comes back.
+
+Now, back to Roosevelt, because the American exit is also a story about the law of money.
+
+Roosevelt took office on March fourth, nineteen thirty-three, mid-panic. Two days later he declared a national bank holiday. In April, Executive Order sixty-one oh two required Americans to turn in most of their gold to the Federal Reserve at the old price. Gold exports were halted, and the dollar floated.
+
+But there was a legal landmine. Many bonds, private and government, contained gold clauses, promising payment in gold or in dollars equal to a fixed weight of gold. Creditors had demanded these after the greenback inflation of the Civil War, precisely to protect against devaluation. If the dollar was devalued, a gold clause would multiply what debtors owed, defeating the whole point of the policy. So in June nineteen thirty-three, Congress declared gold clauses against public policy. Debts could be paid dollar for dollar in any legal tender.
+
+Then came the breakfast gold purchases, and in January nineteen thirty-four the Gold Reserve Act fixed the new price at thirty-five dollars an ounce, a devaluation of roughly forty percent against gold.
+
+The creditors sued. In February nineteen thirty-five, the Supreme Court decided the Gold Clause Cases, each by five to four. For private contracts, the Court held that Congress's power over money let it override gold clauses. For the government's own bonds, in Perry versus United States, it did something stranger. Congress, it said, had no power to repudiate the nation's own promises, so the abrogation was unconstitutional as applied to government bonds. But Perry could not show damages. Private gold holding was now illegal, and the dollar's domestic purchasing power had not fallen, so he had lost nothing he could recover. The government lost the argument and won the case. Justice McReynolds reportedly said from the bench that the Constitution was gone. The lesson for anyone thinking about sovereign debt: a government that borrows in its own currency, under its own courts, has options no ordinary debtor has.
+
+And the economics? Christina Romer's nineteen ninety-two paper, What Ended the Great Depression, gives a clear answer. Not mainly fiscal policy. New Deal deficits were small relative to the hole. The engine was money. After devaluation, gold flowed in, first from the higher dollar price and later from Europeans fleeing the threat of war, and the Treasury let it expand the monetary base. The money stock grew nearly ten percent a year from thirty-three to thirty-seven, and output grew fast.
+
+Then one more twist. In thirty-six and thirty-seven, worried about inflation and the pile of excess reserves, the Fed doubled reserve requirements, and the Treasury began sterilizing gold inflows. In thirty-seven the economy fell into a sharp recession. Friedman and Schwartz blamed the reserve requirements. Later work, by Calomiris, Mason, and Wheelock among others, found banks mostly weren't constrained by them, and Irwin argues the gold sterilization mattered more. Either way, the lesson holds. Pull support while recovery is fragile, and you can push the economy back down.
+
+Part six. The case for gold, and what this teaches.
+
+It would be unfair to leave this as a morality tale with gold as the villain. Here is the defenders' best case.
+
+First, gold is a credible rule. Michael Bordo and Finn Kydland described the classical gold standard as a contingent rule: convertibility that could be suspended in a true emergency like war, with a commitment to return at the old parity afterward. That let governments borrow cheaply, because lenders trusted they would not inflate debts away. In modern terms, it solved a time-inconsistency problem.
+
+Second, over long horizons gold standard price levels were remarkably stable, often ending decades later near where they started. Defenders contrast that with fiat money's steady loss of purchasing power, and point out that discretion has failed too, the Great Inflation of the seventies being the obvious case.
+
+Third, many argue the interwar system was not the real gold standard at all, but a managed, distorted version, with hoarding, sterilization, and bad parities. On this view, what failed was central banks breaking the rules, not the rules.
+
+The critics answer with the evidence you have heard today. Long-run price stability came with big short-run swings, because money depended on mining and gold flows rather than the economy's needs. The asymmetry loaded the whole burden onto debtors. And the cross-country pattern of the thirties is hard to explain away: the tighter the grip on gold, the deeper and longer the slump. Today very few mainstream economists favor returning to gold, though the idea keeps supporters in some policy and political circles. Weigh it yourself.
+
+Two modern echoes. The first is the euro. A country in a monetary union gives up its exchange rate and its monetary policy, just like a gold country, but with no easy exit. When Greece or Spain needed to adjust after two thousand eight, it had to come through falling wages, the same internal deflation Keynes warned Churchill about.
+
+The second is two thousand eight itself. In two thousand two, at Milton Friedman's ninetieth birthday conference, a Fed governor named Ben Bernanke addressed Friedman and Schwartz directly. Regarding the Great Depression, he said, you're right, we did it. We're very sorry. But thanks to you, we won't do it again. Six years later, as chairman, he faced a banking panic, and the Fed flooded the system with reserves rather than let the money stock collapse. You can argue about much of that response. But the specific mistake of the early thirties was not repeated, and that was deliberate.
+
+Let us recap.
+
+The gold standard traded independent monetary policy for credibility, and its adjustment was asymmetric: debtors had to contract, surplus countries could hoard.
+
+The interwar rebuild was fragile. An overvalued pound, an undervalued franc, French and American gold hoarding, and a gold-exchange pyramid with more claims than gold.
+
+From nineteen thirty to thirty-three, bank panics shrank the money stock by about a third while the Fed stood mostly aside, and in late nineteen thirty-one it raised rates to defend gold. Low nominal rates hid brutal real rates.
+
+Fisher's debt deflation and Bernanke's credit channel explain the depth: falling prices raise real debts, and bank failures destroy the information credit depends on.
+
+Countries recovered roughly in the order they left gold. America's exit brought a bank holiday, gold confiscation, abrogated gold clauses upheld in the Gold Clause Cases, devaluation to thirty-five dollars, and fast money growth, then a relapse when support was pulled too soon.
+
+Now, the quiz. Five questions.
+
+Question one. Under the gold standard's rules of the game, why did the burden of adjustment fall on deficit countries rather than surplus countries, and how did French and American behavior in the late twenties turn that asymmetry into worldwide deflation?
+
+Question two. In nineteen thirty-one, nominal interest rates in America looked low, yet economists say policy was extremely tight. Why? And why did the Fed's October nineteen thirty-one rate increase make sense under the gold standard while being disastrous at home?
+
+Question three. Friedman and Schwartz explain the Depression mainly through the collapse of the money stock. What does Bernanke's credit channel add, and why would thousands of small bank failures hurt borrowers even if the money supply had somehow held steady?
+
+Question four. If every country eventually devalues and the export advantage cancels out, why does leaving gold still help a country recover? What is the channel that survives?
+
+Question five. In Perry versus United States, the government lost the constitutional argument but won the case. Explain the reasoning, and explain why gold clauses had to be overridden for devaluation to work at all.
+
+That is the lecture. Send me your answers when you get home.

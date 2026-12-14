@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 059. Golden fetters: how the gold standard turned a crash into the Great Depression</title>
+      <description>How the gold standard's asymmetric adjustment, the flawed interwar rebuild and French and American gold hoarding spread deflation; Friedman-Schwartz bank panics, Fisher's debt deflation and Bernanke's credit channel; and why countries recovered in the order they left gold, including Roosevelt's devaluation and the Gold Clause Cases.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Under the gold standard's rules of the game, why did the burden of adjustment fall on deficit countries rather than surplus countries, and how did French and American behavior in the late twenties turn that asymmetry into worldwide deflation?
+2. In 1931, nominal interest rates in America looked low, yet economists say policy was extremely tight. Why? And why did the Fed's October 1931 rate increase make sense under the gold standard while being disastrous at home?
+3. Friedman and Schwartz explain the Depression mainly through the collapse of the money stock. What does Bernanke's credit channel add, and why would thousands of small bank failures hurt borrowers even if the money supply had somehow held steady?
+4. If every country eventually devalues and the export advantage cancels out, why does leaving gold still help a country recover? What is the channel that survives?
+5. In Perry versus United States, the government lost the constitutional argument but won the case. Explain the reasoning, and explain why gold clauses had to be overridden for devaluation to work at all.</description>
+      <itunes:summary>How the gold standard's asymmetric adjustment, the flawed interwar rebuild and French and American gold hoarding spread deflation; Friedman-Schwartz bank panics, Fisher's debt deflation and Bernanke's credit channel; and why countries recovered in the order they left gold, including Roosevelt's devaluation and the Gold Clause Cases.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Under the gold standard's rules of the game, why did the burden of adjustment fall on deficit countries rather than surplus countries, and how did French and American behavior in the late twenties turn that asymmetry into worldwide deflation?
+2. In 1931, nominal interest rates in America looked low, yet economists say policy was extremely tight. Why? And why did the Fed's October 1931 rate increase make sense under the gold standard while being disastrous at home?
+3. Friedman and Schwartz explain the Depression mainly through the collapse of the money stock. What does Bernanke's credit channel add, and why would thousands of small bank failures hurt borrowers even if the money supply had somehow held steady?
+4. If every country eventually devalues and the export advantage cancels out, why does leaving gold still help a country recover? What is the channel that survives?
+5. In Perry versus United States, the government lost the constitutional argument but won the case. Explain the reasoning, and explain why gold clauses had to be overridden for devaluation to work at all.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/059-golden-fetters.mp3" length="7571901" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-059-golden-fetters</guid>
+      <pubDate>Mon, 14 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:21:01</itunes:duration>
+      <itunes:episode>59</itunes:episode>
+    </item>
+    <item>
       <title>AM 058. The information theory of compression: entropy, prediction, and why a good model is worth money</title>
       <description>Shannon entropy and the pigeonhole limit on lossless compression, Huffman versus arithmetic coding, why compression is prediction (Lempel-Ziv, language models, Kolmogorov complexity and minimum description length), rate-distortion and reverse water-filling as PCA, and Kelly's result that the same divergences and mutual information set a bettor's growth rate.
 
