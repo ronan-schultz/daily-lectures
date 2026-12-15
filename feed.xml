@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 061. Bogle's Folly: the arithmetic of indexing, and whether passive is too big</title>
+      <description>Why index funds won, built from three ideas: Sharpe's arithmetic of active management (true whether or not markets are efficient), why a certain fee beats an edge you would need a century to verify, and where the arithmetic cheats, from the shrinking S and P 500 inclusion effect to Grossman-Stiglitz and the debate over whether passive has grown too big.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Explain why, before costs, the active investors taken together must earn exactly the market return. What is the step that shows their combined portfolio is itself a slice of the market?
+2. Sharpe's argument never assumed that markets are efficient. Explain why it does not need that assumption, and why one brilliant active manager beating the market does not contradict it.
+3. A one percent annual fee is about one seventh of a seven percent return, yet over forty years it removes nearly a third of ending wealth. Explain the mechanism that makes the damage larger than one seventh.
+4. A manager has a true edge of one percent a year and tracking error of five percent. Why does the time needed to confirm the edge come out near a hundred years, and what happens to that number if the edge doubles to two percent?
+5. Where exactly does Sharpe's arithmetic break in the real world, and how does the S and P 500 inclusion jump illustrate the break? Then use Grossman and Stiglitz to explain why passive investing cannot grow to one hundred percent of the market.</description>
+      <itunes:summary>Why index funds won, built from three ideas: Sharpe's arithmetic of active management (true whether or not markets are efficient), why a certain fee beats an edge you would need a century to verify, and where the arithmetic cheats, from the shrinking S and P 500 inclusion effect to Grossman-Stiglitz and the debate over whether passive has grown too big.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Explain why, before costs, the active investors taken together must earn exactly the market return. What is the step that shows their combined portfolio is itself a slice of the market?
+2. Sharpe's argument never assumed that markets are efficient. Explain why it does not need that assumption, and why one brilliant active manager beating the market does not contradict it.
+3. A one percent annual fee is about one seventh of a seven percent return, yet over forty years it removes nearly a third of ending wealth. Explain the mechanism that makes the damage larger than one seventh.
+4. A manager has a true edge of one percent a year and tracking error of five percent. Why does the time needed to confirm the edge come out near a hundred years, and what happens to that number if the edge doubles to two percent?
+5. Where exactly does Sharpe's arithmetic break in the real world, and how does the S and P 500 inclusion jump illustrate the break? Then use Grossman and Stiglitz to explain why passive investing cannot grow to one hundred percent of the market.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/061-arithmetic-of-indexing.mp3" length="7057389" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-061-arithmetic-of-indexing</guid>
+      <pubDate>Tue, 15 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:19:36</itunes:duration>
+      <itunes:episode>61</itunes:episode>
+    </item>
+    <item>
       <title>AM 060. The bootstrap: measuring your uncertainty from a single sample</title>
       <description>Efron's bootstrap built slowly: the plug-in principle and why resampling with replacement is sampling from your best guess of the world, a five-number worked example checked against the textbook standard error and then applied to the median and a Sharpe ratio, and the two failures that matter in finance, extremes and time dependence, with the block bootstrap as the fix.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Mon, 16 Nov 2026 14:00:00 +0000</pubDate>
       <itunes:duration>00:21:34</itunes:duration>
       <itunes:episode>2</itunes:episode>
-    </item>
-    <item>
-      <title>AM 001. How GPS depends on Einstein</title>
-      <description>Position from time signals, why the receiver solves for its own clock bias, the special and general relativistic clock shifts (-7 and +45 microseconds per day), the factory frequency offset, the eccentricity and Sagnac corrections, and ionospheric delay.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Why does a receiver need four satellites rather than three, and what extra thing does it get?
-2. Which relativistic effect is larger for GPS satellites, and which direction does the net effect push their clocks?
-3. If every satellite clock ran fast by the same amount, why would position not drift 10 km a day, and why is relativity still essential?
-4. Why can't the factory frequency offset handle the eccentricity correction, and where is it applied instead?
-5. How does a dual-frequency receiver remove most of the ionospheric delay?</description>
-      <itunes:summary>Position from time signals, why the receiver solves for its own clock bias, the special and general relativistic clock shifts (-7 and +45 microseconds per day), the factory frequency offset, the eccentricity and Sagnac corrections, and ionospheric delay.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Why does a receiver need four satellites rather than three, and what extra thing does it get?
-2. Which relativistic effect is larger for GPS satellites, and which direction does the net effect push their clocks?
-3. If every satellite clock ran fast by the same amount, why would position not drift 10 km a day, and why is relativity still essential?
-4. Why can't the factory frequency offset handle the eccentricity correction, and where is it applied instead?
-5. How does a dual-frequency receiver remove most of the ionospheric delay?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/001-gps-relativity.mp3" length="6076074" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-001-gps-relativity</guid>
-      <pubDate>Mon, 16 Nov 2026 09:00:00 +0000</pubDate>
-      <itunes:duration>00:16:52</itunes:duration>
-      <itunes:episode>1</itunes:episode>
     </item>
   </channel>
 </rss>

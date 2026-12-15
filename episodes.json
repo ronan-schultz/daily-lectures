@@ -898,5 +898,20 @@
       "A trend-following strategy has positively autocorrelated daily returns. Will the ordinary bootstrap overstate or understate the uncertainty in its average return, and why? How does the block bootstrap fix this?",
       "In the block bootstrap, what goes wrong if the blocks are too short, and what goes wrong if they're too long?"
     ]
+  },
+  {
+    "number": 61,
+    "slug": "061-arithmetic-of-indexing",
+    "title": "Bogle's Folly: the arithmetic of indexing, and whether passive is too big",
+    "series": "afternoon",
+    "date": "2026-12-15",
+    "summary": "Why index funds won, built from three ideas: Sharpe's arithmetic of active management (true whether or not markets are efficient), why a certain fee beats an edge you would need a century to verify, and where the arithmetic cheats, from the shrinking S and P 500 inclusion effect to Grossman-Stiglitz and the debate over whether passive has grown too big.",
+    "questions": [
+      "Explain why, before costs, the active investors taken together must earn exactly the market return. What is the step that shows their combined portfolio is itself a slice of the market?",
+      "Sharpe's argument never assumed that markets are efficient. Explain why it does not need that assumption, and why one brilliant active manager beating the market does not contradict it.",
+      "A one percent annual fee is about one seventh of a seven percent return, yet over forty years it removes nearly a third of ending wealth. Explain the mechanism that makes the damage larger than one seventh.",
+      "A manager has a true edge of one percent a year and tracking error of five percent. Why does the time needed to confirm the edge come out near a hundred years, and what happens to that number if the edge doubles to two percent?",
+      "Where exactly does Sharpe's arithmetic break in the real world, and how does the S and P 500 inclusion jump illustrate the break? Then use Grossman and Stiglitz to explain why passive investing cannot grow to one hundred percent of the market."
+    ]
   }
 ]

@@ -1,0 +1,125 @@
+In the summer of 1976, a small fund company in Pennsylvania tried to raise a hundred and fifty million dollars for a new kind of mutual fund. It raised about eleven million. The underwriters were embarrassed. Competitors called it Bogle's Folly. One rival printed a poster declaring that index funds were un-American.
+
+The fund was the First Index Investment Trust. It did something that sounded almost lazy: it bought the stocks in the S and P 500, in proportion to their size, and then it mostly sat there. No analysts. No stock picking. No star manager.
+
+Fifty years later, index funds hold more money in the United States than actively managed funds do. The crossover happened around the start of 2024. The folly won.
+
+Tonight I want to explain why it won, and I want to do it properly, because the popular explanation, "markets are efficient, so you can't beat them," is not actually the argument. The real argument is much stronger and much simpler. It is a piece of arithmetic that holds whether markets are efficient or not. Then I want to show you where that arithmetic quietly cheats, and what that tells us about the question everyone now asks: has passive investing gotten too big?
+
+Here is the roadmap. Three ideas, built slowly. First, the arithmetic of active management, which says the average active dollar must lose to the average passive dollar, after costs, no matter how smart anyone is. Second, why the fee is a certainty while skill is a rumor, and how long you would need to watch a manager to tell the difference. Third, the hidden assumption in the arithmetic, and what happens to prices when passive money becomes most of the market.
+
+But first, a short callback. Way back in episode one, on GPS, one quiz question asked why a common clock error across all the satellites does not ruin your position. The answer was: an error that is shared by every measurement can be turned into one more unknown and solved away. The common part drops out, and what is left is what actually distinguishes the measurements. Hold onto that move, "isolate the common part, and look at what is left over," because it is exactly the trick behind tonight's first idea.
+
+Part one. The arithmetic of active management.
+
+In 1991, William Sharpe, the Sharpe of the Sharpe ratio, published a two-page article called "The Arithmetic of Active Management." He opened by saying that the claims he was about to make were not based on theory or evidence. They were true by the rules of arithmetic. That is a bold thing for a Nobel laureate to say. Let's see if he earned it.
+
+Start by dividing every dollar invested in a market into two groups. A passive investor holds every security in the market in proportion to its market value. If Apple is six percent of the market's total value, six percent of a passive portfolio is in Apple. An active investor is anyone else: anyone whose portfolio differs from those market weights, for any reason at all. Stock pickers, hedge funds, your uncle with three tech stocks. All active.
+
+Now let's do numbers. Imagine the whole market is worth one hundred dollars, and over the year it goes up ten percent. Say passive investors own sixty of those dollars, and active investors own the other forty.
+
+What did passive investors earn, before costs? They hold a perfect slice of the market, so they earned exactly the market's return: ten percent. Sixty dollars became sixty-six.
+
+Here is the step that matters. What portfolio do the active investors hold, taken all together?
+
+Think about it. The market is the sum of everything everybody owns. If you take the whole market and subtract the passive slice, what is left is whatever the active investors own in total. But the passive slice is just a scaled-down copy of the market. Market minus a scaled copy of the market is another scaled copy of the market. So the active investors, added together, also hold a perfect slice of the market.
+
+That is the GPS move. The market return is the common part, and both groups share it. Subtract it out, and what is left over is each investor's deviation from market weights. Across all active investors, those deviations must sum to zero, because every overweight somebody holds is matched by an underweight somebody else holds. If one manager is overweight Tesla, someone, somewhere, is underweight Tesla.
+
+So the active group, taken as a whole, also earned ten percent before costs. Forty dollars became forty-four. Exactly the same as passive.
+
+Then costs arrive. A cheap index fund might charge five hundredths of a percent a year. Active management, counting management fees, trading costs and the bid-ask spread, historically cost something like one percent a year, often more. So after costs, passive earns about nine point nine five percent, and the average active dollar earns about nine percent.
+
+Let me restate that, because it is short and it is easy to miss what it does and does not say. Before costs, the average actively managed dollar must earn the same as the average passively managed dollar. After costs, the average active dollar must earn less, by exactly the difference in costs.
+
+Notice what we never assumed. We never said markets are efficient. We never said prices are right. We never said active managers are dumb. Markets could be full of mispricings, and some active managers could be geniuses who exploit them. The arithmetic still holds, because every dollar a genius wins by being overweight the right stock is a dollar some other active investor lost by being underweight it. Active management, as a whole, is a zero-sum game before costs and a negative-sum game after them.
+
+Two details keep this honest. First, it is about dollar-weighted averages, not the median fund. A big fund that loses counts more than a small fund that wins. Second, the "losers" are not only other mutual funds. They include every individual trader, every pension fund that overrode its benchmark, everybody in the active pool. So it is possible, in principle, for professional funds as a group to beat amateurs as a group. What is not possible is for all active money to beat passive money.
+
+This is why the real case for indexing is not "nobody can beat the market." Plenty of people do, in any given year. The case is: whoever you hand your money to is drawing from a pool whose average, after costs, is guaranteed to trail the index. To come out ahead, you need to pick a manager who is not just good, but good enough to beat the average by more than the extra cost. Which brings us to the second idea: can you even tell?
+
+Part two. The fee is certain. The skill is a rumor.
+
+Let's first feel how much a one percent fee actually weighs, because the number sounds tiny.
+
+Suppose you invest ten thousand dollars for forty years, and the market earns seven percent a year. In an index fund that costs essentially nothing, you end up with about a hundred and fifty thousand dollars. Seven percent compounding for forty years multiplies your money by roughly fifteen.
+
+Now pay one percent a year. Your return becomes six percent, and forty years of six percent multiplies your money by only about ten. You end with roughly a hundred and three thousand dollars.
+
+Stop on that. A fee of one percent, which you might describe as "one seventh of the return," ate almost a third of your final wealth. Why so much more than one seventh? Because the fee does not just take one percent of this year's money. It takes one percent of everything, every year, including all the growth the earlier fees would have produced. The loss compounds alongside the wealth. That is the thing Bogle pounded on for decades, usually phrased as: in investing, you get what you don't pay for.
+
+So the fee is a certainty. It arrives every year, in full. What about the skill that is supposed to pay for it?
+
+Here is the catch. Even if a manager has real skill, the evidence of it is buried in noise, and the noise is enormous compared to the signal.
+
+Let's build this with small numbers. Suppose a manager really is good. Their true edge, after fees, is one percent a year over the index. That is a genuinely excellent manager. But their portfolio does not look exactly like the index, so in any given year their return wanders away from it. The typical size of that wandering is called tracking error. For a normal stock-picking fund, five percent a year is a reasonable figure.
+
+So each year you see the true edge of one percent, plus a random shock whose typical size is five percent. One year they beat the index by six. The next year they trail by four. The signal is one fifth the size of the noise.
+
+How many years do you need to watch before you can say, with ordinary statistical confidence, that the edge is real? The average of the yearly excess returns has a noise level that shrinks with the square root of the number of years. After one year, the noise is five percent. After four years, it is five divided by the square root of four, which is two and a half percent. After twenty-five years, it is five divided by five, which is one percent.
+
+To be reasonably confident, you want the measured edge to be about twice its noise level. The edge is one percent. So you need the noise down to one half of a percent. Five divided by the square root of the years must equal one half, which means the square root of the years must equal ten. That is one hundred years.
+
+Let me say that a second way. If you watch a truly excellent manager for a full twenty-five-year career, their edge will, on average, look like exactly one noise unit. That is the kind of result you would see by pure luck about one time in six. You cannot distinguish them from a lucky mediocre manager. And there are thousands of managers, so plenty of lucky mediocre ones will have twenty-five-year records that look just as good.
+
+If this sounds familiar, it should: it is the same lesson as this morning's episode on the bootstrap, where a Sharpe ratio of one, measured over three years, came with a standard error of about six tenths. Investment performance is just a very low signal-to-noise measurement.
+
+Now put the two halves of this part together. On one side of the scale: a cost that is known in advance and certain to arrive. On the other: a benefit that, even when real, you probably cannot verify within your own investing lifetime. And from part one, we know the average manager in the pool has no benefit at all before costs. Bogle's pitch was really a decision under uncertainty. Take the certain saving rather than pay for an uncertain edge you cannot observe.
+
+And the evidence matches the arithmetic. Studies of fund performance, and the scorecards that S and P publishes twice a year, keep finding the same pattern: over horizons of ten or fifteen years, a large majority of actively managed stock funds trail their benchmark index. And last period's winners are not reliably next period's winners, which is what you would expect if much of their record was the noise we just calculated.
+
+So far, this sounds like a closed case. Now let's look for the crack.
+
+Part three. Where the arithmetic cheats, and whether passive is too big.
+
+Sharpe's argument rested on one assumption I slipped past you. I said passive investors buy the market and then sit there. The arithmetic needs them to never trade, because the moment a passive investor trades, they might trade at a bad price, and the active investor on the other side might capture that.
+
+In the real world, passive investors trade all the time. The market's composition keeps changing. Companies go public. Companies get acquired. Firms issue new shares and buy back old ones. And the index itself changes its membership. Each of those events forces passive money to buy or sell, on a schedule everyone can see coming.
+
+The economist Lasse Pedersen made exactly this point in a 2018 paper with a deliberately cheeky title, "Sharpening the Arithmetic of Active Management." His conclusion: because passive investors must trade, active investors as a group can earn something from them. So the arithmetic is not quite an identity. It is an excellent approximation that leaves a gap, and the size of the gap depends on how much passive investors pay when they trade.
+
+Let's look at the cleanest example of that gap: what happens when a stock is added to the S and P 500.
+
+The day a stock is announced as joining the index, every fund that tracks the index must buy it, in a known amount, by a known date. Nobody learned anything new about the company's cash flows. The company did not change. Yet in the 1990s, stocks added to the index jumped, on average, by about seven and a half percent around the announcement. That is a price move with no information behind it. It was purely the footprint of passive money needing to buy, with active traders positioning ahead of it and selling to the index funds at higher prices. That premium is a transfer from passive investors to active ones. It is Pedersen's gap, visible to the naked eye.
+
+Now here is the surprising part. You would expect that, as passive investing grew from a small share of the market to roughly half of fund assets, this effect would grow. It did the opposite. Robin Greenwood and Marco Sammon documented that the inclusion jump fell to under one percent on average over the last decade. Their paper is literally called "The Disappearing Index Effect." The leading readings are that the market got much better at absorbing flows it can see coming: additions became more predictable, traders learned to anticipate them, and liquidity improved. Whatever the exact cause, the toll that passive pays at these moments has shrunk, not exploded.
+
+So that is one worry, the cost passive pays when it trades, and the evidence says it is real but modest, and has shrunk.
+
+The second worry is deeper. If everyone indexes, who sets prices?
+
+This goes back to a 1980 paper by Sanford Grossman and Joseph Stiglitz, which makes a beautiful paradox precise. Suppose prices perfectly reflect all information. Then nobody has any reason to spend money gathering information, because they can just read it off the price. But if nobody gathers information, prices cannot reflect it. So a perfectly efficient market cannot exist. The equilibrium must be one where prices are "efficiently inefficient": just inaccurate enough that the people who do research earn back their research costs, and no more.
+
+Run that logic on indexing. As more money goes passive, fewer people are doing research. Prices get a little less accurate. That makes active research a little more profitable. That pulls some money back into active management. So there is a natural brake. Passive cannot go to one hundred percent, because long before that point, the mispricings would get large enough to pay active managers handsomely.
+
+Notice how this connects to part one. The arithmetic still says the average active dollar trails the average passive dollar after costs. But the mix inside the active pool can change. As passive grows, the unskilled active money is the first to leave, since it is the money most clearly losing to costs. The remaining active investors are, on average, more skilled, and they are trading against each other. It is a smaller game with better players.
+
+Where does that leave the "passive is too big" debate? Let me give you both sides as their defenders would put them, because serious people disagree here.
+
+The worried side makes two main arguments. The first is about prices. In the textbook model, if one investor sells a stock, someone else steps in at a slightly lower price, because prices are anchored to value. But a passive fund does not respond to price at all. It buys whatever flows in, at whatever price. So as more of the market is held by price-insensitive buyers, the remaining price-sensitive investors have to absorb flows that are larger relative to them, and prices move more for the same flow. Xavier Gabaix and Ralph Koijen proposed what they call the inelastic markets hypothesis: their estimate is that putting one extra dollar into the stock market as a whole raises its total value by about five dollars. If that is right, money flows, not just news, drive a lot of price movement, and a market dominated by mechanical flows could inflate and deflate in ways that have nothing to do with fundamentals. The second argument is about ownership: a few giant index providers now sit among the largest shareholders of almost every big company, which raises questions about how they vote and whether common ownership softens competition between rivals they all own. That second claim, especially, is hotly disputed in the research.
+
+The relaxed side answers in three ways. First, passive's market share is smaller than headline numbers suggest. Index funds overtaking active funds is a statement about mutual funds and exchange-traded funds. Across the entire stock market, including hedge funds, pensions, insurers, foreign holders and individuals, index funds own a much smaller fraction, and a large amount of trading is still active. Second, the disappearing index effect is direct evidence that the market's ability to absorb predictable passive flows has improved, not worsened, as passive grew. Third, Grossman and Stiglitz give you the self-correcting brake: if prices really do drift from fundamentals, the reward for fixing them rises, and capital comes back to fix them. And the inelastic markets estimate itself is still debated: other researchers argue that measured over longer horizons, or with different methods, demand is more elastic than that multiplier of five suggests.
+
+I am not going to pick a winner, because the honest answer is that it is an open empirical question. But I can tell you what each side would need to see. The worried side's story predicts that mispricings grow as passive grows, and that prices increasingly move on flows rather than news. The relaxed side's story predicts that any mispricings that open up get competed away, and that the cost passive pays when it trades stays small. That is the right frame for reading the next paper on this.
+
+Let's recap.
+
+One. Sharpe's arithmetic: split every dollar into passive and active. Passive holds the market, so it earns the market. Market minus passive is also a slice of the market, so active, in aggregate, earns the market too, before costs. Every active overweight is someone else's underweight. After costs, the average active dollar must trail the average passive dollar by the cost difference. That required no assumption about efficiency at all.
+
+Two. Costs compound, so a one percent fee over forty years eats roughly a third of your ending wealth, not one seventh of it. And skill is buried in noise: with a one percent edge and five percent tracking error, you need on the order of a hundred years to confirm the edge, so even a great manager's career record looks like luck. A certain cost against an unverifiable benefit is the real case for indexing.
+
+Three. The arithmetic assumes passive never trades. Real passive money trades on predictable schedules, so active money can earn a little from it, which the index inclusion effect made visible. That effect has shrunk from about seven and a half percent to under one. Grossman and Stiglitz explain why passive cannot take over completely, and the "too big" debate turns on whether price-insensitive money makes prices more flow-driven, with real evidence and real disputes on both sides.
+
+Now, your five questions. Take a moment on each.
+
+Question one. Explain why, before costs, the active investors taken together must earn exactly the market return. What is the step that shows their combined portfolio is itself a slice of the market?
+
+Question two. Sharpe's argument never assumed that markets are efficient. Explain why it does not need that assumption, and why one brilliant active manager beating the market does not contradict it.
+
+Question three. A one percent annual fee is about one seventh of a seven percent return, yet over forty years it removes nearly a third of ending wealth. Explain the mechanism that makes the damage larger than one seventh.
+
+Question four. A manager has a true edge of one percent a year and tracking error of five percent. Why does the time needed to confirm the edge come out near a hundred years, and what happens to that number if the edge doubles to two percent?
+
+Question five. Where exactly does Sharpe's arithmetic break in the real world, and how does the S and P 500 inclusion jump illustrate the break? Then use Grossman and Stiglitz to explain why passive investing cannot grow to one hundred percent of the market.
+
+Reply with your answers whenever you're ready. That's the lecture.
