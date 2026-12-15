@@ -1,0 +1,127 @@
+You have three years of daily returns from a strategy. You compute its Sharpe ratio, and it comes out at one. Good number. Now the real question: how wrong could that number be?
+
+You only have one history. You can't rerun the last three years a thousand times and watch how the Sharpe ratio jumps around. And for the Sharpe ratio, unlike the plain average, there isn't a simple textbook formula for its error that you'd fully trust when returns have fat tails and volatility clusters.
+
+So here is a strange-sounding proposal. Take your one sample. Draw from it, at random, with replacement, to make a fake sample of the same size. Compute the Sharpe ratio on the fake sample. Do that a few thousand times. The spread of those fake Sharpe ratios is your estimate of the error in the real one.
+
+That sounds like cheating. It sounds like getting something for nothing, which is exactly why Bradley Efron, who introduced it in 1979, called it the bootstrap, after the impossible trick of pulling yourself up by your own bootstraps. Today we're going to see why it isn't cheating, what it actually assumes, and where it quietly breaks.
+
+Here's the plan. Three ideas, built slowly. First, the plug-in principle: why resampling your own data is a sensible stand-in for sampling from the world. Second, a worked example with five numbers, where we can check the bootstrap against a formula we already trust, and then use it where no formula exists. Third, the two ways it fails that matter most in finance: extremes, and dependence through time. And at the end, five questions.
+
+Part one. The plug-in principle.
+
+Let's start with what we actually want. Any statistic you compute, an average, a median, a Sharpe ratio, a regression slope, is a function of a random sample. If the world had handed you a different sample, you'd have gotten a different number. The spread of all the numbers you could have gotten is called the sampling distribution. Its standard deviation is the standard error. That's the thing we want.
+
+If you knew the true distribution of returns, getting the sampling distribution would be easy, at least on a computer. Draw a sample of the right size from the true distribution. Compute the statistic. Repeat ten thousand times. Look at the spread. That's just Monte Carlo.
+
+The problem, of course, is that you don't know the true distribution. That's the whole reason you're doing statistics.
+
+So here is Efron's move. Replace the true distribution, which you don't have, with your best estimate of it. And what's the most honest, assumption-light estimate of a distribution from a sample? It's the sample itself. Put equal weight, one over the sample size, on each observation you saw, and zero weight everywhere else. This is called the empirical distribution.
+
+Now run the exact same Monte Carlo, but draw from the empirical distribution instead of the true one. And drawing from the empirical distribution means: pick one of your observations at random, each with equal chance, write it down, put it back, and pick again. That's all resampling with replacement is. It's not a trick. It's sampling from your best guess of the world.
+
+Let me restate that, because it's the whole idea. In the real world, the truth generates your sample, and your sample generates your statistic. In the bootstrap world, your sample plays the role of the truth, and it generates resamples, and those generate bootstrap statistics. The bet is that the relationship between your sample and the truth looks like the relationship between a resample and your sample. The bootstrap world is a small-scale model of the real one, and in the small-scale model you know everything, so you can simulate as much as you like.
+
+Why with replacement? Here's a quick way to see it. Suppose you resampled without replacement. You'd draw all of your observations, each exactly once, just in a different order. Every fake sample would be a shuffle of the real one, and the average would be identical every time. Zero spread. That's useless. With replacement, some observations show up twice, some three times, and some don't show up at all. That variation is exactly what mimics the luck of the draw in the real world, where your sample happened to catch some kinds of days and miss others.
+
+How much variation? Here's a neat fact. In a resample, the chance that a particular observation never gets picked is, one minus one over the sample size, raised to the power of the sample size. For large samples that approaches one over Euler's number, about thirty-seven percent. So each resample contains roughly sixty-three percent of your distinct observations, with the rest of the slots filled by repeats. Hold on to that sixty-three percent. It comes back in part three.
+
+One more thing before we move on. Notice what the bootstrap does not assume. It doesn't assume returns are normal. It doesn't need a formula for the statistic's variance. You just need to be able to compute the statistic. If you can compute it once, you can compute it five thousand times, and the computer does the algebra you couldn't do. That's why it took off in the eighties. The idea is simple, but it only became practical when computing became cheap.
+
+But it does assume two things, and I want to name them now so we can test them later. One: the observations are independent draws from the same distribution. Two: your sample is a decent picture of the truth in the places your statistic cares about. Keep both in mind.
+
+Part two. Five numbers.
+
+Let's make this concrete with data so small we can do it in our heads. Five daily returns, in percent: minus two, minus one, zero, one, and seven. Notice that seven. One big up day, the kind of skewed sample you actually see.
+
+The average is one percent. Add them up: minus two, minus one, zero, one, seven makes five. Divide by five, that's one.
+
+Now let's bootstrap the average. Draw five times with replacement. Say we get: one, seven, seven, minus one, zero. That's fifteen over five, an average of three. The seven showed up twice, so the average jumped. Another resample: minus two, minus two, zero, one, one. That sums to minus two, so the average is minus four tenths. The seven didn't show up at all, and the average went negative.
+
+Already you can feel what's going on. The spread of bootstrap averages is driven largely by whether that one big day gets picked, and how many times. Which is exactly the right worry about the real sample too. Your average of one percent depends heavily on having caught that one big day.
+
+Do this thousands of times, and the bootstrap averages settle into a distribution. But for five numbers we don't even need to simulate. There are only five to the fifth, three thousand one hundred and twenty-five, equally likely ordered resamples. We can enumerate them all. When you do, the standard deviation of the bootstrap averages is the square root of two, about one point four one.
+
+Now the check. Is that a sensible answer? The textbook standard error of an average is the standard deviation of the data divided by the square root of the sample size. Let's compute the standard deviation of our five numbers. The deviations from the mean of one are: minus three, minus two, minus one, zero, and six. Square them: nine, four, one, zero, thirty-six. That totals fifty. Divide by five, you get ten. The standard deviation is the square root of ten. Divide that by the square root of five, and you get the square root of two.
+
+Same answer. Exactly. For the average, the bootstrap reproduces the textbook formula, using the version of the standard deviation that divides by the sample size rather than the sample size minus one. That small difference is a hint about a general property: the bootstrap is slightly optimistic in small samples, because your sample is a bit less spread out than the world it came from. With five observations that matters. With seven hundred and fifty, it doesn't.
+
+So in the one case where we know the right answer, the machine gets it right. That earns it some trust.
+
+Now let's use it where there is no clean formula. Take the median instead of the average. The median of our five returns is zero. What's its standard error? There's an asymptotic formula, but it requires knowing the height of the true density at the median, which you don't know. The bootstrap doesn't care. Enumerate the resamples, take the median of each, and look at the spread.
+
+When you do, something interesting shows up. The bootstrap median is zero about thirty-six percent of the time, minus one or plus one about a quarter of the time each, and minus two or seven about six percent each. Its standard deviation comes out to about one point nine.
+
+But look at that distribution. It's lumpy. The bootstrap median can only ever land on one of your five data points. The true median of the world could be anything. So with tiny samples, the bootstrap for the median is coarse. That's not a disaster, it's a warning: the bootstrap is only as good as the picture your sample paints. With hundreds of observations, the lumps blur into something smooth and useful.
+
+Now, the standard error is one summary. What about a confidence interval? The simplest bootstrap interval is called the percentile interval. Take your thousands of bootstrap statistics, sort them, and read off the value two and a half percent of the way up and the value ninety-seven and a half percent of the way up. That's a ninety-five percent interval, with no normality assumption, and it can be lopsided if the statistic is lopsided. That's a feature. If a few big days drive your result, the interval should stretch further on one side.
+
+I'll be honest about the percentile interval, though. It's the version everyone uses, and it's not the most accurate one. When the statistic is biased, or its spread changes with its level, the simple percentile interval can be off. Efron later developed corrected versions, and there's another family where you bootstrap a standardized statistic, the estimate minus the original estimate, divided by its own estimated standard error. Those tend to have better coverage. For an initial look, percentile is fine. For something you'll bet real money on, use one of the corrected versions.
+
+Let's bring this back to the strategy. Three years of daily returns, about seven hundred and fifty days, and an annualized Sharpe ratio of one. Resample the days with replacement, compute a Sharpe ratio for each resample, and look at the spread. If the returns were well-behaved and independent, you'd find a standard error around six tenths.
+
+Sit with that. A measured Sharpe of one, with a standard error of about six tenths, gives a rough ninety-five percent interval from around minus two tenths to about two point two. Three years of data can't tell a great strategy from a worthless one. That's the most useful thing the bootstrap will ever tell you, and you'd never see it from the point estimate alone.
+
+Let me say that a second way, from the other direction. The Sharpe ratio is a mean divided by a standard deviation. The standard deviation of daily returns is estimated quite precisely from seven hundred and fifty days. The mean is not. Daily means are tiny compared to daily noise, so almost all of the uncertainty in the Sharpe ratio is uncertainty in the mean. The bootstrap finds that for you automatically, without your having to reason it out. And when returns have fat tails, the bootstrap typically finds a wider interval than the normal formula, because some resamples pile up the extreme days and others miss them.
+
+Part three. Where it breaks.
+
+Remember the two assumptions: independent draws from one distribution, and a sample that's a decent picture of the truth where your statistic looks. Let's break each one, deliberately, and watch.
+
+First, the extremes.
+
+Suppose your statistic is the largest observation, the maximum. Maybe you're asking about the worst loss, or the biggest daily move. Let's bootstrap it. Draw a resample, take the maximum. What can you get? You can never get anything bigger than your sample's maximum, because you can only draw values you already have. And how often do you get exactly your sample's maximum? Exactly when the largest observation shows up at least once in the resample. We computed that chance in part one: for a large sample, about sixty-three percent.
+
+So the bootstrap says: there's a sixty-three percent chance the maximum is exactly the number you saw, and zero percent chance it's anything bigger. Now think about the real world. If you collected a fresh sample from the true distribution, the chance its maximum lands precisely on your old maximum is zero, since returns are continuous. And there's a large chance it's bigger, because there's always a worse day you haven't seen yet. The bootstrap distribution has a giant spike where the truth has none, and nothing at all in the tail where the truth has the most risk.
+
+Let's check that with our five numbers. The chance the seven shows up in a resample of five is one minus four-fifths to the fifth. Four-fifths to the fifth is about a third, so the answer is about two thirds. Two times out of three, the bootstrap maximum is exactly seven. And it is never eight.
+
+Why does the bootstrap work for the average and fail for the maximum? Here's the intuition. The average depends a little on every observation. If your sample is a slightly blurry picture of the world, the average of a slightly blurry picture is slightly off, and the error is small and smooth. The maximum depends entirely on one observation at the edge of the picture, exactly where your sample has the least information. The empirical distribution has a hard wall at your largest observation. The true distribution doesn't. Statistics that live in the extreme tail inherit that wall.
+
+And this is not an academic corner case in finance. Value at risk at ninety-nine percent, expected shortfall, the worst drawdown, all of these live in the tail. With a few hundred days of data, a naive bootstrap of the ninety-nine percent loss is resampling the five or so worst days you happened to see. It can't imagine a worse day. If you want tail risk, you need tail modeling, not just resampling. That's the job of extreme value theory, which we covered back in episode forty-seven. There are bootstrap fixes too, like drawing smaller resamples than your sample size, but the honest summary is: the bootstrap is a tool for the middle of a distribution, not the edge.
+
+Second break, and this one is more common: dependence through time.
+
+The ordinary bootstrap treats your observations as interchangeable. Each day is a marble in a bag. But returns aren't marbles. Volatility clusters: a wild Tuesday tends to be followed by a wild Wednesday. And some strategies, like trend-followers, have returns that are autocorrelated: a good day tends to be followed by another good day.
+
+When you resample days one at a time, you shred all of that. A resample takes a day from March 2020, puts it next to a calm day from 2019, puts that next to a day from 2022. Every resample is a world where calm and stormy days are shuffled together, with no runs. And that matters, because runs are what make the average uncertain.
+
+Here's a worked example. Suppose a strategy's daily returns have an autocorrelation of two tenths. Each day's return carries a little bit of the previous day's sign. Now think about the average over many days. If the days were independent, the variance of the average would be the daily variance divided by the number of days. With positive autocorrelation, good days come in clumps and bad days come in clumps, so the total swings further than it would with independent days. For this simple kind of dependence, the variance of the average gets multiplied by one plus the autocorrelation, over one minus the autocorrelation. With two tenths, that's one point two over point eight, which is one and a half. The variance is fifty percent bigger, so the standard error is about twenty-two percent bigger.
+
+The ordinary bootstrap can't see this. It scrambles the order, so it reports the independent-days standard error. It's too confident by more than a fifth. For a trend-following strategy with stronger persistence, the gap is bigger. And the error always goes in the dangerous direction: your Sharpe ratio looks more certain than it is.
+
+The fix is beautifully simple. Instead of resampling days, resample blocks of consecutive days. Chop your history into, say, twenty-day blocks. Draw blocks with replacement and glue them end to end until you have a series of the original length. Within each block, all the real dependence is preserved: the clusters of volatility, the runs of good and bad days. Only at the seams between blocks does the dependence get cut. This is the moving block bootstrap, from the late nineteen-eighties, and there's a variant called the stationary bootstrap that uses random block lengths so the resampled series doesn't have artificial seams at fixed intervals.
+
+Here's the catch: how long should the blocks be? It's a genuine trade-off, and it's worth understanding rather than memorizing. Blocks too short, and you cut through the dependence, which sends you back toward the overconfident answer. Blocks too long, and you have only a handful of distinct blocks to draw from. Three years of data in hundred-day blocks is fewer than eight blocks. Resampling eight things gives you a very coarse, noisy picture, the same lumpiness problem we saw with five data points. Good block length grows with the sample size, but slower than it, and in practice people use rules of thumb, or data-driven selection, and check that the answer doesn't swing wildly as they vary the block length. If it does swing, that itself is information: the dependence is strong and your data is short.
+
+And this is what the careful version of our Sharpe ratio question looks like. Comparing two strategies' Sharpe ratios with a block bootstrap of the standardized difference is a well-established approach in the finance literature, precisely because the naive formulas assume independent, normal returns, and real returns are neither.
+
+Let me restate the dependence point another way, because it's the one you'll meet most often. The bootstrap's core bet is that your sample relates to the truth the way a resample relates to your sample. If the truth has memory, and your resamples don't, the bet fails. Block bootstrapping repairs the bet by giving the resamples the same memory the truth has, at least out to the length of a block.
+
+Part four. Putting it together.
+
+So let's pull the three ideas into one picture.
+
+The plug-in principle says: you don't know the world, so use your sample as a stand-in for it, and simulate. Drawing with replacement is just sampling from that stand-in. Nothing magic.
+
+The worked example showed it working. For the average, where we know the answer, the bootstrap matched the textbook formula exactly. For the median and the Sharpe ratio, where no clean formula exists, it gave answers anyway, by brute force. And for the Sharpe ratio it delivered a sobering message: a Sharpe of one from three years of data is barely distinguishable from zero.
+
+And the failures showed the limits. The bootstrap can't see beyond the edge of your sample, so it fails for maxima and deep tails. And the ordinary version can't see time, so it's overconfident for dependent returns, which you fix by resampling blocks.
+
+There's one more limit worth saying out loud, because it's the one that bites quants hardest. The bootstrap measures sampling noise. It does not measure selection. If you tried two hundred strategies and are bootstrapping the best one, the bootstrap will happily report that its Sharpe ratio is solid, because it only sees the one history of the one strategy you handed it. It has no idea about the other hundred and ninety-nine. The search itself has to be accounted for separately. The bootstrap answers the question: if I'd been dealt a different sample from this same world, how different would this number be? It doesn't answer: how did I come to be looking at this number?
+
+Quick recap. The sampling distribution is the spread of a statistic across all the samples you could have gotten. You can't see it directly, so the bootstrap builds a model world where your sample is the truth, and samples from it with replacement. For smooth statistics like the average, this reproduces the textbook answer, and extends naturally to statistics with no formula, like the median or the Sharpe ratio. Percentile intervals come straight from the sorted bootstrap values, with corrected versions for serious work. The bootstrap fails when the statistic lives at the edge of the data, like the maximum, because resamples can never exceed what you saw, and it fails for dependent data, which is fixed by resampling whole blocks to preserve the memory in the series.
+
+Now, five questions. Take a moment on each.
+
+Question one. Why must the bootstrap resample with replacement? What would you get for the bootstrap standard error of the average if you resampled without replacement, and why?
+
+Question two. For the sample mean, the bootstrap standard error matched the textbook formula exactly. Explain why that agreement is expected, in terms of what distribution the bootstrap is sampling from. And why does it come out slightly too small in small samples?
+
+Question three. Explain why the bootstrap fails for the sample maximum. What does the bootstrap distribution of the maximum look like, and how does it differ from the true sampling distribution of the maximum?
+
+Question four. A trend-following strategy has positively autocorrelated daily returns. Will the ordinary bootstrap overstate or understate the uncertainty in its average return, and why? How does the block bootstrap fix this?
+
+Question five. In the block bootstrap, what goes wrong if the blocks are too short, and what goes wrong if they're too long?
+
+Reply with your answers whenever you're ready. See you tomorrow.

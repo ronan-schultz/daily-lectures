@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 060. The bootstrap: measuring your uncertainty from a single sample</title>
+      <description>Efron's bootstrap built slowly: the plug-in principle and why resampling with replacement is sampling from your best guess of the world, a five-number worked example checked against the textbook standard error and then applied to the median and a Sharpe ratio, and the two failures that matter in finance, extremes and time dependence, with the block bootstrap as the fix.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why must the bootstrap resample with replacement? What would you get for the bootstrap standard error of the average if you resampled without replacement, and why?
+2. For the sample mean, the bootstrap standard error matched the textbook formula exactly. Explain why that agreement is expected, in terms of what distribution the bootstrap is sampling from. And why does it come out slightly too small in small samples?
+3. Explain why the bootstrap fails for the sample maximum. What does the bootstrap distribution of the maximum look like, and how does it differ from the true sampling distribution of the maximum?
+4. A trend-following strategy has positively autocorrelated daily returns. Will the ordinary bootstrap overstate or understate the uncertainty in its average return, and why? How does the block bootstrap fix this?
+5. In the block bootstrap, what goes wrong if the blocks are too short, and what goes wrong if they're too long?</description>
+      <itunes:summary>Efron's bootstrap built slowly: the plug-in principle and why resampling with replacement is sampling from your best guess of the world, a five-number worked example checked against the textbook standard error and then applied to the median and a Sharpe ratio, and the two failures that matter in finance, extremes and time dependence, with the block bootstrap as the fix.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why must the bootstrap resample with replacement? What would you get for the bootstrap standard error of the average if you resampled without replacement, and why?
+2. For the sample mean, the bootstrap standard error matched the textbook formula exactly. Explain why that agreement is expected, in terms of what distribution the bootstrap is sampling from. And why does it come out slightly too small in small samples?
+3. Explain why the bootstrap fails for the sample maximum. What does the bootstrap distribution of the maximum look like, and how does it differ from the true sampling distribution of the maximum?
+4. A trend-following strategy has positively autocorrelated daily returns. Will the ordinary bootstrap overstate or understate the uncertainty in its average return, and why? How does the block bootstrap fix this?
+5. In the block bootstrap, what goes wrong if the blocks are too short, and what goes wrong if they're too long?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/060-the-bootstrap.mp3" length="7180797" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-060-the-bootstrap</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:19:56</itunes:duration>
+      <itunes:episode>60</itunes:episode>
+    </item>
+    <item>
       <title>PM 059. Golden fetters: how the gold standard turned a crash into the Great Depression</title>
       <description>How the gold standard's asymmetric adjustment, the flawed interwar rebuild and French and American gold hoarding spread deflation; Friedman-Schwartz bank panics, Fisher's debt deflation and Bernanke's credit channel; and why countries recovered in the order they left gold, including Roosevelt's devaluation and the Gold Clause Cases.
 

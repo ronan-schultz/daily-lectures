@@ -883,5 +883,20 @@
       "If every country eventually devalues and the export advantage cancels out, why does leaving gold still help a country recover? What is the channel that survives?",
       "In Perry versus United States, the government lost the constitutional argument but won the case. Explain the reasoning, and explain why gold clauses had to be overridden for devaluation to work at all."
     ]
+  },
+  {
+    "number": 60,
+    "slug": "060-the-bootstrap",
+    "title": "The bootstrap: measuring your uncertainty from a single sample",
+    "series": "morning",
+    "date": "2026-12-15",
+    "summary": "Efron's bootstrap built slowly: the plug-in principle and why resampling with replacement is sampling from your best guess of the world, a five-number worked example checked against the textbook standard error and then applied to the median and a Sharpe ratio, and the two failures that matter in finance, extremes and time dependence, with the block bootstrap as the fix.",
+    "questions": [
+      "Why must the bootstrap resample with replacement? What would you get for the bootstrap standard error of the average if you resampled without replacement, and why?",
+      "For the sample mean, the bootstrap standard error matched the textbook formula exactly. Explain why that agreement is expected, in terms of what distribution the bootstrap is sampling from. And why does it come out slightly too small in small samples?",
+      "Explain why the bootstrap fails for the sample maximum. What does the bootstrap distribution of the maximum look like, and how does it differ from the true sampling distribution of the maximum?",
+      "A trend-following strategy has positively autocorrelated daily returns. Will the ordinary bootstrap overstate or understate the uncertainty in its average return, and why? How does the block bootstrap fix this?",
+      "In the block bootstrap, what goes wrong if the blocks are too short, and what goes wrong if they're too long?"
+    ]
   }
 ]
