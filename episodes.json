@@ -928,5 +928,20 @@
       "A function multiplies every element of an array by a scale value passed through a pointer. Explain why the compiler may have to reload the scale on every iteration, and what promise the restrict keyword lets the programmer make to fix it.",
       "A programmer writes a check, 'if index plus one is less than index, report an overflow,' using signed integers, and the compiler deletes it. Walk through the compiler's reasoning, and explain why the same assumption also helps ordinary loops run faster."
     ]
+  },
+  {
+    "number": 63,
+    "slug": "063-capital-gains-deferral-and-wash-sales",
+    "title": "Brackets, the deferral loan, and the wash sale rule",
+    "series": "afternoon",
+    "date": "2026-12-16",
+    "summary": "One slice of how US income tax treats investors, in three ideas: marginal versus average rates, realization as an interest-free loan from the Treasury (forgiven by the step-up at death), and what tax-loss harvesting really buys and how the wash sale rule postpones or destroys a loss.",
+    "questions": [
+      "A six-thousand-dollar raise pushes three hundred dollars of your income into the twenty-four percent bracket. Why can't the raise lower your take-home pay through the bracket schedule, and which rate, marginal or average, should you use to value a deduction?",
+      "Two investors hold the same fund for thirty years with the same returns and tax rate; one sells once at the end, the other sells and rebuys every year. Why does the first end up with more? Describe the mechanism as a loan.",
+      "What does the step-up in basis at death do to that loan, and why does it make a tax-loss harvest more valuable for someone who never plans to sell the replacement fund?",
+      "Tax-loss harvesting lowers your cost basis, so you eventually pay tax on a larger gain. Where does the benefit come from? Name both sources, and describe a situation where harvesting could backfire.",
+      "In an ordinary wash sale, what happens to the disallowed loss and to the holding period? Why is the loss destroyed rather than postponed when the replacement is bought in an IRA?"
+    ]
   }
 ]

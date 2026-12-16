@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 063. Brackets, the deferral loan, and the wash sale rule</title>
+      <description>One slice of how US income tax treats investors, in three ideas: marginal versus average rates, realization as an interest-free loan from the Treasury (forgiven by the step-up at death), and what tax-loss harvesting really buys and how the wash sale rule postpones or destroys a loss.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A six-thousand-dollar raise pushes three hundred dollars of your income into the twenty-four percent bracket. Why can't the raise lower your take-home pay through the bracket schedule, and which rate, marginal or average, should you use to value a deduction?
+2. Two investors hold the same fund for thirty years with the same returns and tax rate; one sells once at the end, the other sells and rebuys every year. Why does the first end up with more? Describe the mechanism as a loan.
+3. What does the step-up in basis at death do to that loan, and why does it make a tax-loss harvest more valuable for someone who never plans to sell the replacement fund?
+4. Tax-loss harvesting lowers your cost basis, so you eventually pay tax on a larger gain. Where does the benefit come from? Name both sources, and describe a situation where harvesting could backfire.
+5. In an ordinary wash sale, what happens to the disallowed loss and to the holding period? Why is the loss destroyed rather than postponed when the replacement is bought in an IRA?</description>
+      <itunes:summary>One slice of how US income tax treats investors, in three ideas: marginal versus average rates, realization as an interest-free loan from the Treasury (forgiven by the step-up at death), and what tax-loss harvesting really buys and how the wash sale rule postpones or destroys a loss.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A six-thousand-dollar raise pushes three hundred dollars of your income into the twenty-four percent bracket. Why can't the raise lower your take-home pay through the bracket schedule, and which rate, marginal or average, should you use to value a deduction?
+2. Two investors hold the same fund for thirty years with the same returns and tax rate; one sells once at the end, the other sells and rebuys every year. Why does the first end up with more? Describe the mechanism as a loan.
+3. What does the step-up in basis at death do to that loan, and why does it make a tax-loss harvest more valuable for someone who never plans to sell the replacement fund?
+4. Tax-loss harvesting lowers your cost basis, so you eventually pay tax on a larger gain. Where does the benefit come from? Name both sources, and describe a situation where harvesting could backfire.
+5. In an ordinary wash sale, what happens to the disallowed loss and to the holding period? Why is the loss destroyed rather than postponed when the replacement is bought in an IRA?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/063-capital-gains-deferral-and-wash-sales.mp3" length="7549005" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-063-capital-gains-deferral-and-wash-sales</guid>
+      <pubDate>Wed, 16 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:20:58</itunes:duration>
+      <itunes:episode>63</itunes:episode>
+    </item>
+    <item>
       <title>AM 062. How a compiler optimizes: the as-if rule, loops, and the promises you make</title>
       <description>What an optimizing compiler is allowed to do and how it proves a rewrite is safe, built from three ideas: single assignment form, loop optimizations and why floating point sums don't vectorize by default, and the assumptions (restrict, undefined behavior, fast math) that buy speed as promises.
 

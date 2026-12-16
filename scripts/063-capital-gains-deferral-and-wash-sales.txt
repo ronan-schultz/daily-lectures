@@ -1,0 +1,171 @@
+Here is a sentence you have probably heard at a family dinner. "I turned down the raise, because it would have pushed me into a higher tax bracket, and I'd have ended up taking home less."
+
+That sentence is wrong. Not a little wrong. Structurally wrong. Under the United States federal income tax, a raise can never, by itself, lower your take-home pay through the bracket schedule. And the reason it is wrong turns out to be the key to everything else in tonight's lecture.
+
+Because the income tax is not really a tax on how much you make. It is a tax on specific events, measured at specific margins. Once you see it that way, two things that look like loopholes stop looking like loopholes. They look like the obvious consequences of the design. One is the enormous value of simply not selling. The other is the strategy called tax-loss harvesting, and the rule built to police it, the wash sale rule.
+
+This is the law-of-money lane, and I want to stay narrow. Tonight is one slice of the income tax, the slice that matters most to someone who invests. Three ideas, built slowly.
+
+First, marginal rates. What a bracket actually is, and why the right number for almost every decision is the rate on the next dollar, not your average rate.
+
+Second, realization. Capital gains are taxed only when you sell. I want to show you that this turns every unrealized gain into an interest-free loan from the Treasury, and that the loan can be forgiven entirely at death.
+
+Third, tax-loss harvesting and the wash sale rule. What harvesting really buys you, which is less than the marketing says and more than nothing, and how the wash sale rule decides whether a loss is postponed or destroyed.
+
+Let's start with the brackets.
+
+Part one. The bracket is a schedule, not a label.
+
+When people say "I'm in the twenty-four percent bracket," they talk as if the bracket were a label stamped on them, and the label applied to all their income. That is the source of the dinner-table myth. If crossing a line relabeled all your income at a higher rate, then yes, a small raise could cost you money.
+
+But the bracket is not a label. It is a schedule of rates that apply to slices of income. Think of your taxable income as water filling a stack of buckets. The first bucket is taxed at ten percent. When it's full, the overflow goes into the next bucket, taxed at twelve percent. Then twenty-two. Then twenty-four. And so on, up to thirty-seven percent at the top. Each dollar is taxed at the rate of the bucket it lands in, and a dollar never changes buckets because some later dollar arrived.
+
+Let me make that concrete with this year's numbers for a single filer, rounded. Say your taxable income, after the standard deduction, is one hundred thousand dollars.
+
+The first twelve thousand four hundred dollars is taxed at ten percent. The next slice, up to about fifty thousand, is taxed at twelve percent. Everything from fifty thousand up to one hundred thousand lands in the twenty-two percent bucket. Add it up and the total tax is about sixteen thousand seven hundred dollars.
+
+Now notice two different percentages hiding in that sentence.
+
+Your average rate is total tax divided by income. Sixteen thousand seven hundred over one hundred thousand. About seventeen percent.
+
+Your marginal rate is the rate on the next dollar. Right now, the next dollar lands in the twenty-two percent bucket. So your marginal rate is twenty-two percent.
+
+Now the raise. You get six thousand dollars more, taking you to one hundred and six thousand. The twenty-two percent bucket ends at about one hundred and five thousand seven hundred. So of your new six thousand, the first five thousand seven hundred is taxed at twenty-two percent, and only the last three hundred dollars spills into the twenty-four percent bucket.
+
+Extra tax: about thirteen hundred and twenty-six dollars. You keep roughly four thousand seven hundred of the six thousand. Your take-home pay went up. It had to. The only income taxed at twenty-four percent is the three hundred dollars that crossed the line.
+
+Here's the second way to say the same thing, the one I find cleanest. Your total tax is the area under a staircase. The horizontal axis is income. The height of the staircase at any point is the marginal rate at that point. Total tax is the area underneath, from zero up to your income. A raise extends the area a little to the right. It cannot reach back and raise the staircase to the left. As long as every step is below one hundred percent, moving right always leaves you with more after tax.
+
+One fair caveat. Credits that phase out and benefits with hard cliffs can create very high effective marginal rates over short ranges. But that's the phase-outs, not the bracket schedule.
+
+So why does this matter for an investor? Because every decision you make is a decision at the margin. Should you take a deduction this year or next? It's worth your marginal rate times the deduction, not your average rate. Should you realize a short-term gain in December or wait until January? The cost is the marginal rate on that gain. And, crucially for part three, how much is a harvested loss worth? It's worth the marginal rate of whatever income it offsets.
+
+So hold on to this idea. The right rate for a decision is the rate on the slice that decision moves.
+
+One more piece of structure, and then we can leave the brackets. Not all income goes into the same stack of buckets. Wages and interest and short-term capital gains go into the ordinary stack I just described. But long-term capital gains, gains on assets you've held for more than a year, and most dividends from ordinary stocks, get their own, lower schedule. Zero percent at low incomes, fifteen percent for most people, twenty percent at the top. Above a fixed income threshold, there is also a separate surtax of three point eight percent on investment income.
+
+So the same one-thousand-dollar gain could be taxed at twenty-four percent if you held the stock for eleven months, and at fifteen percent if you held it for thirteen months. That gap between the ordinary rate and the long-term rate is the second thing to hold on to. We'll come back to it.
+
+Part two. Realization, or the loan you didn't know you took.
+
+Here is the central fact of investment taxation in the United States. Gains are taxed when they are realized, not when they accrue.
+
+If you buy a stock for ten thousand dollars and it rises to fifty thousand, you owe nothing. Not this year, not next year. You owe tax only when you sell, or in a few other specific events. On paper you're forty thousand dollars richer. In the eyes of the income tax, nothing has happened yet.
+
+Why built this way? Mostly practicality. Taxing paper gains every year means valuing every asset every year, including private businesses and buildings, and making people pay cash tax on wealth they haven't turned into cash. Whether the Constitution actually requires realization is an open question; the Supreme Court had a chance to answer it in twenty twenty-four and pointedly declined.
+
+Now here's the economics. Let me build it with small, round numbers.
+
+Suppose you put ten thousand dollars into a stock fund that grows seven percent a year for thirty years. And suppose the long-term capital gains rate is twenty percent. I'm picking twenty to make the arithmetic clean.
+
+Strategy one. You hold for thirty years and sell once at the end. Ten thousand dollars at seven percent for thirty years grows to about seventy-six thousand dollars. Your gain is about sixty-six thousand. You pay twenty percent of that, about thirteen thousand. You walk away with about sixty-three thousand dollars.
+
+Strategy two. Same fund, same returns, same tax rate. But every year, you sell and immediately rebuy, so you realize that year's gain and pay twenty percent on it. Now your money only compounds at seven percent times eighty percent, which is five point six percent a year. After thirty years, ten thousand at five point six percent is about fifty-one thousand dollars. And you owe nothing more at the end, because you've been paying as you go.
+
+Sixty-three thousand versus fifty-one thousand. Same investment. Same tax rate. A difference of about twelve thousand dollars, which is more than the original ten thousand you put in.
+
+Where did the twelve thousand come from? Here is the catch, and the cleanest way to see it.
+
+In strategy one, the tax you would have paid each year didn't leave. It stayed invested. Think of it this way. Every year, the Treasury has a claim on twenty percent of your accumulated gain. But you don't have to pay that claim until you sell. So in effect, the Treasury has lent you its share of your gain, with no interest, and no due date except the day you choose to sell. And you get to invest the Treasury's share in the same fund and keep the returns it earns.
+
+Let me restate it. An unrealized gain carries a deferred tax liability. That liability does not accrue interest. Owning an asset with an unrealized gain is economically the same as owning it outright, plus an interest-free loan equal to the tax you haven't yet paid, invested in the same asset. The longer you hold, the bigger the loan and the longer the free financing. That's why buy-and-hold is not just a philosophy. It is a tax structure.
+
+And frequent trading doesn't just forfeit the loan. Gains on positions held a year or less are taxed at the higher ordinary rate too.
+
+Now the third layer, and this is the one that surprises people. What happens if you never sell?
+
+Under the current rules, when you die, the people who inherit your assets receive them with a new cost basis equal to their market value at your death. This is called the step-up in basis. Your heirs can sell the next day and owe no income tax on the gain that built up during your lifetime.
+
+In the language we just built: the interest-free loan is forgiven. Not deferred further. Forgiven. The deferred tax liability simply disappears. There may be estate tax on very large estates, which is a separate system with a very high exemption, but the income tax on that lifetime of gains is never collected.
+
+You can see what follows. A very wealthy person can hold appreciated stock, never sell it, borrow against it to fund spending, since a loan isn't income, and leave it to heirs with a stepped-up basis. This pattern has a nickname, "buy, borrow, die." I'll describe the debate around it without taking a side.
+
+People who want to change it argue that the step-up lets the largest fortunes escape income tax on their growth entirely, so the effective tax rate on the very top can be far below what wage earners pay. Proposals have included taxing gains at death, carrying over the original basis to heirs instead of stepping it up, or taxing very large unrealized gains annually.
+
+People who defend the current system argue that taxing at death would hit illiquid family businesses and farms that might have to be sold to pay the bill, that tracking decades-old basis is messy, that annual taxation forces valuation of hard-to-value assets, and that the estate tax already exists for large transfers.
+
+One thing both sides agree on: once you see the loan, you see the incentive. If selling means repaying a free loan, people hold assets longer than they otherwise would. Economists call it the lock-in effect. The step-up makes it strongest near the end of life, when there's every reason never to sell.
+
+So that's idea two. Realization turns gains into an interest-free loan. Long holding periods lower the rate. And under current law, death forgives the loan.
+
+Now hold those two ideas, marginal rates and the deferral loan, because the third idea is built entirely out of them.
+
+Part three. Tax-loss harvesting, and the rule that polices it.
+
+If gains are taxed only when you realize them, then you get to choose when to realize. And that includes losses. You can choose to realize a loss whenever one exists.
+
+Here's the basic move. You bought a fund for ten thousand dollars. It's fallen to seven thousand. You sell it, realizing a three-thousand-dollar capital loss. Then, the same day, you buy a similar but not identical fund, so your market exposure barely changes. On paper, you're still invested the same way. But you now have a three-thousand-dollar loss on your tax return.
+
+What can that loss do? Capital losses first offset capital gains. And if your losses exceed your gains for the year, you can deduct up to three thousand dollars of the excess against ordinary income, like wages. Anything beyond that carries forward to future years, indefinitely, for an individual.
+
+So let's say you had no other gains this year, and your marginal ordinary rate is twenty-four percent. That three-thousand-dollar loss reduces your taxable wages by three thousand dollars. At the margin, that's worth twenty-four percent of three thousand. Seven hundred and twenty dollars of tax saved this year.
+
+That sounds like free money. And this is where the popular version oversimplifies, so let's be careful.
+
+What happened to your cost basis? Your old fund had a basis of ten thousand. Your new fund was bought at seven thousand, so its basis is seven thousand. You've lowered your basis by exactly three thousand dollars. Which means that when you eventually sell the new fund, your gain will be three thousand dollars larger than it would have been.
+
+Let's play it forward. Say both funds would have recovered and grown to twenty thousand by the time you sell, many years from now. Without harvesting, your gain would have been twenty thousand minus ten thousand: ten thousand. With harvesting, it's twenty thousand minus seven thousand: thirteen thousand. An extra three thousand of gain.
+
+If that's a long-term gain taxed at fifteen percent, the extra tax is four hundred and fifty dollars.
+
+So add it up. You saved seven hundred and twenty today. You'll pay four hundred and fifty later. Harvesting didn't erase the tax. It mostly moved it. And the benefit breaks cleanly into two pieces, both of which we've already built.
+
+Piece one is rate arbitrage. You deducted the loss against income taxed at your ordinary marginal rate, twenty-four percent, and you'll repay it on income taxed at the long-term rate, fifteen percent. That nine-point gap on three thousand dollars, about two hundred and seventy dollars, is a permanent gain. Notice this is idea one at work: what matters is the marginal rate on the slice the loss offsets, versus the marginal rate on the slice it adds back later.
+
+Piece two is deferral. You get seven hundred and twenty dollars today and repay four hundred and fifty perhaps twenty years from now. That's idea two at work: harvesting creates another interest-free loan from the Treasury. You invest the tax savings, and the returns on it are yours.
+
+And then a third piece that's conditional. If you hold the new fund until death, the step-up wipes out the lowered basis. The extra three thousand of gain is never taxed. In that case, the whole seven hundred and twenty is permanent.
+
+So when someone tells you tax-loss harvesting "saves you taxes," the precise version is this. It converts a deduction at a high marginal rate into a later gain at a lower rate, it defers the difference interest-free, and it can become fully permanent if the position is never sold. It's real. But it's smaller than the headline number, and it can even backfire. If you harvest at a low rate this year and you're in a much higher bracket when you sell, the arbitrage runs the wrong way.
+
+Now. If this were the whole story, there'd be an obvious abuse. Sell the fund on Monday for a loss. Buy the exact same fund back on Tuesday. Your position hasn't changed at all, and you've manufactured a deduction from nothing but a round trip.
+
+That's what the wash sale rule exists to stop. It dates back to the early nineteen twenties, which tells you this trick is about as old as the income tax itself.
+
+The rule says: if you sell a security at a loss, and within thirty days before or thirty days after the sale you acquire a substantially identical security, the loss is disallowed for now. Thirty days on each side, plus the day of the sale. A sixty-one-day window centered on the sale.
+
+Notice the "before." People forget it. If you buy more shares of a fund, and then within thirty days sell your older, higher-cost shares of that same fund at a loss, that's a wash sale too. And there's a sneaky version: automatic dividend reinvestment. If the fund pays a dividend that gets reinvested within the window, that small purchase can wash part of your loss.
+
+Now here's the part that most people get wrong. A wash sale does not usually destroy the loss. It postpones it. And the mechanism is elegant.
+
+When a loss is disallowed, the amount of the loss is added to the cost basis of the replacement shares. And the holding period of the old shares carries over to the new ones.
+
+Let's run it. You sold at seven thousand, a three-thousand-dollar loss. Twenty-five days later, you rebuy the same fund for seven thousand one hundred. That's a wash sale. The three-thousand-dollar loss is disallowed this year. But your new shares get a basis of seven thousand one hundred plus three thousand: ten thousand one hundred. When you eventually sell them, your gain is three thousand smaller, or your loss is three thousand bigger. The loss is still in there. It's been carried inside the basis of the new shares, waiting.
+
+So restate it. The wash sale rule doesn't punish you. It undoes the round trip. It puts you back in roughly the position you'd have been in if you'd never sold. You don't get to recognize a loss while keeping the same position, but you don't lose the loss either. It just stays attached to the investment until you really get out.
+
+Now the trap. What if the replacement is bought not in your taxable account, but in your Individual Retirement Account? You sell the fund at a loss in your brokerage account, and within the window your I R A buys the same fund.
+
+The I R S addressed exactly this in a ruling in two thousand eight. It's still a wash sale; the loss is disallowed. But the basis adjustment that normally rescues the loss doesn't work, because basis inside an I R A doesn't matter. Money in a traditional I R A is taxed when it comes out, regardless of the basis of what's inside. So the disallowed loss has nowhere to go. It isn't postponed. It's gone. Permanently.
+
+Same rule, same window, two completely different outcomes. In a taxable account, a wash sale is a timing adjustment. With an I R A purchase, it's a destroyed deduction. And the rule reaches your spouse's purchases too, so a household has to coordinate across accounts.
+
+Finally, the gray zone. What counts as "substantially identical"? The statute doesn't define it, and the I R S has never drawn a bright line for funds. Buying back shares of the same company, or the same fund, is clearly a wash sale. Selling one company and buying a different company in the same industry clearly isn't. Funds are where it gets murky. Two funds from different sponsors that both track the exact same index hold almost the same stocks in almost the same weights. Many practitioners treat that as a risk and prefer a replacement that tracks a different index, say, a total market fund in place of a large-cap index fund. The correlation is still very high, so your market exposure barely changes, but the holdings differ enough that the argument for "substantially identical" is weak. I want to be honest that this is practitioner judgment in the absence of clear guidance, not settled law.
+
+The deeper point: the rule measures legal identity, not economic risk. Harvesting lives in the gap between "same exposure" and "same security."
+
+Let me pull it all together.
+
+Recap.
+
+Idea one. A bracket is a schedule, not a label. Total tax is the area under a staircase, and a raise can't raise the stairs behind it. For decisions, use the marginal rate on the slice the decision moves.
+
+Idea two. Gains are taxed when realized, so every unrealized gain is an interest-free loan of the Treasury's share, invested alongside your money. Sixty-three thousand versus fifty-one, at the same tax rate. And the step-up at death forgives the loan.
+
+Idea three. Harvesting lowers your basis, so it mostly moves tax rather than erasing it. The benefit is rate arbitrage plus deferral, and it becomes permanent if held until death. The wash sale rule blocks the round trip; in a taxable account the disallowed loss survives in the new basis, and with an I R A purchase it's lost for good.
+
+And the thread connecting all three is that the income tax is a tax on events, priced at the margin. If you control the timing of the events, you control a lot of the tax.
+
+Now, five questions. Pause after each one and answer out loud if you can.
+
+Question one. A six-thousand-dollar raise pushes three hundred dollars of your income into the twenty-four percent bracket. Explain why the raise can't lower your take-home pay through the bracket schedule. And when you evaluate the value of a deduction, which rate should you use, marginal or average, and why?
+
+Question two. Two investors hold the same fund for thirty years with the same returns and the same tax rate. One holds and sells once at the end; the other sells and rebuys every year. Why does the first one end up with more? Describe the mechanism in terms of a loan.
+
+Question three. What does the step-up in basis at death do to that loan? And why does it make a tax-loss harvest more valuable for someone who plans never to sell the replacement fund?
+
+Question four. Tax-loss harvesting lowers your cost basis, so you'll eventually pay tax on a larger gain. If that's true, where does the benefit come from? Name both sources, and describe a situation where harvesting could actually backfire.
+
+Question five. In an ordinary wash sale, what happens to the disallowed loss, and what happens to the holding period? Then explain why the loss is destroyed, not postponed, when the replacement shares are bought in an I R A.
+
+That's the lecture. Reply with your answers when you get a chance, and I'll grade them.
