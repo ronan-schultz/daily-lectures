@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 062. How a compiler optimizes: the as-if rule, loops, and the promises you make</title>
+      <description>What an optimizing compiler is allowed to do and how it proves a rewrite is safe, built from three ideas: single assignment form, loop optimizations and why floating point sums don't vectorize by default, and the assumptions (restrict, undefined behavior, fast math) that buy speed as promises.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why does static single assignment form make dead code elimination easy? Explain what question becomes simple once every name is defined exactly once, and what the phi marker is for at a point where two branches merge.
+2. A loop multiplies each cash flow by e to the minus the interest rate times the maturity. Explain why the compiler can move the discount factor out of the loop, and name one thing that would stop it from doing so even though the rate and maturity never change.
+3. With the same optimization flags, a sum over integers gets vectorized and a sum over doubles does not. Explain the mechanism. Why does splitting the sum into four lanes change anything for doubles, and why is the vectorized answer not necessarily less accurate?
+4. A function multiplies every element of an array by a scale value passed through a pointer. Explain why the compiler may have to reload the scale on every iteration, and what promise the restrict keyword lets the programmer make to fix it.
+5. A programmer writes a check, 'if index plus one is less than index, report an overflow,' using signed integers, and the compiler deletes it. Walk through the compiler's reasoning, and explain why the same assumption also helps ordinary loops run faster.</description>
+      <itunes:summary>What an optimizing compiler is allowed to do and how it proves a rewrite is safe, built from three ideas: single assignment form, loop optimizations and why floating point sums don't vectorize by default, and the assumptions (restrict, undefined behavior, fast math) that buy speed as promises.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why does static single assignment form make dead code elimination easy? Explain what question becomes simple once every name is defined exactly once, and what the phi marker is for at a point where two branches merge.
+2. A loop multiplies each cash flow by e to the minus the interest rate times the maturity. Explain why the compiler can move the discount factor out of the loop, and name one thing that would stop it from doing so even though the rate and maturity never change.
+3. With the same optimization flags, a sum over integers gets vectorized and a sum over doubles does not. Explain the mechanism. Why does splitting the sum into four lanes change anything for doubles, and why is the vectorized answer not necessarily less accurate?
+4. A function multiplies every element of an array by a scale value passed through a pointer. Explain why the compiler may have to reload the scale on every iteration, and what promise the restrict keyword lets the programmer make to fix it.
+5. A programmer writes a check, 'if index plus one is less than index, report an overflow,' using signed integers, and the compiler deletes it. Walk through the compiler's reasoning, and explain why the same assumption also helps ordinary loops run faster.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/062-how-a-compiler-optimizes.mp3" length="7598685" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-062-how-a-compiler-optimizes</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:21:06</itunes:duration>
+      <itunes:episode>62</itunes:episode>
+    </item>
+    <item>
       <title>PM 061. Bogle's Folly: the arithmetic of indexing, and whether passive is too big</title>
       <description>Why index funds won, built from three ideas: Sharpe's arithmetic of active management (true whether or not markets are efficient), why a certain fee beats an edge you would need a century to verify, and where the arithmetic cheats, from the shrinking S and P 500 inclusion effect to Grossman-Stiglitz and the debate over whether passive has grown too big.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Tue, 17 Nov 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:21:22</itunes:duration>
       <itunes:episode>3</itunes:episode>
-    </item>
-    <item>
-      <title>PM 002. Kahneman and Tversky: what they found, and what survived</title>
-      <description>The partnership, heuristics and biases (representativeness, availability, anchoring, regression to the mean), prospect theory and framing, and which findings survived the replication crisis.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In the Linda problem, why is 'bank teller and feminist' a logical error, and which heuristic explains it?
-2. The flight instructor concluded punishment beats praise. What was actually going on, and why does the mistake reinforce itself?
-3. In the Asian disease problem the options are identical but preferences flip. Explain why using prospect theory.
-4. Why did anchoring and framing survive the replication crisis while social priming mostly didn't? What statistical features separate them?
-5. According to Kahneman and Klein, when can expert intuition be trusted, and does a stock picker's environment qualify?</description>
-      <itunes:summary>The partnership, heuristics and biases (representativeness, availability, anchoring, regression to the mean), prospect theory and framing, and which findings survived the replication crisis.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In the Linda problem, why is 'bank teller and feminist' a logical error, and which heuristic explains it?
-2. The flight instructor concluded punishment beats praise. What was actually going on, and why does the mistake reinforce itself?
-3. In the Asian disease problem the options are identical but preferences flip. Explain why using prospect theory.
-4. Why did anchoring and framing survive the replication crisis while social priming mostly didn't? What statistical features separate them?
-5. According to Kahneman and Klein, when can expert intuition be trusted, and does a stock picker's environment qualify?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/002-kahneman-tversky.mp3" length="7765293" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-002-kahneman-tversky</guid>
-      <pubDate>Mon, 16 Nov 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:21:34</itunes:duration>
-      <itunes:episode>2</itunes:episode>
     </item>
   </channel>
 </rss>

@@ -913,5 +913,20 @@
       "A manager has a true edge of one percent a year and tracking error of five percent. Why does the time needed to confirm the edge come out near a hundred years, and what happens to that number if the edge doubles to two percent?",
       "Where exactly does Sharpe's arithmetic break in the real world, and how does the S and P 500 inclusion jump illustrate the break? Then use Grossman and Stiglitz to explain why passive investing cannot grow to one hundred percent of the market."
     ]
+  },
+  {
+    "number": 62,
+    "slug": "062-how-a-compiler-optimizes",
+    "title": "How a compiler optimizes: the as-if rule, loops, and the promises you make",
+    "series": "morning",
+    "date": "2026-12-16",
+    "summary": "What an optimizing compiler is allowed to do and how it proves a rewrite is safe, built from three ideas: single assignment form, loop optimizations and why floating point sums don't vectorize by default, and the assumptions (restrict, undefined behavior, fast math) that buy speed as promises.",
+    "questions": [
+      "Why does static single assignment form make dead code elimination easy? Explain what question becomes simple once every name is defined exactly once, and what the phi marker is for at a point where two branches merge.",
+      "A loop multiplies each cash flow by e to the minus the interest rate times the maturity. Explain why the compiler can move the discount factor out of the loop, and name one thing that would stop it from doing so even though the rate and maturity never change.",
+      "With the same optimization flags, a sum over integers gets vectorized and a sum over doubles does not. Explain the mechanism. Why does splitting the sum into four lanes change anything for doubles, and why is the vectorized answer not necessarily less accurate?",
+      "A function multiplies every element of an array by a scale value passed through a pointer. Explain why the compiler may have to reload the scale on every iteration, and what promise the restrict keyword lets the programmer make to fix it.",
+      "A programmer writes a check, 'if index plus one is less than index, report an overflow,' using signed integers, and the compiler deletes it. Walk through the compiler's reasoning, and explain why the same assumption also helps ordinary loops run faster."
+    ]
   }
 ]

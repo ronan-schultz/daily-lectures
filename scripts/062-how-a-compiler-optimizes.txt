@@ -1,0 +1,149 @@
+Here is a small puzzle. You write a loop that adds up a million numbers. First you store them as integers, and you compile with full optimization. Then you store them as double-precision floating point numbers, same loop, same flags. The integer version runs several times faster. Not because integer addition is cheaper. On a modern chip, it barely is.
+
+The real reason is that the compiler refused to speed up your floating point loop. It could have. It knew exactly how. It declined, on principle.
+
+Today is about that principle. What a compiler is actually allowed to do to your code, how it proves that a rewrite is safe, and where the rules it follows can surprise you. If you write numerical code for a fund, this matters in a very practical way: it decides why some loops fly and others crawl, and why the same backtest can produce slightly different numbers on two machines.
+
+Before we start, a short callback to a weak spot from an early quiz, because it connects to today in a nice way.
+
+Back in the GPS episode, there was a question about the relativistic effect of a satellite's slightly elliptical orbit. The satellite clocks are adjusted at the factory by a fixed rate offset, which handles the average relativistic effect. But the orbit is not a perfect circle. When the satellite is closer to Earth, it moves faster and sits deeper in gravity, and when it is farther out, the reverse. So there is an extra clock error that rises and falls once per orbit, a few tens of nanoseconds in size.
+
+Why can't the fixed factory offset absorb that? Because a constant can only cancel something constant. This error is periodic. It changes sign as the satellite goes around. Any single constant you pick would be right at only two moments per orbit and wrong everywhere else. So the receiver computes the term itself, from the orbit data the satellite broadcasts, at the moment of each measurement.
+
+Hold onto that idea: you can only pull out, once and for all, the part that does not change. In about ten minutes, a compiler is going to do exactly that to your loops.
+
+Here's the plan. Three ideas, built slowly. First, the as-if rule, and the form compilers put your code into so they can prove things about it. Second, loops, where almost all the time goes, and the floating point catch that explains our puzzle. Third, what the compiler is allowed to assume about you, which is where pointers that overlap, and something called undefined behavior, come in.
+
+Part one. The as-if rule.
+
+Start with what a compiler promises. It does not promise to execute your code. It promises that the program will behave as if it executed your code. The visible behavior, meaning what gets printed, what gets written to files, what values come back, must match. Everything in between is negotiable.
+
+That is a big license. If you compute a value and never use it, the compiler can skip computing it. If you compute the same thing twice, it can compute it once. If you multiply by a number it already knows, it can do the arithmetic while compiling, so the program never does it at all.
+
+But to use that license, the compiler has to prove things. It has to know that a value is never used. It has to know that two expressions really are the same. And proving things about ordinary code is surprisingly awkward, because ordinary code reuses names.
+
+Here's a tiny example. Picture four lines. A variable called position gets the value four. Then position gets position plus one. Then a variable called size gets position times two. Then position gets the value ten.
+
+Ask a simple question: when we compute size, what is position? You have to trace the history. It was four, then it became five, so size is ten. Later position changes again. The name position means different things at different lines. For a compiler, every question of the form "what is this variable right now" requires walking backward through the history.
+
+So compilers rewrite your code into a form where that question disappears. It's called static single assignment form, usually just S S A. The rule is simple: every variable is assigned exactly once. Whenever your code reassigns a name, the compiler invents a fresh name.
+
+Our four lines become: position one equals four. Position two equals position one plus one. Size one equals position two times two. Position three equals ten.
+
+Now look at what got easy. Every name has exactly one definition, so its value is a fixed fact. Position one is four, full stop. So position two is five, full stop. So size one is ten. That chain of reasoning is called constant propagation, and in this form it's just following arrows from each definition to its uses.
+
+And something else got easy. Ask: who uses position three? If the answer is nobody, then the line that defines it can be deleted. That's dead code elimination. In the original form, you'd have to check whether any later line reads position before it's reassigned. In single assignment form, you just count the uses of one name. Zero uses means delete.
+
+Now, the obvious objection. What about an if statement? Suppose on one branch position becomes five, and on the other branch it becomes seven, and then the branches merge. After the merge, which version is it? Single assignment form handles this with a special marker at the merge point, called a phi function. It says: position four is position two if we came from the left branch, and position three if we came from the right. It's a bookkeeping device, not a real instruction. It just records where the merge happens so the one-definition rule survives.
+
+Let's restate the whole idea in one sentence. The compiler renames everything so that each name is a single fact, and then optimization becomes a matter of reading facts off a graph: this value is a known constant, that value is never used, these two values are the same.
+
+One historical note, because it belongs here. Much of this way of thinking, treating a program as a graph of how data flows and running analyses over it, was developed at I B M from the nineteen sixties onward. Frances Allen was central to it. In two thousand six she received the Turing Award for that work, the first woman to win it. When you compile with full optimization today, you're running descendants of those analyses.
+
+Here's why this matters for a working programmer. Because the compiler is so good at this bookkeeping, a lot of the hand-tuning people used to do is now pointless. Storing an intermediate value in a temporary variable "to save the computer the work"? The compiler would have found that. Precomputing a constant by hand? Same. Your effort is better spent on the things the compiler cannot prove, and the rest of this episode is about those.
+
+Part two. Loops, and the floating point catch.
+
+Programs spend almost all their time in loops. A line that runs once doesn't matter. A line that runs a billion times is the whole story. So the most valuable optimizations are about what happens inside loops.
+
+Let's take a loop you might actually write. You have an array of cash flows, one per day, say ten thousand of them. For each one, you multiply it by a discount factor, which is e raised to the power of minus the interest rate times the maturity. And you add the result to a running total.
+
+Look at that discount factor. The interest rate doesn't change inside the loop. The maturity doesn't change inside the loop. So the exponential is computed ten thousand times and gives the same answer every time.
+
+This is the callback. A constant can be pulled out; something that changes cannot. The compiler checks each piece of the loop body and asks: does this depend on anything that changes from one pass to the next? The discount factor doesn't. So the compiler computes it once, before the loop, and inside the loop it just multiplies. That's called loop-invariant code motion. Invariant, because it doesn't vary across iterations. Motion, because it gets moved out.
+
+And notice how single assignment form makes the check easy. Each value has one definition. If that definition sits outside the loop, or depends only on things defined outside the loop, it's invariant. You just follow the arrows.
+
+But here's a subtlety. To hoist the exponential, the compiler must know that calling it has no side effects. If the function might print something, or change a global variable, then calling it once instead of ten thousand times changes visible behavior, and the as-if rule forbids that. For standard math functions, the compiler knows what they do. For a function in some other file it can't see, it often has to assume the worst. That's one reason performance-critical code tends to live in one place, where the compiler can see all of it.
+
+Second loop trick, briefly. Inside the loop, the address of the current element is the start of the array plus the index times eight bytes, since a double is eight bytes. Multiplication is a bit more expensive than addition. So the compiler keeps a running pointer and adds eight each pass instead of multiplying. Replacing a costly operation with a cheaper one that tracks it step by step is called strength reduction. It's an old idea, and it's the kind of thing you never need to do by hand anymore.
+
+Now the big one. Vectorization.
+
+A modern processor has wide registers that hold several numbers at once. A common size today holds four doubles side by side, and a single instruction can add four pairs of numbers in one go. So if you're summing ten thousand numbers, instead of ten thousand additions one after another, the compiler would like to do it four lanes at a time.
+
+Here's how that works. It keeps four separate running totals. Lane one adds elements one, five, nine, and so on. Lane two adds elements two, six, ten. Lane three and lane four likewise. At the end, it adds the four partial totals together. Roughly four times fewer instructions in the loop body, and there are further tricks that push it higher.
+
+For integers, the compiler does this happily. And for doubles, by default, it refuses. That's our opening puzzle. Why?
+
+Here is the catch. Look at what vectorizing actually did. Your code said: add element one, then element two, then element three, in order, one long chain. The vectorized version adds them in a completely different order, in four separate chains merged at the end. For integers that's fine, because integer addition is associative. It doesn't matter how you group the terms; the answer is identical.
+
+Floating point addition is not associative.
+
+Let's see it with small concrete numbers. Take ten quadrillion, that's one followed by sixteen zeros. In double precision, numbers that large are spaced two apart. The format simply has no way to represent ten quadrillion plus one. So if you compute ten quadrillion plus one, the exact answer gets rounded back to ten quadrillion.
+
+Now consider three numbers: ten quadrillion, one, and minus ten quadrillion. Group them one way: first add ten quadrillion and one, which rounds to ten quadrillion; then subtract ten quadrillion, and you get zero. Group them the other way: first add ten quadrillion and minus ten quadrillion, which is exactly zero; then add one, and you get one.
+
+Same three numbers. Same operation. One grouping gives zero, the other gives one. The order of addition changed the answer.
+
+That's why the compiler won't vectorize your floating point sum on its own. Reordering the additions changes the result, sometimes in the last digit, occasionally by more. And the as-if rule says the result must be what your code specified. Your code specified one particular order, left to right. The compiler has to honor it, even though the honest version is several times slower.
+
+Let me say it a second way. The compiler is not being timid. It's being exact. You wrote a sequence of roundings, and it must reproduce that sequence of roundings. Integers don't round, so they're free.
+
+So how do you get the speed back? You give permission. Compilers have flags, the famous one being fast math, that say: treat floating point arithmetic as if it were real-number arithmetic, and reorder as you like. Then the sum vectorizes.
+
+Here's the twist, though. The reordered sum isn't necessarily worse. Four partial sums, each about a quarter of the size, often accumulate less rounding error than one long chain, where a huge running total keeps swallowing small additions. So the vectorized answer is often slightly more accurate. It's just different.
+
+And in finance, "just different" can matter. If your backtest must reproduce to the last digit, because a regulator, a risk committee, or your own debugging depends on comparing two runs, then a compiler flag, a different processor with wider registers, or a library that picks its summation order at run time can make yesterday's number and today's number disagree in the fifteenth digit. Usually harmless. Occasionally, when a tiny difference crosses a threshold, like a signal flipping from just below zero to just above, it changes a trade.
+
+And there's a sharper edge to fast math. It doesn't only allow reordering. In its common form it also tells the compiler to assume no value is ever "not a number" and no value is ever infinite. Many quant codebases use not-a-number to mark missing data. Under that assumption, the compiler is entitled to conclude that your check, "is this value not a number?", can never be true, and to delete it. Your missing-data handling silently disappears. So if you use fast math, use the narrower flags that allow reordering without the no-not-a-number assumption, or keep it confined to code where you know the data are clean.
+
+Let's pause and connect parts one and two. In part one, the compiler proves facts and then exploits them. In part two, the most valuable exploitation, vectorization, is blocked not by a missing proof but by a rule: the result must match the order you wrote. The speed is there; what's missing is permission.
+
+Part three. What the compiler assumes about you.
+
+So far the compiler has been proving facts from the code. But some facts it can't prove, and the language gives it permission to assume them anyway. Two of those assumptions explain a lot of strange behavior.
+
+The first is about pointers that might overlap. This is called aliasing.
+
+Here's a function. It takes an array of positions and a pointer to a single number, call it the scale. It loops over the array and multiplies each position by the scale.
+
+You'd expect the compiler to load the scale once into a register and reuse it. It's invariant, right? It doesn't change inside the loop.
+
+But can the compiler prove that? What if the scale pointer points into the positions array itself? Say it points at element three. Then when the loop multiplies element three, it changes the scale, and every later element gets multiplied by a different number. That's a legal call in C. Weird, but legal. And the compiler has to produce the right answer for it.
+
+So the compiler is stuck. It can't hoist the scale out of the loop, because writing to the array might change it. It must reload the scale from memory on every pass. And it can't easily vectorize either, since each write might change what the next element should be multiplied by.
+
+The usual saying is that one possible case you'd never write costs you speed in all the cases you do.
+
+Here's the historical anecdote for this part. For decades, numerical programmers insisted that old-fashioned Fortran beat C for scientific computing, and they were often right, for exactly this reason. Fortran's rules say that a procedure may assume its array arguments don't overlap when one of them is being modified. The programmer promises it, and the compiler takes the promise. C made no such promise, so C compilers had to be cautious. In nineteen ninety-nine, C added a keyword, restrict, which lets the programmer make the same promise for a particular pointer: nothing else will touch this memory while I'm using it. Mark the scale and the array as restricted, and the compiler hoists and vectorizes freely.
+
+The trade-off is the important part. The promise is yours. If you mark pointers restricted and then pass overlapping ones, the compiler won't check. It'll generate code for the world you promised, and in the real world it'll quietly give you wrong numbers.
+
+That brings us to the second, bigger assumption. Undefined behavior.
+
+The C and C plus plus standards list certain operations whose result is simply not defined. Reading outside an array. Dereferencing a null pointer. And, perhaps surprisingly, adding two signed integers when the true result doesn't fit. The standard doesn't say the result wraps around. It says the program has no defined meaning at all.
+
+Why would a language do that? Because it gives the compiler a powerful assumption: the program never does those things. If an operation would be undefined, the compiler may assume that path is never taken, and optimize accordingly.
+
+Small example. You write: if index plus one is greater than index, do something. For a mathematician, that's always true. For a machine that wraps around, it's false when index is the largest possible integer, because adding one wraps to a large negative number. Which does the compiler pick? Since signed overflow is undefined, it's entitled to assume overflow never happens, which makes the condition always true. So it deletes the check entirely. If you wrote that check specifically to detect overflow, your safety check is gone.
+
+Let's restate it, because this is the part that feels unfair. The compiler is not reasoning "this program might overflow, so let me do something nasty." It's reasoning, at each step, "given that the program is valid, this fact holds." It then chains those facts the way it did in part one. Constant propagation, dead code elimination, all the same machinery. The machinery is innocent. What's dangerous is a premise that's false in your program.
+
+One real example. In two thousand nine, a bug in a Linux kernel driver became exploitable because of exactly this chain. The code first read a field through a pointer, and only afterward checked whether that pointer was null. The compiler reasoned: the pointer was already used, and using a null pointer is undefined, so this pointer can't be null here, so the null check is dead code. It deleted the check. An attacker who could arrange for the pointer to be null then got the kernel to keep running past where it should have stopped. The kernel's fix included a compiler flag that turns off that particular deduction.
+
+Now the good side, because this isn't only a horror story. The same assumption makes ordinary loops faster. Consider a loop where a signed integer counter runs from zero up to some limit, and you use it to index an array. On a sixty-four-bit machine, the compiler would like to keep the counter as a wide sixty-four-bit value so it can feed straight into address arithmetic. If the counter could wrap around, that would be wrong, because the wide version wouldn't wrap in the same place. But wrapping is undefined, so the compiler assumes it never happens, widens the counter, and can also compute exactly how many times the loop runs, which it needs before it can vectorize. Unsigned counters, which are defined to wrap, sometimes block this. That's one of the rare cases where the type of a loop counter changes the speed.
+
+So there's a single trade underneath all of part three. Every assumption you let the compiler make buys speed, and every assumption is a promise. Restrict is a promise that pointers don't overlap. Avoiding undefined behavior is a promise that you never overflow, never read out of bounds. Fast math is a promise that your floating point values are ordinary numbers whose order you don't care about. Keep the promises, and the compiler can be bold. Break one, and it will be boldly wrong, without telling you.
+
+Recap.
+
+First idea. The compiler promises only that your program behaves as if it ran your code. To use that freedom, it renames everything into static single assignment form, where each name is defined once and is a single fact. Then constant propagation and dead code elimination are just following arrows and counting uses, with phi markers recording where branches merge.
+
+Second idea. Loops are where time goes. The compiler hoists anything invariant out of the loop, just as a fixed clock offset can only absorb the constant part of a GPS error, never the periodic part. It reduces strength. And it vectorizes, by splitting a sum into several lanes. For integers that's free. For floating point it changes the order of roundings, which can change the answer, as ten quadrillion plus one minus ten quadrillion showed. So the compiler won't do it without permission, and fast math gives that permission along with a dangerous assumption about not-a-number values.
+
+Third idea. Where the compiler can't prove a fact, the language sometimes lets it assume one. Restrict lets it assume pointers don't overlap, which is why Fortran was fast. Undefined behavior lets it assume you never overflow or dereference null, which enables real speedups and also lets it delete safety checks that were written after the fact. Every assumption is a promise you make, and the compiler holds you to it.
+
+Now the quiz. Five questions. Pause after each one and answer out loud or in your head.
+
+Question one. Why does static single assignment form make dead code elimination easy? Explain what question becomes simple once every name is defined exactly once, and what the phi marker is for at a point where two branches merge.
+
+Question two. A loop multiplies each cash flow by e to the minus the interest rate times the maturity. Explain why the compiler can move the discount factor out of the loop, and name one thing that would stop it from doing so even though the rate and maturity never change.
+
+Question three. With the same optimization flags, a sum over integers gets vectorized and a sum over doubles does not. Explain the mechanism. Why does splitting the sum into four lanes change anything for doubles, and why is the vectorized answer not necessarily less accurate?
+
+Question four. A function multiplies every element of an array by a scale value passed through a pointer. Explain why the compiler may have to reload the scale on every iteration, and what promise the restrict keyword lets the programmer make to fix it.
+
+Question five. A programmer writes a check, "if index plus one is less than index, report an overflow," using signed integers, and the compiler deletes it. Walk through the compiler's reasoning, and explain why the same assumption also helps ordinary loops run faster.
+
+That's the episode. Reply with your answers whenever you like, and I'll grade them.
