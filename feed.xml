@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 064. Bayesian versus frequentist: what a probability is about</title>
+      <description>The real disagreement in three ideas: what a confidence level does and doesn't promise (shown with two uniform readings), why the same nine heads and three tails gives different p-values but one posterior (the likelihood principle), and why both schools end up recommending shrinkage when data are scarce.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A colleague says there's a ninety-five percent chance the true mean return lies in the confidence interval they computed. What does the ninety-five percent refer to in frequentist terms, and why can't a frequentist make that statement?
+2. With two readings each uniformly within one half of an unknown center, the interval from smaller to larger reading covers the center half the time. Why is it certain to contain the center when the readings are far apart, and nearly hopeless when they're almost equal? What does that say about averaging over datasets versus conditioning on the one you have?
+3. Two researchers see the same nine heads and three tails, one with a fixed twelve flips and one flipping until the third tail. Why do their p-values differ, and why are their Bayesian posteriors identical?
+4. A researcher tests a hundred strategies and shows you only the best backtest. The likelihood principle says intentions don't matter, so why should a careful Bayesian still discount the result?
+5. A manager's measured alpha is six percent with a four percent standard error, and your prior centers true alphas on zero with a two percent spread. Why is the posterior pulled so far toward zero, what would make it shrink less, and how does Stein's result give a frequentist a reason to shrink too?</description>
+      <itunes:summary>The real disagreement in three ideas: what a confidence level does and doesn't promise (shown with two uniform readings), why the same nine heads and three tails gives different p-values but one posterior (the likelihood principle), and why both schools end up recommending shrinkage when data are scarce.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A colleague says there's a ninety-five percent chance the true mean return lies in the confidence interval they computed. What does the ninety-five percent refer to in frequentist terms, and why can't a frequentist make that statement?
+2. With two readings each uniformly within one half of an unknown center, the interval from smaller to larger reading covers the center half the time. Why is it certain to contain the center when the readings are far apart, and nearly hopeless when they're almost equal? What does that say about averaging over datasets versus conditioning on the one you have?
+3. Two researchers see the same nine heads and three tails, one with a fixed twelve flips and one flipping until the third tail. Why do their p-values differ, and why are their Bayesian posteriors identical?
+4. A researcher tests a hundred strategies and shows you only the best backtest. The likelihood principle says intentions don't matter, so why should a careful Bayesian still discount the result?
+5. A manager's measured alpha is six percent with a four percent standard error, and your prior centers true alphas on zero with a two percent spread. Why is the posterior pulled so far toward zero, what would make it shrink less, and how does Stein's result give a frequentist a reason to shrink too?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/064-bayesian-vs-frequentist.mp3" length="7902381" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-064-bayesian-vs-frequentist</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:21:57</itunes:duration>
+      <itunes:episode>64</itunes:episode>
+    </item>
+    <item>
       <title>PM 063. Brackets, the deferral loan, and the wash sale rule</title>
       <description>One slice of how US income tax treats investors, in three ideas: marginal versus average rates, realization as an interest-free loan from the Treasury (forgiven by the step-up at death), and what tax-loss harvesting really buys and how the wash sale rule postpones or destroys a loss.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Wed, 18 Nov 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:21:49</itunes:duration>
       <itunes:episode>5</itunes:episode>
-    </item>
-    <item>
-      <title>PM 004. Why Bretton Woods collapsed</title>
-      <description>The 1944 design and the Keynes versus White fight over symmetric adjustment, the short convertible era, Triffin's dilemma as a bank run, the 1960s patches (gold pool, capital controls, two-tier market, SDRs), the Nixon shock and Smithsonian, and the competing explanations for the collapse.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Explain Triffin's dilemma as a bank run. What plays the role of deposits, what plays the role of the vault, and why does the system becoming more successful make it more fragile?
-2. Keynes's plan put pressure on surplus countries as well as deficit countries. Why did the Americans reject that in 1944, and how did the lack of it come back to hurt the system in the late sixties?
-3. Using the trilemma, explain why the growth of the eurodollar market made the fixed pegs harder to hold, and why a doubted peg becomes a one-way bet for speculators.
-4. Why did the collapse of the London Gold Pool in 1968, and the two-tier market that replaced it, amount to a major retreat even though the official price stayed at $35?
-5. Under a fixed exchange rate system anchored on the dollar, how did rising American inflation in the late sixties get transmitted to countries like Germany, and why did that give them a reason to stop holding dollars?</description>
-      <itunes:summary>The 1944 design and the Keynes versus White fight over symmetric adjustment, the short convertible era, Triffin's dilemma as a bank run, the 1960s patches (gold pool, capital controls, two-tier market, SDRs), the Nixon shock and Smithsonian, and the competing explanations for the collapse.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Explain Triffin's dilemma as a bank run. What plays the role of deposits, what plays the role of the vault, and why does the system becoming more successful make it more fragile?
-2. Keynes's plan put pressure on surplus countries as well as deficit countries. Why did the Americans reject that in 1944, and how did the lack of it come back to hurt the system in the late sixties?
-3. Using the trilemma, explain why the growth of the eurodollar market made the fixed pegs harder to hold, and why a doubted peg becomes a one-way bet for speculators.
-4. Why did the collapse of the London Gold Pool in 1968, and the two-tier market that replaced it, amount to a major retreat even though the official price stayed at $35?
-5. Under a fixed exchange rate system anchored on the dollar, how did rising American inflation in the late sixties get transmitted to countries like Germany, and why did that give them a reason to stop holding dollars?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/004-bretton-woods.mp3" length="8474781" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-004-bretton-woods</guid>
-      <pubDate>Tue, 17 Nov 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:23:32</itunes:duration>
-      <itunes:episode>4</itunes:episode>
     </item>
   </channel>
 </rss>

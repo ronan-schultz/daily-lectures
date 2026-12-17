@@ -943,5 +943,20 @@
       "Tax-loss harvesting lowers your cost basis, so you eventually pay tax on a larger gain. Where does the benefit come from? Name both sources, and describe a situation where harvesting could backfire.",
       "In an ordinary wash sale, what happens to the disallowed loss and to the holding period? Why is the loss destroyed rather than postponed when the replacement is bought in an IRA?"
     ]
+  },
+  {
+    "number": 64,
+    "slug": "064-bayesian-vs-frequentist",
+    "title": "Bayesian versus frequentist: what a probability is about",
+    "series": "morning",
+    "date": "2026-12-17",
+    "summary": "The real disagreement in three ideas: what a confidence level does and doesn't promise (shown with two uniform readings), why the same nine heads and three tails gives different p-values but one posterior (the likelihood principle), and why both schools end up recommending shrinkage when data are scarce.",
+    "questions": [
+      "A colleague says there's a ninety-five percent chance the true mean return lies in the confidence interval they computed. What does the ninety-five percent refer to in frequentist terms, and why can't a frequentist make that statement?",
+      "With two readings each uniformly within one half of an unknown center, the interval from smaller to larger reading covers the center half the time. Why is it certain to contain the center when the readings are far apart, and nearly hopeless when they're almost equal? What does that say about averaging over datasets versus conditioning on the one you have?",
+      "Two researchers see the same nine heads and three tails, one with a fixed twelve flips and one flipping until the third tail. Why do their p-values differ, and why are their Bayesian posteriors identical?",
+      "A researcher tests a hundred strategies and shows you only the best backtest. The likelihood principle says intentions don't matter, so why should a careful Bayesian still discount the result?",
+      "A manager's measured alpha is six percent with a four percent standard error, and your prior centers true alphas on zero with a two percent spread. Why is the posterior pulled so far toward zero, what would make it shrink less, and how does Stein's result give a frequentist a reason to shrink too?"
+    ]
   }
 ]

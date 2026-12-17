@@ -1,0 +1,151 @@
+Here is a puzzle that has started real arguments in statistics departments. Two researchers watch the same coin being flipped. They see the same twelve flips: nine heads and three tails. They both want to know whether the coin is biased toward heads. They both use the standard textbook test. One of them gets a p-value of about seven percent, which is not significant. The other gets about three percent, which is.
+
+Same coin. Same twelve flips. Same data, in the same order. Different conclusions.
+
+The only difference is something that lives entirely inside one researcher's head: what she had planned to do before the flipping started.
+
+If that bothers you, good. It bothered a lot of people. And it is the cleanest way into today's topic, the argument between Bayesian and frequentist statistics. Not the cartoon version, where one side has priors and the other side is objective. The real disagreement, which turns out to be about a single question: what is a probability statement actually about?
+
+Here is the roadmap. Part one: two meanings of probability, and why a ninety-five percent confidence interval does not mean what almost everyone thinks it means. We will use a tiny example where the gap is dramatic. Part two: the coin puzzle, worked out in full, and the principle it exposes, which is about whether data you never saw should change your conclusion. Part three: where the two schools quietly agree, and the one place where the disagreement really bites, which is shrinkage. That one matters every time you look at a fund manager's track record. Then a recap and five questions.
+
+Part one. Two meanings of the word probability.
+
+Start with the frequentist view, because it is the one taught first. A probability is a long-run frequency. Saying a fair coin lands heads with probability one half means: flip it many times, and the fraction of heads settles toward one half. Probability belongs to repeatable procedures. It does not belong to a single fixed fact.
+
+That last sentence has a big consequence. Suppose you want to know the true mean return of some strategy. To a frequentist, that true mean is a fixed number. Unknown, but fixed. It is not random. So it makes no sense to say "there is a seventy percent chance the true mean is positive." The true mean either is positive or it isn't. Probability of one, or probability of zero. You just don't know which.
+
+So what does a frequentist put probabilities on? The data, and the procedures you run on the data. The data are random, because you could have drawn a different sample.
+
+The Bayesian view is different at the root. A probability is a degree of belief, given what you know. And it can be attached to anything you are uncertain about, including a fixed unknown number. The true mean is fixed, yes. But you don't know it, so you describe your uncertainty about it with a probability distribution. You start with a prior distribution, before the data. You see the data. You update with Bayes' theorem, and you get a posterior distribution. Then "seventy percent chance the mean is positive" is a perfectly sensible sentence.
+
+Notice that nobody disputes Bayes' theorem itself. It is a one-line consequence of the definition of conditional probability. The fight is not about the math. It is about what you are allowed to put a probability on.
+
+Now, here is where this stops being philosophy. Consider the most famous object in frequentist statistics, the ninety-five percent confidence interval.
+
+What does it mean? The correct statement is this: if you repeated the whole experiment many times, and built an interval by the same recipe each time, ninety-five percent of those intervals would contain the true value. The ninety-five percent is a property of the recipe. It is a batting average for the procedure.
+
+What it does not say is: "there is a ninety-five percent probability that the true value is inside this particular interval I just computed." That is a statement about one fixed interval and one fixed parameter, and to a frequentist it is either true or false. The Bayesian version of an interval, called a credible interval, is the one that actually makes that statement.
+
+You might say: fine, that's a technicality. In practice, surely, if the recipe works ninety-five percent of the time, I should be about ninety-five percent confident in this one?
+
+Usually that intuition is roughly right. But not always. Here is a small example where it fails spectacularly.
+
+Imagine an unknown number. Call it the center. You get two measurements, and each measurement is the center plus a random error that is uniformly spread between minus one half and plus one half. So each reading lands somewhere in a window one unit wide, centered on the truth. You get two independent readings.
+
+Here is a recipe for an interval: take the smaller reading as the left end and the larger reading as the right end. How often does that interval contain the center?
+
+Think about it. The interval contains the center exactly when one reading fell below the center and the other fell above. Each reading is equally likely to be above or below. So the chance that they split, one on each side, is one half. Two ways to split, each with probability one quarter. Total one half.
+
+So this recipe is a fifty percent confidence interval. Honest, correct, frequentist. Over many repetitions, it covers the truth half the time.
+
+Now look at two particular outcomes.
+
+Outcome A: your two readings are 3.1 and 3.9. They are 0.8 apart. Now ask: where can the center possibly be? Each reading is within one half of the center. So the center is at least 3.9 minus a half, which is 3.4, and at most 3.1 plus a half, which is 3.6. The center is pinned between 3.4 and 3.6. And that whole range sits inside your interval from 3.1 to 3.9. So you are not fifty percent sure the interval contains the center. You are certain. One hundred percent. Logically guaranteed.
+
+Outcome B: your readings are 3.50 and 3.51. Only a hundredth apart. Now the center could be anywhere from 3.01 to 4.00, a range almost one unit wide. And your interval is a hundredth of a unit wide. If you start with no particular preference about where the center is, the chance it falls in that sliver is about one percent.
+
+So the procedure is fifty percent on average. But in case A you know it's a hundred, and in case B you know it's about one. The fifty percent is an average over situations you can already tell apart.
+
+Let me restate that, because it is the heart of part one. A confidence level is an average over all the datasets you might have gotten. A Bayesian probability is conditional on the dataset you actually got. Most of the time, in well-behaved problems with plenty of data, these come out close. But they are answering different questions. The frequentist asks: how good is my method, across repetitions? The Bayesian asks: given what I'm looking at right now, what should I believe?
+
+And here's the catch for the frequentist. Once you have seen the readings 3.1 and 3.9, would you really report "fifty percent confidence"? Nobody would. Frequentists know this. They have tools for it, under the name conditional inference, which says: condition on the parts of the data that tell you how informative the experiment was, here the gap between the readings. But notice that move. It is a step toward conditioning on the data you saw. Which is the Bayesian instinct.
+
+Part two. The coin, and data you never saw.
+
+Back to the opening puzzle. Twelve flips, nine heads, three tails. Question: is the coin biased toward heads? The null hypothesis is a fair coin.
+
+A p-value is the probability, assuming the null is true, of seeing a result at least as extreme as the one you got. The key words are "at least as extreme." To compute that, you have to say what other results were possible. And that depends on how the experiment was designed.
+
+Researcher one planned to flip exactly twelve times and count heads. Under a fair coin, every sequence of twelve flips has the same probability, one over two to the twelfth, which is one over 4,096. "At least as extreme as nine heads" means nine, ten, eleven or twelve heads out of twelve. Count the sequences. Nine heads can happen 220 ways. Ten heads, 66 ways. Eleven, 12 ways. Twelve, just one way. Add them: 299. So the p-value is 299 over 4,096, which is about seven point three percent. Not significant at the usual five percent line.
+
+Researcher two had a different plan. She decided to keep flipping until she saw the third tail, and then stop. It happened that the third tail arrived on flip twelve, with nine heads before it. Same sequence. But now "at least as extreme" means something different. Under her design, an extreme result means many heads piling up before the third tail. Nine or more heads before the third tail. When does that happen? Exactly when the first eleven flips contain at most two tails. So count sequences of eleven flips with zero, one or two tails: one, plus eleven, plus fifty-five. That's 67, out of two to the eleventh, which is 2,048. The p-value is about three point three percent. Significant.
+
+Let's make sure we see why the numbers differ. Both researchers saw nine heads and three tails. But their lists of "other things that could have happened" are different. Researcher one's alternatives are all the twelve-flip outcomes. Researcher two's alternatives are all the ways a sequence could end at a third tail, which includes very long sequences, fifteen flips, twenty flips. The p-value sums probability over outcomes that did not occur. And which outcomes count as "did not occur but could have" depends on the plan.
+
+This example was made famous by two statisticians, Dennis Lindley and Lawrence Phillips, in a 1976 paper. Lindley was one of the great Bayesian advocates, and he used it as a weapon.
+
+Now the Bayesian side. What does a Bayesian need from the data? Only the likelihood: how probable the observed data are, for each possible value of the coin's heads probability. Let's write the heads probability out as "the bias."
+
+For researcher one, the probability of her exact observed sequence is the bias to the ninth power, times one minus the bias to the third power. For researcher two, the probability of her exact observed sequence is... the same thing. The bias to the ninth, times one minus the bias cubed. It's the same sequence of flips. The counting factors that differ between the two designs are constants that don't depend on the bias, and they cancel when you normalize the posterior.
+
+So the two posteriors are identical. If both researchers start from the same prior, they end with the same beliefs. The plan in her head does not matter. Only the data matter.
+
+This is called the likelihood principle: everything the data say about a parameter is contained in the likelihood function of the data you actually observed. Bayesian inference obeys it automatically. Classical significance testing violates it, by design, because the whole point of a p-value is to average over the experiments that might have happened.
+
+Now, which side is right? Here it gets genuinely interesting, and you should resist an easy verdict.
+
+The Bayesian argument is intuitive. Why should my conclusion about a coin depend on intentions? If researcher two had a heart attack after flip twelve, would we need to know whether she would have kept going? There's a classic version of this called the stopping rule problem, and it bites in a domain you care about.
+
+Remember optional stopping from the martingale episode. Suppose you run a strategy, and you check its t-statistic every week, and you stop and declare victory the first time it crosses two. For a frequentist, that's a disaster. Even if the strategy has zero true edge, if you're allowed to peek forever, the statistic will eventually wander past two with probability approaching one. The nominal five percent false positive rate is a lie. Frequentists must correct for the peeking.
+
+For a strict Bayesian, the peeking doesn't change the posterior at all. The likelihood of the returns you observed is the same whether you peeked or not.
+
+So who's right about the peeker? Here's the balanced answer. The Bayesian is right that the evidence in the data doesn't depend on the stopping plan. But the frequentist is right that a procedure which peeks until it wins will, on average across many users, produce a lot of false discoveries. The Bayesian is protected only to the extent their prior was honest. If your prior put real weight on "zero edge," peeking can't fool you much, because the posterior keeps tracking the data, and the data keep saying the edge is small. If your prior was optimistic, peeking just lets you stop when the noise happens to agree with you.
+
+And there's an important subtlety for anyone reading backtests. The likelihood principle covers stopping rules that depend only on data you saw. It does not mean selection is harmless. If a researcher tries a hundred strategies and shows you only the best one, the data you are seeing were chosen because they looked good. That is information about how your data were generated, and a careful Bayesian must model it too. The intentions of the researcher don't matter. The filter between the world and your eyes does.
+
+So the restatement of part two: a p-value depends on the experiments you might have run. A posterior depends only on the data you have, plus your prior. That makes Bayesian inference simpler and more coherent case by case, and it makes frequentist inference more robust to a dishonest or overconfident analyst, because its guarantees don't rest on anyone's prior.
+
+Part three. Where they agree, and shrinkage.
+
+First, the agreement. When you have a lot of data and few parameters, the two schools almost always land in the same place. There's a theorem behind this, the Bernstein von Mises theorem, which says roughly: under regularity conditions, as the sample grows, the Bayesian posterior becomes approximately normal, centered on the maximum likelihood estimate, with the same spread a frequentist would report. The prior gets swamped by the data. A ninety-five percent credible interval and a ninety-five percent confidence interval nearly coincide.
+
+So the war is fought where data are scarce relative to what you're estimating. And in finance, that's the normal condition. Expected returns are tiny compared to volatility. Track records are short. Covariance matrices have more entries than you have clean observations, as the random matrix episode showed. That's exactly where priors stop washing out.
+
+Let's do a worked example. You're evaluating a fund manager. Over her track record, she has delivered an alpha of six percent a year. But returns are noisy, and the standard error of that alpha estimate is four percent. So the six is a noisy measurement of her true skill.
+
+The frequentist's natural estimate of her true alpha is just six percent. It's unbiased: across many managers with her true skill, the estimate is right on average.
+
+The Bayesian says: before seeing her record, what did I believe about managers like her? Suppose, from looking at the whole population of active managers, you believe true alphas are centered around zero, with a typical spread of about two percent. That's the prior.
+
+Now combine them. For normal distributions, the rule is beautiful and simple. The posterior mean is a weighted average of the prior mean and the data, and the weights are the precisions, where precision means one over the variance. Prior spread two, so prior variance four. Data standard error four, so data variance sixteen. The weight on the data is the prior variance divided by the sum of the two variances. That's four over twenty, which is one fifth.
+
+So the posterior estimate of her alpha is one fifth of six percent plus four fifths of zero. One point two percent.
+
+Say that again in words. Her record says six. Your best estimate, after accounting for how noisy records are and how rare skill is, is one point two. You shrink her number eighty percent of the way toward the population average. That's shrinkage.
+
+Here is the intuition, which doesn't need any Bayesian philosophy. Line up a thousand managers and rank them by their measured alpha. The ones at the top got there partly by skill and partly by luck. Luck, by definition, doesn't repeat. So next period, the top managers will on average do worse than their measured numbers. That's regression to the mean. A shrinkage estimator simply predicts the regression in advance. The noisier the measurement relative to the true spread of skill, the harder you shrink.
+
+Now, a frequentist could object: your answer depends on the prior. What if the prior is wrong? Fair. And this is where the most surprising result of the whole debate shows up, from the frequentist side.
+
+In 1956, Charles Stein proved something that shocked people. Suppose you are estimating three or more unrelated means at once, each from one noisy normal measurement. The obvious estimate is to use each measurement as its own estimate. Stein showed that this obvious estimate is inadmissible when you judge by total squared error. There's another estimator that does better for every possible set of true means. Not on average over a prior. For every configuration of the truth. And that better estimator, developed with Willard James into what's called the James-Stein estimator, shrinks all the measurements toward a common point.
+
+Let that sink in. Using a purely frequentist criterion, total squared error, with no prior at all, shrinkage wins. Always, once there are three or more things to estimate. The reason is that the raw estimates are too spread out. Their spread is the true spread plus the noise. Pulling them together removes some of that excess.
+
+And the James-Stein estimator estimates how much to shrink from the data itself. If the measurements are wildly dispersed compared to the noise level, it shrinks little, because that dispersion must be real. If they're tightly bunched compared to the noise, it shrinks a lot. That's exactly what a Bayesian would do if they estimated the prior's spread from the population. This hybrid is called empirical Bayes.
+
+The one anecdote here: in the 1970s, Bradley Efron and Carl Morris demonstrated this with baseball. They took players' batting averages from early in a season, a small number of at-bats each, and used them to predict the rest of the season. The James-Stein shrunken estimates beat the raw early-season averages by a wide margin in total error. Players who started hot cooled off. Players who started cold warmed up. The shrinkage predicted it.
+
+You've met this idea in disguise already. The Ledoit-Wolf covariance shrinkage from the random matrix episode is the same move applied to a covariance matrix: the sample matrix is too dispersed, pull it toward a structured target. Ridge regression is the same move applied to regression coefficients: pull them toward zero. In each case there's a Bayesian story, a prior centered on the target, and a frequentist story, lower total error. Two languages, one estimator.
+
+So here's the restatement of part three. When data are plentiful, the schools agree. When data are scarce and you're estimating many things, both schools end up recommending shrinkage. The Bayesian gets there through a prior. The frequentist gets there through Stein's theorem. The disagreement that remains is about justification and guarantees, not about the estimator you should use.
+
+So what is the real disagreement, then?
+
+It comes down to what kind of promise you want. The frequentist promise is about procedures: use this method, and across all the times you use it, you'll be wrong at most five percent of the time, whatever the truth is. That promise holds even if you are dishonest about your beliefs, because it never asks about your beliefs. That's why regulators and drug approval agencies lean frequentist. They need guarantees that hold no matter which company is submitting.
+
+The Bayesian promise is about coherence: given your prior and the data in front of you, this is the rational belief, and decisions made from it can't be turned into a sure loss against you. That promise is tailored to this case. But it's only as good as your prior.
+
+The uniform example in part one showed the frequentist promise can be silly for a particular dataset. The peeking example in part two showed the Bayesian promise can be fragile if the prior is self-serving. Good practitioners borrow from both. They build Bayesian models, then check their frequentist behavior, like asking whether ninety-five percent intervals actually cover ninety-five percent of the time in simulation. Or they use frequentist methods, then condition and shrink where the data are thin.
+
+Let's recap.
+
+One. Frequentist probability is a long-run frequency of a procedure. Bayesian probability is a degree of belief conditional on what you know. A confidence level describes the recipe across repetitions, not this particular interval. In the two uniform readings example, a fifty percent recipe gives an interval you can see is certainly right when the readings are far apart, and almost certainly wrong when they're nearly equal.
+
+Two. A p-value sums over outcomes that didn't happen, so it depends on the experimental plan. Nine heads and three tails gives about seven percent with a fixed twelve flips, about three percent if you flip until the third tail. A posterior depends only on the likelihood of the observed data, which is the same in both cases. That's the likelihood principle. But selection of which results you get to see still matters to everyone.
+
+Three. With plenty of data, the two schools converge. With scarce data and many unknowns, which describes most of finance, both recommend shrinkage. A noisy six percent alpha with a four percent standard error and a skeptical prior becomes about one point two percent. Stein proved that shrinkage beats the raw estimates on total squared error, with no prior at all, whenever there are three or more means.
+
+Now the quiz. Five questions. Pause after each one and answer out loud.
+
+Question one. A colleague says, "We computed a ninety-five percent confidence interval for the strategy's mean return, so there's a ninety-five percent chance the true mean is in that range." What exactly does the ninety-five percent refer to in frequentist terms, and why can't a frequentist make your colleague's statement?
+
+Question two. In the example with two readings, each uniformly within one half of an unknown center, the interval from the smaller to the larger reading covers the center half the time. Why does that interval become certain to contain the center when the readings are far apart, and nearly hopeless when they are almost equal? What does that tell you about averaging over datasets versus conditioning on the one you have?
+
+Question three. Two researchers see the same nine heads and three tails, one with a fixed twelve flips and one flipping until the third tail. Why do their p-values differ, and why are their Bayesian posteriors identical?
+
+Question four. A researcher tests a hundred strategies and shows you only the best one's backtest. The likelihood principle says the researcher's intentions don't matter. Why should a careful Bayesian still discount the result?
+
+Question five. A manager's measured alpha is six percent with a standard error of four percent, and your prior says true alphas are centered on zero with a spread of two percent. Why is the posterior estimate pulled so far toward zero, what would make it shrink less, and how does Stein's result give a frequentist a reason to shrink as well?
+
+That's the episode. Reply with your answers whenever you're ready.
