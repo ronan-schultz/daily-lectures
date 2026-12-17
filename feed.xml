@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 065. Who really pays a tariff</title>
+      <description>Tariff incidence in three ideas: why who writes the check to customs doesn't decide who bears the cost (the side that can't walk away pays), when a large country can push part of a tariff abroad and the catch, and what the 2018 and 2025 evidence shows, including why weighting splits the 2025 estimates.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Suppose the law were changed so that foreign exporters, rather than American importers, had to pay the tariff to customs. Why wouldn't that change who actually bears it, and what does decide the split?
+2. Foreign supply has an elasticity of three and American demand an elasticity of one. What share of a tariff do American buyers bear? Explain it using the requirement that quantity falls by the same amount at both ends of the trade.
+3. Why can a large importing country shift part of a tariff onto foreign sellers when a small country can't? Why does the optimal tariff formula give zero for a small country, and what is one reason the large country's gain might not last?
+4. In 2018, washer tariffs also raised dryer prices, which weren't tariffed, and consumers paid far more than the government collected. Explain both facts. Where did the extra money go?
+5. One study of the 2025 tariffs finds Americans bore over ninety percent; another, using similar data, finds foreign exporters absorbed nearly half. How can both be right, which question does each answer, and how does supplier market share connect back to who can walk away?</description>
+      <itunes:summary>Tariff incidence in three ideas: why who writes the check to customs doesn't decide who bears the cost (the side that can't walk away pays), when a large country can push part of a tariff abroad and the catch, and what the 2018 and 2025 evidence shows, including why weighting splits the 2025 estimates.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Suppose the law were changed so that foreign exporters, rather than American importers, had to pay the tariff to customs. Why wouldn't that change who actually bears it, and what does decide the split?
+2. Foreign supply has an elasticity of three and American demand an elasticity of one. What share of a tariff do American buyers bear? Explain it using the requirement that quantity falls by the same amount at both ends of the trade.
+3. Why can a large importing country shift part of a tariff onto foreign sellers when a small country can't? Why does the optimal tariff formula give zero for a small country, and what is one reason the large country's gain might not last?
+4. In 2018, washer tariffs also raised dryer prices, which weren't tariffed, and consumers paid far more than the government collected. Explain both facts. Where did the extra money go?
+5. One study of the 2025 tariffs finds Americans bore over ninety percent; another, using similar data, finds foreign exporters absorbed nearly half. How can both be right, which question does each answer, and how does supplier market share connect back to who can walk away?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/065-who-really-pays-a-tariff.mp3" length="8071725" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-065-who-really-pays-a-tariff</guid>
+      <pubDate>Thu, 17 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:22:25</itunes:duration>
+      <itunes:episode>65</itunes:episode>
+    </item>
+    <item>
       <title>AM 064. Bayesian versus frequentist: what a probability is about</title>
       <description>The real disagreement in three ideas: what a confidence level does and doesn't promise (shown with two uniform readings), why the same nine heads and three tails gives different p-values but one posterior (the likelihood principle), and why both schools end up recommending shrinkage when data are scarce.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Wed, 18 Nov 2026 14:00:00 +0000</pubDate>
       <itunes:duration>00:20:17</itunes:duration>
       <itunes:episode>6</itunes:episode>
-    </item>
-    <item>
-      <title>AM 005. How the grid holds 60 hertz, and how Texas nearly lost it</title>
-      <description>Frequency as the grid's real-time supply-demand ledger, inertia and the swing equation, governor droop and automatic generation control, under-frequency load shedding, what actually failed in Texas in February 2021, and how inverter-based grids replace inertia on purpose.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Why does grid frequency drop when load exceeds generation? Where does the missing energy come from in the first few seconds, and why does that make frequency a system-wide signal of the supply and demand balance?
-2. Using the swing equation, why does replacing half of a grid's synchronous generation with solar and batteries make the same plant trip more dangerous, even with unchanged total capacity? Which part of the frequency response does it affect, and why?
-3. Why do governors use droop rather than every generator trying to hold exactly 60 hertz? What problem does droop solve, and what does it leave unsolved that automatic generation control fixes?
-4. Why is deliberately cutting power to customers the protective response when frequency falls too far? Describe the feedback loop load shedding interrupts, including how low frequency attacks a thermal plant's ability to keep running.
-5. In Texas in 2021, how did the natural gas system and the electric system make each other's failures worse, and why does that interdependence make a cold snap more dangerous than a count of frozen equipment suggests?</description>
-      <itunes:summary>Frequency as the grid's real-time supply-demand ledger, inertia and the swing equation, governor droop and automatic generation control, under-frequency load shedding, what actually failed in Texas in February 2021, and how inverter-based grids replace inertia on purpose.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Why does grid frequency drop when load exceeds generation? Where does the missing energy come from in the first few seconds, and why does that make frequency a system-wide signal of the supply and demand balance?
-2. Using the swing equation, why does replacing half of a grid's synchronous generation with solar and batteries make the same plant trip more dangerous, even with unchanged total capacity? Which part of the frequency response does it affect, and why?
-3. Why do governors use droop rather than every generator trying to hold exactly 60 hertz? What problem does droop solve, and what does it leave unsolved that automatic generation control fixes?
-4. Why is deliberately cutting power to customers the protective response when frequency falls too far? Describe the feedback loop load shedding interrupts, including how low frequency attacks a thermal plant's ability to keep running.
-5. In Texas in 2021, how did the natural gas system and the electric system make each other's failures worse, and why does that interdependence make a cold snap more dangerous than a count of frozen equipment suggests?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/005-grid-frequency.mp3" length="7860045" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-005-grid-frequency</guid>
-      <pubDate>Wed, 18 Nov 2026 09:00:00 +0000</pubDate>
-      <itunes:duration>00:21:49</itunes:duration>
-      <itunes:episode>5</itunes:episode>
     </item>
   </channel>
 </rss>

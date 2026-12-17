@@ -958,5 +958,20 @@
       "A researcher tests a hundred strategies and shows you only the best backtest. The likelihood principle says intentions don't matter, so why should a careful Bayesian still discount the result?",
       "A manager's measured alpha is six percent with a four percent standard error, and your prior centers true alphas on zero with a two percent spread. Why is the posterior pulled so far toward zero, what would make it shrink less, and how does Stein's result give a frequentist a reason to shrink too?"
     ]
+  },
+  {
+    "number": 65,
+    "slug": "065-who-really-pays-a-tariff",
+    "title": "Who really pays a tariff",
+    "series": "afternoon",
+    "date": "2026-12-17",
+    "summary": "Tariff incidence in three ideas: why who writes the check to customs doesn't decide who bears the cost (the side that can't walk away pays), when a large country can push part of a tariff abroad and the catch, and what the 2018 and 2025 evidence shows, including why weighting splits the 2025 estimates.",
+    "questions": [
+      "Suppose the law were changed so that foreign exporters, rather than American importers, had to pay the tariff to customs. Why wouldn't that change who actually bears it, and what does decide the split?",
+      "Foreign supply has an elasticity of three and American demand an elasticity of one. What share of a tariff do American buyers bear? Explain it using the requirement that quantity falls by the same amount at both ends of the trade.",
+      "Why can a large importing country shift part of a tariff onto foreign sellers when a small country can't? Why does the optimal tariff formula give zero for a small country, and what is one reason the large country's gain might not last?",
+      "In 2018, washer tariffs also raised dryer prices, which weren't tariffed, and consumers paid far more than the government collected. Explain both facts. Where did the extra money go?",
+      "One study of the 2025 tariffs finds Americans bore over ninety percent; another, using similar data, finds foreign exporters absorbed nearly half. How can both be right, which question does each answer, and how does supplier market share connect back to who can walk away?"
+    ]
   }
 ]

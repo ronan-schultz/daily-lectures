@@ -1,0 +1,147 @@
+In 2018, the United States put a tariff on imported washing machines. Washer prices went up by about twelve percent. No surprise there. But here is the strange part. Clothes dryers went up by about the same amount. And dryers were not tariffed at all.
+
+Hold on to that puzzle. By the end of today's lecture you'll be able to explain it, and you'll be able to explain something much bigger: who actually pays a tariff. Not who writes the check. Who bears the cost.
+
+You have probably heard two confident answers to that question. One says the foreign country pays. The other says the American consumer pays, every cent. Both are oversimplified. The real answer depends on a mechanism, and once you have the mechanism, you can predict who pays before you look at any data.
+
+This is the economics-and-money lane, and I'm going to keep it narrow. Three ideas, built slowly.
+
+First, the difference between who pays the tax legally and who bears it economically, and the one rule that decides the split: the side that can't walk away pays.
+
+Second, why a big country is different from a small one. A large buyer can sometimes push part of a tariff onto foreign sellers, and there's a clean formula for how far that goes. Then the catch.
+
+Third, what the evidence actually says, from the 2018 trade war and from the 2025 tariffs, including a live dispute among economists about how to read the 2025 numbers.
+
+Trade policy is political, so let me say up front how I'll handle that. I'll describe how the mechanism works, what the measurements show, and what each side argues. I won't give you a verdict on whether tariffs are good policy. That depends on values and goals the economics can't settle for you.
+
+Let's start.
+
+Part one. Who writes the check, and who bears the cost.
+
+Mechanically, a United States tariff is paid by the importer of record. A company brings a container into a port, and before the goods are released it pays the duty to Customs and Border Protection. That's the legal fact. Economists call it statutory incidence: who the law says pays.
+
+But the law saying you pay doesn't mean you end up poorer by that amount. The importer can raise its prices to its customers. Or it can lean on its foreign supplier to cut the price. Where the cost finally lands is called economic incidence, and it can be completely different from statutory incidence.
+
+Here's the cleanest way to see that the legal assignment doesn't matter. Imagine Congress rewrote the law tomorrow so that the foreign exporter, rather than the American importer, had to remit the tariff. Would anything real change?
+
+Think about it in terms of a wedge. Before the tariff, there's one price. The buyer pays it, the seller receives it. A tariff drives a wedge between those two numbers. Now the price the American buyer pays is higher than the price the foreign seller keeps, and the gap is the tariff. It doesn't matter which side hands the money to the government. The gap is the same, and the market will settle the two prices the same way. You've seen this exact idea with payroll taxes: whether the law says the employer pays the tax or the worker pays it, wages adjust and the final split ends up the same.
+
+So the question "who pays?" becomes a different question. When the wedge opens, how much of it shows up as a higher price for the buyer, and how much shows up as a lower price for the seller?
+
+Let me build that with a simple example. Widgets. Before any tariff, the world price of a widget is one hundred dollars. American buyers pay a hundred, foreign sellers receive a hundred. Now the United States puts a ten-dollar tariff on each imported widget. A ten percent wedge.
+
+Case one. Suppose foreign widget makers have plenty of other customers around the world who will happily pay a hundred dollars. If the Americans won't pay a hundred, the makers just ship to Europe instead. In that case, the foreign seller won't take a penny less than a hundred. The American price has to rise to a hundred and ten. The American side bears the whole tariff.
+
+Case two. Now flip it. Suppose the foreign maker built a factory that only makes a widget the American market uses. There's nowhere else to sell it. The factory is already built. If American buyers balk at a higher price, the maker's choice is to cut its price or let the plant sit idle. Here the maker might end up receiving, say, ninety-two dollars, while the American price rises only to one hundred and two. The foreign side bears most of the tariff.
+
+Case three, in between. Both sides respond about equally to price. Then the wedge splits down the middle: Americans pay a hundred and five, the foreign seller keeps ninety-five.
+
+Same tariff, same ten dollars, three very different answers. What changed was not the law. What changed was who had somewhere else to go.
+
+Now let me make that precise, because there's a short derivation that turns the intuition into a rule.
+
+Economists measure how strongly quantity responds to price with something called elasticity. If the elasticity of demand is two, a one percent rise in price cuts the quantity people buy by two percent. Same idea on the supply side: if the elasticity of supply is three, a one percent fall in the price sellers receive cuts the quantity they're willing to ship by three percent.
+
+Here's the key constraint. After the tariff, the number of widgets the Americans buy has to equal the number the foreigners ship. They're the same widgets crossing the same border. So whatever happens to prices, the drop in quantity has to be the same at both ends.
+
+Call the percentage rise in the American price the buyer's share, and the percentage fall in the foreign price the seller's share. Together they add up to the size of the wedge, ten percent.
+
+The drop in quantity on the buyer's side is the demand elasticity times the buyer's share. The drop on the seller's side is the supply elasticity times the seller's share. Those two drops must be equal.
+
+So let's plug in numbers. Say the elasticity of demand is one, and the elasticity of foreign supply is three. Suppliers are three times as responsive as buyers. For the quantity drops to match, the buyer's share has to be three times the seller's share. And the two shares add to ten percent. Three parts plus one part is four parts, so each part is two and a half percent. The buyer's price rises seven and a half percent, and the seller's price falls two and a half percent. Americans bear three quarters of the tariff.
+
+Here's the general rule in words. The share borne by buyers equals the supply elasticity divided by the sum of the supply elasticity and the demand elasticity. The share borne by sellers is the mirror image: the demand elasticity divided by that same sum.
+
+Read that rule slowly, because it says something a little counterintuitive. The buyer's burden depends on how responsive the sellers are. If sellers can easily walk away, their elasticity is large, the fraction goes toward one, and buyers pay almost everything. If sellers are stuck, their elasticity is small, and buyers pay little.
+
+Let me say it a second way, the way I'd want you to remember it. A tariff is a hot potato. Whoever can step aside most easily drops it. Whoever can't step aside is left holding it. The side that can't walk away pays.
+
+And notice this cuts both ways. In 2018, when China retaliated against American tariffs with tariffs of its own on American soybeans, who couldn't walk away? American farmers. The crop was already in the ground, and China, a huge buyer, could turn to Brazil. Soybean prices received by American farmers fell sharply. In that case the foreign tariff was borne heavily by the American exporter. The same rule, applied in the other direction.
+
+So that's idea one. Legal incidence doesn't decide who pays. Relative elasticities do.
+
+Part two. When a big country can push the tariff abroad.
+
+Now we get to the strongest version of the "foreigners pay" argument, and it's a real argument, not a slogan. It has a long pedigree in economics.
+
+Think about what makes foreign supply inelastic, from the point of view of a foreign exporter. It's having nowhere else to go. And when does that happen? When the buyer is huge. If a country is a small slice of world demand for some product, a foreign seller who loses that country's business can just sell elsewhere at the world price. The small country faces perfectly elastic supply. By our rule, it bears the whole tariff. Small countries can't push tariffs abroad. Full stop.
+
+But if the importing country is a large share of the world market, things change. When it cuts back its purchases, the world as a whole now has excess widgets. To sell them, foreign producers have to accept a lower price, not just to the big country, but everywhere. The big buyer's tariff pushes down the world price.
+
+Economists call this a terms-of-trade effect. Your terms of trade are the price of what you sell relative to the price of what you buy. If a tariff lowers the price foreigners receive for what you import, your terms of trade improve. You get your imports more cheaply, before the tariff, and the tariff revenue the government collects is partly paid out of the foreign seller's margin.
+
+Now, here's an interesting consequence. Because the big country gains on the price but loses on lost trade, there's some tariff rate that's best for it, all else equal. Too small, and you leave terms-of-trade gains on the table. Too high, and you choke off so much trade that the losses win. In the simplest textbook version, that best rate, called the optimal tariff, equals one divided by the elasticity of foreign export supply.
+
+Let's put numbers on it. If foreign supply has an elasticity of four, the optimal tariff is one over four, twenty-five percent. If foreign supply has an elasticity of ten, foreign sellers can easily walk, and the optimal tariff is only ten percent. And if foreign supply is perfectly elastic, as it is for a small country, one over infinity is zero. The best tariff is no tariff. That's the formula restating idea one: you can only extract from people who can't walk away.
+
+So the argument that a big economy can make foreigners pay part of a tariff is not crazy. It's in every graduate trade textbook.
+
+Here is the catch. Actually, there are three.
+
+The first catch is that the gain is a transfer from foreigners, and foreigners have governments. If the United States improves its terms of trade at China's expense, China can do the same thing back. And when both sides impose optimal tariffs on each other, the standard result is that both typically end up worse off than under free trade. The terms-of-trade gains roughly cancel, while the lost trade on both sides is a pure loss. That's the soybean story from a minute ago, seen from above.
+
+The second catch is about time. Elasticities are small in the short run and large in the long run. A foreign factory is stuck this quarter. Over three years, it can find new customers, or move production to a country that isn't tariffed. So the foreign share of the burden tends to be largest early and to erode, unless the tariff is so broad that there's nowhere else to go. And the American buyer's elasticity grows over time too, as buyers switch suppliers. The time pattern can go either way, which is one reason the evidence I'll show you shifts month to month.
+
+The third catch is currency, and it's subtle. In theory, a broad tariff reduces American demand for foreign goods, so fewer dollars get sold to buy foreign currency, so the dollar strengthens. A stronger dollar makes foreign goods cheaper in dollars, which offsets part of the tariff. In that version, foreigners pay through the exchange rate. In 2018, the Chinese currency did weaken against the dollar while the tariffs went on, and some people read that as China absorbing part of the cost. The careful studies found the currency moves explained only a small part of import prices, and many things move currencies at once. In the first half of 2025, by contrast, the dollar fell substantially, the opposite of the textbook offset. So the currency channel is real in the model and unreliable in practice. I wouldn't lean on it.
+
+Let me restate idea two in one line. A big buyer can shift part of a tariff abroad, by exactly as much as foreign sellers can't walk away, but the gain invites retaliation, erodes as people adapt, and gets tangled up with currencies.
+
+Part three. What the evidence says.
+
+So far this is theory. Now the question is empirical. When the United States actually imposes tariffs, does the foreign price fall, or does the American price rise?
+
+The measurement idea is simple, and worth understanding. Customs data record, for each shipment, the product, the country, the quantity and the value. From that you can compute the price the foreign exporter is charging before the tariff. Call it the pre-tariff import price. Now compare products that got hit with tariffs to similar products that didn't. If foreigners are absorbing the tariff, the pre-tariff price on hit products should fall. If the pre-tariff price doesn't move, then the full tariff is being added on top, and the American importer is paying it.
+
+Let's start with 2018. Several research teams did exactly this. The striking finding was that the pre-tariff prices barely moved. Tariffs on Chinese goods, on steel, on aluminum, on washing machines: foreign exporters, on average, did not cut their prices. Pass-through to the price American importers paid was close to complete. By the first idea, that means foreign supply looked very elastic. The foreign sellers acted like they had somewhere else to go, and the American side held the potato.
+
+Here's where it gets more interesting, though, and where the "consumers pay every cent" slogan breaks. The importer is not the consumer. Between the port and your shopping cart sit wholesalers and retailers. One study tracked prices both at the border and in stores. At the border, nearly full pass-through. In stores, the picture was mixed. Some tariffed goods jumped in price, but for many categories the gap between tariffed and untariffed goods was fairly modest. The authors' reading was that retailers were eating part of the cost in their margins, at least at first. So in 2018, the burden landed mostly on Americans, but split across importers, retailers and consumers, not all on the consumer.
+
+And now we can solve the washing machine puzzle.
+
+When washers got tariffed in 2018, their prices rose about twelve percent. That part's obvious. But dryers rose by about the same dollar amount, roughly ninety dollars a unit, with no tariff on dryers. Why?
+
+Two reasons. First, washers and dryers are sold as a pair, and retailers like to price them as a matching set. When the washer price had to go up, the dryer price went up with it, partly to keep the set looking consistent and partly to spread the margin. Second, domestic producers raised their prices too. Think about it with our tools. When a tariff lifts the price of the imported version, the domestic maker's competition just got more expensive. It doesn't have to hold its price down anymore. So it raises its price, and it collects that increase as revenue, not as tax.
+
+That second point matters enormously for who pays. The government only collects tariff revenue on the imported units. But consumers pay the higher price on every unit, imported or domestic, washer or dryer. In the washing machine case, the researchers estimated consumers paid about one and a half billion dollars a year more, while the tariff raised only around eighty million in revenue. The rest went to producers as higher prices. The tariff also created roughly eighteen hundred American jobs, mostly as foreign makers moved production into the United States. Divide the consumer cost by the jobs and you get roughly eight hundred thousand dollars per job per year.
+
+Supporters of tariffs would push back on that framing, and it's worth hearing how. Their argument is that a cost-per-job number ignores things markets don't price: the value of keeping certain manufacturing capacity at home, supply chain security, the bargaining leverage tariffs give in negotiations, and the revenue itself. Critics answer that those goals could be reached more cheaply in other ways, and that tariffs raise costs for American manufacturers who use imported inputs and invite retaliation against American exporters. That's the shape of the debate. The incidence evidence tells you who paid. It doesn't by itself tell you whether what was bought was worth the price.
+
+Now, 2025. The tariffs were much broader and higher. The average statutory tariff rate rose from under three percent at the start of the year to around thirteen percent by the end. Did the pattern from 2018 hold?
+
+Most of the early studies said yes, mostly. Economists at the New York Fed used the same method I just described: monthly prices at the level of individual products and countries. They estimated that in the first eight months of 2025, American importers bore about ninety four percent of the tariff, and foreign exporters about six percent. That shifted over time: by November, the foreign share had risen to about fourteen percent. Notice that drift. It's consistent with the idea that contracts and prices take time to adjust. A German research institute, using tens of millions of shipment records, put the American share at about ninety six percent. Their case study of India was vivid: after American tariffs on Indian goods doubled, Indian exporters didn't cut their prices. They shipped less. In their phrase, they shipped less, not cheaper.
+
+But here's the live dispute, and I think it's the most useful thing in this lecture for someone who thinks quantitatively.
+
+Another economist ran very similar regressions on very similar data and got a very different answer: that foreign exporters absorbed nearly half of the 2025 tariffs. How?
+
+The difference was weighting. The near-full pass-through studies treat each product-and-country pair as one observation, more or less equally. But the trade data contain thousands of tiny flows: some small exporter shipping a few containers of some specific product. Those small sellers are price takers. They can walk away, or they're so small that cutting their price wouldn't win them anything. They pass the tariff through fully. Meanwhile, the bulk of American spending flows through a smaller number of dominant suppliers who hold big shares of the American market for their product.
+
+When you weight each observation by how many dollars of imports it represents, the dominant suppliers count more, and the answer changes. In this study, the largest supplier of a given product absorbed as much as about seventy percent of the tariff. Suppliers with only a few percent of the market absorbed essentially nothing. The value-weighted average came out near half. The study gave examples: on Chinese toys, a tariff increase of nearly thirty points came with export prices falling over twenty percent, meaning most of it absorbed by the Chinese seller.
+
+Now step back and see why this connects to idea one. Who absorbs? The dominant supplier with a big American market share. Why? Because for that seller, the American market is a big chunk of its business, and there's no easy substitute market of the same size. It can't walk away. And small sellers can. The dispute is not a contradiction of the theory. It's the theory showing up in the cross-section.
+
+It's also a lesson you've heard in a different form, from the index fund episode. An average weighted by observations and an average weighted by dollars answer different questions. The equal-weighted number tells you how the typical exporting firm behaved. The dollar-weighted number tells you who bore the cost of the typical dollar of imports. Neither is wrong. They're answers to different questions, and if someone hands you a single incidence number, the first thing to ask is how it was weighted.
+
+Where does that leave us? Honestly: the 2018 evidence pointed strongly toward Americans bearing most of the cost, split among importers, retailers and consumers. For 2025, most estimates put the American share at roughly nine tenths or more, at least in the first year, with some sign of rising foreign absorption over time. And at least one careful study argues that, measured by dollars rather than by firms, dominant foreign suppliers absorbed far more than the headline numbers suggest. That's still being argued over. The theory, though, tells you where to look: find who can't walk away.
+
+Let me recap.
+
+Idea one. Who writes the check to customs is not who bears the cost. A tariff opens a wedge between what buyers pay and what sellers keep, and because the same goods cross the border at both ends, the quantity drop has to match. That forces a rule: the buyer's share is the supply elasticity divided by the sum of the two elasticities. The side that can't walk away pays.
+
+Idea two. A small country can't push a tariff abroad, because foreign sellers can always sell elsewhere. A large buyer can lower the world price and shift part of the tariff onto foreigners, the terms-of-trade effect, and the textbook optimal tariff is one over the foreign supply elasticity. But that gain invites retaliation, erodes as elasticities grow over time, and the currency offset it sometimes relies on doesn't reliably show up.
+
+Idea three. In 2018, foreign export prices barely moved, so American importers paid nearly all of it, though retailers absorbed part before it reached shoppers. Tariffs also raise the prices of untariffed substitutes and complements, like domestic washers and dryers, which is why consumer costs can far exceed tariff revenue. For 2025, equal-weighted studies find Americans bearing most of the cost, while a dollar-weighted study finds big foreign suppliers absorbing much more. The weighting decides the question being answered.
+
+Now, the quiz. Five questions. Pause after each one and answer out loud if you can.
+
+Question one. Suppose the law were changed so that foreign exporters, rather than American importers, had to pay the tariff to customs. Why wouldn't that change who actually bears it? And what does decide the split?
+
+Question two. Foreign supply of some product has an elasticity of three, and American demand has an elasticity of one. What share of a tariff do American buyers bear? Don't just give the number: explain it using the requirement that quantity has to fall by the same amount at both ends of the trade.
+
+Question three. Why can a large importing country shift part of a tariff onto foreign sellers when a small country can't? Why does the optimal tariff formula give zero for a small country? And name one reason the large country's gain might not last.
+
+Question four. In 2018, tariffs on washing machines also raised the price of dryers, which weren't tariffed, and consumers paid far more than the government collected in revenue. Explain both facts. Where did the extra money go?
+
+Question five. One study of the 2025 tariffs finds Americans bore over ninety percent of the cost; another, using similar data, finds foreign exporters absorbed nearly half. How can both be right? Which question does each one answer, and why does supplier market share connect this back to who can walk away?
+
+That's the lecture. Reply with your answers when you get a chance, and I'll grade them.
