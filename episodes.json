@@ -988,5 +988,20 @@
       "A hedged option seller comes out about flat if a stock drifts down twenty dollars, one dollar a day. But she loses the equivalent of hundreds of days of time decay if it gaps down twenty dollars overnight. Why, when it ends up at the same price? Use the idea of two unknowns and three equations.",
       "If Black-Scholes were exactly true, what would the plot of implied volatility against strike look like, and why? Then give two separate reasons why far out-of-the-money index puts have been so much more expensive since nineteen eighty-seven."
     ]
+  },
+  {
+    "number": 67,
+    "slug": "067-the-run-on-repo",
+    "title": "The run on repo, 2008",
+    "series": "afternoon",
+    "date": "2026-12-18",
+    "summary": "The funding machinery behind the 2008 panic in three ideas: how a solvent firm with overnight funding can be killed by lenders leaving, why a small rise in haircuts forces huge sales, and what the evidence says about who actually ran, including why the famous run-on-repo account turned out to be incomplete.",
+    "questions": [
+      "A dealer has a hundred dollars of bonds, ninety dollars of overnight debt from nine lenders, and a fire-sale price of eighty cents on the dollar. Why can't you say whether it is solvent just by looking at its balance sheet? Walk through what each departure does to the cushion.",
+      "Why would a lender refuse to lend to Bear Stearns overnight even against Treasury bonds? Use what she gains by staying and what she risks, and say why she leaves instead of just charging a higher rate.",
+      "A firm has ten dollars of its own money, and the haircut goes from five percent to ten percent while the bond's price hasn't moved. What does the firm have to do, and why? Then explain how the loss loop and the haircut loop feed each other once the selling starts.",
+      "Gorton and Metrick saw haircuts soar; other researchers saw haircuts barely move, even at Lehman. How can both be right? Say who was lending to whom in each case, and why those two kinds of lenders behave differently.",
+      "Why might giving a money market fund the power to block withdrawals make a run more likely rather than less? And why does a lender of last resort work differently on the same problem?"
+    ]
   }
 ]

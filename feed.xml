@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 067. The run on repo, 2008</title>
+      <description>The funding machinery behind the 2008 panic in three ideas: how a solvent firm with overnight funding can be killed by lenders leaving, why a small rise in haircuts forces huge sales, and what the evidence says about who actually ran, including why the famous run-on-repo account turned out to be incomplete.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A dealer has a hundred dollars of bonds, ninety dollars of overnight debt from nine lenders, and a fire-sale price of eighty cents on the dollar. Why can't you say whether it is solvent just by looking at its balance sheet? Walk through what each departure does to the cushion.
+2. Why would a lender refuse to lend to Bear Stearns overnight even against Treasury bonds? Use what she gains by staying and what she risks, and say why she leaves instead of just charging a higher rate.
+3. A firm has ten dollars of its own money, and the haircut goes from five percent to ten percent while the bond's price hasn't moved. What does the firm have to do, and why? Then explain how the loss loop and the haircut loop feed each other once the selling starts.
+4. Gorton and Metrick saw haircuts soar; other researchers saw haircuts barely move, even at Lehman. How can both be right? Say who was lending to whom in each case, and why those two kinds of lenders behave differently.
+5. Why might giving a money market fund the power to block withdrawals make a run more likely rather than less? And why does a lender of last resort work differently on the same problem?</description>
+      <itunes:summary>The funding machinery behind the 2008 panic in three ideas: how a solvent firm with overnight funding can be killed by lenders leaving, why a small rise in haircuts forces huge sales, and what the evidence says about who actually ran, including why the famous run-on-repo account turned out to be incomplete.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A dealer has a hundred dollars of bonds, ninety dollars of overnight debt from nine lenders, and a fire-sale price of eighty cents on the dollar. Why can't you say whether it is solvent just by looking at its balance sheet? Walk through what each departure does to the cushion.
+2. Why would a lender refuse to lend to Bear Stearns overnight even against Treasury bonds? Use what she gains by staying and what she risks, and say why she leaves instead of just charging a higher rate.
+3. A firm has ten dollars of its own money, and the haircut goes from five percent to ten percent while the bond's price hasn't moved. What does the firm have to do, and why? Then explain how the loss loop and the haircut loop feed each other once the selling starts.
+4. Gorton and Metrick saw haircuts soar; other researchers saw haircuts barely move, even at Lehman. How can both be right? Say who was lending to whom in each case, and why those two kinds of lenders behave differently.
+5. Why might giving a money market fund the power to block withdrawals make a run more likely rather than less? And why does a lender of last resort work differently on the same problem?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/067-the-run-on-repo.mp3" length="8056317" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-067-the-run-on-repo</guid>
+      <pubDate>Fri, 18 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:22:22</itunes:duration>
+      <itunes:episode>67</itunes:episode>
+    </item>
+    <item>
       <title>AM 066. Black-Scholes and the 1987 smile</title>
       <description>Option pricing in three ideas: why copying an option with shares and a loan makes your view on direction drop out, why a hedged option is really a bet on the size of moves (gamma against time decay, in cents), and why the copy fails when prices gap, which is what the post-1987 volatility skew charges for.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Thu, 19 Nov 2026 14:00:00 +0000</pubDate>
       <itunes:duration>00:23:06</itunes:duration>
       <itunes:episode>8</itunes:episode>
-    </item>
-    <item>
-      <title>AM 007. How CRISPR finds one sequence among three billion</title>
-      <description>CRISPR as a bacterial immune system, and the search problem at its core: how Cas9 finds one twenty-letter address in a three-billion-letter genome. The PAM handshake as a cheap reject, the directional R-loop zipper and why seed mismatches matter more, kinetic proofreading via the conformational gate, and why repair pathways (not the cut) decide what you can actually edit. Opens with a callback on GPS clock bias and the dual-frequency ionosphere trick.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Checking for the three-letter handshake only narrows the candidate sites by a factor of about eight, leaving hundreds of millions of positions in the human genome. Explain why this still makes the search tractable. What is the expensive operation that the handshake check protects, and why can the handshake be read without performing it?
-2. Cas9 is much less tolerant of mismatches near the handshake than of mismatches at the far end of the twenty-letter target, even though all twenty positions are logically equivalent as information. Explain the mechanism that creates this asymmetry.
-3. Why is it important that the conformational change licensing the cut happens only after the full-length match forms, rather than the protein cutting as soon as it is stably bound? Frame your answer in terms of what would go wrong with near-matches under the second design.
-4. High-fidelity Cas9 variants are made by weakening the protein's non-specific contacts with the DNA backbone, not by changing the guide RNA. Explain why weakening a non-specific grip improves sequence specificity, and what you give up in exchange.
-5. The sickle cell therapy does not correct the sickle cell mutation. It breaks a regulatory element so that fetal hemoglobin is produced instead. Explain why that indirect approach was easier, in terms of the two DNA repair pathways and which cells they work in.</description>
-      <itunes:summary>CRISPR as a bacterial immune system, and the search problem at its core: how Cas9 finds one twenty-letter address in a three-billion-letter genome. The PAM handshake as a cheap reject, the directional R-loop zipper and why seed mismatches matter more, kinetic proofreading via the conformational gate, and why repair pathways (not the cut) decide what you can actually edit. Opens with a callback on GPS clock bias and the dual-frequency ionosphere trick.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Checking for the three-letter handshake only narrows the candidate sites by a factor of about eight, leaving hundreds of millions of positions in the human genome. Explain why this still makes the search tractable. What is the expensive operation that the handshake check protects, and why can the handshake be read without performing it?
-2. Cas9 is much less tolerant of mismatches near the handshake than of mismatches at the far end of the twenty-letter target, even though all twenty positions are logically equivalent as information. Explain the mechanism that creates this asymmetry.
-3. Why is it important that the conformational change licensing the cut happens only after the full-length match forms, rather than the protein cutting as soon as it is stably bound? Frame your answer in terms of what would go wrong with near-matches under the second design.
-4. High-fidelity Cas9 variants are made by weakening the protein's non-specific contacts with the DNA backbone, not by changing the guide RNA. Explain why weakening a non-specific grip improves sequence specificity, and what you give up in exchange.
-5. The sickle cell therapy does not correct the sickle cell mutation. It breaks a regulatory element so that fetal hemoglobin is produced instead. Explain why that indirect approach was easier, in terms of the two DNA repair pathways and which cells they work in.</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/007-crispr-search.mp3" length="7087917" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-007-crispr-search</guid>
-      <pubDate>Thu, 19 Nov 2026 09:00:00 +0000</pubDate>
-      <itunes:duration>00:19:41</itunes:duration>
-      <itunes:episode>7</itunes:episode>
     </item>
   </channel>
 </rss>

@@ -1,0 +1,185 @@
+On Monday, March tenth, two thousand eight, the investment bank Bear Stearns had about eighteen billion dollars of liquidity on hand. By Thursday night, it had two. On Sunday it agreed to sell itself to J P Morgan.
+
+Here's what makes that strange. All that week, according to its regulator, Bear's capital ratio stayed well above the level that counts as well capitalized. And the lenders who walked away that week weren't making unsecured loans. They held collateral. By the end, some of them wouldn't lend to Bear even against United States Treasury bonds.
+
+Think about how odd that is. You're offered a one-night loan, backed by the safest asset in the world, in your possession. And you say no. Why would anyone do that?
+
+By the end of this lecture, that refusal should look completely rational to you. And once you can see why, you'll understand the engine underneath the two thousand eight crisis. Not the bad mortgages. Those were the spark. I mean the funding machinery that turned a few hundred billion dollars of mortgage losses into a panic.
+
+This is the markets lane today, and I'm keeping it to three ideas.
+
+First, what a repo is, why it works like a bank deposit, and how a firm that is perfectly solvent can be killed by its lenders leaving.
+
+Second, haircuts. A haircut is the number that quietly sets how much leverage the system is allowed to have, and when it moves, it forces selling even if nothing else has changed.
+
+Third, the evidence. There's a famous account that says two thousand eight was a run on repo. Later research challenged it in an important way, and the corrected version is more interesting than the original.
+
+Let's start.
+
+Part one. A deposit without a bank.
+
+Suppose you manage cash for a big company. You have five hundred million dollars, and you need it safe, and you need it back tomorrow. Where do you put it?
+
+Not in a checking account. Deposit insurance covers a limited amount per customer, and you're wildly over that limit. At that size, a bank deposit is just an unsecured loan to the bank.
+
+So you want something that behaves like an insured deposit, without the insurance. That thing is a repo, short for repurchase agreement.
+
+Here's how it works. A dealer, a firm like Bear Stearns, owns a bond worth a hundred dollars. It sells you that bond today for ninety-eight dollars, and it agrees, in the same contract, to buy it back tomorrow for ninety-eight dollars plus a tiny bit of interest. Legally it's written as a sale and a repurchase. Economically it's an overnight loan of ninety-eight dollars, secured by a bond worth a hundred.
+
+The two-dollar gap is called the haircut. Here, two percent. It's your cushion. If the dealer disappears overnight, you keep the bond and sell it, and the price can fall by two dollars before you lose a cent.
+
+So collateral is doing the job that deposit insurance does at an ordinary bank. It's the thing that lets you stop thinking about who you lent to.
+
+Now look at it from the dealer's side. The dealer holds a bond that might not mature for thirty years, and it's financing that bond with a loan that comes due tomorrow morning. Every single morning. Long assets, overnight money. That's exactly what a bank does. Except there's no insurance on the deposits. And in early two thousand eight, a dealer like Bear had no standing right to borrow from the Federal Reserve the way a commercial bank does.
+
+So the question is whether a thing like that can suffer a bank run. Let me build the run slowly, with round numbers. For a moment, forget the collateral. I'll bring it back.
+
+A dealer owns a hundred dollars of bonds. It has ten dollars of its own money in them, and it borrowed the other ninety, overnight, from nine lenders who each put in ten. Assets a hundred, debts ninety. It's solvent, with a ten-dollar cushion.
+
+Now here's the key assumption. Those bonds are worth a hundred if you can sell them patiently, over a few months. If you have to sell them this afternoon, you get eighty cents on the dollar. Nothing is wrong with the bonds. It's just that buyers who can understand them, and who have cash today, are scarce. That's called a fire-sale discount.
+
+One morning, one lender doesn't renew. The dealer has to find ten dollars. At eighty cents on the dollar, it has to sell twelve dollars and fifty cents' worth of bonds to raise ten. So it just burned two and a half dollars of its own cushion. The cushion goes from ten to seven and a half.
+
+A second lender leaves. Another two and a half gone. Five left. A third. Two and a half left. A fourth, and the cushion is zero.
+
+Check it directly. Four lenders took forty dollars. To raise forty, the dealer sold fifty dollars of bonds. What's left is fifty dollars of bonds, against fifty dollars of debt to the five lenders who stayed. Exactly nothing to spare.
+
+So if the fifth lender leaves, the dealer is insolvent, and whoever's still there takes the loss.
+
+Now stop and look at what that means. Is this dealer solvent? You can't answer that by looking at its balance sheet. If fewer than four lenders leave, yes. If five or more leave, no. Its solvency depends on what the lenders do, and what each lender does depends on what she thinks the others will do.
+
+That's a run. There are two stable outcomes. In one, everybody expects everybody to stay, so everybody stays, and the expectation comes true. In the other, everybody expects everybody to leave, so everybody leaves. And that expectation comes true as well. Same bonds, same dealer, two completely different endings. Two economists, Diamond and Dybvig, turned this logic into a formal model in the nineteen eighties, and they later shared a Nobel Prize, partly for that work.
+
+I want you to hold on to one phrase from that: a run can be self-fulfilling. But here is the catch. In practice runs usually aren't pulled out of thin air. Some bad news makes the good outcome fragile, and then the beliefs do the rest. A real weakness loads the gun. The fear of other people's fear pulls the trigger.
+
+Now, bring the collateral back. You should be objecting at this point. A repo lender isn't like a lender in my example. She's holding a bond. If the dealer fails, she sells it and she's fine. Why would she ever run?
+
+Let's work out what she's actually being paid.
+
+Say she lends ten million dollars overnight, and she earns a tenth of a percent per year more than she'd get from a completely safe alternative. What's a tenth of a percent a year on ten million, for one night? About twenty-eight dollars.
+
+Twenty-eight dollars. That's her reward for staying one more night.
+
+Now what's her cost if the dealer fails? She wakes up owning bonds. If they're complicated mortgage bonds, she has to sell them into a market where the failed dealer's other lenders are all selling the same thing. Suppose the price falls through her haircut, and she ends up short by five percent. On ten million, that's five hundred thousand dollars.
+
+So she's weighing twenty-eight dollars against five hundred thousand. Divide one by the other. Staying makes sense only if she thinks the chance of failure tonight is below about one in eighteen thousand.
+
+And that's the whole psychology of a repo run. She doesn't need to believe the dealer is going to fail. She doesn't even need to believe it's likely. She only needs to be unable to rule it out to one part in eighteen thousand. If you're spending the afternoon on the phone asking whether Bear Stearns is okay, you've already lost more than twenty-eight dollars' worth of your time. The answer is just to leave.
+
+Say it a second way. A lender like this has no upside. The best that can happen is she gets her money back plus pocket change. So she isn't in the business of weighing risks. She's in the business of not having any. And someone like that doesn't respond to bad news by charging more. She responds by disappearing.
+
+That gets us most of the way to the Treasury puzzle. With Treasuries, the bond itself will be fine. But a money market fund that lends to a dealer who fails still gets a frozen morning, a pile of bonds to liquidate, lawyers, and a headline with its name in it. Its own investors might see that headline and pull out. Against twenty-eight dollars, or less, why bother? The collateral protects you against loss. It doesn't protect you against trouble.
+
+And notice the weakness Bear had, then. It wasn't a shortage of capital. It was that the whole firm had to be re-approved, every morning, by people with nothing to gain from saying yes.
+
+Part two. Haircuts, and leverage that moves by itself.
+
+So far, lenders have had two choices. Stay or leave. But there's something in between. They can stay, and ask for a bigger haircut. And this sounds gentler. It sounds prudent. Let me show you why it can be just as violent.
+
+Start with what a haircut does. If the haircut is five percent, then for every hundred dollars of bonds you hold, you need five dollars of your own money, and you borrow the other ninety-five. So the most leverage you can run is one divided by the haircut. One over five percent is twenty times. At a two percent haircut, it's fifty times. At ten percent, ten times.
+
+Let that one sit for a second, because it's the center of this part. Nobody in the market announces a maximum leverage. But every lender sets a haircut, and the haircut is the maximum leverage. It's a speed limit, posted by the lenders, and it can change overnight.
+
+Now, an example. A trading firm has ten dollars of its own money. The haircut is five percent. So it's holding two hundred dollars of bonds, and it has borrowed a hundred and ninety.
+
+This morning its lenders get nervous, and the haircut goes from five percent to ten. Nothing else has happened. The bonds haven't lost a cent. Nobody has defaulted. What does the firm have to do?
+
+At ten percent, ten dollars of its own money supports only a hundred dollars of bonds. It's holding two hundred. So it has to sell half of everything it owns. Today.
+
+A change of five percentage points in a lending term just forced a sale of fifty percent of the portfolio. That's the first surprise. When haircuts start out small, small changes in them are enormous, because leverage is one divided by the haircut. Going from five percent to ten cuts your capacity in half. Going from fifty percent to fifty-five barely matters.
+
+And what about going from zero to anything? One divided by zero has no limit. In a world of zero haircuts, there's no speed limit at all, and the first haircut of any size is a shock.
+
+But wait, it gets worse, because the selling has an effect. Lots of firms hold the same bonds and borrow from the same kinds of lenders, so they're all selling together. Suppose that pushes the price down by just two percent.
+
+Our firm was holding two hundred dollars of bonds. Two percent of two hundred is four dollars. And that four dollars comes out of its own money, because the loans are fixed. Its ten dollars is now six.
+
+Six dollars, at a ten percent haircut, supports only sixty dollars of bonds. A moment ago the target was a hundred. Now it's sixty.
+
+And the lenders are watching. They just saw the price drop and the market turn illiquid. What does a careful lender do about that? She raises the haircut again. Say it goes to twenty percent. Six dollars at twenty percent supports thirty.
+
+So the firm started with two hundred dollars of bonds, and it's being pushed toward thirty. The price of the bond moved two percent.
+
+There are two loops here, and it's worth separating them. The first is the loss loop. Prices fall, that eats your own money, so you have to sell, and that pushes prices down further. The second is the haircut loop. Prices fall and get jumpier, so lenders raise haircuts, so you have to sell even if you haven't lost anything, and that makes prices jumpier still. Each loop feeds the other.
+
+And here's what I find most uncomfortable about it. Nobody in this story is being stupid. Each lender is right to raise her haircut, because the collateral really has become harder to sell. But it's become harder to sell because all the lenders are raising their haircuts. Every individual is being prudent, and the sum of all that prudence is a collapse.
+
+So why were haircuts so low in the first place? Were the lenders asleep?
+
+Not exactly. Go back to why collateral is useful at all. The point of good collateral is that you don't have to think about it. You lend against it without hiring an analyst. The economists Gary Gorton and Bengt Holmström have a name for that. They call it information insensitive. It means it isn't worth anybody's while to go and find out what the thing is really worth, because the answer is almost certainly "fine."
+
+Before two thousand seven, top-rated mortgage bonds had that quality. They were built to have it. Losses had to eat through several layers of other investors before they touched the top layer. So the lender didn't ask what was inside, and neither did the borrower, and that shared not-asking is exactly what made the bonds work like money.
+
+Then house prices fell, and mortgage losses started climbing. And the important thing wasn't the size of the losses. It was that people started asking the question.
+
+Gorton's comparison is food poisoning. Suppose there's a small amount of contaminated spinach somewhere in the country, and nobody can say which bags. The contamination is tiny. But you don't buy the bag with a probability adjustment. You stop buying spinach. You may even stop buying lettuce, which was never contaminated at all.
+
+Same with the mortgage bonds. Only some were badly hit. But once a lender had to ask which ones, the bond had already stopped doing its job. It had gone from something you accept to something you'd have to analyze. And an overnight lender earning twenty-eight dollars isn't going to analyze anything.
+
+So that's the second idea. The haircut is the leverage limit. It starts near zero precisely when nobody's asking questions, and it jumps when somebody does.
+
+Part three. What actually happened, and who actually ran.
+
+The famous account comes from Gorton and another Yale economist, Andrew Metrick. They got data from the dealer market, and they tracked haircuts by type of collateral. Before the crisis, in their data, haircuts on these securitized bonds were roughly zero. Then they climbed, through two thousand seven and two thousand eight, and for some of the subprime-related bonds they reached a hundred percent.
+
+Think about what a hundred percent haircut means. I'll take your bond, and I'll lend you nothing. It's a polite way of saying the bond is no longer collateral.
+
+Their reading was elegant. In an old-fashioned bank run, depositors line up and take out cash. In this one, the haircut was the withdrawal. If you used to borrow a hundred dollars against a bond, and now you can borrow sixty, then forty dollars was just withdrawn from you. Add that up across the system, and you have a bank run that nobody outside the industry could see. No lines. No photographs. Just a number on a trade ticket.
+
+It's a beautiful idea. And as a picture of the whole crisis, it turned out to be incomplete.
+
+Two other groups went and got a different kind of data. They looked at the big pools of outside cash, mostly money market funds, and at how that cash got to the dealers. Much of it went through what's called tri-party repo, where a clearing bank stands in the middle and handles the collateral. And they found something that didn't match.
+
+In that market, haircuts hardly moved. For the riskier, non-government collateral, the cushion went from about five percent to about seven after Lehman failed. That's a nudge. It isn't a spiral.
+
+So did the money funds stay calm? No. Look at Lehman. In its final week, the number of investors lending to it in that market dropped from around seventy to sixteen. In a single day, its funding there fell by about a quarter. And the haircut Lehman was charged barely changed on the way down.
+
+Do you see what that is? It's the twenty-eight-dollar lender. She didn't raise her price. She didn't ask for more cushion. She was there, on the same terms, and then she was gone.
+
+So there were two layers, behaving differently. In the outer layer, cash investors lend to dealers. They don't adjust. They leave. It's a cliff. In the inner layer, dealers lend to hedge funds and to each other. Dealers do understand the collateral, and they can hold it, and sell it. So they reprice. They raise haircuts, sometimes brutally. That's a slope, and that's what Gorton and Metrick's data was picking up.
+
+And these connect. A dealer who's afraid of falling off the cliff in the outer layer starts saving cash, so it squeezes its own clients in the inner layer. That's why one of these research teams, Arvind Krishnamurthy, Stefan Nagel and Dmitry Orlov, argued that this looked less like a run by depositors and more like a credit crunch, with the dealers themselves doing the tightening.
+
+They made a second point, about size. How much of the private mortgage machine was actually being financed by outside cash through repo? Less than people assumed. Most of that repo was backed by Treasuries and by agency bonds, not by exotic mortgage products. They estimate that repo from money funds and similar lenders against private securitized bonds fell by about a hundred and fifty billion dollars. That's nearly all of it. But another market shrank by more than four times as much.
+
+That market was asset-backed commercial paper. Here's the idea. A bank sets up a separate company. That company buys long-term mortgage bonds and other loans, and it pays for them by selling short-term notes to money funds, notes that come due in days or weeks. Long assets, short money. The same shape again. In the summer of two thousand seven there was well over a trillion dollars of this paper outstanding, and that August, buyers just stopped renewing it. By the end of the year, over forty percent of the programs had suffered a run. At first, lenders fled almost indiscriminately. Only later did they sort the weak programs from the strong ones. First spinach, then labels.
+
+And that was a full year before Lehman. So if you want to know when the panic really began, a good answer is August two thousand seven, in a market most people had never heard of.
+
+So where does that leave us? The fair summary is this. The run was real. But "the run on repo" is too narrow a name for it. It was a run on short-term funding in general. The commercial paper run was bigger in dollars. The repo run was smaller, but it was concentrated on a handful of dealers at the center of everything, and for Bear and for Lehman it was fatal. And there's still honest disagreement about how much of the dealer-side tightening to call a run at all.
+
+There's one more layer, and it finishes the story. What about the money funds themselves? They were the ones running. But they also had investors, who could withdraw any day, at a promised price of exactly one dollar a share. Long promise, thin cushion.
+
+The Reserve Primary Fund held sixty-two billion dollars. Only a bit more than one percent of that was Lehman debt. When Lehman failed, investors asked for over forty billion back within two days. Now, they eventually recovered about ninety-nine cents on the dollar. So was running irrational? Not at all. If the fund pays a full dollar to whoever leaves first, and the loss is one cent, then whoever leaves last is holding everybody's pennies. It's the nine lenders all over again.
+
+And within days the Treasury stepped in and guaranteed money market funds. Which tells you something about what stops a run.
+
+How do you stop one? Go back to the toy dealer. It dies because it has to sell at eighty what's really worth a hundred. So if somebody with a very deep pocket will lend against those bonds, at something close to patient value, the dealer never has to sell at eighty. The cushion never burns. And then nobody has a reason to leave first. That's what a central bank does as a lender of last resort. The Fed opened a lending facility for dealers the same Sunday that Bear Stearns agreed to be sold.
+
+The argument against is just as simple. If dealers know that lender will be there, they have less reason to avoid overnight funding in the first place. And in real time, it's very hard to tell whether a bond is at eighty because of a fire sale, or at eighty because it's worth eighty. Supporters say you can't let a solvent system die for lack of cash. Critics say you're insuring the very structure that caused the problem. People still disagree about where that line belongs.
+
+Let me leave you with one small lesson in design. After the crisis, regulators gave certain money funds the power to block withdrawals temporarily if their liquid assets ran low. They called it a gate. It sounds sensible. Stop the run by locking the door. But think like the lender with twenty-eight dollars at stake. If you know the door might lock, when do you leave? Before it locks. The gate gives you a fresh reason to run early. In the panic of March twenty twenty, that seems to have been part of what happened, and in twenty twenty-three the S E C took the gates out.
+
+And the machine itself is still here. Repo is still an enormous market, mostly against Treasuries and other government-backed bonds, and some of it is done with haircuts of zero. The next big change is already scheduled. As things stand, from the middle of twenty twenty-seven, a large share of Treasury repo will have to go through a central clearinghouse, partly so that margins are set by one rulebook rather than competed down to nothing. Whether that tames the spiral, or concentrates it in one place, is a question you now have the tools to argue about.
+
+Let's recap.
+
+Idea one. A repo is a deposit with collateral standing in for insurance. A firm with long assets and overnight funding can be solvent if its lenders stay, and insolvent if they leave. And lenders with no upside will leave at the faintest doubt, because a few dollars a night can't pay for even a tiny chance of trouble.
+
+Idea two. The largest leverage you can have is one divided by the haircut. So when haircuts are tiny, a small increase forces huge sales. Those sales push prices down, which eats capital and raises haircuts again. And haircuts jump when collateral goes from something nobody needs to think about, to something everybody has to ask about.
+
+Idea three. The evidence shows two layers. Outside cash investors didn't raise haircuts much. They vanished. Dealers raised haircuts on each other and on hedge funds. And the larger run in dollars was in asset-backed commercial paper, a year before Lehman.
+
+Now, the quiz. Five questions. Pause after each one and answer out loud if you can.
+
+Question one. In the toy example, the dealer had a hundred dollars of bonds, ninety dollars of overnight debt from nine lenders, and a fire-sale price of eighty cents on the dollar. Why can't you say whether that dealer is solvent just by looking at its balance sheet? Walk through what each departure does to the cushion.
+
+Question two. Why would a lender refuse to lend to Bear Stearns overnight even against Treasury bonds? Explain it using what she gains by staying and what she risks, and say why she leaves instead of just charging a higher rate.
+
+Question three. A firm has ten dollars of its own money, and the haircut goes from five percent to ten percent. The bond's price hasn't moved. What does the firm have to do, and why? And then explain how the loss loop and the haircut loop feed each other once the selling starts.
+
+Question four. Gorton and Metrick saw haircuts soar. Other researchers saw haircuts barely move, even at Lehman. How can both be right? Say who was lending to whom in each case, and why those two kinds of lenders behave differently.
+
+Question five. Why might giving a money market fund the power to block withdrawals make a run more likely rather than less? And why does a lender of last resort work differently on the same problem?
+
+That's the lecture. Reply with your answers when you get a chance, and I'll grade them.
