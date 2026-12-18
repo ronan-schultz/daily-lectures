@@ -1,0 +1,161 @@
+Suppose you and I disagree completely about a stock. You think it is almost certain to rise. I think it is a coin flip at best. Now someone offers us both a call option on that stock, a bet that pays off only if the stock goes up. Surely you should be willing to pay more for it than I would?
+
+The answer from Black and Scholes is no. We can disagree about where the stock is going, as violently as we like, and still be forced to agree on the price of the option to the penny.
+
+That is a strange claim, and it took people a long time to accept it. The paper was rejected by two journals before it was published in nineteen seventy-three. And then, in October nineteen eighty-seven, the options market itself decided that the argument had a hole in it. You can still see the scar today, in the price of every put on the S and P five hundred. It's called the volatility smile.
+
+Two weeks ago, when we did Itô's lemma, the Black-Scholes equation went by in about two minutes at the very end. Today it gets the whole episode, and we'll go slowly. Here is the roadmap. Three ideas.
+
+Part one: replication. Why your opinion about the stock drops out of the option price. We'll do it with a tiny example where the stock can only go to two places. Part two: if an option isn't a bet on direction, what is it a bet on? We'll follow a hedged option day by day, in dollars and cents. Part three: the hole. What happens when the stock can go to a third place, why the hedge fails, and how the market has priced that failure since nineteen eighty-seven. Then a recap and five questions.
+
+Before we start, one minute on something from the very first episode, because it turns out to be the same idea.
+
+A GPS receiver has a problem with the upper atmosphere. The ionosphere delays the radio signal by some unknown amount, and that corrupts the distance measurement. So the receiver listens on two frequencies. The delay is proportional to one over the frequency squared, so the two signals are delayed by different amounts, in a known ratio. That gives the receiver two measurements and two unknowns: the true distance, and how much ionosphere is in the way. Two equations, two unknowns. Solve, and the ionosphere is gone. Not forecast. Eliminated.
+
+Hold on to that phrase: two equations, two unknowns. Option pricing is that trick, applied to money. And part three is about what happens when a third equation shows up.
+
+Part one. Replication.
+
+Here is our toy world. A stock trades at one hundred dollars today. Tomorrow it will be at one of two prices: one hundred twenty, or ninety. Nothing else is possible. Interest rates are zero, so you can borrow a dollar today and pay back a dollar tomorrow.
+
+Now take a call option with a strike of one hundred. That's the right to buy the stock tomorrow for one hundred dollars. If the stock goes to one twenty, the option is worth twenty. If the stock goes to ninety, it's worth nothing.
+
+What is the option worth today?
+
+The natural instinct is to ask for probabilities. What's the chance of going up? If it's a half, the expected payoff is ten dollars. If you're bullish and you think it's ninety percent, the expected payoff is eighteen. Then maybe knock a bit off for risk. How much? That is exactly where the theory was stuck for years. Most formulas needed the stock's expected return, and the right discount for risk, and nobody could measure either one.
+
+So let's ask a different question. Forget what the option is likely to pay. Can I build something, out of the stock and some borrowed cash, that pays exactly what the option pays, in both cases?
+
+I have two things I can choose. How many shares to hold, and how much to borrow. And I have two requirements. Pay twenty if the stock goes up. Pay zero if it goes down. Two unknowns, two equations.
+
+Start with the shares. Between the two outcomes, the stock differs by thirty dollars, one twenty versus ninety. The option differs by twenty. So to make my portfolio swing by the same amount as the option, I need twenty thirtieths of a share. Two thirds. That number, how much the option moves per dollar the stock moves, is what traders call delta.
+
+Now the borrowing. Two thirds of a share, in the down case, is worth two thirds of ninety, which is sixty dollars. I want the portfolio to be worth zero there. So I borrow sixty, and owe sixty tomorrow.
+
+Check both cases. Stock goes up to one twenty. My two thirds of a share is worth eighty. I pay back sixty. I have twenty left. That matches the option. Stock goes down to ninety. My shares are worth sixty. I pay back sixty. I have zero. That matches too.
+
+So this portfolio is the option, in every way that counts. What does it cost to set up? Two thirds of a share at one hundred dollars is sixty-six dollars and sixty-seven cents. I borrowed sixty of that. So out of my own pocket, six dollars and sixty-seven cents.
+
+That is the price of the option. And it isn't an estimate. Suppose the option traded at eight dollars instead. I would sell it to someone for eight, spend six sixty-seven building the copy, and put a dollar thirty-three in my pocket. Tomorrow, whatever the stock does, my copy pays exactly what I owe. The dollar thirty-three is free. If it traded at five, I'd run everything the other way around.
+
+Now go back and look at what we never used. We never used the probability of going up. Not once. If you think it's ninety percent, the price is six sixty-seven. If I think it's ten percent, the price is six sixty-seven.
+
+How can that be right? Surely a rosier future makes the call more valuable? Here is the resolution. The rosier future makes the stock more valuable too, and the stock is already priced. If everyone learned tonight that the up case had become much more likely, the stock would not still be sitting at one hundred. It would jump, and the option would jump with it. All the opinion about the future, and all the compensation for risk, is already inside that one number, the hundred dollars. We aren't pricing the option from scratch. We're pricing it relative to the stock. So the opinion isn't ignored. It's already been paid for.
+
+Let me say this a second way, because it is the way most of the industry actually uses it.
+
+Ask: is there a probability of going up that would make the stock itself a fair bet at one hundred dollars? With zero interest, we need the average of one twenty and ninety to come out at one hundred. One third on the up case, two thirds on the down case. A third of one twenty is forty. Two thirds of ninety is sixty. Forty plus sixty is one hundred. Good.
+
+Now use that same one third on the option. A third of twenty dollars is six sixty-seven. The same answer.
+
+That one third is called the risk-neutral probability. The name misleads people. It's not anyone's forecast. It does not say the market thinks there's a one third chance of going up. The true chance could well be sixty percent, with investors demanding a premium for holding a risky stock. The one third is a price written in the form of a probability. It's the cost, today, of a contract that pays one dollar if the stock goes up, and nothing otherwise.
+
+So that is one step, with two branches. Real stocks don't have two outcomes. What Black, Scholes, and Merton realized is that they don't need to, as long as you can trade often enough.
+
+Slice time thin. Over the next minute, a stock that moves smoothly either ticks up a little or ticks down a little. Two branches. So for that minute, you can copy the option perfectly, with the right number of shares and the right loan. A minute later, you're at a new price, with a new correct number of shares. So you adjust, and you do it again. String thousands of those little two-branch steps together, and you can manufacture any payoff you like at expiration, using only the stock and borrowed cash.
+
+Two conditions are hiding in that sentence. You must be able to trade at every step. And at every step, the stock must move only a little. Remember those. They are the hole.
+
+Part two. What is an option actually a bet on?
+
+If direction doesn't matter, something else must. Look back at the toy world. What did the price depend on? The current stock price, the strike, and how far apart the two branches were. Spread the branches wider, say one forty and eighty, and the option costs more. So the thing that matters is the size of the moves. Not up or down. How big.
+
+Let's see that in a realistic case, with actual cents.
+
+Take a stock at one hundred dollars, and a call option with a strike of one hundred, with a hundred trading days to go. Suppose the option is priced at a volatility of sixteen percent a year. There's a nice shortcut here. There are roughly two hundred and fifty-six trading days in a year, and the square root of that is sixteen. So sixteen percent a year is about one percent a day. For our stock, the option price assumes a typical move of one dollar a day.
+
+At that volatility, the option costs about four dollars. And its delta, the number of shares in the copy, is about a half. Fifty-two hundredths, to be precise.
+
+Now buy the option, and hedge it. You own the call, and you sell short fifty-two hundredths of a share against it. If the stock moves a tiny bit, the gain on one side cancels the loss on the other. Direction is gone.
+
+But here is the catch. Delta doesn't stay still. If the stock rises a dollar, the option becomes more likely to finish in the money, so it behaves more like the stock. Its delta goes up, from fifty-two hundredths to fifty-six. If the stock falls a dollar, delta drops to forty-eight. That sensitivity, how much delta changes when the stock moves a dollar, is called gamma. Here, gamma is four hundredths.
+
+What does that do for you, the owner of the hedged option? Suppose the stock rises two dollars. As it rises, your option picks up speed, and gains more than your short shares lose. Suppose instead the stock falls two dollars. As it falls, your option slows down, and loses less than your short shares gain. You come out ahead either way. Up or down, the curve is on your side.
+
+How far ahead? The gain is one half, times gamma, times the size of the move squared. The half is there because the mismatch starts at zero and builds up steadily along the way, so on average you get half of the final mismatch. It's the area of a triangle.
+
+Put in numbers. A one dollar move: a half, times four hundredths, times one. Two cents. A two dollar move: a half, times four hundredths, times four. Eight cents. Double the move, four times the profit. A three dollar move, eighteen cents.
+
+So you win if the stock goes up, and you win if it goes down. That can't be free. And it isn't. Every day that passes, the option has one less day to live, and it loses a little value. That's called theta, or time decay. In this example, how much does it lose per day?
+
+Two cents.
+
+Two cents is exactly the gain from a one dollar move. And one dollar is exactly the typical daily move that a sixteen percent volatility implies. That is no coincidence. That is the Black-Scholes equation. If you take out interest rates, the whole famous equation says: the time decay you pay each day equals the curvature gain you'd expect from a typical day's move, at the volatility in the price. The rent equals the expected harvest.
+
+So let's walk through a week. Four sleepy days where the stock doesn't move at all. Each day, you pay two cents. That's eight cents gone. Then on Friday, the stock jumps three dollars on some news. The curve earns you eighteen cents, minus the two cents rent, so you net sixteen. For the week, plus sixteen, minus eight: you're up eight cents.
+
+Notice what I didn't tell you. I didn't tell you whether Friday's move was up or down. You don't need to know.
+
+And notice that the profit depends on the square of the move. One three dollar day squares to nine. Five one dollar days only add up to five. An option owner wants her movement concentrated.
+
+So now we can answer the question. A hedged option is a bet on the size of moves. The volatility that goes into the price is the break-even. If the stock's actual squared moves come in above it, the owner makes money. If they come in below it, the seller does. When a trader says she's "buying volatility," this is what she means. She's paying two cents a day in rent, and betting that the harvest will be bigger.
+
+Now take the other side. You sold the option, and you hedged it. You collect two cents every day. You pay out when the stock moves. Most days, small wins. Some days, a loss of a few cents. It feels like a steady little business.
+
+Hold that picture, the seller collecting two cents a day, because we're about to break it.
+
+Part three. The hole.
+
+Go back to the toy world. One hundred dollars today. One twenty or ninety tomorrow. The copy was two thirds of a share, with a sixty dollar loan. Now add a third possibility. There's a small chance the stock gaps straight down to fifty.
+
+The call option still pays zero there. What does our copy do? Two thirds of fifty is thirty-three dollars and thirty-three cents. We owe sixty. We are down almost twenty-seven dollars. If we sold that option for six sixty-seven, and thought we were hedged, we just lost about four times what we charged.
+
+Could we pick a better copy? We have the same two things to choose: how many shares, and how big a loan. But now there are three requirements. Twenty in the up case, zero at ninety, and zero at fifty. Three equations, two unknowns. In general, there's no solution. It's as if the GPS receiver had found a second kind of atmosphere, and still had only two frequencies.
+
+So what does the no-free-lunch argument give us now? It doesn't give a price. It gives a range. In this example, you can check that any option price between six sixty-seven and fourteen twenty-nine is consistent with no arbitrage. At the top of that range, the seller could buy a hedge that covers her in all three cases. At the bottom, the crash is priced as if it could never happen. Anywhere in between, somebody is carrying risk they can't get rid of.
+
+And this is where opinion comes back in. Remember, in the two-branch world your view on probabilities was irrelevant. In the three-branch world it isn't. Where the price lands in that range depends on how likely people think the crash is, and how much they hate being the one holding it. Once copying fails, the option is no longer redundant. It's a genuinely new thing: insurance. And insurance gets priced like insurance.
+
+Now do it with the realistic option. You sold the hundred-day call, you hold your fifty-two hundredths of a share, and you collect two cents a day. One morning the stock opens down twenty percent. There was no chance to trade on the way. If you work it out, the hedged seller loses about six dollars and forty-five cents. That is more than three hundred days of rent, on an option that only had a hundred days to live.
+
+And if the stock had drifted down the same twenty dollars, one dollar a day, for twenty days? Then each day's loss on the curve would have been roughly matched by that day's rent. She'd have been about flat. Same starting point, same end point. The path made the difference. One version had a trade at every step, and the other didn't.
+
+This stopped being hypothetical on the nineteenth of October, nineteen eighty-seven. The S and P five hundred fell about twenty percent in one day. And there's an irony in it, because one of the big sellers that day was replication itself.
+
+Here's how. In the nineteen eighties, big institutions wanted protection on their portfolios. In other words, a put option. But rather than buy one, they used the theory. If you can copy any option by trading, then copy a put. The recipe for copying a put is simple: as the market falls, sell. As it falls further, sell more. This product was called portfolio insurance, and it was mostly done with stock index futures.
+
+Think about what that assumes. It assumes that when the market is falling, you can sell at each step on the way down, at a price close to the last one. But many large portfolios were running the same recipe. The presidential commission that studied the crash found that portfolio insurers made up around forty percent of futures selling that day, leaving out the market makers. The futures fell by almost thirty percent. The insurers were trying to sell into steps that weren't there.
+
+How much of the crash they caused is still debated. The official reports at the time disagreed with each other, and plenty of other people were selling too. But one lesson isn't debated. A copy of a put is not a put. The copy only works if the market gives you time to build it. A real put is a contract, and it pays across a gap.
+
+So how did option prices change? To see it, we need one more tool, and it's a tool you've met. Make the nuisance the unknown, and solve for it.
+
+The Black-Scholes formula takes five inputs. The stock price, the strike, the time left, the interest rate, and the volatility. Four of them you can look up. Volatility you can't, because it's about the future. But the option's price, you can see on the screen. So run the formula backwards. Ask: what volatility would I have to put in, to get the price that's actually trading? That's called the implied volatility.
+
+Now here's the test. Volatility, in this model, is a property of the stock. It is not a property of the option. So take ten options on the same index, with the same expiration and different strikes, and back out the implied volatility from each one. If the model were true, you'd get the same number ten times. A flat line.
+
+Before October nineteen eighty-seven, for S and P options, you got something fairly close to that. One study of the data looks at one-month puts with a strike ten percent below the market. Before the crash, their implied volatility was on average about two points higher than for options struck at the market. Not perfectly flat, but nearly. After the crash, the gap was about eight points. And the skew is still with us.
+
+The popular story says the smile appeared overnight. That's slightly too neat. Some crash fear was visible in option prices at times during the year before. What the crash did was make it steep, and make it permanent.
+
+People say "smile" because in some markets the curve rises on both sides. For stock indexes it's lopsided, high at the low strikes and sloping down. Traders call that skew.
+
+Eight points might sound small. It isn't. Take that put, one month to go, strike ten percent below the market. At sixteen percent volatility, on a hundred dollar index, it's worth under two cents. At twenty-four percent, it's worth about eighteen cents. Ten times as much. The market is saying: the formula thinks this event is nearly impossible, and we don't believe the formula.
+
+So why is it the low strikes that are expensive? Put together what we've built. Replication fails when the market gaps. Stock indexes mostly gap downward. So a far out-of-the-money put is nearly pure crash risk. Its seller can't hedge it by trading the index, and the loss arrives at the worst possible time, when everyone else is losing money too. She'll only take that on for a premium. And on the other side, there's a huge natural demand, because most of the world's investors own stocks and want that exact protection.
+
+That gives two separate reasons for the skew, and it's worth keeping them apart. One is about probabilities: crashes really do happen more often than the bell curve says. The other is about price: even if everyone agreed on the odds, crash insurance would cost more than its average payout, because the risk can't be hedged away and nobody likes it. Remember our one third from part one. A risk-neutral probability is a price, not a forecast. So when you read that "the options market implies a ten percent chance of a crash," that number has a risk premium baked into it. The real forecast is probably lower.
+
+There's an old line on trading desks: implied volatility is the wrong number to put into the wrong formula to get the right price. So why does everyone still use the formula? Because it has changed jobs. It used to be a theory of what options should cost. Now it's a language for quoting them. Like the yield on a bond, implied volatility is a convenient translation of a price. And the shape of the smile is a picture of everything the model leaves out.
+
+Let's recap.
+
+One. In a world where the stock can only take a small step up or a small step down, you can copy an option with shares and a loan. Two unknowns, two equations. The option must cost what the copy costs, or there's free money. Your view on direction drops out, because it's already in the stock price. The risk-neutral probability is the same argument written as an average, and it's a price, not a forecast.
+
+Two. Once it's hedged, an option is a bet on the size of moves. The owner gains one half times gamma times the move squared, and pays time decay every day. Black-Scholes says those two balance at exactly the volatility in the price. So implied volatility is the break-even.
+
+Three. Add a third branch, a gap, and copying fails. Three equations, two unknowns. No-arbitrage gives a range instead of a price, and crash risk has to be held by somebody, for a fee. In nineteen eighty-seven the market learned this in one day, partly from people who were trying to replicate a put by selling into the fall. The fee has been visible ever since, as the skew in implied volatility.
+
+Now the quiz. Five questions. Pause after each one and answer out loud.
+
+Question one. You think a stock has a ninety percent chance of rising. I think it has a ten percent chance. In the two-branch world, why must we still agree on the price of the call? And where did your optimism go?
+
+Question two. In the toy example, the risk-neutral probability of the up move was one third. Why isn't that the market's forecast, and what is it actually the price of?
+
+Question three. You own a call and you've hedged it by shorting the right number of shares. Explain why you make money whether the stock jumps up or jumps down, and what you pay for that. What does the implied volatility have to do with your break-even?
+
+Question four. A hedged option seller comes out about flat if a stock drifts down twenty dollars, one dollar a day. But she loses the equivalent of hundreds of days of time decay if it gaps down twenty dollars overnight. Why, when it ends up at the same price? Use the idea of two unknowns and three equations.
+
+Question five. If Black-Scholes were exactly true, what would the plot of implied volatility against strike look like, and why? Then give two separate reasons why far out-of-the-money index puts have been so much more expensive since nineteen eighty-seven.
+
+That's the episode. Reply with your answers whenever you're ready.

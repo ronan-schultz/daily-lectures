@@ -973,5 +973,20 @@
       "In 2018, washer tariffs also raised dryer prices, which weren't tariffed, and consumers paid far more than the government collected. Explain both facts. Where did the extra money go?",
       "One study of the 2025 tariffs finds Americans bore over ninety percent; another, using similar data, finds foreign exporters absorbed nearly half. How can both be right, which question does each answer, and how does supplier market share connect back to who can walk away?"
     ]
+  },
+  {
+    "number": 66,
+    "slug": "066-black-scholes-and-the-1987-smile",
+    "title": "Black-Scholes and the 1987 smile",
+    "series": "morning",
+    "date": "2026-12-18",
+    "summary": "Option pricing in three ideas: why copying an option with shares and a loan makes your view on direction drop out, why a hedged option is really a bet on the size of moves (gamma against time decay, in cents), and why the copy fails when prices gap, which is what the post-1987 volatility skew charges for.",
+    "questions": [
+      "You think a stock has a ninety percent chance of rising. I think it has a ten percent chance. In the two-branch world, why must we still agree on the price of the call? And where did your optimism go?",
+      "In the toy example, the risk-neutral probability of the up move was one third. Why isn't that the market's forecast, and what is it actually the price of?",
+      "You own a call and you've hedged it by shorting the right number of shares. Explain why you make money whether the stock jumps up or jumps down, and what you pay for that. What does the implied volatility have to do with your break-even?",
+      "A hedged option seller comes out about flat if a stock drifts down twenty dollars, one dollar a day. But she loses the equivalent of hundreds of days of time decay if it gaps down twenty dollars overnight. Why, when it ends up at the same price? Use the idea of two unknowns and three equations.",
+      "If Black-Scholes were exactly true, what would the plot of implied volatility against strike look like, and why? Then give two separate reasons why far out-of-the-money index puts have been so much more expensive since nineteen eighty-seven."
+    ]
   }
 ]
