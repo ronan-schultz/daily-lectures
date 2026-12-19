@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 069. The SPAC: where did the other five dollars go?</title>
+      <description>Taking a blank-check company apart in three ideas: why buying one at launch is a Treasury bill with a free option attached, how redemptions push fixed costs onto whoever stays (and who really ends up paying), and why Delaware courts and the SEC treat the right to leave, not the vote, as the protection that matters.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A hedge fund buys SPAC units at launch with no opinion about whether the sponsor will find a good company. Why is that still an attractive trade? Explain what sets its floor and where its extra return comes from.
+2. In the toy SPAC, cash per share fell from $7.60 to $4.00 as three quarters of the public redeemed. Every one of them took out exactly the ten dollars they put in. So why did the remaining shares lose backing at all?
+3. A SPAC share has four dollars of cash behind it. Why doesn't that automatically mean it will be worth four dollars after the merger? Describe the version where the stayers bear nearly all the cost and the version where the target's owners do. In the first version, why does the headline valuation come out inflated?
+4. Ninety-eight percent of the votes favored a merger that turned out terribly. Why did the court give that vote no weight? Use the warrants in your answer, and say what would have made the vote more meaningful.
+5. Why does the sponsor's payoff create a conflict exactly when the public ought to redeem? Given that conflict, why did the MultiPlan claim survive while the Canoo claim was thrown out?</description>
+      <itunes:summary>Taking a blank-check company apart in three ideas: why buying one at launch is a Treasury bill with a free option attached, how redemptions push fixed costs onto whoever stays (and who really ends up paying), and why Delaware courts and the SEC treat the right to leave, not the vote, as the protection that matters.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A hedge fund buys SPAC units at launch with no opinion about whether the sponsor will find a good company. Why is that still an attractive trade? Explain what sets its floor and where its extra return comes from.
+2. In the toy SPAC, cash per share fell from $7.60 to $4.00 as three quarters of the public redeemed. Every one of them took out exactly the ten dollars they put in. So why did the remaining shares lose backing at all?
+3. A SPAC share has four dollars of cash behind it. Why doesn't that automatically mean it will be worth four dollars after the merger? Describe the version where the stayers bear nearly all the cost and the version where the target's owners do. In the first version, why does the headline valuation come out inflated?
+4. Ninety-eight percent of the votes favored a merger that turned out terribly. Why did the court give that vote no weight? Use the warrants in your answer, and say what would have made the vote more meaningful.
+5. Why does the sponsor's payoff create a conflict exactly when the public ought to redeem? Given that conflict, why did the MultiPlan claim survive while the Canoo claim was thrown out?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/069-the-spac-ten-dollar-question.mp3" length="8168349" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-069-the-spac-ten-dollar-question</guid>
+      <pubDate>Sat, 19 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:22:41</itunes:duration>
+      <itunes:episode>69</itunes:episode>
+    </item>
+    <item>
       <title>AM 068. Quantum error correction: fixing what you're not allowed to look at</title>
       <description>How to repair a qubit you can't copy and can't look at, in three ideas: parity checks that reveal the error but not the data, why checking turns continuous drift into a simple yes or no, and the threshold below which adding more bad parts makes a better machine. Ends with what Google's Willow chip really showed, and whether a quantum speedup for Monte Carlo would survive the overhead.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Fri, 20 Nov 2026 14:00:00 +0000</pubDate>
       <itunes:duration>00:21:49</itunes:duration>
       <itunes:episode>10</itunes:episode>
-    </item>
-    <item>
-      <title>AM 009. The end of Dennard scaling: why clock speeds stopped rising</title>
-      <description>Why Moore's law (transistor counts) outlived Dennard scaling (constant power density): the constant-field arithmetic, the sixty-millivolt-per-decade Boltzmann limit and gate tunneling that froze voltage, the fixes from high-k metal gates to FinFETs and gate-all-around, and how multicore, dark silicon and specialized accelerators followed.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Under Dennard's constant-field scaling, walk through why power density stays constant. Which term in the dynamic power equation does the heavy lifting, and what happens to power density if voltage is held fixed while everything else scales?
-2. Why does the sixty millivolts per factor of ten limit not improve as transistors get smaller, and why does that limit put a floor under the supply voltage?
-3. High-k dielectrics let the gate insulator get physically thicker. Explain why a thicker layer helps with one problem while preserving performance, and name the leakage problem it does not solve.
-4. What problem does wrapping the gate around more of the channel solve, first with fins and then with nanosheets? Explain the mechanism in terms of who controls the barrier in the channel.
-5. Why can two cores at lower voltage and frequency deliver more throughput than one fast core for the same power, and why did dark silicon push design toward specialized accelerators rather than simply more general-purpose cores?</description>
-      <itunes:summary>Why Moore's law (transistor counts) outlived Dennard scaling (constant power density): the constant-field arithmetic, the sixty-millivolt-per-decade Boltzmann limit and gate tunneling that froze voltage, the fixes from high-k metal gates to FinFETs and gate-all-around, and how multicore, dark silicon and specialized accelerators followed.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Under Dennard's constant-field scaling, walk through why power density stays constant. Which term in the dynamic power equation does the heavy lifting, and what happens to power density if voltage is held fixed while everything else scales?
-2. Why does the sixty millivolts per factor of ten limit not improve as transistors get smaller, and why does that limit put a floor under the supply voltage?
-3. High-k dielectrics let the gate insulator get physically thicker. Explain why a thicker layer helps with one problem while preserving performance, and name the leakage problem it does not solve.
-4. What problem does wrapping the gate around more of the channel solve, first with fins and then with nanosheets? Explain the mechanism in terms of who controls the barrier in the channel.
-5. Why can two cores at lower voltage and frequency deliver more throughput than one fast core for the same power, and why did dark silicon push design toward specialized accelerators rather than simply more general-purpose cores?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/009-dennard-scaling.mp3" length="8213997" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-009-dennard-scaling</guid>
-      <pubDate>Fri, 20 Nov 2026 09:00:00 +0000</pubDate>
-      <itunes:duration>00:22:48</itunes:duration>
-      <itunes:episode>9</itunes:episode>
     </item>
   </channel>
 </rss>

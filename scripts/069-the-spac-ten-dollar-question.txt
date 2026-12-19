@@ -1,0 +1,179 @@
+In the spring of twenty twenty-one, the shareholders of a shell company called GigAcquisitions Three were asked to approve a merger with a maker of electric vans. The paperwork told them, in effect, this. Each of your shares is being swapped for stock in the new company, valued at ten dollars a share.
+
+Now, you'd think that's an easy claim to check. The shell had no products, no customers, no employees to speak of. All it had was cash. So how much cash did it have, for each share outstanding?
+
+According to the lawsuit that followed, about five dollars and twenty-five cents.
+
+About ninety-eight percent of the votes cast were in favor. Less than two years later, the stock was trading at forty-one cents. And a Delaware judge looked at that ten dollar claim and wrote that if the shell had less than six dollars a share to contribute, its stockholders could not logically expect to receive ten dollars of value in exchange.
+
+So where did the other four or five dollars go? Nobody stole it. The ingredients were all described, somewhere, in the filings. And the structure that consumed it is completely legal, and it's busy again right now. More than a hundred and sixty of these shells have gone public in the United States this year.
+
+They're called SPACs. Special purpose acquisition companies. This is the law of money lane, and tonight I want to take one of these things apart and find the missing dollars.
+
+Three ideas, built slowly.
+
+First, the redemption right. The person who buys a SPAC at its launch isn't really buying a bet on a company. They're buying something close to a Treasury bill with a free lottery ticket attached.
+
+Second, the arithmetic of dilution. Some costs of a SPAC are fixed, and when people leave, those costs land on whoever stays. We'll do it with a toy SPAC and small numbers, and then ask the question that academics actually fight about: who ends up paying.
+
+Third, the law. Once you see that the vote protects nobody, and the right to leave is the only real protection, you can see why a Delaware court went after these deals the way it did. And where it stopped.
+
+Let's start with the machine itself.
+
+Part one. The Treasury bill with a free ticket.
+
+Here's the basic life of a SPAC. A sponsor, usually an investment firm or a well-known dealmaker, sets up an empty company. The empty company does an I P O. It sells shares to the public at ten dollars each, and it says, honestly, we don't do anything yet. Give us the money, and we'll go find a private company to merge with.
+
+The money goes into a trust account, invested in Treasury bills. The sponsor can't spend it on salaries or jets. Then there's a clock, typically around two years. If the sponsor finds a target in time, the shell merges with it, and the target becomes a public company by climbing into the shell. If the sponsor doesn't find one, the trust is paid back to the shareholders, with interest, and the whole thing disappears.
+
+Now the crucial feature. When the sponsor does announce a deal, every public shareholder gets a choice. Stay, and become a shareholder in the merged company. Or redeem, which means hand back the share and take your ten dollars out of the trust, plus interest.
+
+Think about what that does to the risk. Say you buy at launch for ten dollars. If there's no deal, you get ten dollars plus interest. If there's a deal and you don't like it, you get ten dollars plus interest. If there's a deal and the market loves it, the share trades at, say, thirteen, and you sell it for thirteen. Your floor is the trust. Your upside is open.
+
+In option language, you own a share, plus a put option struck at the trust value. You can always sell it back at ten. And nobody charged you separately for the put.
+
+It gets better. To attract buyers, SPACs usually don't sell just a share. They sell a unit. The unit is one share, plus a fraction of a warrant. A warrant is a long-dated call option, issued by the company itself. Typically it lets you buy a share at eleven dollars and fifty cents, for years after the merger.
+
+And here's the catch that makes the whole thing work. If you redeem your share, you keep the warrant.
+
+Let me say that again, because it sounds like a typo. You pay ten dollars. You get your ten dollars back, with interest. And you walk away still holding a call option on the merged company, which cost you nothing.
+
+Put some numbers on it. Suppose each unit comes with a quarter of a warrant, and a whole warrant is worth two dollars. Then your free ticket is worth fifty cents. On ten dollars, held for a year, that's five percent on top of Treasury bill interest, with the principal sitting in Treasury bills the entire time. If you can borrow against that position cheaply, it's a lovely trade.
+
+So who buys SPACs at launch? Largely hedge funds that do exactly this, across many SPACs at once. They have a nickname, the SPAC mafia. And they mostly don't stay. One study, by Michael Klausner, Michael Ohlrogge and Emily Ruan, looked at the SPACs that merged in twenty nineteen and the first half of twenty twenty. Among the large institutions that had to report holdings, the typical SPAC had lost about ninety-eight percent of those original positions by the time the merger closed. They had either redeemed, or sold in the market.
+
+So the people who fund the SPAC, and the people who own the merged company, are mostly different people. Two different groups, holding what looks like the same ten dollar share.
+
+And their results are different too. Three finance professors, Minmo Gahng, Jay Ritter and Donghang Zhang, measured both halves, for SPACs that launched from twenty ten through twenty twenty. Investors who bought at launch, and got out around the merger, earned an average of about twenty-four percent a year. That period includes the twenty twenty mania, so don't take it as a forecast. But investors who held the merged company's stock for its first year lost about eleven percent on average, while the market was going up. About thirty points behind.
+
+Same shell. Same ten dollars. The first group got a safe bond and a free option. The second group got what was left.
+
+Which raises the obvious question. If somebody is getting something for free, who's paying for it?
+
+That's part two. The arithmetic of leaving.
+
+Let's build a toy SPAC. It sells one hundred shares to the public, at ten dollars each. So there's a thousand dollars in trust.
+
+Now add the sponsor. The sponsor's pay for doing all this is called the promote, or the founder shares. The standard deal is that the sponsor gets shares equal to twenty percent of the company after the I P O, for a token price. In the van company's SPAC, it was almost five million shares for twenty-five thousand dollars in total. Half a cent each. To be fair, sponsors also put in some real money to cover the running costs, and they lose that if there's no deal. But the founder shares themselves are nearly free.
+
+In our toy, twenty percent of the total means twenty-five shares. A hundred public plus twenty-five founder is a hundred and twenty-five.
+
+Last ingredient, fees. Underwriters, lawyers, bankers. Say fifty dollars, all in. And the important thing about that fifty is that most of it is fixed when the SPAC launches. It doesn't shrink because shareholders leave.
+
+Now the merger arrives. Start with the happy case. Nobody redeems. How much cash does the SPAC have for each share?
+
+A thousand dollars, minus fifty in fees, is nine hundred and fifty. Divide by a hundred and twenty-five shares. Seven dollars and sixty cents.
+
+So pause there. Before a single person has left, before any deal has gone wrong, a share that's described as worth ten dollars has seven sixty behind it. That's the sponsor's free shares and the fees.
+
+Next case. Half the public redeems. Fifty shares leave, and they take five hundred dollars with them, the full ten dollars each. What's left is five hundred, minus the same fifty in fees. Four hundred and fifty. And the shares? Fifty public, plus the same twenty-five founder shares. Seventy-five. Four fifty over seventy-five is six dollars.
+
+Now let three quarters of the public leave. They take seven hundred and fifty. What's left is two hundred and fifty, minus fifty, which is two hundred dollars. The shares are twenty-five public and twenty-five founder. Fifty. Two hundred over fifty is four dollars.
+
+And at ninety percent redemptions, if you run the same steps, you get about a dollar forty.
+
+So look at what happened. Seven sixty. Six. Four. One forty. The founder shares didn't change. The fees didn't change. What changed is how many people were left to split them.
+
+Here's the second way to say it. Imagine ten friends book a big house for a weekend. The price is fixed. Now seven of them cancel, and the rules say that anyone who cancels gets a full refund of everything they paid. The house doesn't get cheaper. The three who show up pay for all of it. A SPAC is that house. The people who redeem leave with a full ten dollars, as if the sponsor and the bankers had never been paid. So the sponsor and the bankers have been paid entirely by the people who stayed.
+
+And I left out the warrants. Remember, the people who redeem keep them. In our toy, if each of the hundred units came with a quarter of a warrant, that's twenty-five warrants outstanding, no matter who leaves. After three quarters redeem, there are only twenty-five public shares. So now there's a full warrant hanging over every remaining public share. If the stock does well, those warrants get exercised, and the stayers give up part of the gain to people who already left with their money.
+
+That's who pays for the free ticket.
+
+Now notice something about the sponsor's incentives. Say time is running out, and the only deal available is a bad one. The merged shares will be worth four dollars. What does the public want? Liquidation. They'd rather have ten than four. What does the sponsor want? If the SPAC liquidates, those twenty-five founder shares are worth zero. If the bad deal closes, they're worth a hundred dollars. The sponsor makes a fortune, in relative terms, on a deal that loses the public sixty percent.
+
+That's not hypothetical. On the day the van merger closed, the stock was at seven dollars and eighty-two cents. Already more than twenty percent below ten. The founder shares, bought for twenty-five thousand dollars, were worth about thirty-nine million.
+
+So that's the mechanism. How big is it in real life? In that Klausner study, the median deal saw almost three quarters of its shares redeemed, and the median SPAC arrived at its merger with five dollars and seventy cents in net cash per share.
+
+Now here is where I have to slow you down. Because it's very tempting to say, the share has four dollars of cash behind it, so the share is worth four dollars. That doesn't follow. And this is the real academic fight.
+
+After the merger, you don't own a share of a pile of cash. You own a share of a business that contains a small pile of cash. So what matters is the terms of the swap. How many shares do the target's owners get?
+
+Take our toy with three quarters redeemed. Two hundred dollars of cash, fifty shares. Suppose the target is honestly worth two thousand dollars.
+
+Case one. The target's owners accept the sticker price. They believe, or they agree to pretend, that a SPAC share is worth ten. So for their two thousand dollar business, they take two hundred shares. Now add it up. The merged company is worth two thousand plus two hundred in cash. Twenty-two hundred. It has two hundred shares plus fifty, so two fifty. Twenty-two hundred over two fifty is eight dollars and eighty cents.
+
+So in case one, the stayer loses a dollar twenty. Twelve percent. Not nice, but not a catastrophe. Why so mild? Because the target's owners absorbed most of the cost. They handed over a two thousand dollar business and ended up with shares worth seventeen sixty.
+
+Case two. The target's owners can count. They look in the trust and they say, your shares have four dollars behind them, not ten. So we need five hundred shares, not two hundred. Now the merged company is still worth twenty-two hundred. But there are five hundred and fifty shares. Twenty-two hundred over five fifty is exactly four dollars.
+
+Same SPAC. Same target. Same cash. In case one, the stayer has eight eighty. In case two, four dollars. The whole difference is whether the other side of the table noticed.
+
+And here's the sly part. In case two, what does the press release say? It says the target's owners received five hundred shares, at ten dollars a share. So the headline says this is a five thousand dollar company. A business worth two thousand, announced at five. Nobody had to lie about the business. The ten dollar sticker did all the work. The valuation looks inflated because the currency it's quoted in is inflated.
+
+So now you can understand the debate. Klausner and his coauthors argue that the world looks more like case two. Targets have bankers. They know what's in the trust. So the cost lands mainly on the stayers, and the bad returns after the merger are what you'd expect.
+
+On the other side, Hal Scott and John Gulliver argue that cash per share is the wrong yardstick. Cash is only a small part of the merged company, about seven percent in their median deal. What counts is your ownership stake, and your stake hardly moves. They estimate that the loss to a stayer is closer to five or six percent. And they say the link between cash per share and later returns goes away, statistically, once you control for redemptions and for new money brought in alongside the deal.
+
+How do you weigh that? Few people dispute that the average returns were bad. The dispute is over why. And there's a subtle point in that last claim. Redemptions are one of the main causes of low cash per share. So controlling for redemptions also removes a lot of the thing you were trying to measure. It might mean dilution doesn't matter. Or it might mean that smart investors redeem from bad deals, and both effects travel together. You can't settle that with a regression alone.
+
+But hold on to the structure, because it doesn't depend on who's right. There's a fixed cost. The leavers pay none of it. So it's split between the stayers and the target's owners, and the split depends on who does the arithmetic.
+
+Which brings us to the law.
+
+Part three. A vote that means nothing, and a right that means everything.
+
+Let's go back to the vote. About ninety-eight percent in favor. Normally, if you challenge a merger in Delaware, and the board can say, look, a fully informed, uncoerced majority of shareholders approved this, the court will very often stand back. The owners have spoken.
+
+So what did the owners say here? Think like a hedge fund that bought at launch. You've decided to redeem. You're getting your ten dollars back no matter what. How do you vote? You vote yes. Because you still hold the warrants, and warrants are worthless if there's no merger. You're voting to send other people into a deal you've personally chosen to leave.
+
+In the early version of the modern SPAC, it didn't work that way. If you wanted your money back, you generally had to vote no, and if enough people voted no, the deal died. So redemption and the vote carried the same signal. Around twenty ten, SPACs began cutting that wire. You could vote yes and redeem anyway. It made deals far easier to close. And it made the vote close to meaningless.
+
+The judge in the van case, Travis Laster, put it this way. The voting interest had been decoupled from the economic interest. So the vote got no deference.
+
+If the vote doesn't protect you, what does? The exit. The right to take your ten dollars back. And that right has a strange property. It's only worth as much as the information you have when you use it. A put option doesn't help if somebody has talked you out of exercising it.
+
+That's the insight at the heart of the leading case, from January of twenty twenty-two, about a SPAC called Churchill Capital Three. It raised one point one billion dollars, and merged with a health care cost company called MultiPlan. According to the complaint, MultiPlan's largest customer, about thirty-five percent of its revenue, was building its own competing platform and planning to move its business there. The proxy statement mentioned the customer. It allegedly didn't mention that. Within a month or so of the closing, the stock had fallen from about eleven dollars to about six.
+
+Now, the legal question. Directors normally get the benefit of the doubt. It's called the business judgment rule. Courts don't second-guess a bad decision that was made honestly. The plaintiffs wanted the opposite standard, which is called entire fairness. Under entire fairness, it's the defendants who typically have to prove that both the process and the price were fair. Who carries that burden often decides whether a case dies early, or gets expensive.
+
+What triggers entire fairness? Conflict. And we've already done the arithmetic on that. In a liquidation, the founder shares are worth zero. In a bad merger, they're worth a great deal. So the sponsor gains if you don't redeem, in exactly the situation where you should. The court said that conflict is real, and that merely disclosing the structure in advance doesn't cure it. The sponsor still owes you the material facts when you're deciding whether to leave.
+
+So what was the harm? This is elegant. It isn't that the deal was bad. It's that shareholders were denied an informed choice about their own ten dollars. And that makes the remedy easy to picture. One common theory of damages is simply the trust value, minus what you actually ended up with.
+
+A fair warning about how far that goes. The court was ruling on a motion to dismiss, which means it assumed the complaint was true, and asked only whether the case could go forward. The case then settled, for about thirty-four million dollars. Nothing was ever proven. The same goes for the van case. At that stage, five twenty-five was the plaintiff's arithmetic, not a finding after trial.
+
+But the van case, a year later, pushed the idea one step further. In MultiPlan, the missing fact was about the target. In the van case, part of the missing fact was about the SPAC itself. Cash per share. The court accepted that a shareholder who's told his share is worth ten, when there's less than six behind it, has been told something that may be materially misleading. It's the seven sixty, six, four, one forty table. The law was saying, you might have to show people the table.
+
+Then a flood of copycat suits arrived, and the courts drew a line. In twenty twenty-four, a case about another electric vehicle maker, Canoo, was thrown out. The stock had collapsed, and the sponsor had the usual conflict. But the judge said that isn't enough. The company had changed its business plan after the merger, and the complaint didn't show that the SPAC's board knew, or should have known, before the vote. Delaware's supreme court affirmed it that December.
+
+So the rule, roughly, is this. A conflict plus a bad outcome isn't a case. A conflict, plus a material fact that was knowable and left out when you were deciding whether to redeem, is a case.
+
+Now bring in the federal side, because in twenty twenty-four the Securities and Exchange Commission adopted its own rules, and you can read them as answers to the holes we've just found.
+
+Hole one. Nobody sees the dilution. So the rules now require a table, with the essential version on the cover page of the prospectus, showing what's behind each share if twenty-five percent of the maximum redeems, or fifty, or seventy-five, or all of it. It's our toy table. It's literally the calculation you did ten minutes ago, with the assets behind each share in place of plain cash.
+
+Hole two. Projections. In a traditional I P O, companies almost never publish forecasts of their own revenue, largely because of liability. Federal law has a safe harbor for forward-looking statements, but it excludes I P Os. SPAC deals are technically mergers. So many lawyers took the view that the safe harbor was available, and investors saw five-year revenue charts for companies with no revenue. The new rules take that safe harbor away from SPACs.
+
+Hole three. Who stands behind the document? In an I P O, the company going public signs the registration statement and is on the hook for what's in it. In a SPAC, the shell did the signing, and after the merger the shell is an empty pocket. Now the target company has to sign too, and its directors share the liability.
+
+The common thread is simple. A SPAC merger is an I P O that happens to be shaped like a merger. So treat it like one.
+
+There's a reasonable case against all this. Defenders say that a SPAC offers things an ordinary I P O doesn't. A price negotiated with one party. Speed. A route to market for odd young companies that can't fill a normal order book. They'd add that ordinary I P Os have a hidden cost too, the first-day jump, which is money the company left on the table. And that adults who've been handed full disclosure and a money-back guarantee don't need more protection than that. Critics answer that the protection depends on ordinary holders using an exit that the professionals have always used better. I'll leave you to judge.
+
+So did any of it change the product? Somewhat. The boom peaked in twenty twenty-one, with more than six hundred SPAC launches, raising over a hundred and sixty billion dollars. It collapsed, and now it's back at a smaller scale. A little over a hundred and sixty this year, and about thirty billion dollars. The free ticket is thinner than it was. One recent survey puts it at roughly a quarter of a warrant per share. And redemptions, which were running above ninety percent for much of twenty twenty-three and twenty twenty-four, were still around two thirds at the end of last year.
+
+Put two thirds into the toy, and you land between six dollars and four. The arithmetic hasn't gone anywhere.
+
+Let's recap.
+
+Idea one. Buying a SPAC at launch is close to owning a Treasury bill plus a free option. You can always redeem for the trust value, and if you redeem, you keep the warrant. So the people who fund the shell are mostly not the people who end up owning the company.
+
+Idea two. The founder shares, the fees and the warrants are fixed costs. Anyone who redeems leaves with a full ten dollars and pays none of them. So each departure raises the cost per remaining share. In the toy, seven sixty with nobody leaving, and four dollars when three quarters leave. But who finally bears it depends on the swap. If the target's owners accept the ten dollar sticker, they absorb most of it. If they count the cash and demand more shares, the stayers do.
+
+Idea three. Once you can vote yes and redeem anyway, the vote says nothing. The exit is the protection, and the exit is only as good as the information. So Delaware asks whether a conflicted sponsor left out something material and knowable. And the federal rules put the dilution table in front, and treat the deal like the I P O it really is.
+
+Now, the quiz. Five questions. Pause after each one, and answer out loud if you can.
+
+Question one. A hedge fund buys SPAC units at launch, and has no opinion at all about whether the sponsor will find a good company. Why is that still an attractive trade? Explain what sets its floor, and where its extra return comes from.
+
+Question two. In the toy SPAC, cash per share fell from seven sixty to four dollars as three quarters of the public redeemed. Every one of them took out exactly the ten dollars they put in. So why did the remaining shares lose backing at all?
+
+Question three. A SPAC share has four dollars of cash behind it. Why doesn't that automatically mean the share will be worth four dollars after the merger? Describe the version where the stayers bear nearly all the cost, and the version where the target's owners do. And in the first version, why does the headline valuation come out inflated?
+
+Question four. Ninety-eight percent of the votes favored a merger that turned out terribly. Why did the court give that vote no weight? Use the warrants in your answer, and say what would have made the vote more meaningful.
+
+Question five. Why does the sponsor's payoff create a conflict exactly when the public ought to redeem? And then, given that conflict, why did the MultiPlan claim survive while the Canoo claim was thrown out?
+
+That's the lecture. Reply with your answers when you get a chance, and I'll grade them.
