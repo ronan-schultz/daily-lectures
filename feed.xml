@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 068. Quantum error correction: fixing what you're not allowed to look at</title>
+      <description>How to repair a qubit you can't copy and can't look at, in three ideas: parity checks that reveal the error but not the data, why checking turns continuous drift into a simple yes or no, and the threshold below which adding more bad parts makes a better machine. Ends with what Google's Willow chip really showed, and whether a quantum speedup for Monte Carlo would survive the overhead.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A qubit is spread over three parts, with weight point six on all zeros and weight point eight on all ones, and then the middle part gets flipped. Which two questions do you ask, what answers do you get, and why does asking them not destroy the point six and the point eight?
+2. Why does the three-part code do nothing about sign errors, and in fact make them more likely? And why should you care about a sign that doesn't change the odds of any measurement you make right now?
+3. A badly calibrated pulse tilts a qubit slightly toward being flipped, over and over, always in the same direction. What happens if you never check, and what happens if you check after every pulse? Explain why the outcome is so different.
+4. In the surface code, going up one size makes failure need one more simultaneous fault. Why doesn't that guarantee that bigger is better? Use the two competing effects to explain where the threshold comes from, and what the improvement factor per step is.
+5. Google's long experiment hit an error floor that adding more qubits couldn't get below. Which assumption failed, and what's the parallel with a diversified portfolio? Then say why a square root speedup for Monte Carlo might not survive error correction, even though the speedup itself is real.</description>
+      <itunes:summary>How to repair a qubit you can't copy and can't look at, in three ideas: parity checks that reveal the error but not the data, why checking turns continuous drift into a simple yes or no, and the threshold below which adding more bad parts makes a better machine. Ends with what Google's Willow chip really showed, and whether a quantum speedup for Monte Carlo would survive the overhead.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A qubit is spread over three parts, with weight point six on all zeros and weight point eight on all ones, and then the middle part gets flipped. Which two questions do you ask, what answers do you get, and why does asking them not destroy the point six and the point eight?
+2. Why does the three-part code do nothing about sign errors, and in fact make them more likely? And why should you care about a sign that doesn't change the odds of any measurement you make right now?
+3. A badly calibrated pulse tilts a qubit slightly toward being flipped, over and over, always in the same direction. What happens if you never check, and what happens if you check after every pulse? Explain why the outcome is so different.
+4. In the surface code, going up one size makes failure need one more simultaneous fault. Why doesn't that guarantee that bigger is better? Use the two competing effects to explain where the threshold comes from, and what the improvement factor per step is.
+5. Google's long experiment hit an error floor that adding more qubits couldn't get below. Which assumption failed, and what's the parallel with a diversified portfolio? Then say why a square root speedup for Monte Carlo might not survive error correction, even though the speedup itself is real.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/068-quantum-error-correction.mp3" length="7852845" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-068-quantum-error-correction</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:21:48</itunes:duration>
+      <itunes:episode>68</itunes:episode>
+    </item>
+    <item>
       <title>PM 067. The run on repo, 2008</title>
       <description>The funding machinery behind the 2008 panic in three ideas: how a solvent firm with overnight funding can be killed by lenders leaving, why a small rise in haircuts forces huge sales, and what the evidence says about who actually ran, including why the famous run-on-repo account turned out to be incomplete.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Fri, 20 Nov 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:22:48</itunes:duration>
       <itunes:episode>9</itunes:episode>
-    </item>
-    <item>
-      <title>PM 008. Milgram and the Stanford Prison Experiment: what they showed, and what they didn't</title>
-      <description>Milgram's obedience studies and their two dozen variations, what the Yale archives revealed (improvised prods, partial disbelief, a direct order that failed), why the Stanford Prison Experiment's famous conclusion collapsed, the BBC Prison Study and truncated replications, and engaged followership as the rival theory.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Across Milgram's variations, obedience ranged from nearly everyone to nearly no one. Pick three of the variations and explain what each one changed, and what that pattern tells you that a single headline number cannot.
-2. Perry and colleagues found that participants who believed the learner was really in pain were more likely to defy the experimenter. Explain why that finding pushes the headline obedience rate in a particular direction, and why a post-experiment questionnaire is still weak evidence on its own.
-3. The fourth prod, 'you have no other choice, you must go on', was the only direct order in Milgram's script, and it was the least effective. Why is that a problem for the agentic state theory, and how does engaged followership explain it?
-4. Explain why the Stanford Prison Experiment, as run, could not support its famous conclusion that roles spontaneously turn ordinary people cruel. Name both a design flaw and something specific the archives revealed.
-5. In the BBC Prison Study, tyranny eventually became a live possibility, but not the way Stanford suggested. What was the mechanism there, and how does it differ from the claim that a role by itself corrupts the person who plays it?</description>
-      <itunes:summary>Milgram's obedience studies and their two dozen variations, what the Yale archives revealed (improvised prods, partial disbelief, a direct order that failed), why the Stanford Prison Experiment's famous conclusion collapsed, the BBC Prison Study and truncated replications, and engaged followership as the rival theory.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Across Milgram's variations, obedience ranged from nearly everyone to nearly no one. Pick three of the variations and explain what each one changed, and what that pattern tells you that a single headline number cannot.
-2. Perry and colleagues found that participants who believed the learner was really in pain were more likely to defy the experimenter. Explain why that finding pushes the headline obedience rate in a particular direction, and why a post-experiment questionnaire is still weak evidence on its own.
-3. The fourth prod, 'you have no other choice, you must go on', was the only direct order in Milgram's script, and it was the least effective. Why is that a problem for the agentic state theory, and how does engaged followership explain it?
-4. Explain why the Stanford Prison Experiment, as run, could not support its famous conclusion that roles spontaneously turn ordinary people cruel. Name both a design flaw and something specific the archives revealed.
-5. In the BBC Prison Study, tyranny eventually became a live possibility, but not the way Stanford suggested. What was the mechanism there, and how does it differ from the claim that a role by itself corrupts the person who plays it?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/008-milgram-stanford-prison.mp3" length="8317245" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-008-milgram-stanford-prison</guid>
-      <pubDate>Thu, 19 Nov 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:23:06</itunes:duration>
-      <itunes:episode>8</itunes:episode>
     </item>
   </channel>
 </rss>

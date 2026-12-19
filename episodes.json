@@ -1003,5 +1003,20 @@
       "Gorton and Metrick saw haircuts soar; other researchers saw haircuts barely move, even at Lehman. How can both be right? Say who was lending to whom in each case, and why those two kinds of lenders behave differently.",
       "Why might giving a money market fund the power to block withdrawals make a run more likely rather than less? And why does a lender of last resort work differently on the same problem?"
     ]
+  },
+  {
+    "number": 68,
+    "slug": "068-quantum-error-correction",
+    "title": "Quantum error correction: fixing what you're not allowed to look at",
+    "series": "morning",
+    "date": "2026-12-19",
+    "summary": "How to repair a qubit you can't copy and can't look at, in three ideas: parity checks that reveal the error but not the data, why checking turns continuous drift into a simple yes or no, and the threshold below which adding more bad parts makes a better machine. Ends with what Google's Willow chip really showed, and whether a quantum speedup for Monte Carlo would survive the overhead.",
+    "questions": [
+      "A qubit is spread over three parts, with weight point six on all zeros and weight point eight on all ones, and then the middle part gets flipped. Which two questions do you ask, what answers do you get, and why does asking them not destroy the point six and the point eight?",
+      "Why does the three-part code do nothing about sign errors, and in fact make them more likely? And why should you care about a sign that doesn't change the odds of any measurement you make right now?",
+      "A badly calibrated pulse tilts a qubit slightly toward being flipped, over and over, always in the same direction. What happens if you never check, and what happens if you check after every pulse? Explain why the outcome is so different.",
+      "In the surface code, going up one size makes failure need one more simultaneous fault. Why doesn't that guarantee that bigger is better? Use the two competing effects to explain where the threshold comes from, and what the improvement factor per step is.",
+      "Google's long experiment hit an error floor that adding more qubits couldn't get below. Which assumption failed, and what's the parallel with a diversified portfolio? Then say why a square root speedup for Monte Carlo might not survive error correction, even though the speedup itself is real."
+    ]
   }
 ]

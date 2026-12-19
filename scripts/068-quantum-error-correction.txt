@@ -1,0 +1,173 @@
+Here is a repair job. Somewhere inside a machine there is a part that breaks about once every thousand times you use it. You need to use it a trillion times. You can't make it better. You can't make a backup copy, because the laws of physics forbid copying. And you're not allowed to look at it, because looking at it destroys it.
+
+Fix it anyway.
+
+That is the problem of quantum error correction, and for a while in the nineteen nineties, serious physicists thought it was hopeless. Peter Shor had just shown that a quantum computer could factor large numbers. The skeptics answered that it didn't matter, because no such machine could ever hold itself together long enough to finish. Then, about a year later, Shor himself published a way to do the repair.
+
+The repair is one of the cleverest ideas in computer science, and the surprising thing is that it isn't hard to follow. You need almost no physics. You need the idea of a parity check, the idea of a majority vote, and a bit of patience.
+
+When we did error-correcting codes, back in episode eleven, the quantum version got about two minutes. Today it gets the whole episode. Three ideas.
+
+Part one: how to find an error without looking at the data. Part two: why an infinite range of tiny errors turns into a simple yes or no. And part three: the threshold, the tipping point where adding more unreliable parts makes the whole machine more reliable instead of less. In that part we'll look at what the hardware has really achieved, and we'll ask an honest question about whether any of this would help you price a derivative. Then a recap and five questions.
+
+Part one. Finding the error without looking.
+
+First we need to say what a qubit is, and we'll keep it as plain as possible.
+
+An ordinary bit is zero or one. A qubit carries two numbers at once: a weight on zero, and a weight on one. When you measure it, you get a plain zero or a plain one, and the chance of each is the weight squared.
+
+Let's fix an example and keep it for the whole episode. Weight zero point six on zero. Weight zero point eight on one. Square them. Point six squared is thirty-six percent. Point eight squared is sixty-four percent. They add up to a hundred percent, as they must. So if I measure this qubit, I get zero about a third of the time, and one about two thirds of the time.
+
+Now, so far that sounds like a biased coin. There are two things that make it different.
+
+The first: measurement is destructive. Before I look, the qubit holds two weights. After I look, it holds just the answer. If I saw a one, then the qubit is now simply a one. The point six and the point eight are gone, and nothing can bring them back. And those weights were the computation. That was the thing I was trying to protect.
+
+The second: the weights can be negative. Point six and minus point eight is a legitimate qubit. If you square the weights, you get the same thirty-six and sixty-four percent. So if you measure right now, you can't tell the difference. But later in the computation, the weights get added together, and then the sign matters enormously. Two positive weights reinforce. A positive and a negative cancel. That cancelling is called interference, and it's where every quantum speedup comes from. So the sign is part of the data too. Keep that in mind. It will come back.
+
+Now let's try to protect this thing.
+
+In the ordinary world, you'd use repetition. Want to store a zero safely? Store three zeros. If one of them gets corrupted, you look at all three, take a majority vote, and fix the odd one out.
+
+With a qubit, both halves of that seem to fail. You can't make three copies of an unknown qubit. And you can't look at them to take the vote.
+
+So here is the first move. Instead of copying the qubit, you spread it. You take three physical qubits, and you build one joint state. Weight point six on the pattern zero, zero, zero. Weight point eight on the pattern one, one, one.
+
+Is that cheating? Is that just three copies? No, and the difference is worth a moment. Suppose I really had three separate copies of the original. If I measured them one at a time, I'd get zero from some and one from others. All eight patterns could show up. In the spread-out version, only two patterns can ever show up: all zeros, or all ones. No single one of the three holds the weights. The weights belong to the group. There's one qubit's worth of information there, stored in the agreement between three parts.
+
+And that gives us something to check. The parts are supposed to agree.
+
+Now let an error strike. The middle qubit gets flipped. Zero becomes one, and one becomes zero. What happens to the state? The pattern zero, zero, zero turns into zero, one, zero. The pattern one, one, one turns into one, zero, one. So the weight of point six now sits on zero, one, zero, and the weight of point eight sits on one, zero, one.
+
+Here is the key question. What can we ask about this damaged state, that tells us about the error, and doesn't tell us about the data?
+
+Ask this: do the first and second qubits agree? Not, what are they. Only, are they the same.
+
+Look at the two patterns. In zero, one, zero, the first two are different. In one, zero, one, the first two are also different. So whichever pattern you're in, the answer is the same: they differ. The answer is certain. And because both patterns give the same answer, learning it tells you nothing at all about which pattern you're in.
+
+Now ask the second question: do the second and third agree? Zero, one, zero: they differ. One, zero, one: they differ. Again, certain, and again silent about the data.
+
+So we've learned two things. The first pair disagrees, and the second pair disagrees. Which qubit could be responsible for both? The one they have in common. The middle one. So flip the middle one back. The state is once again point six on all zeros, and point eight on all ones. Fixed. And at no point did we, or the machine, find out anything about the point six and the point eight.
+
+Those agree-or-disagree answers are called the syndrome, like the symptoms of a disease. Let's run through the whole table, since it's only four rows. Both pairs agree: nothing is wrong. Only the first pair disagrees: it's the first qubit. Only the second pair disagrees: it's the third. Both disagree: it's the middle. Two yes-or-no questions, four possible answers, four situations. It fits exactly.
+
+Let me say it a second way, with a finance picture. Think of three custodians who each hold a sealed record of the same trade. You're the auditor, and you're not allowed to know the trade. But you can put any two of the envelopes in a machine, and the machine lights up green if the contents match, and red if they don't. You can find out which custodian has the bad record, and have it corrected, and you can truthfully swear you never learned a thing about the trade.
+
+Why does measurement not wreck the data here, when it wrecked it before? Because measurement destroys only what it reveals. A measurement forces the qubits to settle on an answer to the question you asked. Ask, "are you zero or one?" and they must choose, and the weights are gone. Ask, "do you match?" and both patterns already agree on the answer. There's nothing to choose. Nothing is disturbed.
+
+That also explains what is so dangerous about the outside world. People say that quantum states are fragile, as if they were made of glass. It's more precise to say that they're secrets. If a stray photon bounces off the qubit, and leaves carrying any trace of whether it was a zero or a one, then the environment has measured it. Nobody needs to read the photon. The information got out, and that's enough. Physicists call this decoherence. You could call it a leak.
+
+Now, the catch. Remember the sign. Another thing that can happen to a qubit is that the sign on the one flips. Point six and point eight turn into point six and minus point eight. In our three-qubit code, do the checks notice? All zeros still matches. All ones still matches. Every light is green. The code can't see it at all.
+
+In fact, we've made that problem worse. A sign error on any one of the three flips the sign of the whole pattern. So we have three places for it to happen instead of one. We've bought protection against flips, and paid for it with exposure to sign errors.
+
+The way out is a second family of checks. There's a way of looking at qubits in which signs and values trade places, so a sign error looks like a flip, and you can compare neighbors for signs in just the way we compared them for values. You need a layout where you can run both families of checks without them disturbing each other.
+
+The most popular layout is called the surface code. Picture a chessboard, seven squares by seven. On each of the forty-nine squares sits a data qubit. In between them sit forty-eight check qubits, each one touching only its nearest neighbors. Half of the checks ask about values. The other half ask about signs. Forty-nine data qubits, forty-eight yes-or-no checks. Each check pins down one degree of freedom. So what's left over, unpinned, is exactly one. That one is your protected qubit. It isn't located on any square. It's the one thing about the board that the checks never ask about.
+
+That is the first idea. Never ask about the data. Ask only whether the parts agree.
+
+Part two. Why tiny errors turn into yes or no.
+
+There's an objection here that worried people a great deal, and it's a good one.
+
+An ordinary bit can only go wrong in one way. It flips. But a qubit carries weights, and weights are continuous. They can drift by a tiny amount. Point six can become point six one. A control pulse can be one percent too strong, every single time. How can a code made of yes-or-no checks handle an error that's one percent of a flip?
+
+It's the reason analog computers lost to digital ones. In an analog machine, a voltage stands for a number. Each step adds a little error. Nothing can tell a slightly wrong voltage from a slightly different right one. So errors pile up. Digital machines win because every voltage gets snapped back to the nearest legal level, zero or one, at every step. The small errors are erased before they can add up.
+
+Quantum weights look analog. So the fear was that quantum computers would die the same death.
+
+Let's see what really happens. Take our three qubits, point six on all zeros, point eight on all ones. Now give the middle qubit a small nudge. Not a flip. A slight tilt toward being flipped.
+
+What does a slight tilt mean? In quantum mechanics, it has a precise meaning. The state becomes a combination. A lot of weight on "nothing happened," plus a little weight on "the middle one flipped." Let's say the weight on the flipped part is one tenth. Remember that probabilities are weights squared. One tenth squared is one percent.
+
+Now run the checks. Do the first and second agree? Do the second and third agree?
+
+This time, the two parts of the state give different answers. The "nothing happened" part says: they agree. The "flipped" part says: they disagree. So the measurement has to choose. Ninety-nine percent of the time, the answer comes out "all agree." And when it does, the flipped part is gone. Not small. Gone. The state is back to exactly point six and point eight. The act of checking has erased the error.
+
+And the other one percent of the time? The answer comes out "both pairs disagree." And now the "nothing happened" part is gone, and you have a complete, total flip of the middle qubit. That sounds worse. But it's an error we know how to fix. The lights say it's the middle one. Flip it back. Also perfect.
+
+So look at what the check did. It took an error that was one percent of the way to a flip, and turned it into a question: did it flip, or not? It forced a continuous error to become a discrete one. And discrete errors are precisely what the code can handle.
+
+Here it is the second way. Measurement was the villain of part one. It destroys weights. But the trick is to aim it. We set up the checks so that the only weights they can destroy are the weights of the error. The data is never asked about, so the data is untouched. The error is asked about, so the error collapses. The same violent act that ruins your computation, pointed at a different target, cleans it.
+
+How much does this matter? Let's do the comparison with numbers. Suppose the same nudge happens ten times in a row, always in the same direction, because some pulse is badly calibrated.
+
+Without checks, the weights add up. One tenth, ten times over, is a weight of roughly one. If you do the trigonometry properly, after ten nudges the chance that the qubit reads as flipped is about seventy percent. The qubit is basically ruined.
+
+With a check after every nudge, the weight never gets to accumulate. Every time, it's wiped back to zero. So you have ten separate one percent chances of a flip. About a ten percent chance that it happens at all during the run. And each time it does happen, you see it, and you fix it.
+
+Seventy percent ruined, against ten percent flagged and repaired. The difference is that weights add, and then you square. Probabilities just add. Checking early means you square while the number is still small.
+
+There's one more consequence, and it's the reason the whole theory is manageable. You don't have to design the code against every possible kind of damage. Any error on one qubit, of any size, can be written as a combination of just four things. Nothing. A flip. A sign change. Or both. And the checks force a choice among those four. So a code that can repair flips and sign changes can repair anything that happens to a single qubit. Drift, leaks to the environment, sloppy pulses. All of it.
+
+Part three. The threshold.
+
+So far I've assumed there's at most one error, and that the checks themselves work perfectly. Neither is true. The checks are made out of the same bad parts. Every time you add protection, you also add more things that can break. So does it ever pay?
+
+Start with an ordinary majority vote. Say each part fails ten percent of the time, independently. With three parts, the vote goes wrong if at least two fail. The chance of that is about two point eight percent. With five parts, it's under one percent. With seven, about a quarter of a percent. Each time you add two parts, the failure rate drops by a factor of about three.
+
+Now say each part fails sixty percent of the time. Three parts: the vote fails sixty-five percent of the time. Twenty-five parts: about eighty-five percent. You've added parts, and it got worse.
+
+On one side of a line, redundancy pushes you toward perfect. On the other, it pushes you toward certain failure. For a pure majority vote with perfect counting, the line is at fifty percent. That's all a threshold is. It's the error rate at which getting bigger stops helping and starts hurting.
+
+For a real quantum code, where the checks are also faulty, the line is far lower. For the surface code, it's around one percent per operation. Let's see where a number like that comes from, because you can get the logic without any heavy math.
+
+The size of the code is measured by its distance. That's the side of the chessboard. Distance three, distance five, distance seven. For the code to fail, errors have to line up in a chain, long enough to fool the checks into making the wrong repair. Think of it as needing a majority of the squares along a line. At distance three, two faults can do it. At distance five, it takes three. At distance seven, four. Each step up in size demands one more simultaneous fault.
+
+One more fault is expensive for nature. If faults happen one time in a thousand, then demanding one more of them makes failure a thousand times less likely. That's the benefit.
+
+But there's a cost. A bigger board has more places where things can line up badly. Say that each step up multiplies the number of bad arrangements by about a hundred. That's the rough size of it for the surface code.
+
+Now put the two together. A thousand times rarer, with a hundred times more ways to happen. Net result: each step up makes you ten times better. And you can repeat that step as often as you like. Ten, a hundred, a thousand, ten thousand. The size of the board grows gently, and the error rate falls exponentially.
+
+Now make the parts worse. Faults one time in a hundred. Each step is a hundred times rarer, with a hundred times more ways. Net result: nothing. You're running to stand still. That's the threshold. And with faults at two in a hundred, every step makes you twice as bad.
+
+So here's the rule in words. The improvement factor per step is the threshold error rate, divided by your actual error rate. Being a little below the threshold gets you a little bit of improvement. Being ten times below gets you a factor of ten, every step, forever.
+
+So where is the hardware? The landmark result came from Google, in a paper published in Nature at the end of twenty twenty-four, with a chip called Willow. They built the chessboard at distance three, then five, then seven, on the same kind of hardware. And the error rate went down at each step, by a factor of about two point one. That's it. That's the headline. Not a computation. Just the fact that bigger was better.
+
+At distance seven, with about a hundred physical qubits, the protected qubit failed about one time in seven hundred, per round of checks. And it lived more than twice as long as the best single physical qubit on the chip. The whole was finally better than its best part.
+
+Now be careful, because the popular version says this problem is solved. One failure in seven hundred rounds sounds good until you learn that a round takes about a millionth of a second. After a thousandth of a second, the qubit is close to a coin flip. Useful algorithms might need an error rate of one in a million, or one in a trillion.
+
+So use our rule and see what it costs. The factor is about two per step. To get from one in seven hundred down to one in a million, you need about ten more steps. The Google team worked this out: distance twenty-seven, and roughly fifteen hundred physical qubits, to make one good logical qubit. If you push the same arithmetic on to one in a trillion, I get a board about sixty-two on a side, and nearly eight thousand physical qubits for each logical one.
+
+Now suppose instead you improve the parts, so that the factor is ten per step instead of two. Then one in a trillion needs a distance of only about twenty-five, and about thirteen hundred physical qubits. Making the parts about five times better made the machine six times smaller. So when you see a headline about the number of qubits on a chip, it's the wrong number to look at first. Ask about the factor per step. A thousand qubits above the threshold are worth less than a hundred below it.
+
+There's an assumption buried in all of this, and you of all people should be suspicious of it. I said that demanding one more fault makes failure a thousand times rarer. That's only true if the faults are independent.
+
+You know this story. It's the story of a diversified portfolio, and of the senior tranche of a mortgage bond. Multiply enough small independent probabilities and you can prove that almost anything is safe. Then one common cause hits everything together, and the multiplication was never valid.
+
+It happens here too. In the same work, the team ran a simpler code, one that only protects against flips, and pushed it to distance twenty-nine. The theory said the errors should keep falling. Instead, they hit a floor, around one in ten billion. About once an hour, something hit a whole group of qubits at the same time. In the paper, they said they didn't yet understand the cause. The lesson is general. Redundancy kills independent errors. It does nothing about common ones.
+
+Last thing. What would this do for you? The quantum application that gets pitched to finance most often is Monte Carlo. You know the classical rule. Ten times more precision takes a hundred times more paths. A quantum algorithm can, in principle, do it with ten times more steps instead of a hundred. So for an accuracy where you'd need a million paths, the quantum version needs something like a thousand repetitions. That's a genuine, proven, square root speedup.
+
+But now put in the cost of error correction. Every single logical operation takes many rounds of checking, and those rounds take time. A classical chip does an operation in under a billionth of a second, and you can run your million paths on thousands of cores side by side. The quantum repetitions have to run one after another, on the same protected qubits.
+
+One careful study, with authors from Goldman Sachs and IBM, looked at pricing some real exotic derivatives. They estimated about eight thousand logical qubits, and about fifty million of the slow operations in sequence, and they said that to beat classical machines, the whole thing would have to finish in around a second. Suppose each of those operations takes ten millionths of a second, which is a common planning figure. Fifty million of them takes more than eight minutes. So it's off by a factor of hundreds, on a machine that doesn't exist yet.
+
+A separate analysis from Google's researchers reached the general version of that conclusion. On early error-corrected machines, a square root speedup will probably get eaten by the overhead. You want a bigger advantage than that. Factoring has one, so it can afford the overhead. Monte Carlo, for now, can't.
+
+Will it stay that way? The overhead is falling. Estimates for breaking standard encryption have dropped from twenty million qubits to under one million, and this year one group claimed under a hundred thousand. Those are calculations on paper, though, not machines.
+
+Let's recap.
+
+One. You can't copy a qubit, and you can't look at it. So you spread it across several parts, and you only ask whether the parts agree. Both branches of the data give the same answer, so the answer tells you where the error is and nothing about the data. Because signs matter as much as values, you need two families of checks.
+
+Two. A small drift is a combination of "nothing happened" and "a flip happened." Checking forces a choice. Usually the error vanishes. Occasionally it becomes a full flip, which you can see and repair. So checking turns analog errors into digital ones, and stops them from piling up.
+
+Three. The threshold. Each step up in size demands one more simultaneous fault, but offers more ways to go wrong. Below the threshold, the first effect wins, and errors fall exponentially. Above it, the second wins. The improvement per step is the threshold divided by your actual error rate. And all of it depends on the faults being independent.
+
+Now the quiz. Five questions. Pause after each one and answer out loud.
+
+Question one. A qubit is spread over three parts, with weight point six on all zeros and weight point eight on all ones, and then the middle part gets flipped. Which two questions do you ask, what answers do you get, and why does asking them not destroy the point six and the point eight?
+
+Question two. Why does the three-part code do nothing about sign errors, and in fact make them more likely? And why should you care about a sign that doesn't change the odds of any measurement you make right now?
+
+Question three. A badly calibrated pulse tilts a qubit slightly toward being flipped, over and over, always in the same direction. What happens if you never check, and what happens if you check after every pulse? Explain why the outcome is so different.
+
+Question four. In the surface code, going up one size makes failure need one more simultaneous fault. Why doesn't that guarantee that bigger is better? Use the two competing effects to explain where the threshold comes from, and what the improvement factor per step is.
+
+Question five. Google's long experiment hit an error floor that adding more qubits couldn't get below. Which assumption failed, and what's the parallel with a diversified portfolio? Then say why a square root speedup for Monte Carlo might not survive error correction, even though the speedup itself is real.
+
+That's the episode. Reply with your answers whenever you're ready.
