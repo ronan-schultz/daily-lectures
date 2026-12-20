@@ -1033,5 +1033,20 @@
       "Ninety-eight percent of the votes favored a merger that turned out terribly. Why did the court give that vote no weight? Use the warrants in your answer, and say what would have made the vote more meaningful.",
       "Why does the sponsor's payoff create a conflict exactly when the public ought to redeem? Given that conflict, why did the MultiPlan claim survive while the Canoo claim was thrown out?"
     ]
+  },
+  {
+    "number": 70,
+    "slug": "070-cointegration-and-spurious-regression",
+    "title": "Cointegration: the drunk, her dog, and a t-statistic that lies",
+    "series": "morning",
+    "date": "2026-12-20",
+    "summary": "Why two unrelated random walks look strongly related, and why more data makes it worse; the special case where wandering prices really are tied together, and how that differs from correlation; and why tests for mean reversion are tilted toward yes, worked out by hand with two coin flips.",
+    "questions": [
+      "Two completely unrelated random walks have a correlation of about a half. You extend the sample from one year to ten years. What happens to the typical size of the correlation, and what happens to the t-statistic? Explain why they behave so differently.",
+      "Two stocks have a ninety percent correlation in daily returns. Why might the spread between them still be a hopeless mean reversion trade? What single property of the private shocks decides it?",
+      "Suppose two series really are cointegrated, and to be safe, you regress only daily changes on daily changes. What information have you thrown away, and why would you have lost nothing if the two series had been unrelated walks?",
+      "In the two coin flip example, why does the regression of the change on the level suggest mean reversion, even though the coin is fair? And why does estimating the hedge ratio from the same data mean you need an even stricter cutoff?",
+      "A colleague has two years of data on a spread that he thinks takes about three months to close half its gap. The test doesn't reject, so he suggests switching from daily to one-minute data to get more power. Why won't that help much, and what would?"
+    ]
   }
 ]

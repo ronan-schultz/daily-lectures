@@ -1,0 +1,149 @@
+In 1926, a British statistician named Udny Yule published a correlation of zero point nine five. One series was the share of marriages in England and Wales that took place in the Church of England. The other was the death rate. Forty-six years of data, from 1866 to 1911. As church weddings declined, people died less.
+
+By the standard formula, a correlation that strong is nowhere near luck. The formula says it is overwhelming evidence.
+
+And of course it is nonsense. Yule called it exactly that. His paper is about nonsense correlations, and his question was a good one: why do we sometimes get them? Not "what is the hidden common cause." He wanted to know why the arithmetic itself, done correctly, so often produces huge correlations between series that have nothing to do with each other.
+
+That question sat half answered for decades. When the answer finally came together, it did two things. It explained why a large share of regressions on economic data were meaningless. And it revealed the one special case where a regression on wandering prices means something real, and something you can trade. That special case is called cointegration, and Clive Granger shared a Nobel Prize for it.
+
+Here is the roadmap. Three ideas. Part one: why two unrelated random walks look related, and why collecting more data makes the problem worse, not better. Part two: cointegration itself, what it is, how it differs from correlation, and the pull that has to exist if it is real. Part three: how you test for it, and why a test on a pure random walk is tilted toward telling you that it reverts. We'll work that one out by hand with two coin flips. Then a recap and five questions.
+
+Part one. Why unrelated walks look related.
+
+Start with a random walk, because it's the basic model for a price. Today's level equals yesterday's level plus a fresh, unpredictable step. The steps are independent. But the levels are not. Today's level contains every step that ever happened. Yesterday's level contains all of them but one. So two neighboring levels are nearly the same number.
+
+Keep that in mind, and take two walks. Completely separate coins. One coin drives the first walk, another coin drives the second. Two hundred and fifty days each. Now compute the correlation between the two levels.
+
+The true relationship is nothing. So you'd expect a correlation near zero, with an error of around one over the square root of two hundred and fifty, about six percent. That's the textbook answer for independent observations.
+
+The actual answer is wildly different. I simulated this ten thousand times before writing this episode. The typical size of the correlation, its standard deviation, is about one half. Not six percent. Fifty. In four runs out of ten, two completely unrelated walks had a correlation stronger than a half, one way or the other.
+
+So why? Here's the intuition. Think about what a walk looks like on a chart. It doesn't jiggle around a level. It drifts, in long slow swings. Maybe it's mostly up for the first half of the year and mostly down for the second. If you stand back and squint, the whole year is one or two big moves, plus small wiggles on top.
+
+Now do the same for the other walk. One or two big moves. When you correlate them, you are really asking: did the big moves happen to line up? And with only one or two big moves on each side, there's an excellent chance they line up, or line up in reverse, by pure accident.
+
+You have two hundred and fifty data points. But you don't have two hundred and fifty pieces of evidence. You have about two or three.
+
+That isn't just a figure of speech. You can make it exact, and you already know the tool, because it's principal components. Take a random walk, subtract its average, and break it into waves, from slowest to fastest. The slowest wave is a single half swing across the entire sample: start high, end low, or the reverse. How much of the walk's variance is in that one slow shape? About sixty-one percent. The next wave gets fifteen percent. The one after that, about seven. So three slow shapes carry more than eighty percent of everything. Two walks are, to a good approximation, two short lists of three numbers. Of course they often look correlated.
+
+Now here's the catch, and it's the part that surprises people. What if you get more data? Four years instead of one. Forty years. Surely the accident washes out?
+
+It doesn't. A random walk looks the same at every scale. Take a forty-year walk, shrink the chart down to the width of a one-year chart, rescale the height, and you can't tell which is which. It still has one or two big moves. They're just bigger and longer. Those wave percentages, sixty-one, fifteen, seven, don't depend on the length of the sample at all. So the typical correlation between unrelated walks stays around one half. Forever.
+
+Meanwhile, what does the t-statistic do? The t-statistic believes every row is a fresh observation. So it takes the correlation and multiplies it, roughly, by the square root of the number of rows.
+
+Let's run the numbers. Suppose your two unrelated walks happen to have a correlation of one half, which is utterly ordinary. With twenty-five rows, the t-statistic comes out near two point eight. With two hundred and fifty rows, about nine. With twenty-five hundred rows, about twenty-nine. Same amount of real evidence, which is none. The correlation hasn't moved. Only the row count changed, and the formula gave you credit for every row.
+
+Say that a second way. Normally, under the null of no relationship, the correlation shrinks like one over the square root of the sample, and the t-statistic multiplies by the square root of the sample, and the two cancel. That cancellation is the whole reason a cutoff of two works at any sample size. With random walks, the first half of the cancellation never happens. The correlation refuses to shrink. The multiplier keeps growing. So the t-statistic grows without limit.
+
+In my simulation, with the usual cutoff of about two, unrelated walks were declared significantly related sixty-seven percent of the time with fifty observations, eighty-five percent with two hundred and fifty, and ninety-five percent with twenty-five hundred. More data, more false confidence. Granger and his colleague Paul Newbold published this experiment in 1974. With series of length fifty, they found false rejections about three quarters of the time, and they warned economists that a lot of impressive published regressions might be exactly this. They called it spurious regression.
+
+Where's the bug, precisely? It isn't in the fitted line. Least squares did its job. The bug is in the standard error. The standard error formula assumes the leftovers, the residuals, are independent from row to row. Here they aren't. If two walks are unrelated, then whatever you subtract, the leftover is still a wandering walk. Wrong today means wrong tomorrow, in the same direction, by almost the same amount. So there's a diagnostic. Look at the residuals. If they wander, the t-statistic is fiction.
+
+The quick fix is to stop using levels and use changes. Regress daily moves on daily moves. The steps really are independent, so every row counts again. When I ran the same simulation on changes, the false alarm rate went back to five percent, where it belongs. This is why you do statistics on returns and not on prices.
+
+So are we done? Use changes, never levels, go home? For a long time, that was the advice. But it throws something away. And that's part two.
+
+Part two. The drunk and her dog.
+
+There's a well-known teaching story, from an economist named Michael Murray. A drunk woman leaves a bar and wanders. Her path is a random walk. If you want to guess where she'll be in an hour, your best guess is where she is now, and your error grows the longer you wait. A dog wanders out too. Also a random walk. If they are strangers, then knowing where she is tells you nothing about where the dog is, and the distance between them can become anything at all.
+
+But suppose it's her dog. No leash. It chases smells, it goes its own way. But every so often she calls, and it turns back toward her. Or she hears a bark, and she turns toward it. Now each path, on its own, is still a wander. You can't predict where either one will be. But the distance between them is a different kind of object. It stretches and it shrinks, and it stays bounded in a loose sense. It keeps coming home.
+
+That's cointegration. Each series wanders, but some fixed combination of them doesn't. The combination hovers around a stable level.
+
+Granger got there by being wrong. The econometrician David Hendry told him that the difference between two wandering series might itself be stable. Granger didn't believe it, and he set out to prove that it couldn't happen. He ended up proving that it could.
+
+Let's build one, because the mechanism is very simple. Take one hidden random walk. Call it the common factor. Build stock A as the common factor plus some noise that always dies away. Build stock B as two times the common factor, plus its own noise that dies away. Both stocks inherit the walk, so both wander.
+
+Now hold one share of B and short two shares of A. What's left? Two times the common factor, minus two times the common factor. The wander cancels, exactly. All that remains is noise that dies away. That two-to-one ratio is called the hedge ratio, or, in the textbook phrase, the cointegrating coefficient.
+
+You've seen this move before. In the very first episode, every GPS satellite measurement contained the same unknown error from your receiver's cheap clock. Take the difference of two satellites and the clock error vanishes, whatever its size. Same here. You never have to measure the common factor. You never have to predict it. If it enters both sides in a known proportion, the right subtraction removes it.
+
+And now compare that with the stranger's dog. Two walks driven by two separate factors. You can pick any hedge ratio you like. You'll never cancel two independent wanders with one subtraction. Something always survives, and what survives is a walk.
+
+So cointegration is a strong claim. It says the two series share all of their permanent movement, up to a ratio. Every shock that never goes away hits both.
+
+Now the confusion that costs people money. Cointegration is not high correlation. They're different properties, and you can have either one without the other. Let me show you both cases.
+
+Case one: highly correlated, not cointegrated. Two stocks in the same industry. Each day, both get hit by a shared industry shock, about one percent in size. And each also gets its own private shock, about a third of a percent, and that private shock is permanent. A lawsuit. A new product. It moves the price and it stays.
+
+The correlation of daily returns is ninety percent. Beautiful pair, on paper. But look at the spread. The shared shock cancels, and what's left is the difference of the private shocks, just under half a percent a day. And those are permanent, so they pile up. After a year, the typical gap between the two is about seven and a half percent, and after two years more than ten. Nothing ever pulls it back. The spread is a random walk. Put on a trade because the gap is wide, and you're betting on a coin.
+
+Case two: barely correlated, and perfectly cointegrated. Two prices share the same underlying walk, with steps of about a dollar a day. But each price also has its own temporary bounce, about two dollars, redrawn from scratch every day. The bounce swamps the daily moves. If you work out the correlation of the daily changes, it's about one ninth. Eleven percent. You'd throw that pair out of any screen based on return correlation. Yet the gap between them is nothing but the two bounces. It never grows. A year from now, ten years from now, it's still typically around three dollars.
+
+So here's the distinction in one line. Correlation of returns asks whether they move together today. Cointegration asks whether the differences ever get erased. One is about the size of the private shocks. The other is about whether private shocks are permanent.
+
+And that leads to the deepest part, which is the error correction idea. If a gap always closes, somebody has to close it. So the size of today's gap must predict somebody's move tomorrow.
+
+Let's do a concrete one. The hedge ratio is two, and fair alignment is when B equals two times A. Today A is at fifty, so B ought to be at a hundred. But B is at a hundred and four. The gap is four dollars. Suppose one tenth of the gap closes each day, on average. Tomorrow the expected gap is three sixty. The day after, three twenty-four. It takes between six and seven days to lose half. That's the half-life, and it's the number a trader cares about most, because it sets how long capital is tied up.
+
+Now write tomorrow's move in B in words. It's two times tomorrow's move in A, minus one tenth of today's gap, plus a fresh surprise. That middle term is the error correction term. Granger and Robert Engle proved that this always goes together. If two series are cointegrated, there must be a pull like that in at least one of them. And if there's a pull like that, they're cointegrated. Two descriptions of the same thing.
+
+Notice what that says about the quick fix from part one. When you regress only changes on changes, the gap isn't in the equation. You've kept how they move together, and you've thrown away how far apart they've drifted. For unrelated walks, you lost nothing, because there was no memory to lose. For a cointegrated pair, you deleted the only predictable piece.
+
+And notice the "at least one of them." The pull doesn't have to be shared. Maybe the dog does all the returning, and the drunk never looks back. In a futures and cash pair, or two listings of the same share, you can ask which side does the adjusting. The side that adjusts is following. The side that doesn't is where the price is really being set.
+
+Part three. Testing, and the two coin flips.
+
+So you have a pair, and you want to know whether the spread really comes home. The natural test is simple. For each day, record two things: the level of the spread, and its next change. If there's a pull, then high levels should be followed by falls, and low levels by rises. So regress the change on the level. A negative slope means reversion. Compute the t-statistic. If it's below about minus one point six five, the usual one-sided five percent cutoff, declare victory.
+
+It sounds airtight. It's badly wrong, and here's a way to see it with nothing but two coin flips.
+
+Take the purest random walk there is. Start at zero. Flip a fair coin: heads, up one. Tails, down one. Flip again. That's the whole history. Two steps. The true slope is zero, because the next flip doesn't care where you are.
+
+Now list the four possible paths, and fit the line to each. Each path gives you two points. The first point: you were at level zero, and here's the change that followed. The second point: you were wherever the first flip took you, and here's the change that followed.
+
+Path one: up, then up. From level zero, the change was plus one. From level one, the change was plus one. The line is flat. Slope zero.
+
+Path two: up, then down. From level zero, the change was plus one. From level one, the change was minus one. So as the level rose by one, the change fell by two. The slope is minus two.
+
+Path three: down, then up. From level zero, the change was minus one. From level minus one, the change was plus one. The level fell by one, and the change rose by two. Slope, minus two again.
+
+Path four: down, then down. Flat. Slope zero.
+
+So the four equally likely answers are zero, minus two, minus two, zero. The average is minus one. The truth is zero. And not one of the four paths gave a positive slope. A perfectly fair coin, and your estimate says either "nothing here" or "strong mean reversion." It never errs in the other direction.
+
+Why? Because the level is built out of the very changes you're trying to explain. An up flip is both a high change at the first point, and the reason the level is high at the second point. So high levels arrive with high changes already behind them, in their past. Compared with those, the next change tends to look like a letdown. The past was used twice.
+
+Say it a different way. When you fit a line with an intercept, you're implicitly measuring the walk against its own average over the sample. And every path crosses its own average. Look at any finished chart, draw the mean through it, and it'll seem as though the price kept returning to that line. But the line was drawn afterward. It was placed in the middle of wherever the price had gone.
+
+With longer samples the size of the slope bias shrinks, but the t-statistic never recovers its bell curve. It settles into a lopsided distribution of its own, shifted to the left. In my simulation, with five hundred observations of a pure random walk, the t-statistic was negative ninety-five percent of the time. And the standard cutoff of minus one point six five flagged mean reversion forty-five percent of the time. On a coin.
+
+This is the problem David Dickey and Wayne Fuller worked out in the 1970s. The test that carries their names uses that same regression. They just computed the correct cutoff. For a walk with an estimated average, it's about minus two point nine, not minus one point six five.
+
+But we're not finished, because you did one more thing. You picked the hedge ratio. And how did you pick it? With a regression that chose, out of every possible ratio, the one that makes the leftover as small and as tame as possible. You searched for the combination that looks most like it stays home, and then you asked whether it stays home. That's one more look at the same data. So the bar has to go up again. For two series with an estimated hedge ratio, the cutoff is about minus three point three. If you use the naive cutoff instead, two unrelated walks pass seventy percent of the time.
+
+And the same logic keeps going, right into a real research process. Take a hundred stocks. That's four thousand, nine hundred and fifty pairs. Run the test correctly, with the correct cutoff, at five percent. If not one pair is truly cointegrated, you should still expect about two hundred and fifty winners. And they'll have gorgeous charts. Every one of them will show a spread crossing its mean again and again, because that's what you selected for.
+
+Now the opposite danger: missing a real one. How easily can the test see a true pull? It depends on the half-life compared to the length of your sample. I simulated this too, giving the test the true hedge ratio, which is generous. With a half-life of about a month and two years of daily data, it caught the reversion about seventy percent of the time. With a half-life of about three months, and the same two years, it caught it fourteen percent of the time. That is closer to the false alarm rate than to anything you could rely on.
+
+And sampling faster won't save you. Switching from daily to minute data gives you hundreds of times more rows. But it doesn't give you more round trips. If the spread takes months to come home, two years contains only a few homecomings. That's the same lesson as part one. Count the independent events, not the rows.
+
+So a test that fails to reject doesn't mean there's no relationship. And a test that rejects might be one of your two hundred and fifty lucky winners. What breaks the tie?
+
+The economics. Ask: who calls the dog? What force actually closes the gap, and what happens to the person who bets on it? For an exchange-traded fund and the basket it holds, the answer is crisp. Large dealers can swap one for the other at the fund. If the gap gets wide, somebody collects it, mechanically. That's a short leash. For two oil companies, or two soda companies, the force is vague. They sell similar things, until one of them makes an acquisition, or loses a lawsuit. The test says that the private shocks were temporary in the past. It can't promise that the next one will be.
+
+You can see some of this in the record of pairs trading. A well-known study by Binh Do and Robert Faff tracked a simple pairs rule on American stocks from 1962 to 2009. In their earliest period the top pairs earned about zero point eight six percent a month above the risk-free rate. By the last period it was about zero point two four. The popular story is that hedge funds crowded in and ate the profit. Their finding was different. Up to seventy percent of the decline they put down to worsening arbitrage risk. The pairs had become more dangerous to hold, because the gaps were less reliable about closing. In our language: more private shocks were turning out to be permanent.
+
+Let's recap.
+
+One. A random walk of any length is really only two or three big slow moves. So two unrelated walks often line up by accident, and their correlation doesn't shrink as the data grows. The t-statistic assumes every row is fresh evidence, so it grows like the square root of the row count, and more data makes the false signal stronger. The warning sign is in the residuals: if they wander, don't believe the fit.
+
+Two. Cointegration is the exception. Two series share all their permanent movement, so one fixed combination cancels it, and what's left keeps coming home. That isn't the same as correlated returns. Correlation asks whether they move together. Cointegration asks whether private shocks fade. And if the gap closes, then the gap must predict somebody's next move. That's error correction, and it's exactly what you lose if you only look at changes.
+
+Three. Testing is tilted. In two coin flips, the average estimated slope is minus one when the truth is zero, because the level is made from the same changes you're explaining. So the cutoffs have to be stricter, and stricter again once you've estimated the hedge ratio, and you still have to count how many pairs you tried. And what the test really needs is completed round trips, not rows.
+
+Now the quiz. Five questions. Pause after each one and answer out loud.
+
+Question one. Two completely unrelated random walks have a correlation of about a half. You extend the sample from one year to ten years. What happens to the typical size of the correlation, and what happens to the t-statistic? Explain why they behave so differently.
+
+Question two. Two stocks have a ninety percent correlation in daily returns. Why might the spread between them still be a hopeless mean reversion trade? What single property of the private shocks decides it?
+
+Question three. Suppose two series really are cointegrated, and to be safe, you regress only daily changes on daily changes. What information have you thrown away, and why would you have lost nothing if the two series had been unrelated walks?
+
+Question four. In the two coin flip example, why does the regression of the change on the level suggest mean reversion, even though the coin is fair? And why does estimating the hedge ratio from the same data mean you need an even stricter cutoff?
+
+Question five. A colleague has two years of data on a spread that he thinks takes about three months to close half its gap. The test doesn't reject, so he suggests switching from daily to one-minute data to get more power. Why won't that help much, and what would?
+
+That's the episode. Reply with your answers whenever you're ready.

@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 070. Cointegration: the drunk, her dog, and a t-statistic that lies</title>
+      <description>Why two unrelated random walks look strongly related, and why more data makes it worse; the special case where wandering prices really are tied together, and how that differs from correlation; and why tests for mean reversion are tilted toward yes, worked out by hand with two coin flips.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Two completely unrelated random walks have a correlation of about a half. You extend the sample from one year to ten years. What happens to the typical size of the correlation, and what happens to the t-statistic? Explain why they behave so differently.
+2. Two stocks have a ninety percent correlation in daily returns. Why might the spread between them still be a hopeless mean reversion trade? What single property of the private shocks decides it?
+3. Suppose two series really are cointegrated, and to be safe, you regress only daily changes on daily changes. What information have you thrown away, and why would you have lost nothing if the two series had been unrelated walks?
+4. In the two coin flip example, why does the regression of the change on the level suggest mean reversion, even though the coin is fair? And why does estimating the hedge ratio from the same data mean you need an even stricter cutoff?
+5. A colleague has two years of data on a spread that he thinks takes about three months to close half its gap. The test doesn't reject, so he suggests switching from daily to one-minute data to get more power. Why won't that help much, and what would?</description>
+      <itunes:summary>Why two unrelated random walks look strongly related, and why more data makes it worse; the special case where wandering prices really are tied together, and how that differs from correlation; and why tests for mean reversion are tilted toward yes, worked out by hand with two coin flips.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Two completely unrelated random walks have a correlation of about a half. You extend the sample from one year to ten years. What happens to the typical size of the correlation, and what happens to the t-statistic? Explain why they behave so differently.
+2. Two stocks have a ninety percent correlation in daily returns. Why might the spread between them still be a hopeless mean reversion trade? What single property of the private shocks decides it?
+3. Suppose two series really are cointegrated, and to be safe, you regress only daily changes on daily changes. What information have you thrown away, and why would you have lost nothing if the two series had been unrelated walks?
+4. In the two coin flip example, why does the regression of the change on the level suggest mean reversion, even though the coin is fair? And why does estimating the hedge ratio from the same data mean you need an even stricter cutoff?
+5. A colleague has two years of data on a spread that he thinks takes about three months to close half its gap. The test doesn't reject, so he suggests switching from daily to one-minute data to get more power. Why won't that help much, and what would?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/070-cointegration-and-spurious-regression.mp3" length="7775949" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-070-cointegration-and-spurious-regression</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:21:35</itunes:duration>
+      <itunes:episode>70</itunes:episode>
+    </item>
+    <item>
       <title>PM 069. The SPAC: where did the other five dollars go?</title>
       <description>Taking a blank-check company apart in three ideas: why buying one at launch is a Treasury bill with a free option attached, how redemptions push fixed costs onto whoever stays (and who really ends up paying), and why Delaware courts and the SEC treat the right to leave, not the vote, as the protection that matters.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Sat, 21 Nov 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:21:25</itunes:duration>
       <itunes:episode>11</itunes:episode>
-    </item>
-    <item>
-      <title>PM 010. The shipping container: how a steel box rewired the world economy</title>
-      <description>Why the container only paid off once institutions changed around it: ICC regulation that kept transport modes apart, the committee fight over box sizes and corner fittings, the longshore deals that traded work rules for a share of the gains, port authorities and the Vietnam War, and what the evidence says about its effect on trade and supply-chain fragility.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In the break bulk era, why was the cost of trade concentrated in port rather than at sea, and what exactly did the container eliminate?
-2. Why did the Interstate Commerce Commission's way of regulating transport make the container hard to exploit, and why did McLean have to give up control of his trucking company?
-3. Why did the pioneers, Sea-Land with 35-foot boxes and Matson with 24-foot boxes, end up outside the standard sizes, and why would McLean's company release its corner-fitting patents for free?
-4. What did West Coast longshoremen give up and get in the 1960 Mechanization and Modernization Agreement, and what is the main criticism of that kind of deal?
-5. Why did containerization concentrate shipping in a few giant hub ports rather than spreading it out, and how does that connect to the supply-chain fragility seen during the pandemic?</description>
-      <itunes:summary>Why the container only paid off once institutions changed around it: ICC regulation that kept transport modes apart, the committee fight over box sizes and corner fittings, the longshore deals that traded work rules for a share of the gains, port authorities and the Vietnam War, and what the evidence says about its effect on trade and supply-chain fragility.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In the break bulk era, why was the cost of trade concentrated in port rather than at sea, and what exactly did the container eliminate?
-2. Why did the Interstate Commerce Commission's way of regulating transport make the container hard to exploit, and why did McLean have to give up control of his trucking company?
-3. Why did the pioneers, Sea-Land with 35-foot boxes and Matson with 24-foot boxes, end up outside the standard sizes, and why would McLean's company release its corner-fitting patents for free?
-4. What did West Coast longshoremen give up and get in the 1960 Mechanization and Modernization Agreement, and what is the main criticism of that kind of deal?
-5. Why did containerization concentrate shipping in a few giant hub ports rather than spreading it out, and how does that connect to the supply-chain fragility seen during the pandemic?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/010-shipping-container.mp3" length="7856013" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-010-shipping-container</guid>
-      <pubDate>Fri, 20 Nov 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:21:49</itunes:duration>
-      <itunes:episode>10</itunes:episode>
     </item>
   </channel>
 </rss>
