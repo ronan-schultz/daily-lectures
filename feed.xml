@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 071. Japan's lost decades: the company that wouldn't take free money</title>
+      <description>Two days after the Bank of Japan's highest rate since 1995: why companies with broken balance sheets ignore zero interest rates, why weak banks rationally keep zombie companies alive, and how much of Japan's slow growth was really just fewer workers.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A company has a profitable factory, but it owes far more than its land is worth. The central bank cuts interest rates to zero. Why might this company still refuse to borrow, and what is it trying to do instead of maximizing profit?
+2. In the toy economy, households save ten out of every hundred, and businesses stop borrowing. Nobody did anything foolish. Why does income fall, and what are the ways it can stop falling?
+3. Two banks each have the same bad loan to the same hopeless builder. One forecloses, and the other lends the builder more money. What's different about the banks, and why is waiting a free lottery ticket for the second one?
+4. How does a zombie company hurt a healthy competitor that never borrowed from the same bank? And why is it hard to prove, from industry data, that the zombies are what caused the damage?
+5. A friend says Japan has barely grown since nineteen ninety, so its economy must be broken. Another friend says that measured from nineteen ninety-eight, it kept pace with America, so nothing was ever wrong. What is each of them leaving out?</description>
+      <itunes:summary>Two days after the Bank of Japan's highest rate since 1995: why companies with broken balance sheets ignore zero interest rates, why weak banks rationally keep zombie companies alive, and how much of Japan's slow growth was really just fewer workers.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A company has a profitable factory, but it owes far more than its land is worth. The central bank cuts interest rates to zero. Why might this company still refuse to borrow, and what is it trying to do instead of maximizing profit?
+2. In the toy economy, households save ten out of every hundred, and businesses stop borrowing. Nobody did anything foolish. Why does income fall, and what are the ways it can stop falling?
+3. Two banks each have the same bad loan to the same hopeless builder. One forecloses, and the other lends the builder more money. What's different about the banks, and why is waiting a free lottery ticket for the second one?
+4. How does a zombie company hurt a healthy competitor that never borrowed from the same bank? And why is it hard to prove, from industry data, that the zombies are what caused the damage?
+5. A friend says Japan has barely grown since nineteen ninety, so its economy must be broken. Another friend says that measured from nineteen ninety-eight, it kept pace with America, so nothing was ever wrong. What is each of them leaving out?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/071-japans-lost-decades.mp3" length="8450589" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-071-japans-lost-decades</guid>
+      <pubDate>Sun, 20 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:23:28</itunes:duration>
+      <itunes:episode>71</itunes:episode>
+    </item>
+    <item>
       <title>AM 070. Cointegration: the drunk, her dog, and a t-statistic that lies</title>
       <description>Why two unrelated random walks look strongly related, and why more data makes it worse; the special case where wandering prices really are tied together, and how that differs from correlation; and why tests for mean reversion are tilted toward yes, worked out by hand with two coin flips.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Sat, 21 Nov 2026 14:00:00 +0000</pubDate>
       <itunes:duration>00:21:22</itunes:duration>
       <itunes:episode>12</itunes:episode>
-    </item>
-    <item>
-      <title>AM 011. Error-correcting codes: from Shannon's limit to your phone</title>
-      <description>Shannon's noisy channel theorem and why capacity is a cliff, Hamming's self-locating parity checks, Reed-Solomon polynomials and why erasures cost half what errors do, then turbo codes, Gallager's rediscovered LDPC codes and polar codes in 5G, ending with quantum error correction. Opens with a callback on GPS's eccentricity correction.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Repetition codes can drive the error rate down, so what exactly did Shannon's theorem claim that repetition cannot do, and why does his random coding argument not hand engineers a usable code?
-2. In the seven-four Hamming code, why do three parity checks suffice to locate a single error among seven bits, and what property of the way the checks are assigned makes the syndrome equal to the error's position?
-3. A Reed-Solomon code with a given number of redundant symbols can fix twice as many erasures as errors. Explain why, in terms of unknowns and equations, and explain how interleaving plus erasure flagging lets a CD survive a long scratch.
-4. Why does soft decision decoding beat hard decision decoding, and in an LDPC decoder, why does the parity-check graph need to be sparse for belief propagation to work well?
-5. Quantum mechanics forbids copying an unknown state and disturbs a qubit when you measure it. How does quantum error correction get around both problems, and what is the significance of operating below the error threshold?</description>
-      <itunes:summary>Shannon's noisy channel theorem and why capacity is a cliff, Hamming's self-locating parity checks, Reed-Solomon polynomials and why erasures cost half what errors do, then turbo codes, Gallager's rediscovered LDPC codes and polar codes in 5G, ending with quantum error correction. Opens with a callback on GPS's eccentricity correction.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Repetition codes can drive the error rate down, so what exactly did Shannon's theorem claim that repetition cannot do, and why does his random coding argument not hand engineers a usable code?
-2. In the seven-four Hamming code, why do three parity checks suffice to locate a single error among seven bits, and what property of the way the checks are assigned makes the syndrome equal to the error's position?
-3. A Reed-Solomon code with a given number of redundant symbols can fix twice as many erasures as errors. Explain why, in terms of unknowns and equations, and explain how interleaving plus erasure flagging lets a CD survive a long scratch.
-4. Why does soft decision decoding beat hard decision decoding, and in an LDPC decoder, why does the parity-check graph need to be sparse for belief propagation to work well?
-5. Quantum mechanics forbids copying an unknown state and disturbs a qubit when you measure it. How does quantum error correction get around both problems, and what is the significance of operating below the error threshold?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/011-error-correcting-codes.mp3" length="7714173" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-011-error-correcting-codes</guid>
-      <pubDate>Sat, 21 Nov 2026 09:00:00 +0000</pubDate>
-      <itunes:duration>00:21:25</itunes:duration>
-      <itunes:episode>11</itunes:episode>
     </item>
   </channel>
 </rss>

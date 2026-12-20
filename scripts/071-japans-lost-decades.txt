@@ -1,0 +1,197 @@
+On Friday, the Bank of Japan raised its interest rate to one and a half percent. In almost any other country, that would be a low number. In Japan it's the highest rate since nineteen ninety-five.
+
+Let that sink in. There are people in Tokyo in the middle of their careers, running trading desks, who have never once worked in an economy where money cost one and a half percent.
+
+How does a country end up there? The usual story takes one sentence. Japan had a giant bubble in stocks and land, it popped around nineteen ninety, and the economy never recovered. The stock index peaked on the last trading day of nineteen eighty-nine, and it didn't get back to that level until February of twenty twenty-four. Thirty-four years.
+
+But that sentence explains almost nothing. Bubbles pop all the time. America's technology bubble popped in two thousand, and nobody talks about America's lost decades. Interest rates in Japan went to nearly zero, and stayed there. Why didn't that work? If you offer businesses free money, why don't they take it?
+
+That's the puzzle for today. This is the economics lane, and I'm keeping it to three ideas.
+
+First, what happens when an entire economy's businesses decide, at the same time, to pay off debt. Each one is being prudent. Together they can cause a slump. And cheap money may not stop it.
+
+Second, zombies. Why a rational bank would keep lending to a company it knows is hopeless, and what that does to the healthy company across the street.
+
+Third, the scoreboard. How lost were the lost decades, really? There's a correction there that changes the whole picture, and it comes down to what you divide by.
+
+Let's start.
+
+Part one. The company that doesn't want free money.
+
+Picture a company in Osaka. It makes machine parts. It's good at it. Customers like the parts, and the business throws off eight million yen of cash every year. Small numbers, just so we can do the arithmetic.
+
+In the late eighties, everybody is buying land, because land only goes up. So our company buys a plot for a hundred million. It borrows eighty and puts in twenty of its own.
+
+Now the bubble pops. How bad was it? Commercial land in Japan's six biggest cities eventually fell by something like eighty-seven percent. Not all at once. It was a slow grind, over more than a decade. But let's jump to the end. Our hundred million yen plot is now worth thirteen.
+
+The loan is still eighty.
+
+So look at the two halves of this company. The factory is fine. It still earns eight million a year. But the balance sheet is a disaster. It owes eighty against land worth thirteen. The hole is sixty-seven million yen. If you shut the company down today and sold the land, the creditors would come up far short.
+
+Here's the question that matters. You're the chief executive. What do you do?
+
+You don't file for bankruptcy. The business makes money. You can pay your bills. You also don't announce to the world that you're underwater. You do the sensible, responsible thing. You take the eight million a year the factory earns, and you quietly pay down the loan.
+
+How long does that take? A hole of sixty-seven, filled at eight a year. A bit more than eight years. Eight years of good business, just to crawl back to zero.
+
+And now the Bank of Japan cuts interest rates to almost nothing, and your banker calls. "Would you like to borrow for a new production line? It's practically free."
+
+What do you say? You say no. Of course you say no. You aren't holding back because the loan is expensive. You're holding back because you already owe far too much, and one more yen of debt makes the hole deeper on the day somebody looks. The price of borrowing was never your problem. The amount was.
+
+Say that a second way. Ordinary economics assumes a company is trying to maximize profit. For a company like that, a lower rate makes more projects worthwhile, so it borrows more. That's the lever a central bank pulls. But our company has temporarily switched goals. It isn't maximizing profit. It's minimizing debt. Pull the lever, and nothing is connected to the other end.
+
+The economist who made this argument famous is Richard Koo, who worked in Tokyo through the whole thing. He calls it a balance sheet recession.
+
+So far that's one company. Being careful. Now here is the catch. What happens when everyone does it?
+
+Let me build a tiny economy. Everybody in it, all together, earns a hundred a year. Households spend ninety of that and save ten. They put the ten in the bank.
+
+Now, stop on that ten. It's income that somebody earned and didn't spend. If nothing else happens, there's only ninety of spending this year. But one person's spending is another person's income. So if only ninety gets spent, only ninety gets earned.
+
+In normal times, something else does happen. Businesses borrow the ten, and they spend it, on machines and buildings. Ninety from households, ten from businesses. A hundred gets spent, a hundred gets earned, and the circle closes. The saving leaked out, and the borrowing put it back.
+
+Now switch off the borrowing. Businesses don't want the ten. They'd rather pay debt down.
+
+Year one. Income's a hundred, households spend ninety, and nobody spends the other ten. So next round, income is ninety. Households are a bit poorer now, but suppose they still try to save a tenth. They save nine, and spend eighty-one. Then income is eighty-one. And so on, down the stairs.
+
+Notice what's odd about this. Nobody made a mistake. The households are thrifty. The businesses are repairing themselves. Nobody's lazy, nothing burned down, the factories still work. And the economy shrinks anyway, because everyone is trying to save at the same time, and nobody is on the other side.
+
+There's an accounting fact underneath this, and it's worth holding on to. For every person who spends less than they earn, somebody else has to spend more than they earn. Across the whole world, the gaps add up to zero. So an economy can't have everybody paying down debt at once, with income unchanged. If nobody volunteers to run the deficit, then income falls until people are too poor to save. One way or another, the books balance. The only question is whether they balance up at a hundred, or somewhere down the stairs.
+
+So who can volunteer? There are only a few candidates. Households, businesses, foreigners, and the government. In Japan, households were savers. Businesses, which are supposed to be the borrowers, flipped. By the late nineteen nineties, Japanese companies taken together were net savers. In some years they were paying back something like six percent of the country's whole annual output. Foreigners took a piece of it, because Japan exported more than it imported. And the rest was the government.
+
+In our toy economy, the government borrows the ten and spends it. Income stays at a hundred. The slump doesn't happen. But the government's debt goes up by ten, every year, for as long as companies are repairing.
+
+That's Koo's reading of Japan. He points out that land lost most of its value, and yet total output never fell below its level at the peak of the bubble. He thinks government borrowing is why. The private debt didn't vanish. In effect it moved, off the companies' books and onto the public's.
+
+Not everyone buys that, and I want to be fair to both sides, because this argument comes back in every recession.
+
+Supporters say the deficits prevented a depression. They point to nineteen ninety-seven, when the government tried to close its deficit, raised the sales tax, and the economy fell back into recession. Critics answer that the same year also brought the Asian financial crisis and the failure of some big Japanese financial firms, so you can't pin it on the tax. They also say a lot of the spending was wasted on roads and bridges nobody needed, that it propped up companies that should have closed, and that it left a bill. Government debt today is around two hundred percent of annual output. Though even that number has a footnote. The government also owns a lot of financial assets, and if you subtract the loans and bonds it holds, the International Monetary Fund gets something closer to a hundred and forty.
+
+There's a second disagreement, and this one is about mechanism. Was monetary policy truly useless, or was it just aimed wrong?
+
+Paul Krugman looked at the same facts and said, don't look at the interest rate on the sticker. Look at the interest rate after inflation. Suppose the economy needs a really low rate to get people spending. Say the rate it needs, after inflation, is minus two percent. Now the central bank cuts the stated rate to zero, and it can't go much lower, because people can just hold cash. If prices are falling by one percent a year, then borrowing at zero is really costing you one percent. You pay back yen that buy more than the yen you borrowed. You needed minus two. You got plus one. So a zero rate, in an economy with falling prices, isn't easy money at all. It's tight.
+
+His fix was to change what people expect. If everyone believed prices would rise three percent a year, then a zero rate would really be minus three. The trouble is that a central bank is in the business of promising the opposite. So Krugman said the Bank of Japan had to credibly promise to be irresponsible. And nobody believed it. They had good reason. In the summer of two thousand, with prices still slipping, the bank raised rates above zero anyway, and had to reverse itself within months.
+
+So there are two stories. In Koo's, the company won't borrow at any price, until the hole is filled. In Krugman's, it would borrow, if the real price were low enough, and it never was. You can see why it matters. The first says spend, and wait. The second says fix expectations.
+
+And there's an awkward fact for the purest version of the first story. By the middle of the two thousands, the holes were mostly filled. Corporate debt was down. If the hole was the whole reason, companies should have gone back to borrowing. They didn't. As a group, they've kept on saving ever since. The Bank of Japan talked about this just last month. The caution, it said in effect, outlived the problem. A generation of managers learned that growth is slow, and debt is dangerous, and they acted on it. So balance sheets explain how the slump began better than they explain why it lasted.
+
+Which brings us to the other half of the story. So far, I've looked at the borrower. Now let's look at the bank.
+
+Part two. Why would a bank feed a zombie?
+
+The word is a technical term now, believe it or not. A zombie company is one that can't survive on its own, and stays alive because its lenders keep supporting it.
+
+Your first reaction should be, why on earth would they? A bank is supposed to want its money back. So let me build the bank's problem, with numbers.
+
+Our bank has a hundred of loans. It owes ninety-two to its depositors. The difference, eight, is its capital. That's the owners' money, and it's the cushion that absorbs losses. The regulator says a bank this size must hold at least five. It has eight. Fine.
+
+Now, one of those loans, a loan of ten, went to a construction company that bet on land. The company is finished. If the bank forecloses today and sells whatever's left, it recovers four.
+
+Option one. Be honest. Foreclose, take the four, and write off the other six. The loss comes straight out of the cushion. Eight minus six is two. The minimum is five. The bank has just failed its own exam. The regulator arrives, the managers are out, the shareholders are wiped out or close to it.
+
+Option two. The construction company owes interest this year, and can't pay. Say it's two-tenths. So the bank lends it two-tenths more. The company hands that same two-tenths straight back, as interest. And the loan is now up to date. On paper it's a performing loan of ten point two. No loss. The cushion is still there. In fact, the bank reports two-tenths of income, which it manufactured by lending the customer its own money.
+
+This has a lovely name. Evergreening. The loan never turns brown.
+
+Now ask why this is rational, and not just shabby. Compare the two futures. If the bank admits the loss, it's in trouble today, for certain. If it waits, there are two possibilities. Maybe land recovers, and the problem goes away. Or maybe it gets worse, and the four becomes three. But the bank was already dead if it told the truth. It can't get any deader. So the extra losses fall on somebody else, the depositors, or whoever's insuring them. Good news belongs to the bank. Bad news belongs to someone else. For the managers, waiting is a free lottery ticket.
+
+Now run the same loan through a strong bank. Same hundred of loans, same dead builder, but this bank has a cushion of fourteen. It takes the loss of six. It's left with eight. It's embarrassed, but it's still well above five. So it forecloses, gets its four, and goes and lends that to somebody better.
+
+Look at what decided the outcome. It wasn't the builder. The builder was identical. It was the bank. The weak bank keeps the weak company alive, precisely because the bank is weak.
+
+That's a testable prediction, and people tested it. Two economists, Joe Peek and Eric Rosengren, followed loans from Japanese banks to Japanese companies through the nineties. You'd expect credit to flow toward companies in good health. They found the reverse. Companies in worse shape were more likely to get additional credit. And the pattern was stronger where the bank's own capital was close to the required minimum. They called their paper Unnatural Selection.
+
+Now the second half of this idea, and it's the more important half. Suppose the zombie is hopeless. So what? A few people keep their jobs, and a bank tells a fib. Who's hurt?
+
+The healthy company across the street is.
+
+Here's the arithmetic. Say a good builder can do a job for eight. In a normal market, the price of that job is ten. So it earns two. And suppose it needs to earn at least one on each job to justify buying new equipment and hiring. Two is comfortably more than one. So it expands.
+
+Now add the zombies. Normally, when there isn't enough work to go around, the worst companies close, and the price recovers. But the zombies don't close, because their banks won't let them. They keep bidding on every job. They'll take almost any price, because all they need is enough cash to get to next month. And that pushes the price down to eight and a half.
+
+The good builder still costs eight. It's still the best company in town. But now it earns a half, and it needed one. So it doesn't buy the equipment. It doesn't hire. And a new company that might have come in, with a better method, looks at that price and never starts.
+
+So the real cost of a zombie isn't the money it loses. It's the growth that doesn't happen next door. And that cost is invisible. Nobody ever writes a headline about the company that wasn't founded.
+
+Think of a forest. When an old tree falls, light reaches the ground, and saplings grow. Japan's banks were holding up the dead trees, and then everyone wondered why it was so dark.
+
+How big was this? Ricardo Caballero, Takeo Hoshi and Anil Kashyap tried to count. They couldn't just call a company a zombie because it did badly, since that would be circular. Instead, they looked for companies paying an interest rate so low that even the safest borrowers couldn't get it. That's a fingerprint of a subsidy. By that measure, zombies went from around a tenth of listed companies to more than a quarter from the mid nineties on. They tended to be smaller, so by assets it was more like fifteen percent. And they were concentrated where the land bets were. Construction, real estate, retail. Much less in manufacturing, where companies face competition from abroad.
+
+And in the industries with more zombies, healthy companies invested less, and hired less.
+
+Here I want to slow down, because you should be suspicious of that last step. Suppose an industry simply gets hit by bad times. Then you'd see more zombies, and you'd also see healthy firms investing less, and neither one caused the other. The authors tried to handle that by comparing healthy firms with zombies inside the same industry. But separating the two is hard, and economists still argue about how big the effect is. The mechanism is solid. The exact size isn't.
+
+There's another wrinkle, and it's a good one. What happened to the zombies in the end? You'd guess they were finally shut down. Mostly, they weren't. Follow-up research found that few went bankrupt, and most recovered, in the first half of the two thousands. They cut staff and sold off property, and the wider economy helped. Some of the dead trees were alive after all.
+
+Does that mean the banks were right to wait? Not quite. It means it's hard to tell, in the middle of a slump, which companies are hopeless and which are just caught in the slump. And that's where our two ideas meet.
+
+Think about a cleanup in the worst year. You force the banks to foreclose. The zombies close, and thousands of people are out of work. In theory, they move to the healthy companies. But remember part one. The healthy companies are busy paying down debt. They aren't hiring. So the workers don't move to something better. They just stop earning, they stop spending, and the economy goes down another stair.
+
+But if you wait for demand to come back, the zombies are still there, holding prices down, and the healthy companies have no reason to expand.
+
+So each problem makes the other one harder to fix. That's my best short answer to why it took so long. It wasn't one illness. It was two, and the medicine for each one had a side effect on the other.
+
+What finally worked was doing both together. Around two thousand two, the government got tough with the big banks. They had to value bad loans honestly, and cut the bad share in half in under three years. And when a large bank called Resona came up short of capital, the state put money in. That second piece is the key. Go back to our bank, with its cushion of eight. If you tell it to be honest, it fails. If you hand it six of new capital first, it can afford to tell the truth. Honesty and capital have to come as a package. Order one without the other, and you either get a crash or you get a lie.
+
+The banks hit the target, with help from a recovering world economy. But by then, more than ten years had gone by.
+
+Part three. How lost were they?
+
+Everything I've said assumes there's a disaster to explain. So let's check the scoreboard.
+
+From nineteen ninety-one to twenty nineteen, Japan's total output grew by about eight-tenths of a percent a year. America's grew by about two point six. Over nearly thirty years, that's a chasm. America's economy doubled. Japan's grew by about a quarter.
+
+Case closed? Not yet. Ask what makes an economy grow in the first place. There are two things. You can have more workers, or each worker can produce more. That's it.
+
+Say a country has a hundred workers, each producing one unit. If next year there are a hundred and one workers, and nothing else changes, output grows one percent. And nobody is any better off. There's one percent more stuff, and one percent more people sharing it.
+
+Now take the opposite. The number of workers falls by half a percent a year, because people had fewer children decades ago. Each worker produces one point four percent more every year. Total output grows by the difference, around nine-tenths of a percent. From the outside, that looks like stagnation. From the inside, each worker is getting steadily more productive.
+
+That second country is Japan. Between nineteen ninety-one and twenty nineteen, its working-age population shrank by about half a percent a year. America's grew by nearly one percent a year. That gap alone is about a point and a half, every year, and it's got nothing to do with bubbles or banks.
+
+So divide it out. Look at output per working-age adult. Japan grew about one point four percent a year. America grew about one point six five. Suddenly, the chasm is a crack. Most of the difference between those two headline numbers was just the number of people.
+
+That comes from a recent paper by Jesús Fernández-Villaverde, Gustavo Ventura and Wen Yao. And they go further. If you start in nineteen ninety-eight instead, and run to twenty nineteen, Japan grew slightly faster than America by this measure. Roughly thirty-two percent against thirty.
+
+So was the whole thing a myth? No. And here's where you have to be careful in the other direction.
+
+First, look at the starting year. Nineteen ninety-eight was a terrible year for Japan. If you start the clock at the bottom of a hole, the climb looks impressive. You should recognize this one. It's the oldest trick in a fund's marketing deck. Always ask who picked the start date.
+
+Second, look at the nineties by themselves. From nineteen ninety-one to two thousand, output per person rose about six percent in Japan. In America, about twenty-six. The share of people who were working age didn't change fast enough to explain a gap like that. So the first lost decade was real.
+
+Third, remember that growth isn't the same as level. Japan was still poorer per worker than America when this started. A country that's behind usually grows faster, because it can borrow ideas that already exist. Japan had been catching up for forty years. Then it stopped. Growing at almost the same speed as the leader, when you're still behind, is its own kind of loss. It just isn't a collapse.
+
+So here's the honest version. One lost decade that was truly lost, from bad debts, weak demand, and banks that couldn't tell the truth. Then a long stretch that looks much worse than it was, because the country was running out of workers, while the ones it had did reasonably well.
+
+And that distinction matters, because the cures are different. If the trouble is balance sheets, you recapitalize and you support demand. If the trouble is that there are fewer people, no interest rate in the world will fix that.
+
+Now we can come back to last Friday. Why is the Bank of Japan finally able to raise rates?
+
+Both of our ideas have turned around. The holes in the balance sheets are long since filled. And the shrinking workforce, which dragged on growth for decades, has started to push the other way. When workers are scarce, companies have to raise pay, and they have to buy machines, because they can't find people. Add a weak yen and expensive imports, and prices are rising. Excluding fresh food, they were up two point six percent in November, over the year before.
+
+So do Krugman's subtraction. The stated rate is one and a half. Inflation is about two and a half. After inflation, a Japanese borrower is still paying about minus one percent. In the year two thousand, the rate was around zero, and prices were falling, so the real cost was above zero. The headline rate today is far higher. And the real cost of money is lower. If you only read the sticker, you'd get it exactly backwards.
+
+Let me pull it together.
+
+One. When a lot of companies owe more than they own, they use their cash to pay down debt, even when borrowing is nearly free. One company doing that is prudent. All of them doing it removes the borrower that a saving economy needs, and income falls until someone else steps in, or until people are too poor to save. Whether cheap money could have worked, if it had been cheap after inflation, is still argued over.
+
+Two. A weak bank keeps a hopeless borrower alive, because admitting the loss would finish the bank. The damage falls on healthy rivals, who face lower prices and stop expanding. And you can't just order banks to be honest. They need the capital to survive being honest.
+
+Three. Check the denominator. A lot of Japan's slow growth was fewer workers, not worse ones. But the nineties were a true loss, and a start date can flatter anyone.
+
+Now, five questions. Take your time with each one.
+
+Question one. A company has a profitable factory, but it owes far more than its land is worth. The central bank cuts interest rates to zero. Why might this company still refuse to borrow, and what is it trying to do instead of maximizing profit?
+
+Question two. In the toy economy, households save ten out of every hundred, and businesses stop borrowing. Nobody did anything foolish. Why does income fall, and what are the ways it can stop falling?
+
+Question three. Two banks each have the same bad loan to the same hopeless builder. One forecloses, and the other lends the builder more money. What's different about the banks, and why is waiting a free lottery ticket for the second one?
+
+Question four. How does a zombie company hurt a healthy competitor that never borrowed from the same bank? And why is it hard to prove, from industry data, that the zombies are what caused the damage?
+
+Question five. A friend says Japan has barely grown since nineteen ninety, so its economy must be broken. Another friend says that measured from nineteen ninety-eight, it kept pace with America, so nothing was ever wrong. What is each of them leaving out?
+
+That's the lecture. Reply with your answers, and I'll tell you honestly how you did.

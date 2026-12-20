@@ -1048,5 +1048,20 @@
       "In the two coin flip example, why does the regression of the change on the level suggest mean reversion, even though the coin is fair? And why does estimating the hedge ratio from the same data mean you need an even stricter cutoff?",
       "A colleague has two years of data on a spread that he thinks takes about three months to close half its gap. The test doesn't reject, so he suggests switching from daily to one-minute data to get more power. Why won't that help much, and what would?"
     ]
+  },
+  {
+    "number": 71,
+    "slug": "071-japans-lost-decades",
+    "title": "Japan's lost decades: the company that wouldn't take free money",
+    "series": "afternoon",
+    "date": "2026-12-20",
+    "summary": "Two days after the Bank of Japan's highest rate since 1995: why companies with broken balance sheets ignore zero interest rates, why weak banks rationally keep zombie companies alive, and how much of Japan's slow growth was really just fewer workers.",
+    "questions": [
+      "A company has a profitable factory, but it owes far more than its land is worth. The central bank cuts interest rates to zero. Why might this company still refuse to borrow, and what is it trying to do instead of maximizing profit?",
+      "In the toy economy, households save ten out of every hundred, and businesses stop borrowing. Nobody did anything foolish. Why does income fall, and what are the ways it can stop falling?",
+      "Two banks each have the same bad loan to the same hopeless builder. One forecloses, and the other lends the builder more money. What's different about the banks, and why is waiting a free lottery ticket for the second one?",
+      "How does a zombie company hurt a healthy competitor that never borrowed from the same bank? And why is it hard to prove, from industry data, that the zombies are what caused the damage?",
+      "A friend says Japan has barely grown since nineteen ninety, so its economy must be broken. Another friend says that measured from nineteen ninety-eight, it kept pace with America, so nothing was ever wrong. What is each of them leaving out?"
+    ]
   }
 ]
