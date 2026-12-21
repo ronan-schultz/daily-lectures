@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 072. Write skew: the bug your database promised you it didn't have</title>
+      <description>Why serializability is the promise that lets you reason about one transaction at a time, how snapshot isolation fixes the lost update but lets two correct withdrawals overdraw a joint account, and how a cycle in the dependency graph explains it and lets a database catch it.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Two withdrawals of thirty dollars each run against a one hundred dollar balance at read committed, and the final balance is seventy. Why does read committed allow this, even though neither transaction read uncommitted data? And how does snapshot isolation's first-committer-wins rule catch it?
+2. In the checking and savings example, each withdrawal checks that the combined balance stays at or above zero, and under snapshot isolation both succeed, ending at minus two hundred. Why doesn't first-committer-wins stop it, when it did stop the lost update?
+3. Why does a cycle in the dependency graph mean no equivalent serial order can exist? Describe the two arrows that form the cycle in the checking and savings example, and what each one means in plain words.
+4. Serializable snapshot isolation aborts a transaction when it sees one read-write antidependency coming in and another going out. Why look for that local pattern instead of searching for real cycles, and what does that choice cost the database and the application programmer?
+5. A developer fixes write skew by running select for update on every row their check reads. Why does that fix the two-accounts case, why does it fail for a room-booking check of 'no booking exists at three o'clock', and what would you do instead?</description>
+      <itunes:summary>Why serializability is the promise that lets you reason about one transaction at a time, how snapshot isolation fixes the lost update but lets two correct withdrawals overdraw a joint account, and how a cycle in the dependency graph explains it and lets a database catch it.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Two withdrawals of thirty dollars each run against a one hundred dollar balance at read committed, and the final balance is seventy. Why does read committed allow this, even though neither transaction read uncommitted data? And how does snapshot isolation's first-committer-wins rule catch it?
+2. In the checking and savings example, each withdrawal checks that the combined balance stays at or above zero, and under snapshot isolation both succeed, ending at minus two hundred. Why doesn't first-committer-wins stop it, when it did stop the lost update?
+3. Why does a cycle in the dependency graph mean no equivalent serial order can exist? Describe the two arrows that form the cycle in the checking and savings example, and what each one means in plain words.
+4. Serializable snapshot isolation aborts a transaction when it sees one read-write antidependency coming in and another going out. Why look for that local pattern instead of searching for real cycles, and what does that choice cost the database and the application programmer?
+5. A developer fixes write skew by running select for update on every row their check reads. Why does that fix the two-accounts case, why does it fail for a room-booking check of 'no booking exists at three o'clock', and what would you do instead?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/072-write-skew.mp3" length="7441437" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-072-write-skew</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:20:40</itunes:duration>
+      <itunes:episode>72</itunes:episode>
+    </item>
+    <item>
       <title>PM 071. Japan's lost decades: the company that wouldn't take free money</title>
       <description>Two days after the Bank of Japan's highest rate since 1995: why companies with broken balance sheets ignore zero interest rates, why weak banks rationally keep zombie companies alive, and how much of Japan's slow growth was really just fewer workers.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Sun, 22 Nov 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:21:01</itunes:duration>
       <itunes:episode>13</itunes:episode>
-    </item>
-    <item>
-      <title>PM 012. The science of cooking: why recipes say what they say</title>
-      <description>Heat as diffusion (time scales with thickness squared), the Maillard reaction and the searing myth, protein denaturation in eggs and meat, how salt and brining really work, emulsions and why mayonnaise is stiff, gluten, leavening and why bread stales in the fridge, and what Salt Lake's altitude does to all of it.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. A recipe says a two inch roast needs about twice as long as a one inch roast. Using how heat diffuses into food, explain why that estimate is wrong, and why a very hot oven makes the overcooked outer band worse.
-2. Why does a wet or crowded surface prevent browning even in a very hot pan, and if searing doesn't seal in juices, what is the actual reason to sear?
-3. Steak and brisket are both beef. In terms of muscle fiber proteins and collagen, why should one be cooked fast and stopped early while the other needs hours, and why is a brisket pulled at a normal 'done' temperature tough?
-4. Why does mayonnaise end up thick and spoonable when it's made of oil and a watery liquid, and why must the first oil go in drop by drop?
-5. Bread goes stale after a day in the fridge but weighs almost the same. What happened inside it, why did the fridge speed that up, and why does warming it in the oven temporarily help?</description>
-      <itunes:summary>Heat as diffusion (time scales with thickness squared), the Maillard reaction and the searing myth, protein denaturation in eggs and meat, how salt and brining really work, emulsions and why mayonnaise is stiff, gluten, leavening and why bread stales in the fridge, and what Salt Lake's altitude does to all of it.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. A recipe says a two inch roast needs about twice as long as a one inch roast. Using how heat diffuses into food, explain why that estimate is wrong, and why a very hot oven makes the overcooked outer band worse.
-2. Why does a wet or crowded surface prevent browning even in a very hot pan, and if searing doesn't seal in juices, what is the actual reason to sear?
-3. Steak and brisket are both beef. In terms of muscle fiber proteins and collagen, why should one be cooked fast and stopped early while the other needs hours, and why is a brisket pulled at a normal 'done' temperature tough?
-4. Why does mayonnaise end up thick and spoonable when it's made of oil and a watery liquid, and why must the first oil go in drop by drop?
-5. Bread goes stale after a day in the fridge but weighs almost the same. What happened inside it, why did the fridge speed that up, and why does warming it in the oven temporarily help?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/012-science-of-cooking.mp3" length="7693005" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-012-science-of-cooking</guid>
-      <pubDate>Sat, 21 Nov 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:21:22</itunes:duration>
-      <itunes:episode>12</itunes:episode>
     </item>
   </channel>
 </rss>

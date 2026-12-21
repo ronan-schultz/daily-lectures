@@ -1,0 +1,161 @@
+Episode seventy-two. Write skew: the bug your database promised you it didn't have.
+
+In March of twenty fourteen, a small bitcoin bank called Flexcoin shut its doors. Someone had walked off with about eight hundred and ninety-six bitcoin, worth roughly six hundred thousand dollars at the time. No password was stolen. No encryption was broken.
+
+Here is what happened. Flexcoin let customers move coins from one Flexcoin account to another. The attacker took an account with some balance in it and fired off many transfers at the same instant. Each transfer checked the balance, saw enough money, and sent the coins. Each check was correct, taken by itself. But they all looked at the same balance before any of them had subtracted. So the same coins got spent many times over.
+
+That is a concurrency bug. And it is not exotic. It lives in a gap between what programmers think their database promises and what it actually promises.
+
+Tonight we are going to open that gap carefully. Three ideas, built slowly.
+
+First: what it means for transactions to be isolated, and the gold standard called serializability. We will watch the simplest failure, the lost update, with two withdrawals and a hundred dollars.
+
+Second: snapshot isolation, the clever scheme most real databases use. It fixes the lost update. And then we will build, by hand, the failure it does not fix, which is called write skew.
+
+Third: how you can see write skew as a cycle in a graph, and how a modern database detects that cycle cheaply, at the price of sometimes saying no to you.
+
+Part one. What isolation is for.
+
+Start with intuition. A database is serving many clients at once. Each client runs a transaction: a little program that reads some rows, thinks, and writes some rows. You would like each client to be able to pretend it is alone. That pretending is what the word isolation means.
+
+The cleanest version of that promise has a name. Serializability. It says: whatever actually happened, interleaved however the machine liked, the final result is the same as if the transactions had run one at a time, in some order. Not necessarily the order they arrived. Just some order.
+
+Why is that the right promise? Because if you write each transaction so that it is correct when run alone, then any serial order of correct transactions is also correct. Your reasoning about one transaction at a time stays valid. That is the whole value. You get to think locally.
+
+Now let's break it. One bank account. Balance: one hundred dollars. Two withdrawals of thirty dollars arrive at the same moment. Call them the left transaction and the right transaction.
+
+Each one is written the obvious way. Read the balance into the application. Subtract thirty in application code. Write the new number back.
+
+Here is the interleaving. Left reads the balance: one hundred. Right reads the balance: also one hundred, because left hasn't written anything yet. Left computes seventy and writes seventy. Right computes seventy and writes seventy.
+
+Final balance: seventy dollars. Sixty dollars left the bank. Only thirty came off the books.
+
+This is called a lost update. Left's write was silently overwritten by right's write, which was based on a stale read.
+
+Is this serializable? Check it the way the definition says. There are only two serial orders. Left then right: one hundred, then seventy, then forty. Right then left: one hundred, then seventy, then forty. Both serial orders end at forty. The actual result was seventy. No serial order produces seventy. So this history is not serializable, and the database, if it allowed it, broke the promise.
+
+Here is the catch. Many databases allow it by default. The most common default isolation level is called read committed. It promises only that you never read data another transaction has written but not yet committed. That prevents some ugliness, but look at our example. Right read one hundred, which was a committed value. Nothing it read was uncommitted. Read committed is satisfied. The money is still gone.
+
+A quick aside on a subtlety, because it matters in practice. If you write the withdrawal as a single statement inside the database, "set balance equal to balance minus thirty," most databases handle it safely, because the database itself re-reads the row while holding a lock on it. The danger is the pattern where the application reads a number, does arithmetic in its own code, and writes a number back. That's the pattern Flexcoin's transfers fell into: check the balance, then act on what you saw.
+
+So let me restate the first idea a second way. Serializability is a promise about outcomes: the end state must be one you could have reached by running things one at a time. The weaker isolation levels are promises about which particular weird things you won't see, like uncommitted data. And a list of forbidden weird things is not the same as the outcome guarantee. A history can avoid every item on the list and still not be serializable.
+
+Hold onto that, because it's exactly the trap in part two.
+
+Part two. Snapshot isolation, and the anomaly it lets through.
+
+The classic way to get serializability is locking. Before you read a row, take a shared lock. Before you write, take an exclusive lock. Hold every lock until you commit. This is called two-phase locking, and it works. But it's slow under contention, because readers block writers and writers block readers. A long report that reads the whole accounts table can freeze every withdrawal until it finishes.
+
+So databases found a cleverer trick. Keep multiple versions of every row. When a row is updated, don't overwrite it; write a new version stamped with the transaction that made it, and keep the old version around for a while.
+
+Now, when a transaction starts, give it a snapshot: a view of the database exactly as it stood at that moment, with everything committed before it began and nothing committed after. Every read the transaction does comes from its snapshot. It never sees anyone else's later changes, committed or not.
+
+That is snapshot isolation. Readers never block writers, because a reader just looks at an older version. Writers never block readers. It's fast, and it feels very safe, because each transaction sees a perfectly consistent frozen picture of the world.
+
+But there's one more rule, and it matters. What if two transactions both try to write the same row? Snapshot isolation adds a rule usually called first committer wins. If two concurrent transactions both wrote the same row, only the first one to commit succeeds. The second one gets aborted with an error and must start over.
+
+Let's replay our withdrawal under snapshot isolation. Left and right both start with snapshots showing one hundred. Left computes seventy and writes. Right computes seventy and writes. Left commits first. Now right tries to commit, and the database notices: right wrote the balance row, and so did left, and left committed after right's snapshot was taken. Conflict. Right is aborted. Its application retries, starts a fresh snapshot, sees seventy, and writes forty.
+
+Final balance: forty. Correct. The lost update is gone.
+
+Snapshot isolation is so good that for years people assumed it simply was serializable. In fact, several major databases shipped it and called it serializable. When you asked them for the strongest isolation level, snapshot isolation is what you got. The gap was pointed out formally in nineteen ninety-five, in a paper by a group of database researchers critiquing the official SQL definitions of isolation. They gave the missing anomaly a name: write skew.
+
+Let's build it with small numbers.
+
+A customer has two accounts at a bank: checking and savings. Each holds one hundred dollars. The bank has a rule: either account may go negative, as long as the two together stay at zero or above. Overdraft one if you like; the other covers it.
+
+Two withdrawals arrive at the same moment. The left transaction wants to take two hundred dollars out of checking. The right transaction wants to take two hundred dollars out of savings.
+
+Each transaction is written correctly, by itself. It reads both balances, adds them up, checks that the sum minus two hundred is still at least zero, and then writes its own account.
+
+Left starts. Its snapshot: checking one hundred, savings one hundred. Sum two hundred. Two hundred minus two hundred is zero. Allowed. Left writes checking equals minus one hundred.
+
+Right starts at the same time. Its snapshot is the same: one hundred and one hundred. Sum two hundred. Allowed. Right writes savings equals minus one hundred.
+
+Now, commit time. Does first committer wins stop this? Ask what each transaction wrote. Left wrote only checking. Right wrote only savings. They wrote different rows. There is no write-write conflict. Both commit.
+
+Final state: checking minus one hundred, savings minus one hundred. Combined: minus two hundred. The rule that both transactions checked, honestly and correctly, is now broken.
+
+Is it serializable? Try both orders. Left first: checking goes to minus one hundred, the sum is zero. Now right runs, sees a sum of zero, and two hundred more would make it minus two hundred, so right refuses. Final sum zero. Right first: same thing in mirror image. Final sum zero. Neither serial order ends at minus two hundred. Not serializable.
+
+So why is the name "write skew"? Because each transaction read the same pair of rows, then their writes skewed apart, onto different rows. Each one's decision was based on a premise, "the other account still has a hundred dollars," that the other transaction was in the middle of destroying. And since the destruction happened on a row the first transaction only read and never wrote, the conflict check never looked there.
+
+Let me say that a second way, because it's the crux of the episode. Snapshot isolation checks for collisions between writes. Write skew is a collision between one transaction's read and another transaction's write. Snapshot isolation does not track reads at all, so it is blind to it.
+
+And notice how this rhymes with Flexcoin. The dangerous shape is always the same: read something, decide based on it, write somewhere else. Check-then-act. "Is there a doctor still on call? Yes, so I can go off call." "Is the meeting room free at three? Yes, so I'll book it." Each of these is a read of a condition followed by a write that changes the condition, and two concurrent copies can both pass the check.
+
+Those last examples add one more twist worth a sentence. In the room booking case, the thing you checked was the absence of a row. Two transactions both see "no booking exists" and both insert one. There's no existing row for either of them to lock, or to collide on. That's called a phantom, and it's why "just lock the rows you read" isn't a complete fix.
+
+Part three. Seeing write skew as a cycle, and catching it.
+
+So how would a database know, without running every serial order, that something went wrong? The answer is a graph, and once you see it, the whole subject gets simpler.
+
+Draw each committed transaction as a dot. Draw an arrow from one transaction to another whenever the first must come before the second in any equivalent serial order. When does that happen? There are three kinds of reasons, but we only need to think about one of them carefully tonight.
+
+The easy kinds first, in one breath. If left writes a row and right later reads that version, left must come before right, since right saw left's work. And if left writes a row and right later overwrites it, left must come first too.
+
+The interesting kind is the third. Suppose left reads a row, and right writes a new version of that same row, but left did not see right's version, because left's snapshot was older. Then in any equivalent serial order, left must come before right. Why? Because if right had come first, left would have seen right's write. Left didn't see it, so left must have gone first. This kind of arrow is called a read-write antidependency. In plain words: "I read the old version of what you changed, so I must be ordered before you."
+
+Now apply it to our two accounts.
+
+Left read savings. Right wrote savings. Left did not see right's write. So there's an arrow from left to right: left must come before right.
+
+Right read checking. Left wrote checking. Right did not see left's write. So there's an arrow from right to left: right must come before left.
+
+Left before right, and right before left. That's a cycle. And a cycle means there is no serial order at all, because no ordering of dots can put every arrow pointing forward when the arrows go around in a loop.
+
+That's the general theorem, and it's the second way to say what serializable means. A history is serializable exactly when this dependency graph has no cycles. If there's no cycle, sort the dots so every arrow points forward, and that sorted order is your equivalent serial execution. If there is a cycle, no such order exists.
+
+Go back to the lost update with this lens. Left and right each read the balance and each wrote the balance. Both wrote the same row, and snapshot isolation's first committer rule catches exactly that. In the graph, you'd see a cycle there too, but one built partly from write-write arrows. Snapshot isolation breaks those cycles by aborting. What it misses are cycles built from read-write antidependencies, which is precisely write skew.
+
+There was a lovely result about snapshot isolation, from database researchers in the mid two thousands. It says: if a history under snapshot isolation is not serializable, then somewhere in its cycle you will find two read-write antidependency arrows in a row, meeting at one transaction. An arrow comes into that transaction and another goes out, both of the "I read your old version" kind, and both between transactions that ran concurrently. That middle transaction is called the pivot.
+
+Why is this useful? Because cycles are expensive to detect. You'd have to keep the whole graph and search it. But two consecutive arrows through one transaction is a local pattern. You can check it by looking at one transaction's neighbors.
+
+That's the idea behind serializable snapshot isolation. It was proposed in two thousand eight and became PostgreSQL's serializable level in version nine point one, in two thousand eleven. Here's how it works in spirit.
+
+Run everything under snapshot isolation, so you keep all the speed: readers still don't block writers. But now also record what each transaction read. Not with locks that block anyone; just with markers that say "this transaction looked at this row," or "this range." Whenever someone writes a row that a concurrent transaction read, record an antidependency arrow. And if any transaction ends up with an antidependency arrow coming in and another going out, abort one of the transactions involved.
+
+Watch it on our accounts. Left reads both rows; markers are placed. Right reads both rows; markers are placed. Left writes checking, which right read: arrow from right to left. Right writes savings, which left read: arrow from left to right. Now left has an arrow in and an arrow out. Dangerous structure. One of them is aborted, say right. Right retries, takes a fresh snapshot that includes left's committed withdrawal, sees checking at minus one hundred and savings at one hundred, sum zero, and refuses the withdrawal. Final sum: zero. The bank's rule holds.
+
+Here's the catch, and it's an honest one. The check is conservative. Two consecutive arrows is necessary for a cycle, but it is not sufficient. Sometimes a transaction has an arrow in and an arrow out, but the arrows don't actually close into a loop. The database aborts anyway, because confirming a real cycle would cost too much. Those are false positives: transactions killed that would have been fine.
+
+So the price of real serializability, done this way, is not mainly blocking. It's aborts. And aborts mean something for you as the programmer. Your code has to expect the database to say, "Sorry, try again," and it has to retry the whole transaction from the top, rereading everything. A retry loop is not optional at this level. If your application treats a serialization failure as a fatal error and shows the user a crash, you've turned a correctness guarantee into an outage.
+
+Let's restate the trade with intuition. Two-phase locking is pessimistic. It assumes conflicts are likely, so it makes everyone wait in line. Serializable snapshot isolation is optimistic. It lets everyone run at full speed on their own snapshot and only at the end checks whether the combination could have been produced by some serial order. When conflicts are rare, optimism wins easily: almost nobody waits, and almost nobody is aborted. When conflicts are common, like a thousand clients hammering the same account, optimism degrades into lots of wasted work and retries, and pessimism can be better.
+
+And then there's the path most production systems actually take: stay at a weaker level and fix the specific dangerous transactions by hand.
+
+For write skew there are two classic manual fixes, and both make sense once you've seen the graph.
+
+The first is to turn the invisible read-write conflict into a visible write-write conflict. In our bank, left could lock both rows it read, using a "select for update" statement, which says, "I'm reading this, and I'm going to treat it as if I'm writing it." Now left and right both claim both accounts. They collide, and one waits or aborts. You have broken the cycle by converting the dangerous arrows into the kind snapshot isolation already catches.
+
+The second, for the phantom cases where there's no row to lock, is called materializing the conflict. You create a row that stands for the condition. For room bookings, a row for each room and time slot. For the joint overdraft rule, a single row representing the customer's combined position, which every withdrawal must update. Now every transaction that depends on the condition writes the same row, and first committer wins does its job.
+
+Both fixes share a logic. Snapshot isolation only sees conflicts on rows that are written. So make the thing you depend on into something that gets written.
+
+And here's why this matters beyond banks. Researchers in twenty seventeen went looking for this class of bug in open-source e-commerce software and found plenty: gift cards spent twice, inventory oversold, coupons applied more than once. Same shape every time. Check a condition, act on it, and let a concurrent copy pass the same check. They pointed out that most databases don't default to serializable, and most developers don't change the default.
+
+For a quant shop, the analogs are everywhere. A risk check that reads current exposure and then places an order. Two strategies that each check a shared position limit and each conclude there's room. A cash-allocation service that reads the available balance and reserves some. Each one is correct in isolation. Each one is a write skew waiting for two requests to land in the same millisecond.
+
+Let's recap.
+
+Serializability is a promise about outcomes: the end state must be one you could get by running transactions one at a time in some order. It's valuable because it lets you reason about each transaction alone. Weaker isolation levels instead forbid particular anomalies, and avoiding a list of anomalies is not the same as the outcome guarantee. Read committed, a very common default, allows the lost update, where two read-modify-write transactions both start from the same stale value.
+
+Snapshot isolation gives each transaction a frozen, consistent view and aborts the second of two transactions that write the same row. That kills the lost update. But it never looks at reads. So when two transactions each read a shared condition and then write different rows, both pass their checks and both commit. That's write skew, as in our two accounts that ended at minus two hundred when each withdrawal was individually allowed.
+
+The dependency graph explains it. Draw an arrow whenever one transaction must precede another. A history is serializable exactly when the graph has no cycle. Write skew is a cycle made of read-write antidependencies: "I read your old version, so I come before you," in both directions. Serializable snapshot isolation looks for the local signature of such cycles, two antidependencies in a row through one transaction, and aborts. It's conservative, so it sometimes aborts innocent transactions, and so applications at that level must retry. The manual alternatives, locking what you read or materializing the condition as a row, work by turning an invisible read-write conflict into a visible write-write one.
+
+Now, five questions. Take a moment with each.
+
+Question one. Two withdrawals of thirty dollars each run against a one hundred dollar balance at read committed, and the final balance is seventy. Why does read committed allow this, even though neither transaction read any uncommitted data? And how does snapshot isolation's first-committer-wins rule catch it?
+
+Question two. In the checking and savings example, each withdrawal checks that the combined balance stays at or above zero, and under snapshot isolation both succeed, ending at minus two hundred. Why doesn't first-committer-wins stop it, when it did stop the lost update?
+
+Question three. Explain why a cycle in the dependency graph means no equivalent serial order can exist. Then describe the two arrows that form the cycle in the checking and savings example, and say in plain words what each arrow means.
+
+Question four. Serializable snapshot isolation aborts a transaction when it sees one read-write antidependency coming in and another going out. Why look for that local pattern instead of searching for real cycles? And what does that choice cost, both for the database and for the application programmer?
+
+Question five. A developer fixes write skew by running "select for update" on every row their check reads. Why does that fix the two-accounts case? And why does it fail for a room-booking system where the check is "no booking exists for this room at three o'clock"? What would you do instead?
+
+That's the episode. Reply with your answers whenever you're ready.
