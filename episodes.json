@@ -1078,5 +1078,20 @@
       "Serializable snapshot isolation aborts a transaction when it sees one read-write antidependency coming in and another going out. Why look for that local pattern instead of searching for real cycles, and what does that choice cost the database and the application programmer?",
       "A developer fixes write skew by running select for update on every row their check reads. Why does that fix the two-accounts case, why does it fail for a room-booking check of 'no booking exists at three o'clock', and what would you do instead?"
     ]
+  },
+  {
+    "number": 73,
+    "slug": "073-kelly-thorp",
+    "title": "Kelly, Thorp, and how much to bet on an edge",
+    "series": "afternoon",
+    "date": "2026-12-21",
+    "summary": "Why maximizing expected wealth ruins a compounding bettor, how maximizing log growth gives the Kelly bet (edge for a coin, excess return over variance for a portfolio), and why practitioners from Thorp on bet a fraction of Kelly, plus Samuelson's objection.",
+    "questions": [
+      "Betting your whole bankroll on every flip of a sixty-forty coin maximizes your expected wealth. Explain why it is still a terrible strategy, and what quantity you should maximize instead.",
+      "Your wealth goes up twenty percent and then down twenty percent. Why are you below where you started, and how does that same effect show up in the formula for portfolio growth?",
+      "Why does betting twice the Kelly fraction produce roughly zero growth, and why does that make overestimating your edge more dangerous than underestimating it?",
+      "A strategy has an expected excess return of five percent and volatility of twenty percent. What leverage does Kelly suggest, and why is the answer divided by the variance rather than the volatility?",
+      "Moving from full Kelly to half Kelly costs about a quarter of your growth but cuts the chance of ever losing half your money from one in two to one in eight. What is the mechanism behind that large drop, and what was Samuelson's objection to treating Kelly as the optimal bet for everyone?"
+    ]
   }
 ]

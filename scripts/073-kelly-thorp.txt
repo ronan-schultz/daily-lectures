@@ -1,0 +1,113 @@
+Here is a game. I hand you twenty-five dollars and a coin that lands heads sixty percent of the time. You can bet any amount you like on any flip, at even money, for half an hour. You know the coin is biased. You know which way. You have an edge on every single flip.
+
+In 2016, two researchers ran exactly this experiment on about sixty people, most of them finance students and young professionals. More than a quarter of them went broke. With a coin that favored them on every toss.
+
+How do you lose money with an edge? That question is what this episode is about. It is the question a young math professor named Ed Thorp faced in the early nineteen sixties, after he had figured out how to beat the casino at blackjack, and it is the question that quietly sits under every position sizing decision your fund will ever make. Knowing that you have an edge is half the problem. Knowing how much to bet on it is the other half, and it is the half people get wrong.
+
+Here is the roadmap. Part one: why "maximize expected profit" is the wrong goal when your bets compound, and what the right goal is. Part two: the Kelly criterion itself, derived on that sixty-forty coin with small numbers, and then the version for a stock portfolio. Part three: why almost nobody who understands Kelly actually bets full Kelly, and the fight between Thorp's camp and Paul Samuelson over whether Kelly is even the right answer. Then a recap and five questions.
+
+Part one. The trap of the average.
+
+Let me set the stage with one story. In 1961, Thorp, then teaching at MIT, had used a computer to work out that blackjack is not one fixed game. The odds shift as cards leave the deck. When the remaining deck is rich in tens and aces, the player has the advantage. When it is poor in them, the house does. So a counter bets small most of the time and bets big when the count turns in his favor. Thorp took ten thousand dollars of backers' money to Nevada for a weekend and came back with roughly twice that. Then he wrote a book, and casinos changed their rules.
+
+But notice what his system needed that the card counting alone did not give him. When the count says you have, say, a two percent edge, how big should the bet be? Two percent of your bankroll? Half of it? All of it? The math of counting tells you when you are favored. It says nothing about size. For that, Thorp went to a paper written a few years earlier by a Bell Labs physicist named John Kelly.
+
+So let us take the sixty-forty coin and think about size from scratch.
+
+The naive answer goes like this. Each dollar I bet wins a dollar with probability sixty percent and loses a dollar with probability forty percent. Its expected profit is sixty cents minus forty cents, so twenty cents per dollar bet. Every dollar I put on the table has positive expected value. So I should put every dollar on the table. Bet everything, every flip.
+
+Let's see what that does. Start with one hundred dollars. Bet it all. Sixty percent of the time you have two hundred. Forty percent of the time you have zero. Your expected wealth after one flip is one hundred and twenty dollars. Great.
+
+Now do it ten times in a row. Your expected wealth is one hundred times one point two to the tenth, about six hundred and twenty dollars. Wonderful, on paper. But how do you actually end up with anything? You have to win all ten flips. The chance of that is point six to the tenth, which is about six in a thousand. So in roughly nine hundred and ninety-four worlds out of a thousand, you are broke. In the other six, you have over a hundred thousand dollars. The average is pulled up by a handful of absurdly lucky worlds. Keep going for a hundred flips and the average keeps rising, while the chance that you personally still have money goes to essentially zero.
+
+Here is the catch. The expected value is an average across parallel universes. You only get to live in one of them. When your wealth compounds, one bet feeding the next, the average across universes stops describing what happens to a typical one.
+
+Let me show you the same thing a second way, with no ruin at all. Suppose instead you bet a fixed fraction. Say each flip your wealth either rises twenty percent or falls twenty percent. Win one, lose one. Where are you? One point two times point eight is point nine six. You are down four percent, even though you won exactly half the time and the gains and losses were the same size. A loss of twenty percent needs a gain of twenty-five percent to undo it. Gains and losses multiply, they don't add, and multiplication punishes volatility.
+
+So what is the right thing to look at? When things multiply, take the logarithm, and they add. The log of your final wealth is the log of your starting wealth plus the sum of the logs of each flip's growth factor. A sum of many independent pieces obeys the law of large numbers. So over a long run, the log of your wealth grows at a rate equal to the average log growth factor per flip, almost surely. Not on average across universes. In your universe.
+
+That gives us the target. Choose the bet size that maximizes the expected logarithm of the growth factor per bet. Equivalently, maximize the long-run compound growth rate. Equivalently again, maximize the median outcome, the wealth of the typical world rather than the average world. Those three phrasings are the same objective, and that objective is Kelly.
+
+Let me restate the whole part in one breath, because it is the foundation. Expected value is additive across universes. Your wealth is multiplicative across time. So the quantity that describes your actual future is the average of the logs, not the log of the average.
+
+Part two. The Kelly bet, built on the coin.
+
+Kelly's original paper, in 1956, was not about blackjack or stocks. It was framed around a gambler receiving tips about race results over a private wire that was a little noisy. Kelly showed that the best rate at which that gambler could grow his money was tied to the rate at which information came over the wire, Claude Shannon's information rate. That's a lovely connection, but we don't need it. We just need the coin.
+
+Call the fraction of your bankroll that you bet on each flip "the betting fraction." If you win, your wealth is multiplied by one plus the betting fraction. If you lose, it is multiplied by one minus the betting fraction. So the expected log growth per flip is: point six times the log of one plus the betting fraction, plus point four times the log of one minus the betting fraction.
+
+We want to choose the betting fraction to make that as big as possible. Take the derivative and set it to zero. The derivative of the first piece is point six divided by one plus the betting fraction. The derivative of the second piece is minus point four divided by one minus the betting fraction. Set them equal, cross multiply: point six times one minus the betting fraction equals point four times one plus the betting fraction. That is point six minus point six times the fraction equals point four plus point four times the fraction. Collect terms, and the betting fraction equals point six minus point four. Point two. Twenty percent.
+
+So with a sixty-forty coin at even money, you bet twenty percent of whatever you have, every single flip. In general, for an even-money bet, the Kelly fraction is the probability of winning minus the probability of losing. The edge itself. A fifty-one forty-nine coin? Bet two percent. A fifty-fifty coin? Bet nothing, which is reassuring.
+
+What growth does that buy? Plug twenty percent back in. Point six times the log of one point two, which is about point one one, minus point four times the log of one over point eight, which is about point zero nine. The difference is about point zero two. Two percent compound growth per flip. That doesn't sound like much. But over a few hundred flips, two percent a flip compounds into a fortune, and it does so in your universe, not just on average.
+
+Now the interesting part: what happens away from the peak? Let me give you three points on the curve.
+
+Bet half Kelly, ten percent a flip. The growth rate comes out to about one and a half percent per flip. That is roughly three quarters of the maximum growth, with half the swings, since the size of your swings is proportional to how much you bet.
+
+Bet double Kelly, forty percent a flip. Work it out and the growth rate is approximately zero. Very slightly negative, in fact. You are betting on a coin that favors you, on every toss, and your typical wealth goes nowhere while bouncing around violently.
+
+Bet more than double, and the growth rate goes negative. Bet everything, and it is minus infinity, because one loss ends you.
+
+So picture the growth rate as a hill plotted against the betting fraction. It starts at zero when you bet nothing, rises to its peak at the Kelly fraction, falls back to zero at about twice Kelly, and then plunges. Near the top, the hill is fairly flat, which is why half Kelly costs you only a quarter of the growth. And here is the important asymmetry: the hill is a parabola near its peak, so overshooting by some amount costs you exactly as much growth as undershooting by the same amount. But underbetting by fifty percent leaves you at three quarters of the max, while overbetting by a hundred percent leaves you at zero. Because you can't underbet by more than a hundred percent, the bad outcomes live entirely on the overbetting side.
+
+Go back to those people in the coin experiment. Kelly would have said: bet twenty percent each time, five dollars on the first flip of twenty-five. Many of them bet much bigger. Some bet everything on a single flip. Some bet on tails, as if a run of heads made tails "due." The ones who went broke were not unlucky. They were on the wrong side of the hill.
+
+Now let's carry this over to a portfolio, because you will never flip that coin, but you will size positions.
+
+In continuous time, for a single risky asset, the answer turns out to be clean. The Kelly fraction of wealth to hold in the risky asset is its expected return above the risk-free rate, divided by the variance of its return. Excess return over variance. Not over volatility. Over volatility squared.
+
+Small numbers. Say a stock index offers five percent a year above cash, with twenty percent annual volatility. Variance is twenty percent squared, which is point zero four. Five percent divided by point zero four is one point two five. Kelly says hold one hundred twenty-five percent of your wealth in the index, borrowing the extra quarter at the cash rate.
+
+And the growth it buys has a beautiful form. The extra compound growth over cash, at the Kelly fraction, is one half of the Sharpe ratio squared. Here the Sharpe ratio is five percent over twenty percent, a quarter. A quarter squared is one sixteenth, and half of that is about three percent a year of extra compound growth.
+
+Let me say why that formula has to look like that, a second way. If you hold some fraction of wealth in the asset, you earn that fraction times the excess return. But your compound growth is reduced by one half of your portfolio variance, the same volatility drag we saw with the up twenty, down twenty example. Your portfolio variance is the fraction squared times the asset's variance. So growth equals the fraction times excess return, minus one half the fraction squared times variance. That is a downward-opening parabola in the fraction. Its peak sits at excess return over variance, and the height of the peak is half the Sharpe ratio squared. The hill from the coin, again, in a new costume.
+
+Two consequences fall out immediately. First, under Kelly, the thing that sets how fast you can compound is the Sharpe ratio, squared. Double your Sharpe ratio and your achievable growth quadruples. Second, leverage is not inherently reckless or inherently smart. For a high-Sharpe, low-volatility strategy, Kelly calls for a lot of leverage. For a volatile, modest-edge strategy, it calls for less than one hundred percent invested. The size of the position is a ratio of edge to variance, nothing more mystical than that.
+
+Part three. Why nobody sane bets full Kelly.
+
+Thorp himself, in blackjack and later running a hedge fund that hedged convertible bonds and warrants for nearly two decades, generally bet less than full Kelly. Most serious practitioners do. There are three reasons, and the first two are pure math.
+
+Reason one: the ride is brutal. Full Kelly maximizes growth, but it tolerates huge swings to get it. There is a clean result for the continuous case. If you bet full Kelly forever, the probability that your wealth ever falls to half of where it started is one half. Not "might." One half. The probability of ever falling to a quarter is one quarter. In general, the chance of ever touching some fraction of your starting wealth equals that fraction.
+
+Now bet half Kelly. The probability of ever falling to half your starting wealth drops to one eighth. For a quarter, it drops to one sixty-fourth. The general rule is that, at half Kelly, the chance of ever hitting some fraction of your wealth is that fraction cubed.
+
+Where does the cube come from? Think of the log of your wealth as a random walk with an upward drift and some volatility. The chance a drifting random walk ever dips a certain distance below its start depends on the ratio of drift to variance: the bigger that ratio, the less likely the dip. When you cut your bet in half, your volatility halves, so your variance falls to a quarter. Your drift falls only to three quarters, because you are near the flat top of the hill. Drift over variance therefore triples. And that tripling shows up as the exponent. So by giving up a quarter of the growth, you make deep drawdowns dramatically less likely. For a fund with investors who can redeem, that trade is usually worth making. Investors don't experience your long-run growth rate. They experience your drawdowns, and they leave.
+
+Reason two: you don't actually know your edge. Everything I've said assumed you know the coin is sixty-forty. In markets, you estimate the expected return, and expected returns are notoriously hard to pin down. Suppose you believe your edge is twice what it really is. Then the "Kelly" fraction you compute is twice the true Kelly fraction, and we already know where double Kelly lands: zero growth. You'd be doing all that work, taking all that risk, and compounding at nothing.
+
+Now combine that with the asymmetry of the hill. If you underestimate your edge, you lose a little growth. If you overestimate it, you can lose all of it, or worse. Since estimation error goes both ways, the sensible response is to shade your bet down. Half Kelly is roughly what you get if you treat your estimate of the edge with honest skepticism. Some people think of fractional Kelly as a humility factor: a bet sized for the edge you can defend, not the edge you hope for.
+
+Reason three is not math. It is a disagreement about what the math is for, and it is one of the great arguments in finance.
+
+On one side, Kelly's supporters, Thorp among them, point to the long-run properties. Kelly maximizes the growth rate. Over a long horizon, a Kelly bettor will, with probability approaching one, end up with more money than someone following any essentially different strategy. It is also, asymptotically, the fastest way to reach any large wealth target. If you live long and play many bets, they argue, what else could you want?
+
+On the other side stood Paul Samuelson, the most influential economist of his generation. Samuelson said this argument smuggles in a hidden assumption. Maximizing the expected log of wealth is the same as having a particular utility function, logarithmic utility. That is one possible attitude toward risk, not a law of nature. Someone more risk averse than log utility should rationally bet less than Kelly, at every horizon. Someone less risk averse should bet more. "I'll almost surely beat you in the long run" is not the same as "my strategy gives you a better expected outcome by your own standards." Samuelson was so irritated by the persistence of the Kelly claim that in 1979 he published a short paper attacking it written entirely in words of one syllable, to make the point impossible to miss. Its title begins, "Why we should not make mean log of wealth big though years to act are long."
+
+What does the evidence and the math actually say? Both sides are right about different statements, which is why the fight lasted decades. Thorp's camp is right that Kelly has the growth and median properties they claim. Those are theorems. Samuelson is right that those properties do not make Kelly optimal for every investor, and that "the long run will save you" is a weak argument for someone with a finite horizon and a strong distaste for losses. The practical synthesis most quants land on is this: treat full Kelly as a ceiling, never a target. Betting more than Kelly is strictly dominated, because you take more risk for less growth. Betting less than Kelly is a legitimate choice about how much growth to trade for smoother, safer compounding. Where exactly you sit below the ceiling is a matter of risk tolerance and of how much you trust your estimates. And the oversimplified popular version, "Kelly is the optimal bet size, full stop," is not right.
+
+So let's tie it back to Thorp. Card counting gave him an edge. Kelly told him the most he should ever bet on it. Estimation error and drawdowns told him to bet less than that. His career, first at the tables and then in markets, was long, and he did not blow up. Contrast that with the people in the coin experiment who had a sure edge and went broke anyway. Same edge. Different sizing.
+
+Let's recap.
+
+One. When your bets compound, expected wealth is an average over universes and is dominated by a few lucky ones. What describes your actual future is the average log growth, the compound growth rate, which also maximizes your median outcome. Gains and losses multiply, so volatility drags compound growth down.
+
+Two. Maximizing expected log growth on an even-money bet gives the Kelly fraction: probability of winning minus probability of losing. For the sixty-forty coin that is twenty percent, giving about two percent growth per flip. Half Kelly keeps about three quarters of the growth with half the swings. Double Kelly gives roughly zero growth. For a portfolio, the Kelly fraction is excess return over variance, and the extra growth at that point is half the Sharpe ratio squared.
+
+Three. Full Kelly carries a one-in-two chance of ever being cut in half; half Kelly cuts that to one in eight, because halving the bet triples drift relative to variance. Overestimating your edge pushes you toward double Kelly and zero growth, and since the downside sits on the overbetting side, uncertainty argues for betting less. Samuelson's critique: Kelly is log utility in disguise, not a universal optimum. The synthesis: full Kelly is a ceiling, not a target.
+
+Now your five questions. Take a moment on each.
+
+Question one. Betting your whole bankroll on every flip of a sixty-forty coin maximizes your expected wealth. Explain why it is still a terrible strategy, and what quantity you should maximize instead.
+
+Question two. Your wealth goes up twenty percent and then down twenty percent. Why are you below where you started, and how does that same effect show up in the formula for portfolio growth?
+
+Question three. Why does betting twice the Kelly fraction produce roughly zero growth, and why does that make overestimating your edge more dangerous than underestimating it?
+
+Question four. A strategy has an expected excess return of five percent and volatility of twenty percent. What leverage does Kelly suggest, and why is the answer divided by the variance rather than the volatility?
+
+Question five. Moving from full Kelly to half Kelly costs about a quarter of your growth but cuts the chance of ever losing half your money from one in two to one in eight. What is the mechanism behind that large drop, and what was Samuelson's objection to treating Kelly as the optimal bet for everyone?
+
+That's the episode. Send me your answers when you're ready, and enjoy the rest of the drive.

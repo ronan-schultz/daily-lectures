@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 073. Kelly, Thorp, and how much to bet on an edge</title>
+      <description>Why maximizing expected wealth ruins a compounding bettor, how maximizing log growth gives the Kelly bet (edge for a coin, excess return over variance for a portfolio), and why practitioners from Thorp on bet a fraction of Kelly, plus Samuelson's objection.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Betting your whole bankroll on every flip of a sixty-forty coin maximizes your expected wealth. Explain why it is still a terrible strategy, and what quantity you should maximize instead.
+2. Your wealth goes up twenty percent and then down twenty percent. Why are you below where you started, and how does that same effect show up in the formula for portfolio growth?
+3. Why does betting twice the Kelly fraction produce roughly zero growth, and why does that make overestimating your edge more dangerous than underestimating it?
+4. A strategy has an expected excess return of five percent and volatility of twenty percent. What leverage does Kelly suggest, and why is the answer divided by the variance rather than the volatility?
+5. Moving from full Kelly to half Kelly costs about a quarter of your growth but cuts the chance of ever losing half your money from one in two to one in eight. What is the mechanism behind that large drop, and what was Samuelson's objection to treating Kelly as the optimal bet for everyone?</description>
+      <itunes:summary>Why maximizing expected wealth ruins a compounding bettor, how maximizing log growth gives the Kelly bet (edge for a coin, excess return over variance for a portfolio), and why practitioners from Thorp on bet a fraction of Kelly, plus Samuelson's objection.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Betting your whole bankroll on every flip of a sixty-forty coin maximizes your expected wealth. Explain why it is still a terrible strategy, and what quantity you should maximize instead.
+2. Your wealth goes up twenty percent and then down twenty percent. Why are you below where you started, and how does that same effect show up in the formula for portfolio growth?
+3. Why does betting twice the Kelly fraction produce roughly zero growth, and why does that make overestimating your edge more dangerous than underestimating it?
+4. A strategy has an expected excess return of five percent and volatility of twenty percent. What leverage does Kelly suggest, and why is the answer divided by the variance rather than the volatility?
+5. Moving from full Kelly to half Kelly costs about a quarter of your growth but cuts the chance of ever losing half your money from one in two to one in eight. What is the mechanism behind that large drop, and what was Samuelson's objection to treating Kelly as the optimal bet for everyone?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/073-kelly-thorp.mp3" length="6735693" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-073-kelly-thorp</guid>
+      <pubDate>Mon, 21 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:18:42</itunes:duration>
+      <itunes:episode>73</itunes:episode>
+    </item>
+    <item>
       <title>AM 072. Write skew: the bug your database promised you it didn't have</title>
       <description>Why serializability is the promise that lets you reason about one transaction at a time, how snapshot isolation fixes the lost update but lets two correct withdrawals overdraw a joint account, and how a cycle in the dependency graph explains it and lets a database catch it.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Sun, 22 Nov 2026 14:00:00 +0000</pubDate>
       <itunes:duration>00:20:55</itunes:duration>
       <itunes:episode>14</itunes:episode>
-    </item>
-    <item>
-      <title>AM 013. Haber-Bosch: how a catalyst pulls bread out of the air</title>
-      <description>Why dinitrogen is so inert, the thermodynamics-versus-kinetics trap in ammonia synthesis, what the iron surface and its promoters actually do, the Sabatier principle and volcano plots, how Bosch industrialized Haber's lab result, and how nitrogenase does it at room temperature.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. A catalyst can't change the equilibrium yield of ammonia. So why does a better catalyst still increase how much ammonia you get from each pass through the reactor?
-2. Why does raising the pressure help the ammonia yield while raising the temperature hurts it, even though both make molecules collide more often?
-3. By the Sabatier principle, why would a metal that binds nitrogen atoms much more strongly than iron be a worse catalyst, even though it splits nitrogen more easily?
-4. In Bosch's reactor, what did hot hydrogen do to ordinary steel, and why did a low-carbon inner liner with a vented outer shell solve it?
-5. Nitrogenase works at room temperature, so why isn't it simply more efficient than the industrial process? What does it spend instead of heat, and where is the waste?</description>
-      <itunes:summary>Why dinitrogen is so inert, the thermodynamics-versus-kinetics trap in ammonia synthesis, what the iron surface and its promoters actually do, the Sabatier principle and volcano plots, how Bosch industrialized Haber's lab result, and how nitrogenase does it at room temperature.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. A catalyst can't change the equilibrium yield of ammonia. So why does a better catalyst still increase how much ammonia you get from each pass through the reactor?
-2. Why does raising the pressure help the ammonia yield while raising the temperature hurts it, even though both make molecules collide more often?
-3. By the Sabatier principle, why would a metal that binds nitrogen atoms much more strongly than iron be a worse catalyst, even though it splits nitrogen more easily?
-4. In Bosch's reactor, what did hot hydrogen do to ordinary steel, and why did a low-carbon inner liner with a vented outer shell solve it?
-5. Nitrogenase works at room temperature, so why isn't it simply more efficient than the industrial process? What does it spend instead of heat, and where is the waste?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/013-haber-bosch-catalysis.mp3" length="7566285" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-013-haber-bosch-catalysis</guid>
-      <pubDate>Sun, 22 Nov 2026 09:00:00 +0000</pubDate>
-      <itunes:duration>00:21:01</itunes:duration>
-      <itunes:episode>13</itunes:episode>
     </item>
   </channel>
 </rss>
