@@ -1,0 +1,135 @@
+On the evening of the ninth of December, 2020, Airbnb priced its IPO: about fifty million new shares at sixty-eight dollars each. That price had already been raised once. The bankers had pushed the range up because demand was enormous. The next morning the stock opened at a hundred and forty-six dollars, and it closed the day around a hundred and forty-five.
+
+Think about what that means from the company's side. Airbnb handed out roughly fifty million shares at sixty-eight dollars that the market valued, a few hours later, at about seventy-seven dollars more. Multiply it out and the gap is close to four billion dollars. In the trade, that gap has a name. It is called money left on the table.
+
+And Airbnb is not a strange case. It is the rule, just turned up loud. Across more than nine thousand American IPOs since 1980, the average first-day return, from the offer price to the first close, is about nineteen percent. Add up the dollars across all those deals and you get close to three hundred billion dollars of money left on the table.
+
+So here is the puzzle. A company going public hires the most sophisticated banks in the world to set one number, the offer price. And on average they miss low, by a fifth, in a predictable direction, for forty years. Why? Is it incompetence, is it a con, or is something rational going on?
+
+Here is the roadmap. Part one: what an IPO actually is, legally and mechanically, so we know where the price comes from. Part two: the winner's curse, the cleanest explanation of why the average pop exists and why you, as an ordinary investor, usually do not get to keep it. Part three: bookbuilding as a market for information, and why banks raise the price only part of the way when demand is hot. Part four: direct listings, the experiment that throws out the book entirely, and the 2023 Supreme Court case that showed what you give up legally when you do that. Then a recap and five questions.
+
+Part one. What happens in an IPO.
+
+Start with the law, because it shapes everything else. Back in the episode on the Securities Acts, we saw that under the 1933 Act you cannot offer securities to the public until you file a registration statement with the SEC, and you cannot sell them until that statement is declared effective. The heart of the registration statement is the prospectus: the business, the risks, the audited financials.
+
+And we saw the stick that comes with it. Section 11 of the 1933 Act. If the registration statement contains a material misstatement, anyone who bought shares covered by it can sue the company, and the company's liability is close to strict. The investor does not have to prove that anyone intended to deceive them, and does not have to prove they read the prospectus. Hold on to that, because it comes back in part four.
+
+Now the mechanics. In a traditional underwritten IPO, the company picks lead banks, the underwriters. They file the draft registration statement, then go on a roadshow, a week or two of meetings with big institutional investors: mutual funds, pension funds, hedge funds. The prospectus shows a price range, say eighteen to twenty dollars a share.
+
+During the roadshow, the banks build a book. Each institution tells the bank something like: I would take five hundred thousand shares at nineteen, three hundred thousand at twenty-two, none above twenty-five. These are indications of interest, not binding contracts. Nobody is bound to anything until the price is set.
+
+The night before trading begins, the company and the banks set the offer price, and the banks allocate shares. And here is a detail that surprises people. The banks have nearly total discretion over who gets shares. It is not a first-come, first-served queue, and it is not an auction where the highest bidder wins. The bank decides.
+
+The next morning, the stock opens on the exchange, and the first trade happens at whatever price the open market sets. The difference between that market price and the offer price is the first-day pop.
+
+So notice the structure. There is one negotiated price set privately, the offer price, and then a few hours later a second price set by open trading. The nineteen percent is the gap between them. The question is why the first one is so consistently lower.
+
+Part two. The winner's curse.
+
+The cleanest explanation comes from a 1986 paper by Kevin Rock, and it is worth building slowly, because the logic shows up all over finance.
+
+Start with an intuition from a different market. Imagine you are at an auction for a jar of coins. Everyone guesses how much is in the jar and bids. Who wins? The person who overestimated the most. So even if everyone's guess is right on average, the winner, by construction, tends to have overpaid. That is the winner's curse: winning is itself bad news about your estimate.
+
+Rock's version turns it around. In an IPO, the question is not who wins, it is who gets filled. And the answer is: you get a lot of the deals nobody else wants, and very little of the deals everyone wants.
+
+Let's make it concrete with small numbers. Suppose there are two kinds of IPO, and they are equally common. A good one is really worth twelve dollars a share. A bad one is really worth eight. Suppose, to start, the bank prices every deal at ten, the average value.
+
+There are two kinds of investors. Informed investors, the big funds who have done the work, can tell good deals from bad ones. They put in huge orders for the good deals and skip the bad ones. Uninformed investors, think of a retail account, cannot tell, so they put in the same order for every deal, say a hundred shares.
+
+Now look at what the uninformed investor actually receives. In a good deal, the informed money floods in, the deal is massively oversubscribed, and everyone gets rationed. Say our uninformed investor gets only twenty of the hundred shares she asked for. In a bad deal, the informed money stays away, there is no rationing, and she gets all hundred.
+
+Do the arithmetic. In the good deal she gets twenty shares, each worth two dollars more than she paid. That is a gain of forty dollars. In the bad deal she gets a hundred shares, each worth two dollars less than she paid. That is a loss of two hundred dollars. Across one of each, she is down a hundred and sixty dollars.
+
+Here is the catch. The average deal, priced at ten with an average value of ten, has a first-day return of zero. Fair. But the average deal she actually received is a loser, because her allocations are tilted toward the bad ones. The allocation itself is a signal, and it is a bad signal.
+
+So what happens? If the uninformed investors figure this out, they leave. But the issuer needs them. The informed money alone is not big enough to fill every deal, especially the bad ones. So to keep the uninformed investors in the game, deals have to be priced low enough that even with their bad allocations, they break even.
+
+How low? Call the offer price unknown and solve for the price where her expected gain is zero. Twenty shares times twelve minus the price, plus a hundred shares times eight minus the price, equals zero. That works out to about eight dollars and sixty-seven cents.
+
+Now step back and look at the average deal from the outside. The average value is ten. The price is about eight sixty-seven. That is an average first-day pop of about fifteen percent. Close to the real number, from a toy model with four inputs.
+
+Let me restate this a second way, because it is the key idea of the episode. The headline average pop is computed as if you got an equal slice of every deal. But nobody gets an equal slice. The underpricing is not a free lunch sitting there for anyone. It is the compensation that the uninformed investor needs for being adversely selected. In equilibrium, for her, it nets out to roughly nothing.
+
+Is there evidence for that? The tricky part is that you usually cannot see allocations. But in some markets, oversubscribed IPOs were allocated by public lottery, so researchers could see exactly how much an ordinary applicant would have received in each deal. A well-known study of Singapore IPOs did exactly this. The raw average first-day return was large. Weighted by the shares a small investor would actually have received, most of that return disappeared. That is Rock's prediction, close to exactly.
+
+And here is the practical lesson for you. When you read that IPOs pop nineteen percent on average, the right question is not how do I get in. It is: in the deals where I could get as much as I wanted, why could I?
+
+Part three. Bookbuilding as paying for information.
+
+Rock explains why there is a discount on average. But it does not explain some sharper patterns. Here is one, and it is strange. When a deal is priced above its original range, because demand came in hot, it tends to pop by much more than a deal priced inside the range. You would think the opposite. The bank saw the hot demand and raised the price. Shouldn't that close the gap?
+
+Airbnb is the example. The banks raised the range, then priced above the raised range, and the stock still more than doubled.
+
+The explanation, from Lawrence Benveniste and Paul Spindt in 1989, starts with a simple question. Where does the bank get the information to set the price?
+
+The answer: from the institutions in the book. The big funds have done valuation work and they know what they would pay. That information is what the bank needs. But think about the incentives of a fund being asked, during the roadshow: how much do you love this company, really?
+
+If the fund says, honestly, I think it is worth thirty dollars and I want a lot of it, and the bank responds by pricing the deal at thirty, the fund has gained nothing from its honesty. It has just talked the price up against itself. So the rational move is to play it cool. Say you are mildly interested at nineteen. If everyone does that, the bank learns nothing, and the price is just a guess.
+
+So the bank needs a mechanism that makes telling the truth pay. And it has two tools: the discretion over allocations, and the discount.
+
+Here is the deal the bank implicitly offers. Tell me truthfully that you love this company, and two things happen. First, you get a big allocation, much bigger than the fund that played it cool. Second, I will not raise the price all the way to what you told me. I will leave part of the value on the table, and since you get a big allocation, most of that money goes to you.
+
+Small numbers again. The range is eighteen to twenty. During the roadshow, the strong indications reveal that the stock is really worth about thirty. If the bank priced at thirty, the truthful funds would get nothing for their honesty, and next time they would lie. So the bank prices at twenty-six. The four dollars a share left on the table is the payment for the information that moved the price from nineteen up to twenty-six. Without the truthful book, the deal would have been priced around nineteen, and the company would have left eleven dollars a share on the table instead of four.
+
+That is the second way to see it. Underpricing in a hot deal is not the bank failing to raise the price. It is the price of the survey. The company pays four dollars a share to learn that it is worth thirty, instead of pricing at nineteen in the dark. And it pays the most exactly when the information was most valuable, which is when demand turned out to be much stronger than expected. That is why the deals priced above the range pop the most. The price adjusts, but only partially, and economists call this the partial adjustment pattern. It was documented by Kathleen Hanley in 1993, and it has held up well.
+
+Notice how this explains the bank's discretion over allocations. In an auction, you cannot reward the funds that told you the truth. With discretion, you can. And because the same funds come back for deal after deal, the bank can build a reputation: I reward honesty. The relationship is the enforcement.
+
+Now the less flattering version, because it matters, and the story is not settled. That same discretion can be used for other things. If underpriced shares are valuable, the bank can hand them to clients who pay it big trading commissions, or, worse, to executives of companies whose future business the bank wants. That second practice, called spinning, was a scandal of the dot-com era and is now explicitly banned by a FINRA rule. Jay Ritter and Tim Loughran have argued that part of why underpricing jumped in 1999 and 2000, when the average first-day return was well over sixty percent, is that banks were spending the table money on themselves and their friends, and that issuers tolerated it because a giant first-day pop made founders feel rich on paper.
+
+So you have two readings of the same discretion. The defenders say it is the tool that makes truthful price discovery possible. The critics say it lets banks transfer issuer wealth to favored clients. The evidence supports some of both, and how much of each depends a lot on the era.
+
+Part four. Direct listings, and the price of having no book.
+
+If you believed the critics' reading, you would ask the obvious question. Why have the book at all? Why not just let the market set the price on day one, the way it sets every other price?
+
+In April 2018, Spotify did exactly that. It did a direct listing on the New York Stock Exchange.
+
+Here is how it differs. In a traditional IPO, the company sells new shares to investors chosen by the bank at a price set the night before. In Spotify's direct listing, the company sold no shares at all. There was no offer price, no allocation, no book. Instead, it registered existing shares, the ones held by employees and early investors, so they could be sold on the exchange. On the first morning, the exchange's designated market maker ran an opening auction, matching real buy orders against real sell orders, and the first trade set the price. The exchange published a reference price of a hundred and thirty-two dollars, based on recent private trades, but that number was only a reference. Spotify opened at a hundred and sixty-five ninety and closed the day around a hundred and forty-nine.
+
+Now ask: how much money did Spotify leave on the table? The answer is none, and not because the price was perfect. There was no table. Spotify did not sell anything. The jump from the reference price to the open is not a transfer from the company to anyone. It is just the market discovering a number. Slack followed in 2019 and Coinbase in 2021, both with first trades far above their reference prices, and in neither case did the company lose anything from it.
+
+So why doesn't everyone do this? Because the book was doing real work, and you lose that work. Think back to parts two and three. In a direct listing, there is no institution being rewarded for revealing what it knows before trading starts, so price discovery happens live, in the auction, and the first days can be volatile. There is no bank stabilizing the price afterward. And, for years, the company could not raise new money this way at all, which is fine if you are Spotify and have plenty of cash, but useless if the whole reason you are going public is to raise capital. The SEC approved an exchange rule in late 2020 that allows a company to sell new shares directly in the opening auction, but direct listings have stayed rare. They suit famous companies that do not need cash and whose existing holders want to sell.
+
+Now the legal twist, and this is the part that would have surprised the 1933 Congress.
+
+Remember Section 11. Anyone who bought shares covered by a misleading registration statement can sue, with liability close to strict. But courts have long required one thing. The plaintiff has to trace their shares to that specific registration statement. You have to show that the shares you bought are the shares the defective document registered. The classic case on this is from the Second Circuit in 1967, and the doctrine has been the rule for decades.
+
+In a traditional IPO, tracing is usually easy at the start, and here is why. All the existing holders are typically under a lockup agreement, often a hundred and eighty days, during which they promise not to sell. So in the early months, essentially every share trading on the market is a newly registered IPO share. If you bought in that window, your shares trace to the registration statement.
+
+A direct listing breaks this. In Slack's direct listing in June 2019, about a hundred and eighteen million shares were registered, and about a hundred and sixty-five million others could be sold right away without registration, under an existing exemption for long-held shares. No lockup. So from the very first trade, registered and unregistered shares were mixed together in the same market. And shares are fungible. Once they settle, nobody can say which shares in your account are which.
+
+An investor named Fiyyaz Pirani bought Slack shares on the first day and more later. The stock fell. He sued under Section 11, claiming the registration statement was misleading. Slack's answer was simple: you cannot show your shares were registered ones, so you have no Section 11 claim. The Ninth Circuit sided with Pirani. Its reasoning was functional: none of these shares, registered or not, could have been sold on the exchange without the registration statement, because the registration is what made the listing possible, so all of them should count.
+
+On the first of June 2023, the Supreme Court unanimously reversed. Justice Gorsuch wrote that Section 11's text gives the right to sue to a person who acquired "such security," and in context that means a security registered under the defective statement. If you cannot trace, you have no Section 11 claim. The Court sent the case back without deciding a related question under Section 12.
+
+Let me restate what that means in plain terms. In a direct listing, the tool that the 1933 Act designed specifically for new public offerings, near-strict liability tied to the registration statement, mostly stops working, because tracing is impossible. Investors still have Rule 10b-5 under the 1934 Act. But as we saw in the Securities Acts episode, that claim requires proving that the company acted with intent or recklessness, under strict pleading rules. That is a much harder case to bring.
+
+Both sides of the argument are worth stating. Critics say this creates a liability gap. A company that worries about Section 11 exposure now has a structural reason to choose a direct listing, and investors in direct listings get weaker protection for no principled reason. Some have called on Congress or the SEC to fix it, for instance by requiring lockups or making direct listings work like IPOs for liability purposes. Defenders of the ruling say the Court's job is to read the statute Congress wrote, and the text says "such security." They add that tracing problems are not new. In a traditional IPO, once the lockup expires and old shares flood in, later buyers have the same tracing problem. And they note that if Congress wants a different rule, it can write one. As of now, it has not.
+
+So the trade a company makes, choosing between an IPO and a direct listing, is not just about money left on the table. It is a bundle. The IPO gives you capital, a bank that pays investors for information, a stabilized debut, and a clean Section 11 regime. In exchange, you pay fees and you leave, on average, a fifth of your offering on the table. The direct listing gives you a market price and no table, but no new money by default, no bank, and a much weaker liability regime for the people who buy your stock.
+
+Recap.
+
+We started with a forty-year pattern: IPOs are priced, on average, about nineteen percent below where they first trade, adding up to roughly three hundred billion dollars left on the table.
+
+The first explanation was Rock's winner's curse. Informed investors pile into the good deals and avoid the bad ones, so an uninformed investor gets rationed in the deals she wants and filled in the ones she doesn't. In our toy model, she breaks even only if deals are priced around eight sixty-seven when the average value is ten, a fifteen percent average pop. The headline pop is not a free lunch. It is compensation for adverse selection, and weighted by actual allocations, most of it vanishes.
+
+The second explanation was bookbuilding as a market for information. The bank needs institutions to reveal their true demand, and they will only do it if honesty is rewarded, with big allocations at a price that is raised only part of the way. In our example, pricing at twenty-six instead of thirty paid for information that moved the price up from nineteen. That is why deals priced above the range pop the most. The same allocation discretion can also be abused, through spinning and favoritism, and the evidence suggests that mattered most in the dot-com years.
+
+Finally, direct listings remove the book. No new shares, no offer price, so no money left on the table, with price set in an opening auction. But you lose the information-gathering, the capital raise by default, and, after Slack versus Pirani in 2023, most Section 11 protection for buyers, because without a lockup, registered and unregistered shares mix from the first trade and nobody can trace.
+
+Now the five questions. Take a moment on each before you answer.
+
+Question one. Using the winner's curse, explain why an uninformed investor who applies equally for every IPO can lose money on average even if IPOs are priced fairly on average. What is it about the allocation that hurts her?
+
+Question two. In the toy model, deals had to be priced around eight sixty-seven instead of ten for uninformed investors to break even. Walk through why the price had to fall, and why the resulting average pop of about fifteen percent is not a free profit that anyone could capture.
+
+Question three. Deals priced above their original range tend to pop more than deals priced within it. Explain why, using the idea that the bank is paying institutions for information. What would go wrong if the bank raised the price all the way to what the strongest bids revealed?
+
+Question four. Why does the bank's discretion over allocations matter for bookbuilding, and what is the less flattering use of that same discretion?
+
+Question five. Explain why tracing shares to the registration statement is usually possible in the early months after a traditional IPO but nearly impossible in a direct listing like Slack's, and what that meant for Pirani's Section 11 claim after the Supreme Court's 2023 decision.
+
+That's the episode. Reply with your answers when you get home, and I'll grade them.

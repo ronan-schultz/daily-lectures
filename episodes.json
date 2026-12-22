@@ -1108,5 +1108,20 @@
       "Under Benjamini-Hochberg, why does the threshold get looser as you move down the sorted list, so that the third best result is allowed three times the room of the best one? Why is that not cheating?",
       "A colleague shows you a backtest with a t-statistic of 2.4 and says it beats the standard bar of two. What do you need to ask before you believe it, and why does the answer change what bar the strategy should have to clear?"
     ]
+  },
+  {
+    "number": 75,
+    "slug": "075-ipo-underpricing-direct-listings",
+    "title": "Money left on the table: IPO underpricing, bookbuilding, and the direct listing loophole",
+    "series": "afternoon",
+    "date": "2026-12-22",
+    "summary": "Why IPOs are priced about nineteen percent below their first trade on average: Rock's winner's curse, bookbuilding as paying institutions for information (partial adjustment), and how direct listings remove the table but, after Slack v. Pirani (2023), also most Section 11 protection.",
+    "questions": [
+      "Using the winner's curse, explain why an uninformed investor who applies equally for every IPO can lose money on average even if IPOs are priced fairly on average. What is it about the allocation that hurts her?",
+      "In the toy model, deals had to be priced around eight sixty-seven instead of ten for uninformed investors to break even. Walk through why the price had to fall, and why the resulting average pop of about fifteen percent is not a free profit anyone could capture.",
+      "Deals priced above their original range tend to pop more than deals priced within it. Explain why, using the idea that the bank is paying institutions for information. What would go wrong if the bank raised the price all the way to what the strongest bids revealed?",
+      "Why does the bank's discretion over allocations matter for bookbuilding, and what is the less flattering use of that same discretion?",
+      "Explain why tracing shares to the registration statement is usually possible in the early months after a traditional IPO but nearly impossible in a direct listing like Slack's, and what that meant for Pirani's Section 11 claim after the Supreme Court's 2023 decision."
+    ]
   }
 ]
