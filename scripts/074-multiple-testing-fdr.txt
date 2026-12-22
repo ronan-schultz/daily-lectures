@@ -1,0 +1,127 @@
+In two thousand and nine, a neuroscientist named Craig Bennett put an Atlantic salmon into a brain scanner. The salmon was shown a series of photographs of people in social situations, and it was asked to work out what emotion each person was feeling. Then Bennett ran the standard analysis that brain imaging labs ran at the time. And the analysis found a small cluster of brain activity. Right there in the salmon's head, something lit up when the photos came on.
+
+There was one problem. The salmon was dead. Bennett had bought it at a fish market that morning.
+
+The point of the poster, which later won an Ig Nobel prize, was not that dead fish have feelings. The point was that a brain scan divides the head into tens of thousands of tiny cubes, and the analysis runs a separate statistical test on every single cube. Run tens of thousands of tests, each at the usual standard of evidence, and some of them will pass by pure luck. The dead salmon was a machine for producing false positives, and so is any process that tests many things and reports the winners.
+
+Including, and this is why we are here, the process of searching for trading strategies.
+
+Here is the roadmap for today. We will build three ideas, slowly. First, why testing many things at once breaks the usual five percent standard, and the blunt fix, which is called Bonferroni. Second, a smarter question to ask, the false discovery rate, and the procedure that controls it, the Benjamini Hochberg procedure. I want you to leave able to derive that procedure in your head, not just remember it. Third, what all of this means for a backtest, where the number of tests you ran is usually hidden even from you. Then a recap, and five questions.
+
+Part one. Why many tests break the five percent rule.
+
+Start with a single test. You have a strategy, you compute a test statistic, and you get a p-value. Remember what the p-value means: assuming the strategy has no real edge, it is the probability of seeing a result at least this impressive by chance. If the p-value is below five percent, the convention is to call the result significant.
+
+What does that five percent buy you? It buys exactly one promise. If the strategy is worthless, you will wrongly call it significant only five percent of the time. One test, one coin with a five percent chance of a false alarm.
+
+Now run twenty tests. Imagine twenty strategies, all of them worthless, and for simplicity, independent of each other. Each one has a five percent chance of a false alarm. What is the chance that at least one of them goes off?
+
+The easy way is to compute the opposite. The chance that a single worthless strategy stays quiet is ninety five percent. The chance that all twenty stay quiet is ninety five percent multiplied by itself twenty times. That comes to about thirty six percent. So the chance that at least one fires is about sixty four percent.
+
+Sit with that. You tested twenty worthless ideas, and it is more likely than not that you walk away with a "significant" result. Push it to a hundred worthless tests and the chance of at least one false alarm is above ninety nine percent. You will, almost certainly, find something. On average you will find five somethings.
+
+Here is another way to say it. The five percent rule controls the error rate per test. But the decision you actually make is per search. You look at the whole list and you act on the best one. And the best of a hundred random draws is not a random draw. It is the tail of the distribution, selected on purpose. The p-value of the winner was computed as if you had only looked at the winner. That is the lie.
+
+So what is the fix? The oldest one is named after the Italian mathematician Carlo Bonferroni, and the logic is a single inequality. The probability that at least one of several events happens is never more than the sum of their individual probabilities. That is the union bound. It holds no matter how the events are related; they can be independent, correlated, anything.
+
+So if you want the chance of even one false alarm across the whole family to stay below five percent, you can just split the five percent evenly. With twenty tests, each test has to clear one quarter of one percent. With a hundred tests, each test has to clear one twentieth of one percent. Add up a hundred tests each with a one-twentieth-of-a-percent false alarm chance, and the total is at most five percent. Done.
+
+The quantity Bonferroni controls has a name: the family-wise error rate. It is the probability of making even one false discovery anywhere in the family.
+
+Here is the catch. Bonferroni is brutally conservative. Think about what it is protecting against. It treats one single false positive among a hundred findings as a failure of the whole enterprise. If you test a thousand genes looking for a handful that matter, or a thousand trading signals looking for a few with real edge, Bonferroni demands such extreme evidence that most of the real effects also fail to clear the bar. You avoid fooling yourself by refusing to believe almost anything. The false alarm rate goes down, and the miss rate goes way up.
+
+Is there a question we could ask that is less paranoid, but still honest? That is part two.
+
+Part two. The false discovery rate, and how to control it.
+
+In nineteen ninety five, two Israeli statisticians, Yoav Benjamini and Yosef Hochberg, proposed changing the question. Instead of asking, "what is the chance I make even one false discovery?", ask, "of the things I declare discoveries, what fraction are false?"
+
+That fraction is the false discovery proportion. Its average, over repeated experiments, is the false discovery rate. If you set the false discovery rate at five percent and you announce forty discoveries, you are saying that on average about two of them are duds, and you are fine with that. This matches how a research shop, or a fund, actually operates. You are building a portfolio of findings. A few bad ones are a cost of doing business. What you cannot afford is a list that is mostly bad.
+
+Now let us derive the procedure, because once you see where it comes from, you will never need to memorize it.
+
+Start with one fact about p-values. If a strategy is truly worthless, its p-value is uniformly distributed between zero and one. That is basically the definition of a p-value: under the null hypothesis, the chance it falls below one percent is one percent, the chance it falls below ten percent is ten percent, and so on.
+
+So suppose you have some number of tests, call it the number of tests, and you pick a cutoff, and you plan to reject every test whose p-value falls below that cutoff. How many false rejections should you expect? Each worthless test lands below the cutoff with probability equal to the cutoff. So the expected number of false rejections is at most the number of tests times the cutoff. It is "at most" because not every test is worthless; the real ones are not contributing false alarms.
+
+And how many rejections did you actually make? That you can just count. Call it the number of rejections.
+
+Divide the two. Your estimated false discovery proportion is the number of tests times the cutoff, divided by the number of rejections. Expected false alarms over total alarms.
+
+Now the procedure falls out. You want that ratio to stay at or below your target rate, say five percent. And you want to reject as much as possible subject to that. So slide the cutoff upward, one p-value at a time, and find the largest cutoff where the ratio is still acceptable.
+
+Let us do it with small numbers. You have ten candidate strategies, and their p-values, sorted from smallest to largest, are: one tenth of a percent, eight tenths of a percent, one point two percent, three and a half percent, four point one percent, and then five larger ones, nine percent, twenty, forty, sixty and ninety percent.
+
+First, the naive approach. Reject everything under five percent. That gives you five discoveries.
+
+Second, Bonferroni. Ten tests, so each must clear five percent divided by ten, which is half a percent. Only the first one, at one tenth of a percent, makes it. One discovery.
+
+Third, our ratio. Put the cutoff at the third p-value, one point two percent. Ten tests times one point two percent is zero point one two expected false alarms. You made three rejections. Zero point one two divided by three is four percent. That is under five. Good.
+
+Move the cutoff to the fourth p-value, three and a half percent. Ten times three and a half percent is zero point three five expected false alarms, over four rejections. That is almost nine percent. Too high. What about the fifth, four point one percent? Ten times that is zero point four one, over five rejections, a bit over eight percent. Still too high. And beyond that the p-values jump, so it only gets worse.
+
+So the largest cutoff that keeps the estimated false fraction under five percent is at the third p-value. You declare three discoveries. Naive gave five, Bonferroni gave one, and the false discovery rate approach gave three.
+
+Now let us restate the rule in the form you will see in textbooks, because it is the same rule turned around. Sort the p-values. Give each one its rank, one for the smallest, two for the next, and so on. Compare the p-value at each rank with the target rate times the rank, divided by the number of tests. In our example, that threshold is half a percent times the rank: half a percent for rank one, one percent for rank two, one and a half percent for rank three, two percent for rank four. Find the largest rank where the p-value sits under its threshold, and reject everything up to and including that rank.
+
+Check it. Rank three: one point two percent against a threshold of one and a half. Under. Rank four: three and a half against two. Over. Rank five: four point one against two and a half. Over. So the answer is three, same as before. It has to be: "the p-value at rank k is below the target rate times k over the number of tests" is just our ratio rearranged. The number of rejections is the rank.
+
+Notice the shape of that threshold. Bonferroni uses one flat, tiny bar for everyone, the target divided by the number of tests. Benjamini Hochberg uses that same tiny bar only for the very best result, and then the bar rises in a straight line as you go down the list. The second best gets twice the room, the third best three times the room. Why is that fair? Because by the time you are rejecting the third test, you have already made three rejections, and three rejections can absorb more expected noise while keeping the fraction small. Your errors are being diluted by your discoveries.
+
+There is one subtlety worth naming. The procedure takes the largest rank that passes, even if some smaller rank in between failed. So if rank four had failed but rank six had passed, you would reject all six. People call this a step-up procedure. It follows directly from the ratio logic: what matters is the fraction at your final cutoff, not at the stops along the way.
+
+And one honest caveat about the guarantee. Benjamini and Hochberg proved that this procedure holds the false discovery rate at or below the target when the tests are independent, and it was later shown to hold under a broad kind of positive dependence too. For arbitrary dependence there is a more cautious variant that divides the target by an extra factor that grows like the logarithm of the number of tests. In practice, for related trading signals that tend to move together, the plain version is usually treated as reasonable, but it is a judgment call, not a theorem.
+
+Part three. The backtest, where the number of tests is hidden.
+
+Everything so far assumed you know how many tests you ran. In a clean experiment you do. A gene study tests twenty thousand genes; the number is printed in the methods section.
+
+In quantitative finance, the number of tests is almost never written down, and it is almost always bigger than you think.
+
+Picture how a strategy actually gets built. You start with an idea, say momentum. You try a twelve month lookback. Then six. Then nine. You skip the most recent month, or you don't. You try monthly rebalancing, then weekly. You exclude small stocks below some size, and you try three different cutoffs. You drop the period with the financial crisis because it looks like an outlier. Each choice is a fork in the path, and you follow the fork that looks better. By the time a single backtest reaches the investment committee, it is the winner of maybe hundreds of comparisons. And the deck shows its t-statistic as if it were the only thing ever tried.
+
+So let us put a number on how badly this inflates a result. First, a quick translation that will make everything concrete. For a strategy's average return, the t-statistic is, to a good approximation, the annualized Sharpe ratio times the square root of the number of years of data. A strategy with a Sharpe ratio of one, run for four years, has a t-statistic around two. Run it for nine years, around three. Keep that in your pocket.
+
+Now imagine you try a hundred variations, and none of them has any real edge. Each one produces a t-statistic that is just noise, roughly a standard normal draw. What is the t-statistic of the best one? The best of a hundred standard normal draws is, on average, about two and a half. The best of a thousand is a little over three.
+
+Think about what that means. With pure noise and a hundred tries, the winner typically shows a t-statistic of two and a half, comfortably past the traditional bar of two. With four years of data, that is a backtested Sharpe ratio of about one and a quarter, from strategies that are worthless by construction. This is why a backtest Sharpe of one and a quarter, on its own, tells you almost nothing until you know how many things were tried to find it.
+
+Notice that this is part one again in different clothing. The best of many random draws is not a random draw. In part one we counted false alarms. Here we watch the winner's statistic drift upward as the search widens. Same disease.
+
+The academic version of this story came out in two thousand sixteen. Campbell Harvey, Yan Liu and Heqing Zhu went through the published literature on factors that supposedly explain the cross-section of stock returns, and they catalogued more than three hundred of them. Their argument was that the profession as a whole had run a giant multiple testing experiment, with each paper adding to the family, and that the old hurdle of a t-statistic of two no longer meant what it claimed. Applying multiple testing corrections, including the false discovery rate ideas from part two, they argued that a new factor should clear a t-statistic of roughly three. Translate that with our rule of thumb: a strategy with a Sharpe ratio of one would need about nine years of clean data, not four.
+
+I want to flag one thing that is often oversimplified here. "Use a t of three" is not a law of nature. The right bar depends on how many tests were run, how correlated they are, and how plausible the idea was before you looked. Three is what you get when the effective family is in the hundreds. If you tried five things, three is too harsh. If you tried ten thousand, three is too lenient.
+
+So what does a careful shop do with the hidden number? Three habits follow directly from what we built.
+
+First, count. Keep a log of every variation you ran, including the ones you threw away. It feels bureaucratic, but without it you cannot apply any correction at all, because every correction needs the number of tests. Correlated variations count for less than independent ones; ten lookback windows that are nearly the same strategy are not ten independent tests. Something between one and ten, depending on how much they move together.
+
+Second, raise the bar to match the count. If you know you effectively tried a hundred ideas, compare your winner to what the best of a hundred noise draws looks like, about two and a half, rather than to two. There are formal versions of this, the best known being the deflated Sharpe ratio, but the intuition is exactly the expected maximum of noise.
+
+Third, hold out data you never touch during the search. A true holdout is a single test, with a single test's honest p-value. That is why out-of-sample performance carries so much more weight than in-sample performance. Not because the future is special, but because the holdout was not part of the family you searched over.
+
+Let me tie this back to the false discovery rate one more time, because it changes how you think about a research pipeline. Suppose your team screens a hundred signals a quarter. Bonferroni thinking says: make sure we never deploy a single false signal. That bar is so high you will deploy almost nothing. False discovery rate thinking says: across everything we deploy, keep the fraction of duds small. That fits the economics. A portfolio of twenty signals where one or two are noise still works, because the noise signals cost you a bit of turnover and dilution, while the real ones pay. The question was never, "is this one signal real?" The question is, "is my list mostly real?"
+
+Recap.
+
+We started with a dead salmon, whose brain lit up because tens of thousands of tests, each at the usual standard, will produce some passes by chance.
+
+Idea one: the five percent rule controls false alarms per test, but you make decisions per search. With twenty worthless tests, the chance of at least one false alarm is about two in three. Bonferroni fixes this with the union bound, by splitting the error budget evenly across tests. It controls the chance of even one false discovery, and it pays for that with lots of missed real effects.
+
+Idea two: the false discovery rate changes the question to, "what fraction of my discoveries are false?" Because worthless p-values are uniform, the expected number of false rejections at a cutoff is at most the number of tests times the cutoff. Divide by the number of rejections, keep that ratio under your target, and take the largest cutoff that works. Rewritten, that is the Benjamini Hochberg rule: the p-value at each rank must sit below the target times the rank over the number of tests, and the threshold rises with rank because errors get diluted by discoveries. In our ten strategy example, naive testing found five, Bonferroni found one, and the false discovery rate approach found three.
+
+Idea three: in a backtest, the number of tests is hidden in every choice of parameter and every fork you followed. The best of a hundred noise strategies shows a t-statistic around two and a half, which is why the literature has argued for a bar near three. The habits that follow: count your tests, raise the bar to the best of noise, and protect a holdout that was never part of the search.
+
+Now, five questions. Take your time with each.
+
+Question one. A single test at the five percent level has only a five percent chance of a false alarm. Explain why, when you test twenty worthless strategies and act on the best one, the chance of being fooled is far higher, and why the p-value of the winner is misleading.
+
+Question two. Bonferroni rests on the union bound. What does the union bound say, why does it let Bonferroni work even when the tests are correlated, and what is the main price you pay for using it?
+
+Question three. Derive the Benjamini Hochberg threshold from scratch. Start from the fact that a worthless test's p-value is uniform between zero and one, and explain where "the target times the rank over the number of tests" comes from.
+
+Question four. Under Benjamini Hochberg, why does the threshold get looser as you move down the sorted list, so that the third best result is allowed three times the room of the best one? Why is that not cheating?
+
+Question five. Your colleague shows you a backtest with a t-statistic of two point four and says it beats the standard bar of two. What do you need to ask before you believe it, and why does the answer change what bar the strategy should have to clear?
+
+That is the episode. Reply with your answers whenever you are ready.
