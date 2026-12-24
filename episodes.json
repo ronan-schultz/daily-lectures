@@ -1123,5 +1123,20 @@
       "Why does the bank's discretion over allocations matter for bookbuilding, and what is the less flattering use of that same discretion?",
       "Explain why tracing shares to the registration statement is usually possible in the early months after a traditional IPO but nearly impossible in a direct listing like Slack's, and what that meant for Pirani's Section 11 claim after the Supreme Court's 2023 decision."
     ]
+  },
+  {
+    "number": 76,
+    "slug": "076-optimal-execution",
+    "title": "Fast is expensive, slow is risky: optimal execution and the Almgren-Chriss schedule",
+    "series": "morning",
+    "date": "2026-12-24",
+    "summary": "How to sell a big block: implementation shortfall, why linear permanent impact can't be scheduled away (or gamed), why temporary impact favors even slicing, and how risk aversion bends the schedule into a front-loaded hyperbolic-sine curve set by one urgency number; plus the square-root law and what it does to capacity.",
+    "questions": [
+      "With linear permanent impact, why does the total permanent cost of selling a block not depend on how you schedule the sales? Explain it using the counting argument from the four-share example.",
+      "Why does a temporary cost that grows with trading speed make the evenly spread, straight-line schedule the cheapest one when you ignore risk? What property of the cost function is doing the work?",
+      "The urgency squared equals risk aversion times volatility squared divided by the temporary impact coefficient. If volatility doubles during the day, what happens to the natural liquidation time, and how does your schedule change? Explain the direction in terms of the two costs being balanced.",
+      "Why is the first small move away from the straight-line schedule toward front-loading almost free in expected cost, while still reducing variance meaningfully?",
+      "Why would non-linear permanent impact allow a trader to make money with a round trip of buys and sells, and how does that connect to the schedule-independence of permanent cost?"
+    ]
   }
 ]

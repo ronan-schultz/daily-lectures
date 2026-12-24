@@ -1,0 +1,159 @@
+Here is a problem every fund eventually has, including yours. The model says sell. The portfolio manager says sell. Fine. But you own half a million shares of a stock that trades about two million shares a day. How do you actually get out?
+
+If you dump the whole block in one minute, you will eat through the order book, and the last shares will go at a terrible price. If you dribble it out over two weeks, the stock can wander a long way while you are still holding most of it. Fast is expensive. Slow is risky. Somewhere in between is a best answer, and the surprising thing is that you can derive its exact shape on the back of an envelope.
+
+That derivation is what this episode is about. It is usually called the Almgren-Chriss model, after Robert Almgren and Neil Chriss, who published it around the year two thousand. It is the backbone of almost every execution algorithm a broker will sell you, and once you see it, you will hear its logic every time someone says "implementation shortfall" or "arrival price."
+
+Here is the roadmap. Three ideas, built slowly.
+
+First, the cost accounting. What does trading actually cost you, and why do economists split price impact into two kinds, permanent and temporary? We will find something odd: one kind of impact does not care how you schedule your trades at all, and the other kind wants you to spread them perfectly evenly.
+
+Second, the trade-off. Once you add risk, the even schedule bends. We will derive the bend, find a single number that controls it, which I will call the urgency, and put small numbers through it.
+
+Third, where the clean model is wrong, and why it is still useful. Real impact grows more like the square root of your order size than in a straight line, and that changes some conclusions but not the core one.
+
+Let us start with the accounting.
+
+Part one. What does a trade cost?
+
+The cleanest way to measure execution cost is something called implementation shortfall. The idea goes back to a paper by André Perold in the late nineteen eighties, and it is simple. Write down the price at the moment you decided to trade. Call it the decision price, or the arrival price. Your paper portfolio, the one in the spreadsheet, gets filled at that price instantly and for free. Your real portfolio gets whatever you actually received. The shortfall is the difference.
+
+Say you decide to sell a hundred thousand shares when the stock is at fifty dollars. On paper, that is five million dollars. In reality, after all the selling, your average price was forty nine dollars and ninety cents. You received four million nine hundred and ninety thousand. The shortfall is ten thousand dollars, or twenty basis points.
+
+Why is the average price lower than fifty? Two reasons, and the distinction between them is the first key idea.
+
+Some of the price drop is temporary. When you hit the bid with a big order, you consume the liquidity sitting there, and you walk down to worse prices. A few minutes later, new buyers and market makers refill the book and the price springs back. You paid a toll for demanding liquidity right now, but the toll does not stick to the price.
+
+Some of the drop is permanent. Other traders see heavy selling and infer that someone knows something. They revise their view of what the stock is worth. That revision does not spring back. The price stays lower for everyone, including you on every share you have not sold yet.
+
+So in the model, each trade does two things. It gives you a worse fill on that trade, which is the temporary part. And it shifts the price level for all future trades, which is the permanent part.
+
+Now here is the first surprise. Suppose permanent impact is linear: every share you sell pushes the price down by the same small amount, permanently. Let me make it concrete with tiny numbers.
+
+You have four shares to sell. Each share you sell lowers the price by one cent forever. Ignore everything else.
+
+The first share goes at the starting price. The second share goes one cent lower, because the first share already pushed the price down. The third goes two cents lower. The fourth goes three cents lower. Your total permanent cost is zero plus one plus two plus three, which is six cents.
+
+Now change the schedule. Sell all four in the first minute, or one a day for four days, or two today and two next week. It does not matter. Every share gets pushed down by every share sold before it, and there are always exactly six such pairs. The cost is six cents no matter what.
+
+That generalizes. With linear permanent impact, the total permanent cost is about one half, times the impact per share, times the number of shares squared. And it does not depend on timing at all. Your schedule cannot avoid it. It is the price of the information your order reveals, and you pay it whether you sell fast or slow.
+
+That is a lovely result, because it means the scheduling question is entirely about the other piece: temporary impact.
+
+So let us look at temporary impact. In the simple model, the toll you pay on a trade depends on how fast you are trading. If you trade at twice the rate, each share costs you twice as much in temporary slippage. The cost per share is proportional to your trading speed.
+
+Notice what that implies for total cost. If the toll per share is proportional to speed, and you trade a certain number of shares at that speed, then the total toll is proportional to speed times shares. In one period, that is the shares traded in the period, squared.
+
+Squared is the key word. Here is the example. Suppose you need to sell a hundred shares, and the temporary cost in a period is some constant times the shares traded in that period, squared. Sell all hundred in one period and you pay the constant times ten thousand. Split it into fifty and fifty over two periods, and you pay the constant times twenty five hundred, twice, which is five thousand. Half the cost. Split it into four periods of twenty five, and you pay six hundred and twenty five, four times, which is twenty five hundred. Half again.
+
+Because cost grows with the square of the chunk size, big chunks are disproportionately expensive. Splitting always helps, and given a fixed amount of time, the cheapest schedule is the perfectly even one. Same number of shares in every period. A straight line from your starting position down to zero.
+
+Let me say that a second way. A squared cost function is a bowl. If you have a fixed total to spread across several buckets and each bucket's cost is a bowl, the sum is smallest when every bucket holds the same amount. Any lumpiness, putting more in one period and less in another, raises the big bucket's cost by more than it lowers the small one's. That is just convexity.
+
+And this is where the familiar trader's tool comes from. The straight-line schedule is basically a time-weighted average price algorithm, the plain vanilla execution strategy. If you care only about expected cost and not at all about risk, this model says you should trade evenly over as long a window as you are allowed.
+
+As long as you are allowed. Here is the catch. With no risk in the picture, the model says stretch forever: the longer the window, the slower each period, the cheaper the toll. Nobody actually does that. The reason is risk, and that is part two.
+
+Part two. The trade-off, and the urgency.
+
+While you are holding shares you have not sold yet, the stock keeps moving. Some days it drifts up, some days down. On average, in this model, it goes nowhere. But it moves, and you are exposed to every move on every share you still hold.
+
+How big is that exposure? Think of each small slice of time. In that slice, the stock's price change has some variance, which is the volatility squared, times the length of the slice. Your dollar exposure is the number of shares you hold. So the variance of your profit and loss in that slice is the shares held, squared, times the volatility squared, times the length of the slice. Add up all the slices and you get the total variance of your execution.
+
+Notice the shape again. Holding cost, for risk, is proportional to the shares you hold, squared. Trading cost, for impact, is proportional to the speed you trade, squared. Two bowls, pulling in opposite directions. Holding a lot for a long time is risky. Selling fast is expensive.
+
+Almgren and Chriss put them together the way a portfolio manager would. Minimize expected cost plus a risk-aversion parameter times variance. That parameter is how much you hate uncertainty, in dollars of expected cost you would pay to remove one unit of variance. A risk-neutral trader sets it to zero and gets the straight line. Everyone else gets something bent.
+
+How bent? Let us reason it out at the margin, because that is where the answer lives.
+
+Imagine you are partway through, holding some inventory, and you are considering whether to sell one extra share now or to save it for a little later. Selling it now speeds you up a bit, which makes the current period's toll a little more expensive. Holding it longer leaves you exposed a little longer, which costs risk. At the optimal schedule, those two marginal costs balance at every instant.
+
+Work that balance through and you get a remarkably clean equation. It says: the rate at which your selling speed changes over time equals a constant squared times the shares you still hold. In words, the more inventory you are carrying, the harder you should be decelerating your selling, because big inventory is exactly when risk is most expensive and you want to have sold early.
+
+That constant is the single number that controls everything. I will call it the urgency. Its square equals the risk aversion, times the volatility squared, divided by the temporary impact coefficient. Let me say that in words once more. Urgency squared equals risk aversion times volatility squared over impact.
+
+Each piece makes sense. More risk aversion, more urgency. More volatility, more urgency, because waiting is riskier. More impact cost, less urgency, because speed is more expensive. And because it is a square root of a ratio, it moves slowly: doubling volatility doubles urgency, but doubling the impact coefficient only cuts urgency by about thirty percent.
+
+The urgency has units of one over time. So its inverse is a time, and that time is the real intuition. Call it the natural liquidation time. It is the time scale on which this particular trader, on this particular stock, wants to get rid of inventory, given how risky waiting is and how costly hurrying is.
+
+The solution of that equation has a classic shape. Your remaining shares follow a hyperbolic sine curve. If that sounds intimidating, just picture it: a curve that starts at your full position, drops steeply at first, and then flattens out as it comes down to zero at the deadline. Front-loaded selling, tapering off.
+
+Now the key comparison is between your deadline and the natural liquidation time. The model only cares about their ratio: the urgency times the length of your window.
+
+Let us run small numbers. Take that ratio and ask how much of your position is left at the halfway point of the window.
+
+If the ratio is near zero, meaning your deadline is short compared to your natural liquidation time, the curve is nearly a straight line, and at halftime you have about half left. Risk barely matters over such a short window, so you just minimize impact.
+
+If the ratio is two, at halftime you have about a third left. So you have sold roughly two thirds of the position in the first half of the window, and only one third in the second half.
+
+If the ratio is five, at halftime you have only about eight percent left. You sold over ninety percent in the first half. The deadline barely matters anymore. Your schedule looks like an exponential decay with a time constant equal to the natural liquidation time, and the deadline just mops up the tail.
+
+So here is the second way to say the whole result. Every trader-stock pair has a natural clock. If your window is short relative to that clock, trade in a straight line. If your window is long relative to it, ignore the window and decay exponentially on the natural clock.
+
+Let me make the clock feel real. Suppose for some stock and some risk appetite, the natural liquidation time works out to about two hours. Your boss says you have all day, six and a half hours. The ratio is a bit over three. You will be mostly done before lunch, and the afternoon is cleanup. Now suppose a volatility spike doubles the volatility. Urgency doubles. The natural clock halves to an hour. Same order, same boss, but now you want most of it gone in the first hour or two. That is the model telling you, sensibly, that in a volatile market sitting on inventory is more dangerous, so hurry.
+
+There is one more beautiful point in this part, and it is worth slowing down for.
+
+Picture all the possible schedules plotted on a chart, with expected cost on one axis and variance on the other. The efficient ones trace out a curve, exactly like the efficient frontier in portfolio theory. At one end is the straight-line schedule, with the lowest expected cost and the highest variance. Toward the other end are the fast, front-loaded schedules, with low variance and high expected cost.
+
+Now ask: if you start at the straight-line schedule and bend it just slightly toward front-loading, what happens? Variance drops at a first-order rate, because you are holding less inventory early, when there is the most time left to be exposed. But expected cost rises only at a second-order rate, because you are at the bottom of the cost bowl, and the bottom of a bowl is flat.
+
+That means the first bit of risk reduction is essentially free. The frontier is flat right at its minimum-cost end. Any trader with even a whisper of risk aversion should move off the pure straight-line schedule, because the first step costs almost nothing in expected terms and buys real variance reduction. The pure time-weighted schedule is optimal only for someone who is exactly risk neutral, which is to say almost nobody.
+
+It is the same logic as in portfolio theory, where a tiny tilt away from the minimum-variance portfolio costs almost no variance. Bottoms of bowls are flat. That is the whole trick.
+
+Part three. Where the clean model is wrong.
+
+Everything so far assumed that temporary impact is linear in trading speed: twice the speed, twice the toll per share. That gave us the squared cost and the clean equation. Real markets are not quite like that.
+
+When people measure impact from large datasets of institutional orders, a robust pattern keeps showing up: the price impact of an order grows roughly like the square root of its size, measured relative to daily volume, times the stock's daily volatility. This is often called the square-root law. A well-known study by Almgren himself with colleagues at a large broker found an exponent close to three fifths for the temporary part, which is in the same neighborhood. Different datasets give somewhat different exponents, but they cluster around one half, well below one.
+
+Let me put numbers on what square root means. Suppose an order of one percent of daily volume moves the price by some amount. Then an order four times larger, four percent of daily volume, moves it by about twice as much, not four times. An order a hundred times larger moves it about ten times as much. Impact per share still rises with size, but it bends over. Concave, not straight.
+
+Here is why that matters for the model, and here is a subtle thing. If impact per share grows like the square root of what you trade, then total impact cost grows like size to the power one and a half. Doubling your order raises your cost per share by about forty percent, the square root of two, and your total dollar cost by about a factor of two point eight. That is the economics of capacity in one line. A strategy that works at ten million dollars can be strangled at a hundred million, because its trading costs do not scale linearly with its trades.
+
+Does the schedule result survive? Mostly, in spirit. If impact is concave in speed rather than linear, the cost per period is still convex in shares traded, just less sharply curved. It is no longer squared but more like the power one and a half. Convexity still means splitting helps and evenness is cheapest in the absence of risk. Risk still pulls you toward front-loading. You lose the clean hyperbolic sine formula, and the urgency becomes a messier object, but the qualitative shape, steep then flattening, and the dependence on the ratio of your window to a natural clock, both remain. The recipe gets numerically solved instead of written in closed form.
+
+There is a second, deeper problem: decay. Real temporary impact does not vanish instantly. It fades over minutes to hours. So when you trade the next slice, part of your earlier impact is still sitting in the price, and you pay for it again. Models that let impact decay over time, rather than splitting it cleanly into "gone instantly" and "stays forever," tend to recommend more trading at the very start and end of the window, with a steadier flow in between. The basic tension is the same, but the shape picks up these edge effects.
+
+And now the piece of theory that I find most elegant. Why should permanent impact be linear, which we assumed in part one? It turns out there is a reason, and it is about arbitrage.
+
+Suppose permanent impact were not linear. Say it were concave, so that the first shares of a big buy push the price up a lot and later shares push it up less. Then you could do the following. Buy quickly, pushing the price up by a lot per share at the start. Then sell slowly in small pieces, and since small trades have proportionally larger permanent effect in a concave world, maybe your sells push down by less in total than your buys pushed up. Round trip, and you end up holding nothing with a profit. That is price manipulation with no information at all, a money machine.
+
+Gur Huberman and Werner Stanzl showed in the mid two thousands that, in a broad class of models, the only form of permanent impact that rules out this kind of round-trip manipulation is linear. Any curvature lets a clever schedule harvest money from the shape of impact itself. So linear permanent impact is not just a convenient assumption. It is what a market without free money has to look like, at least for the permanent part.
+
+Notice how this connects back to part one. Linear permanent impact is exactly what made the permanent cost independent of schedule. And the reason it is schedule independent is the same reason it cannot be gamed: no ordering of trades changes its total. The four-share example, with six cents of cost however you arrange it, is the no-manipulation condition in miniature. If you could rearrange trades to change the permanent cost, you could rearrange buys and sells to make money.
+
+That leaves a neat split of labor. The permanent part is set by information, cannot be gamed, and cannot be scheduled away. The temporary part is set by liquidity, can be curved, and is the only thing your schedule controls.
+
+One last caution about the model, so you do not over-trust it. In the classic setup, the optimal schedule is fixed in advance. Even if the stock rallies hard halfway through, the plan does not change. That is because, with prices moving as a simple random walk and mean-variance preferences evaluated at the start, nothing you learn along the way changes the forward-looking trade-off. Later work showed that if you evaluate mean and variance more carefully, letting the strategy react to gains and losses already banked, an adaptive strategy can do better. But the static schedule is a good baseline, and it is what most of the industry's execution algorithms started from.
+
+Let me pull it together.
+
+Recap.
+
+We measured execution cost as implementation shortfall: the gap between the paper portfolio filled at the decision price and what you actually got.
+
+We split price impact into two kinds. Permanent impact is the market learning from your order. If it is linear, its total cost is about one half times the impact coefficient times the order size squared, and no schedule can change it. The four-share example showed why: every pair of shares contributes the same amount however they are ordered.
+
+Temporary impact is the toll for demanding liquidity now. When the toll per share grows with trading speed, the cost per period grows with the square of shares traded, so splitting helps and the even, straight-line schedule is cheapest if you ignore risk.
+
+Then we added risk. Holding inventory costs variance proportional to shares held squared, times volatility squared. Balancing that against the impact bowl gives a schedule that is front-loaded, shaped like a hyperbolic sine, controlled by one number: the urgency, whose square is risk aversion times volatility squared over the impact coefficient. Its inverse is a natural liquidation time, and the ratio of your window to that time decides whether you trade in a straight line or decay exponentially.
+
+We saw that the first bit of risk reduction is nearly free, because the cost-variance frontier is flat at the minimum-cost end, so pure time-weighted slicing is right only for someone exactly risk neutral.
+
+Finally, real impact is closer to a square-root law, which makes total cost grow like size to the one and a half, bends the formulas but not the shape, and is the reason strategy capacity is limited. And linear permanent impact is not an arbitrary assumption: it is what rules out round-trip manipulation.
+
+Quiz time. Five questions. Pause after each one and answer out loud before moving on.
+
+Question one. With linear permanent impact, why does the total permanent cost of selling a block not depend on how you schedule the sales? Explain it using the counting argument from the four-share example.
+
+Question two. Why does a temporary cost that grows with trading speed make the evenly spread, straight-line schedule the cheapest one when you ignore risk? What property of the cost function is doing the work?
+
+Question three. The urgency squared equals risk aversion times volatility squared divided by the temporary impact coefficient. If volatility doubles during the day, what happens to the natural liquidation time, and how does your schedule change? Explain the direction in terms of the two costs being balanced.
+
+Question four. Why is the first small move away from the straight-line schedule toward front-loading almost free in expected cost, while still reducing variance meaningfully?
+
+Question five. Why would non-linear permanent impact allow a trader to make money with a round trip of buys and sells, and how does that connect to the schedule-independence of permanent cost?
+
+That is it for today. Send your answers when you are ready.

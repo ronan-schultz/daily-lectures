@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 076. Fast is expensive, slow is risky: optimal execution and the Almgren-Chriss schedule</title>
+      <description>How to sell a big block: implementation shortfall, why linear permanent impact can't be scheduled away (or gamed), why temporary impact favors even slicing, and how risk aversion bends the schedule into a front-loaded hyperbolic-sine curve set by one urgency number; plus the square-root law and what it does to capacity.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. With linear permanent impact, why does the total permanent cost of selling a block not depend on how you schedule the sales? Explain it using the counting argument from the four-share example.
+2. Why does a temporary cost that grows with trading speed make the evenly spread, straight-line schedule the cheapest one when you ignore risk? What property of the cost function is doing the work?
+3. The urgency squared equals risk aversion times volatility squared divided by the temporary impact coefficient. If volatility doubles during the day, what happens to the natural liquidation time, and how does your schedule change? Explain the direction in terms of the two costs being balanced.
+4. Why is the first small move away from the straight-line schedule toward front-loading almost free in expected cost, while still reducing variance meaningfully?
+5. Why would non-linear permanent impact allow a trader to make money with a round trip of buys and sells, and how does that connect to the schedule-independence of permanent cost?</description>
+      <itunes:summary>How to sell a big block: implementation shortfall, why linear permanent impact can't be scheduled away (or gamed), why temporary impact favors even slicing, and how risk aversion bends the schedule into a front-loaded hyperbolic-sine curve set by one urgency number; plus the square-root law and what it does to capacity.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. With linear permanent impact, why does the total permanent cost of selling a block not depend on how you schedule the sales? Explain it using the counting argument from the four-share example.
+2. Why does a temporary cost that grows with trading speed make the evenly spread, straight-line schedule the cheapest one when you ignore risk? What property of the cost function is doing the work?
+3. The urgency squared equals risk aversion times volatility squared divided by the temporary impact coefficient. If volatility doubles during the day, what happens to the natural liquidation time, and how does your schedule change? Explain the direction in terms of the two costs being balanced.
+4. Why is the first small move away from the straight-line schedule toward front-loading almost free in expected cost, while still reducing variance meaningfully?
+5. Why would non-linear permanent impact allow a trader to make money with a round trip of buys and sells, and how does that connect to the schedule-independence of permanent cost?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/076-optimal-execution.mp3" length="7565997" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-076-optimal-execution</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:21:00</itunes:duration>
+      <itunes:episode>76</itunes:episode>
+    </item>
+    <item>
       <title>PM 075. Money left on the table: IPO underpricing, bookbuilding, and the direct listing loophole</title>
       <description>Why IPOs are priced about nineteen percent below their first trade on average: Rock's winner's curse, bookbuilding as paying institutions for information (partial adjustment), and how direct listings remove the table but, after Slack v. Pirani (2023), also most Section 11 protection.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Tue, 24 Nov 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:21:16</itunes:duration>
       <itunes:episode>17</itunes:episode>
-    </item>
-    <item>
-      <title>PM 016. Why the Roman Republic fell: a constitution that ran on restraint</title>
-      <description>The fall of the Roman Republic as institutional failure: a high-veto system held together by unwritten norms, the Gracchi and the first political killings, the emergency decree, why the 'Marian reforms' are mostly a modern myth, Sulla's march and failed fix, and the road to the Rubicon, including the debate over Caesar's motives and whether the collapse was structural or contingent.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. The Republic gave enormous blocking power to individual officials, especially the tribunes. Why did a system with that many veto points work for centuries, and what is the mechanism by which heavy use of vetoes leads not to permanent gridlock, but to the rules being bypassed?
-2. The senatus consultum ultimum was legally only advice. Why was it nonetheless so powerful, and why did it end up making the situation worse rather than better? Use Cicero's execution of the Catilinarian conspirators and his later exile in your answer.
-3. The popular account says Marius created armies loyal to their generals by recruiting the poor. What is wrong with that story, and what is the more accurate mechanism that tied soldiers' loyalty to individual commanders?
-4. Sulla tried to restore senatorial control and then voluntarily gave up power. Why did his reforms fail to last, while his march on Rome had lasting effects? What does that say about the relationship between written rules and precedent?
-5. Compare two views of the fall: a long structural decline beginning in 133, versus Gruen's argument that the institutions still functioned in the 50s and the collapse came from one specific crisis. What evidence from this lecture supports each side?</description>
-      <itunes:summary>The fall of the Roman Republic as institutional failure: a high-veto system held together by unwritten norms, the Gracchi and the first political killings, the emergency decree, why the 'Marian reforms' are mostly a modern myth, Sulla's march and failed fix, and the road to the Rubicon, including the debate over Caesar's motives and whether the collapse was structural or contingent.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. The Republic gave enormous blocking power to individual officials, especially the tribunes. Why did a system with that many veto points work for centuries, and what is the mechanism by which heavy use of vetoes leads not to permanent gridlock, but to the rules being bypassed?
-2. The senatus consultum ultimum was legally only advice. Why was it nonetheless so powerful, and why did it end up making the situation worse rather than better? Use Cicero's execution of the Catilinarian conspirators and his later exile in your answer.
-3. The popular account says Marius created armies loyal to their generals by recruiting the poor. What is wrong with that story, and what is the more accurate mechanism that tied soldiers' loyalty to individual commanders?
-4. Sulla tried to restore senatorial control and then voluntarily gave up power. Why did his reforms fail to last, while his march on Rome had lasting effects? What does that say about the relationship between written rules and precedent?
-5. Compare two views of the fall: a long structural decline beginning in 133, versus Gruen's argument that the institutions still functioned in the 50s and the collapse came from one specific crisis. What evidence from this lecture supports each side?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/016-roman-republic-fell.mp3" length="7906845" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-016-roman-republic-fell</guid>
-      <pubDate>Mon, 23 Nov 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:21:57</itunes:duration>
-      <itunes:episode>16</itunes:episode>
     </item>
   </channel>
 </rss>
