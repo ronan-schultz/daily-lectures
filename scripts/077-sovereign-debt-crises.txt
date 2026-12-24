@@ -1,0 +1,127 @@
+In the summer of 2012, a hedge fund won a court order in Manhattan against an entire country. The country was Argentina. The fund had bought its bonds years earlier, cheaply, after Argentina defaulted. And the order did not seize a single building or bank account in Buenos Aires. It did something stranger. It told Argentina that it could not pay the creditors who had agreed to a deal unless it also paid the fund in full.
+
+Think about how odd that is. A government that owns an army, prints its own money, and writes its own laws, was cornered by a few lines in a bond contract and a judge in New York.
+
+Tonight is about how that can happen. How sovereign debt crises actually work.
+
+Here is the roadmap. We will build three ideas, slowly. First, the arithmetic of government debt: when does a debt load stabilize, and when does it spiral? Second, why a debt crisis can be self-fulfilling, so that the same country, with the same numbers, can be fine or broke depending on what investors believe. And third, what happens after the crisis, when a country has to restructure, and why a small group of creditors can hold everyone else hostage. Greece will carry the second idea. Argentina will carry the third.
+
+Part one. The arithmetic.
+
+Start with what makes a country different from a company. When a company cannot pay, there is a bankruptcy court. You covered Chapter 11 in an earlier episode: an automatic stay, a vote by classes, a judge who can cram a plan down on holdouts. None of that exists for a country. There is no international bankruptcy court. You cannot foreclose on Italy. Creditors can sue, but collecting from a sovereign is famously hard.
+
+So economists like to say that sovereign debt is about willingness to pay, not just ability. A country could almost always squeeze out more taxes. The question is whether it will, and that depends on what default costs it: lost market access, damaged banks, a frozen trade finance system, political chaos.
+
+But willingness sits on top of arithmetic. And the arithmetic is cleaner than people expect.
+
+Measure debt as a fraction of the economy. Debt to GDP. That ratio changes for three reasons. Interest pushes it up, because the debt grows by the interest rate each year. Growth pushes it down, because the denominator, the size of the economy, gets bigger. And the government's primary balance, meaning taxes minus spending before interest, either pays some of it off or adds to it.
+
+Put that into one sentence. The change in the debt ratio, each year, is roughly the interest rate minus the growth rate, times the debt ratio, minus the primary surplus.
+
+Say it once more, slowly, because everything tonight hangs on it. Take the gap between what you pay on the debt and how fast the economy grows. Multiply that gap by how much debt you have. That is how fast the burden grows on its own. Then subtract whatever surplus you run before interest.
+
+Now a worked example. Small numbers.
+
+A country has debt equal to one hundred percent of GDP. It pays five percent interest on that debt. Its economy grows at one percent a year, in nominal terms, so counting inflation. The gap between interest and growth is four percentage points. Times a debt ratio of one, that is four percent of GDP. So just to keep the debt ratio flat, this government must run a primary surplus of four percent of GDP, every year, indefinitely.
+
+How big is that? Very big. A primary surplus of four percent means collecting four percent of the entire economy more in taxes than you spend on everything except interest: schools, pensions, police, roads. Few democracies have sustained that for long.
+
+Now change one number. Same country, same debt of one hundred percent. But now the interest rate is two percent and growth is three percent. The gap is negative: minus one point. Multiply by a debt ratio of one, and the debt shrinks by one percent of GDP a year on its own. This government can run a primary deficit of one percent of GDP and the debt ratio still stays flat.
+
+Same debt. Opposite situations. That is the first lesson. The level of debt, by itself, tells you surprisingly little. What matters is the interest rate compared with the growth rate, and the surplus the political system can actually deliver.
+
+Here is the catch, and it leads us to part two. Look at which of those numbers a government controls. Growth, only slowly and partly. The primary balance, painfully. And the interest rate? The interest rate is set by the market. By the very investors who are deciding whether the country is safe.
+
+Part two. The self-fulfilling crisis.
+
+Go back to our country with debt at one hundred percent of GDP. Suppose growth is three percent and investors charge it three percent. The gap is zero. It needs a primary balance of zero to keep the debt flat. Easy. Everyone is relaxed, so rates stay low, so the debt is sustainable. That is one equilibrium.
+
+Now suppose investors get nervous. Maybe a neighbor defaulted. Maybe there was an election scare. They start to worry about default, so they demand compensation for that risk. The rate goes from three percent to eight percent.
+
+Run the arithmetic again. Eight minus three is five. Times one hundred percent debt, that is five percent of GDP. Now the country needs a primary surplus of five percent just to stand still. It cannot deliver that. So the debt ratio starts climbing. So default really does become likely. So the investors were right to be nervous.
+
+Do you see the loop? The fear raises the rate, and the higher rate makes the fear rational. Nothing about the country changed except beliefs. Economists call this multiple equilibria. A good one, where low rates make the debt safe, and a bad one, where high rates make the debt unpayable. The country can sit in either, and a shock to confidence can flip it from one to the other.
+
+There is an important caveat. Not every crisis is a pure confidence game. Some countries really are insolvent at any reasonable interest rate, and a run on them is not a misunderstanding. The hard part, in real time, is telling which case you are in. Keep that in mind; it is the center of the political fight we will get to.
+
+Now, what stops a run? The same thing that stops a bank run. A lender of last resort. Someone with unlimited ammunition who promises to buy, so that the bad equilibrium never gets a foothold.
+
+And this is where the currency matters enormously.
+
+Compare two countries with similar debt in 2011 and 2012: the United Kingdom and Spain. The economist Paul De Grauwe made exactly this comparison. Britain borrows in pounds, and the Bank of England creates pounds. An investor dumping British government bonds knows that the British state can always, in the last resort, pay in its own currency. The risk is inflation or a weaker pound, not a missed payment. So a self-fulfilling run on outright default is hard to start.
+
+Spain borrows in euros. And Spain cannot create euros. The European Central Bank can, but in 2011 it was not committed to backstopping any single government. So Spain was, in this narrow sense, like a country borrowing in a foreign currency. A run could feed on itself. And Spanish ten-year yields went above seven percent in the summer of 2012, while Britain, with more debt and similar deficits, borrowed under two percent.
+
+Here is the second way to see it. A eurozone member is a bit like an American state, or like a company, in one respect: it owes money in a currency it does not print. That one design choice moves it from the world of "might inflate" into the world of "might default."
+
+Emerging markets live with a version of this all the time. Economists call it original sin: many developing countries cannot borrow abroad in their own currency at all, so they borrow in dollars. Then, if their currency falls, the dollar debt balloons when measured in local money. Argentina in 2001 is the textbook case. Its peso had been pegged one for one to the dollar for a decade, and much of its debt was in dollars. When the peg broke in early 2002 and the peso collapsed, the debt measured against Argentine incomes roughly tripled in burden almost overnight.
+
+Now Greece. Greece is the case where the self-fulfilling story and the insolvency story got tangled, and honestly, both were partly true.
+
+Greece entered the crisis with high debt, and in late 2009 a new government revealed that the deficit was far larger than reported, more than twice the earlier figure. Confidence broke. Rates jumped. And here the arithmetic from part one turned brutal, because Greece also could not devalue. A country with its own currency can let the currency fall, which makes its exports cheap and restarts growth. Greece could only do it the slow way: cut wages and prices relative to its neighbors. That is called internal devaluation. It means a deep recession.
+
+And look what a recession does to the formula. Nominal growth goes negative. So the gap between interest and growth gets wider, not narrower. Austerity raises the primary balance, which helps, but it also shrinks the economy, which hurts the denominator. Greece cut hard, and the debt ratio still rose.
+
+Here is where the two political sides divide, and I will just lay out the arguments. The case for the austerity programs, made by creditor governments like Germany and by much of the official lending side, was that Greece had a real solvency problem, that lenders could not keep financing deficits without reform, that conditions were the price of rescue money, and that loosening them would invite every country to borrow and wait to be bailed out. Economists call that last worry moral hazard. The case against, made by many Greek politicians and economists like Paul Krugman and De Grauwe, was that the cuts were too fast for a country that could not devalue, that the shrinking economy defeated the purpose, and that the eurozone's lack of a lender of last resort turned a manageable problem into a depression. The International Monetary Fund itself later published reviews saying it had underestimated how much austerity would hurt growth. People still disagree about how much of Greece's collapse was unavoidable.
+
+What actually ended the run, for the euro area as a whole, was not a budget. It was a sentence. In July 2012, the president of the European Central Bank, Mario Draghi, said in London that the bank was ready to do "whatever it takes" to preserve the euro. Weeks later the bank announced a program to buy the bonds of countries under a rescue program, with no fixed limit. The program was never actually used. It did not need to be. Spanish and Italian yields fell sharply, because investors now believed the bad equilibrium had a floor under it.
+
+That is the whole of part two in one picture. A self-fulfilling crisis is a coordination failure among investors, and the cure is a credible promise of unlimited backing. If it is credible, it can cost almost nothing. If it is not, it costs everything.
+
+Part three. The holdout problem.
+
+Suppose the run was not a misunderstanding. The country really cannot pay. Now it has to restructure: swap the old bonds for new ones worth less. And this is where the absence of a bankruptcy court really bites.
+
+Let me set up the problem with small numbers.
+
+A country owes one hundred dollars of face value to a hundred separate bondholders, one dollar each. It can credibly pay fifty cents on the dollar. If everyone accepts new bonds worth fifty cents, the country recovers, and everyone gets fifty.
+
+Now think like one bondholder. If all the others accept and I refuse, what happens? The country is now healthier, because ninety-nine percent of its debt was cut in half. My one dollar is a tiny claim on a now-solvent government. Maybe I can sue and get the full dollar. Holding out beats accepting.
+
+But every bondholder can reason that way. And if enough of them hold out, the deal fails, the country stays insolvent, and everyone gets less than fifty. Each person's best move, taken together, is bad for the group. This is a classic collective action problem. It is exactly what Chapter 11 solves for companies, by letting a supermajority of a class bind the minority. For a country, the only thing that can bind the minority is the bond contract itself.
+
+That is why bonds now carry collective action clauses. A collective action clause says that if a supermajority of holders, often around seventy-five percent of a bond issue, agree to new terms, those terms bind everyone holding that bond, including the people who voted no. It brings the cram-down into the contract.
+
+Now the second way to see it. Who writes the contract matters as much as what it says. And this is where Greece and Argentina diverge.
+
+Most Greek government bonds, roughly ninety percent, were written under Greek law. So in February 2012, the Greek parliament passed a law that retroactively inserted a collective action clause into those bonds, letting a supermajority across all of them bind the rest. Then it ran the exchange. Private holders took a cut of a little more than half of face value, and in present value terms the loss was larger, closer to two thirds by most estimates. Because of the retrofitted clause, participation in the Greek-law bonds was forced to essentially one hundred percent. It was the largest sovereign restructuring in history, around two hundred billion euros of bonds.
+
+Is that fair? Creditors argued it changed the rules after the game. Greek courts, and later the European Court of Human Rights, largely upheld it. The lesson investors took was simpler: a bond under the borrower's own law is a bond whose terms the borrower can rewrite. That is one reason emerging markets that want to borrow cheaply issue under New York or English law instead. They are buying credibility by tying their own hands.
+
+Argentina's bonds were mostly under New York law. Argentina could not rewrite them. And many of its old bonds lacked collective action clauses entirely.
+
+After defaulting at the end of 2001, on roughly eighty billion dollars of bonds, Argentina offered an exchange in 2005 that most holders took, at a very steep loss, and a second offer in 2010 brought total participation to about ninety-two percent. The remaining holdouts included distressed debt funds, most famously NML Capital, an affiliate of Paul Singer's Elliott Management, which had bought defaulted bonds at deep discounts.
+
+Here is the clause they used. Almost every sovereign bond has a pari passu clause, Latin for "in equal step." For decades, lawyers read it as a modest promise: the country will not legally rank one group of creditors above these bonds. The holdouts argued it meant more. It meant that if Argentina paid the exchange bondholders, it had to pay the holdouts at the same time, ratably. Not just equal rank, but equal treatment in payment.
+
+In 2012 the federal judge, Thomas Griesa, agreed, and the Second Circuit upheld him. The order was clever because of where it pointed. A court cannot easily make a sovereign pay. But it can tell the banks and payment agents in New York that they may not help Argentina pay the exchange bondholders unless the holdouts get paid too. The money flowed through the New York financial system, so the system became the enforcement mechanism. In June 2014 the Supreme Court declined to hear Argentina's appeal. Argentina refused to pay the holdouts, could not route its payments around the order, and fell into default again in July 2014, on bonds it was perfectly willing and able to pay.
+
+Notice how that inverts the holdout logic from the worked example. The holdouts did not just hope to collect someday. They blocked the cooperative creditors from being paid, which turned their tiny claim into a veto over the whole deal. In 2016 a new Argentine government settled, paying the main holdouts several billion dollars, a large multiple of what many of them had paid for the bonds.
+
+The two sides of that fight are also worth stating plainly. The holdouts' defenders argued that a contract is a contract, that Argentina had treated creditors unusually harshly and refused to negotiate, and that enforcing promises is what keeps borrowing costs low for everyone. Critics, including many economists and some governments, argued the ruling made every future restructuring harder, rewarded funds that bought debt only to litigate, and gave a small minority a veto that no bankruptcy system would allow.
+
+The market's response was practical. After 2014, the bond industry's standard terms changed in two ways. The pari passu clause was redrafted to say explicitly that it does not require ratable payment. And collective action clauses were upgraded so that a single supermajority vote can bind holders across all of a country's bond issues at once, not just one bond at a time. That second fix matters because, with bond-by-bond voting, a holdout fund could simply buy a blocking stake in one small issue. Aggregated voting makes that much more expensive. Since then, restructurings like Argentina's own in 2020 and Ecuador's the same year have used these clauses.
+
+So the third idea, in one line: because there is no court for countries, the whole bankruptcy apparatus has to be built into the bond contract in advance, and the law the contract is written under decides who can change it later.
+
+Let me recap.
+
+First, the arithmetic. The debt ratio grows by the gap between the interest rate and the growth rate, times the debt you already have, minus the primary surplus. The level of debt matters far less than that gap and what the politics can sustain. One hundred percent of GDP at five percent interest and one percent growth needs a four percent surplus; the same debt at two percent interest and three percent growth can tolerate a deficit.
+
+Second, the interest rate is set by investors, and their fear can make itself true. High rates make debt unpayable, which justifies high rates. A country borrowing in a currency it cannot print, like a eurozone member, or an emerging market borrowing in dollars, is exposed to that loop. A credible lender of last resort removes the bad equilibrium, which is why "whatever it takes" worked without a euro being spent. And Greece shows the hard part: telling a confidence crisis from a true solvency crisis, which is where the policy arguments live.
+
+Third, restructuring without a court is a collective action problem. Each creditor gains by holding out, so contracts carry collective action clauses that let a supermajority bind the rest. Greece could retrofit those clauses because its bonds were under its own law. Argentina could not, and a reinterpreted pari passu clause let holdouts block payment through the New York system. The industry answered by redrafting pari passu and aggregating the votes.
+
+What is left for a later episode is the euro's design itself: why a monetary union without a fiscal union or a common backstop was fragile from the start, and what has and has not been fixed.
+
+Now the quiz. Five questions. Take your time.
+
+Question one. Two countries both have debt equal to one hundred percent of GDP. Explain, using the debt arithmetic, why one of them might need a large primary surplus while the other can run a deficit, and why a recession makes the arithmetic worse in two ways at once.
+
+Question two. Describe the feedback loop that makes a sovereign debt crisis self-fulfilling. What, specifically, about the interest rate makes multiple equilibria possible?
+
+Question three. Why could Spain suffer a run in 2012 while the United Kingdom, with more debt and similar deficits, borrowed cheaply? And why did a promise to buy bonds work even though it was never used?
+
+Question four. Using the example of a hundred bondholders, explain why each creditor is tempted to hold out of a restructuring, and how a collective action clause changes that incentive.
+
+Question five. Why did the governing law of the bonds matter so much in Greece versus Argentina? And what did the pari passu ruling let the Argentine holdouts do that a simple lawsuit for payment could not?
