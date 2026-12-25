@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 079. Fama vs Shiller: why prices move too much, and why nobody can prove whose fault it is</title>
+      <description>What market efficiency actually claims and why the joint hypothesis problem means it can never be tested alone; Shiller's variance bound (a best forecast is smoother than the truth) and why prices swing far more than discounted dividends; and how the Campbell-Shiller identity shows those swings come from changing expected returns, which Fama reads as rational risk premia and Shiller as sentiment.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why can a test of market efficiency never test efficiency by itself? What else is always being tested along with it, and what are the two ways to interpret a strategy that beats its model?
+2. Explain why an optimal forecast must have lower variance than the thing it forecasts. Use the idea of a forecast error and say why that error has to be uncorrelated with the forecast.
+3. Shiller found that prices swing far more than discounted dividends. Explain how allowing the required return to change over time lets prices move a lot even when dividends are calm, without the market being inefficient.
+4. Suppose a stock's price doubles while its dividend stays the same. Using the idea that dividend yield equals the required return minus the growth rate, what are the two possible explanations, and which one does the historical evidence favor?
+5. How can stock returns be nearly unpredictable from month to month and yet meaningfully predictable over ten years? And give one reason this long-horizon predictability is not easy money.</description>
+      <itunes:summary>What market efficiency actually claims and why the joint hypothesis problem means it can never be tested alone; Shiller's variance bound (a best forecast is smoother than the truth) and why prices swing far more than discounted dividends; and how the Campbell-Shiller identity shows those swings come from changing expected returns, which Fama reads as rational risk premia and Shiller as sentiment.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why can a test of market efficiency never test efficiency by itself? What else is always being tested along with it, and what are the two ways to interpret a strategy that beats its model?
+2. Explain why an optimal forecast must have lower variance than the thing it forecasts. Use the idea of a forecast error and say why that error has to be uncorrelated with the forecast.
+3. Shiller found that prices swing far more than discounted dividends. Explain how allowing the required return to change over time lets prices move a lot even when dividends are calm, without the market being inefficient.
+4. Suppose a stock's price doubles while its dividend stays the same. Using the idea that dividend yield equals the required return minus the growth rate, what are the two possible explanations, and which one does the historical evidence favor?
+5. How can stock returns be nearly unpredictable from month to month and yet meaningfully predictable over ten years? And give one reason this long-horizon predictability is not easy money.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/079-fama-vs-shiller.mp3" length="7217949" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-079-fama-vs-shiller</guid>
+      <pubDate>Fri, 25 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:20:02</itunes:duration>
+      <itunes:episode>79</itunes:episode>
+    </item>
+    <item>
       <title>AM 078. Pay now or pay later: B-trees, LSM trees, and the read-write trade-off</title>
       <description>Why disks make block fetches the real cost and how a B-tree's fanout finds any of a billion keys in about one read; why updating in place makes writes expensive and how LSM trees turn them sequential with memtables and compaction (leveled vs tiered); and how Bloom filters win back point reads, with the read-update-memory trade-off tying it together.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Wed, 25 Nov 2026 14:00:00 +0000</pubDate>
       <itunes:duration>00:25:08</itunes:duration>
       <itunes:episode>20</itunes:episode>
-    </item>
-    <item>
-      <title>AM 019. Public-key cryptography: from clock arithmetic to RSA and the quantum threat</title>
-      <description>How strangers share secrets in public: Diffie-Hellman and the discrete logarithm, Euler's theorem and why RSA decryption works, how real RSA breaks (padding oracles, shared primes found by a greatest common divisor), Shor's algorithm as period finding by interference, and the lattice-based replacements already deployed. Opens with a callback on GPS dual-frequency ionosphere correction.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In RSA, why does raising the message to the public exponent and then to the private exponent give the message back? What role does the totient play, and why does knowing the two primes let you compute the private exponent when the public cannot?
-2. Suppose factoring were perfectly hard. Why would textbook RSA, without padding, still be insecure? Give at least one concrete attack, and say what randomized padding fixes.
-3. Two routers generated RSA keys with poor randomness and share one prime factor. How does an attacker recover both private keys without factoring either modulus, and why is that fast?
-4. In Shor's algorithm, why does finding the period of a random number's powers, modulo the modulus, hand you a factor? And why is 'a quantum computer tries every answer at once' the wrong explanation of the speedup?
-5. Why is migrating key exchange to post-quantum cryptography more urgent than migrating signatures, and why do deployments run a classical and a post-quantum key exchange together rather than switching outright?</description>
-      <itunes:summary>How strangers share secrets in public: Diffie-Hellman and the discrete logarithm, Euler's theorem and why RSA decryption works, how real RSA breaks (padding oracles, shared primes found by a greatest common divisor), Shor's algorithm as period finding by interference, and the lattice-based replacements already deployed. Opens with a callback on GPS dual-frequency ionosphere correction.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In RSA, why does raising the message to the public exponent and then to the private exponent give the message back? What role does the totient play, and why does knowing the two primes let you compute the private exponent when the public cannot?
-2. Suppose factoring were perfectly hard. Why would textbook RSA, without padding, still be insecure? Give at least one concrete attack, and say what randomized padding fixes.
-3. Two routers generated RSA keys with poor randomness and share one prime factor. How does an attacker recover both private keys without factoring either modulus, and why is that fast?
-4. In Shor's algorithm, why does finding the period of a random number's powers, modulo the modulus, hand you a factor? And why is 'a quantum computer tries every answer at once' the wrong explanation of the speedup?
-5. Why is migrating key exchange to post-quantum cryptography more urgent than migrating signatures, and why do deployments run a classical and a post-quantum key exchange together rather than switching outright?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/019-public-key-rsa-quantum.mp3" length="8510925" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-019-public-key-rsa-quantum</guid>
-      <pubDate>Wed, 25 Nov 2026 09:00:00 +0000</pubDate>
-      <itunes:duration>00:23:38</itunes:duration>
-      <itunes:episode>19</itunes:episode>
     </item>
   </channel>
 </rss>

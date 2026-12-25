@@ -1,0 +1,119 @@
+In October of 2013, the committee that awards the Nobel Prize in economics did something that looked, at first glance, like a joke. It split the prize between Eugene Fama, the man most associated with the idea that markets are efficient, and Robert Shiller, the man most associated with the idea that they are not. A third economist, Lars Peter Hansen, shared it too, for the statistical tools both sides used. But the headlines wrote themselves. The prize for being right about markets went to two people who disagree about markets.
+
+Was the committee confused? I don't think so. And by the end of this lecture I hope you'll see why giving it to both of them makes a strange kind of sense. Fama and Shiller were not really fighting about the data. They mostly agree about the data. They were fighting about what the data means, and there is a deep reason that fight has never been settled.
+
+Here is the roadmap. We'll build three ideas, slowly. First, what market efficiency actually claims, which is much narrower than the slogan, and why it can never be tested by itself. That is called the joint hypothesis problem, and it is the key that unlocks everything else. Second, Shiller's famous argument that stock prices move too much, which rests on a beautiful little fact about forecasts: a good forecast must be smoother than the thing it forecasts. Third, the reconciliation, the place where both men end up looking at the same regression and telling two completely different stories about it. Then a short note on what this means for anyone actually trying to make money, and five questions.
+
+Part one. What efficiency claims.
+
+Let's start with the slogan, because the slogan is wrong. People say the efficient markets hypothesis means prices are always right, or that you can never beat the market, or that stock prices follow a random walk. None of those is quite what Fama meant, and one of them is actually false even if markets are perfectly efficient.
+
+The real idea is simpler. A market is efficient if prices fully reflect the information that is available. Put differently: you can't use that information to earn more than the return you were supposed to earn for the risk you took.
+
+Let's make that concrete with small numbers. Imagine a stock that will pay one hundred and five dollars a year from now, for certain-ish. And suppose investors require a five percent return to hold something this risky. Then the price today is one hundred dollars, because one hundred dollars growing at five percent becomes one hundred and five.
+
+Now some news arrives. The payoff will actually be one hundred and ten dollars. In an efficient market, what happens? The price jumps, immediately, to about one hundred and four seventy-six, which is one hundred and ten divided by one point zero five. Notice what did not change. The expected return from here is still five percent. The person who buys after the news gets no bonus for having heard it. The only people who profited were the ones already holding the stock when the news landed, and they profited by luck, not by skill.
+
+So efficiency is really a statement about returns, not prices. It says: the return you actually get, minus the return you were supposed to get, should be unpredictable using anything you knew in advance. The surprise part of the return is pure surprise.
+
+Here is the catch. Look at that phrase again. "Minus the return you were supposed to get." Who decides what you were supposed to get? In my example I just announced that investors require five percent. In the real world, nobody announces it. You need a model of what the required return should be, a model of risk and reward. The capital asset pricing model is one such model. There are others.
+
+And that creates a trap. Suppose you find a strategy that earned eight percent a year when your model said it should have earned five. You have two possible conclusions. One: the market is inefficient, and you found free money. Two: the market is efficient, and your model of required returns is wrong. Maybe that strategy carries a risk your model forgot to price, and the extra three percent is fair compensation for it.
+
+You cannot tell these apart with returns alone. Every test of efficiency is secretly a test of two things at once: efficiency, and the model of required returns. If the test fails, you don't know which one broke. Fama made this point explicitly, and it is called the joint hypothesis problem.
+
+Let me restate it a second way, because everything later leans on it. Think of a bathroom scale. You step on it and it reads two hundred pounds, and you think you weigh one seventy. Either you gained thirty pounds, or the scale is broken. If you have no second scale, you can't tell. In finance, the market is the person, and the model of expected returns is the scale. There is no second scale.
+
+Now, the random walk. Here is why it's the one part of the slogan that is actually false. If the required return itself changes over time, say investors demand more in bad times and less in good times, then expected returns change, and so returns become somewhat predictable, even in a perfectly efficient market. Predictability is not proof of inefficiency. It might just be the required return moving around. Hold on to that sentence. It is the hinge of part three.
+
+Part two. Shiller's argument that prices move too much.
+
+In 1981, Robert Shiller published a paper with a title that is also its thesis. Do stock prices move too much to be justified by subsequent changes in dividends? His answer was yes, by a lot. To see why, we need one fact about forecasting. It is so simple that it sounds obvious once you hear it, and yet it is powerful enough to test the whole stock market.
+
+Here is the fact. A good forecast is always less volatile than the thing it is forecasting.
+
+Why? Take any quantity you're trying to predict. Call it the truth. You make your best possible forecast. Then the truth equals your forecast plus your forecast error. Now, if your forecast is truly the best you can do with what you know, then the error must be uncorrelated with the forecast. Because if it weren't, if your errors tended to be positive whenever your forecast was high, you could improve your forecast by adjusting for that, and it wouldn't have been your best.
+
+So the truth is the sum of two uncorrelated pieces. And when you add two uncorrelated pieces, their variances add. The variance of the truth equals the variance of the forecast plus the variance of the error. Since the variance of the error can't be negative, the variance of the truth is at least as big as the variance of the forecast. Usually much bigger.
+
+Let me give you an example you can feel. Suppose tomorrow's high temperature could be anything from sixty to ninety degrees. A forecaster who knows nothing at all just says seventy-five every single day. Her forecast has zero variance. It never moves. A forecaster with a perfect crystal ball moves exactly as much as the real temperature. Every real forecaster is in between. Her forecasts swing, but less than the weather does, because she can't see everything, and the part she can't see shows up as error, not as movement in her forecast. A forecaster whose predictions swing more wildly than the actual weather is doing something wrong. She's reacting to noise.
+
+Now apply that to stocks. What is a stock price? In the standard efficient-markets view, it is the market's best forecast of the discounted value of all the dividends the company will ever pay. So Shiller asked: what if we knew those dividends? Looking back from 1979, he had over a century of data on the S and P index, back to 1871. He could compute, year by year, what the price would have been if investors had known every future dividend in advance. He called this the ex post rational price. It's the truth. The actual price is the forecast of it.
+
+And by our little theorem, the actual price should be less volatile than the ex post rational price.
+
+When Shiller plotted them, it was the opposite. The ex post rational price was a smooth, gently rising curve. Dividends, it turns out, are steady. Companies don't slash and double them every few years. Discounted over decades, they produce a calm line. The actual price, meanwhile, swung wildly above and below that calm line, in long booms and busts. By his measures, price volatility was somewhere between five and thirteen times too high. The forecaster was swinging harder than the weather.
+
+That is a striking result. It doesn't need a fancy model of investor behavior. It just needs the definition of a forecast and some dividend data. And it seemed to say the market was reacting to noise, to fads and moods, not to news about cash.
+
+But here is the catch, and it is our old friend. To compute the ex post rational price, Shiller had to discount those future dividends at some rate. In the original test, he used a constant discount rate, the same required return every year for a century. So what did his test actually reject? Not efficiency alone. It rejected efficiency together with a constant required return. Joint hypothesis, again.
+
+Critics jumped on this, along with some technical points. Robert Merton and Terry Marsh argued that managers smooth dividends deliberately, so dividends are a poor stand-in for the underlying earnings power that prices react to. Others pointed out that with only about a century of data and very persistent series, the statistics are shakier than they look. Those critiques matter. But the cleanest response is the one that leads to part three. If the required return is allowed to move, then prices can move a lot even when dividends are calm. Prices would be swinging not because the forecast of cash is changing, but because the rate at which that cash is discounted is changing.
+
+So the question becomes: is that what's happening? And if so, why does the discount rate move?
+
+Part three. Where the volatility comes from.
+
+Let's take one more simple tool. It's a version of the Gordon growth formula you already know. The price of a stock equals next year's dividend divided by the required return minus the dividend growth rate. Flip it around and you get something useful: the dividend yield, dividend over price, equals the required return minus the growth rate.
+
+Small numbers. A stock pays four dollars and costs one hundred. Dividend yield, four percent. So the required return minus the growth rate is four percent. Maybe investors require seven percent and expect dividends to grow three percent.
+
+Now the price doubles to two hundred, and the dividend is still four dollars. The yield falls to two percent. The required return minus the growth rate must now be two percent. Something had to change by two percentage points. There are only two options. Either investors now expect dividends to grow two points faster, or they now require two points less return. Faster future cash, or lower future returns. That's it. There's a third logical option, that the price just keeps rising relative to dividends forever, which is a bubble in the strict sense, but over long histories that doesn't seem to happen, so we'll set it aside.
+
+John Campbell and Shiller worked out a rigorous version of this in the late 1980s, an identity that holds in any market, efficient or not. It's accounting, not a theory. A high price relative to dividends today must be followed, on average, by either high dividend growth or low returns. So we can just go look. When prices have been high relative to dividends, what happened next?
+
+The answer, in the US data, is lopsided. High prices relative to dividends have done a poor job predicting faster dividend growth. Instead, they have predicted lower returns, over the following several years. John Cochrane, in his 2011 presidential address to the American Finance Association, summarized it bluntly: essentially all the variation in the dividend yield corresponds to changes in expected returns, not to news about cash flows.
+
+Pause on how big that is. It means Shiller was right about the fact. Prices really do move much more than news about dividends can justify. And the extra movement shows up later as predictable returns. Fama, by the way, accepts this. His own work in the late 1980s, with Kenneth French, found the same long-horizon predictability from dividend yields.
+
+So where's the fight? It's in one word: why. Why do expected returns go up and down?
+
+Here is Fama's story. Required returns move because risk and the appetite for risk move. In a recession, people are poorer, jobs are uncertain, and losing money in stocks hurts more, precisely when they can least afford it. So they demand a bigger reward to hold stocks. Prices fall until expected returns are high enough to compensate. In a boom, the reverse. Prices rise, expected returns fall. Nobody is making a mistake. The market is efficient. It's just that the fair price of risk is not constant. There are formal models that do exactly this. The best known, by Campbell and Cochrane, has investors whose risk tolerance depends on how far their consumption is above a slowly moving habit level, and it reproduces a lot of the volatility.
+
+Here is Shiller's story. Required returns look like they move because prices get pushed around by sentiment. In a boom, investors extrapolate, get excited, tell each other stories, and overpay. Prices rise above what fundamentals justify. Later returns are low because the excess gets worked off. In a bust, the reverse. Expected returns aren't rationally varying. They're the shadow left by mistakes.
+
+Now watch the joint hypothesis problem do its work. Both stories predict exactly the same regression. High prices, low future returns. To tell them apart, you would need an independent measure of what the required return should be at each moment, a measure that doesn't come from prices. And we don't have one. That's the missing second scale. So the same data is read as rational risk premia by one camp and as irrational exuberance by the other, and neither can force the other off the field with that regression alone.
+
+Is there any evidence that cuts the tie? There's one piece I find especially interesting, and it goes Shiller's way. Robin Greenwood and Andrei Shleifer, in 2014, looked at surveys where investors are directly asked what returns they expect from stocks. If Fama's story were right and investors simply required less at the top, you might expect surveyed investors to say they expect low returns when prices are high. They say the opposite. Survey expectations are highest after prices have risen, which is exactly when the regressions say future returns are lowest. People seem to expect high returns at precisely the wrong moments.
+
+Defenders of the rational view have replies. Maybe survey answers don't reflect the expectations that actually set prices. Maybe the people who answer surveys aren't the marginal investors. Those are reasonable objections. But it's the kind of evidence that at least gets at the second scale, an independent read on what investors believe, and it's not kind to the purely rational story. Fair to say the debate is alive.
+
+Now, one puzzle you might have. If returns are predictable over years, why do daily and monthly returns look almost perfectly random? Doesn't that contradict the predictability?
+
+It doesn't, and the reason is worth understanding. Suppose the expected annual return drifts slowly, say from about three percent in expensive times to about nine percent in cheap times. Over one month, that difference is half a percent. But the stock market's ordinary monthly noise, its typical swing, is something like four or five percent. So in any given month, the predictable part is a whisper under a shout. A regression on monthly data will find almost nothing.
+
+Now stretch the horizon to ten years. The noise grows, but only with the square root of time, so about three times bigger over ten years than over one. The predictable part, the gap in expected returns, adds up linearly, so it's ten times bigger. The signal catches up with the noise. That's why the same slow-moving component is invisible in a month and visible in a decade. Short-horizon randomness and long-horizon predictability are two views of one process.
+
+Part four, briefly. What this means for an investor.
+
+So if high valuations predict low returns, can you just time the market with them? Shiller's own measure, the cyclically adjusted price to earnings ratio, the price divided by ten years of average earnings, is the famous version of this signal. Here's the sobering part.
+
+First, there are very few independent data points. If the signal plays out over a decade, then a hundred and fifty years of history gives you maybe fifteen non-overlapping decades. Long-horizon regressions use overlapping windows, which makes the evidence look more plentiful than it is.
+
+Second, it has not held up well out of sample. In 2008, Ivo Welch and Amit Goyal tested a long list of popular predictors, including dividend yields, the way a real investor would have had to use them, in real time, re-estimating as you go. Most of them failed to beat the boring forecast of just using the historical average return. The predictability is clearer in hindsight than it was in real time.
+
+Third, the signal can stay wrong for a very long time. Here's the one anecdote. In early December of 1996, Shiller testified about valuations before the Federal Reserve Board, and days later Alan Greenspan gave his speech asking whether "irrational exuberance" had unduly escalated asset values. Prices kept rising for more than three years. Shiller's book called Irrational Exuberance came out in March of 2000, right at the top, which made him look prophetic. But anyone who sold in December 1996 sat out one of the biggest rallies in history first. And through much of the 2010s, the valuation ratio was high by historical standards, and returns were excellent anyway. A slow signal can be roughly right about the decade and useless about the year, and the year is where careers end.
+
+So here's the practical synthesis, and it's where Fama and Shiller would both nod. Short-term prediction is extremely hard, which is the part of efficiency that holds up best. Long-term expected returns do vary and do show up in valuations, which is Shiller's fact. And whether that variation is a fair price for risk or a mistake you can exploit depends on a model nobody can test in isolation. That's why both men got the prize.
+
+Recap.
+
+Idea one. Efficiency means you can't use available information to earn more than the return you were supposed to earn. But "supposed to earn" requires a model of required returns, so every efficiency test is a joint test of efficiency and that model. That's the joint hypothesis problem. And if required returns move over time, returns can be predictable even in an efficient market, so the random walk is not part of the core idea.
+
+Idea two. A best forecast is smoother than the thing it forecasts, because the truth is forecast plus an uncorrelated error, and variances add. Shiller showed prices are far more volatile than the discounted dividends they supposedly forecast. But his test assumed a constant discount rate, so it rejected efficiency together with that assumption.
+
+Idea three. A high price relative to dividends must be followed by higher dividend growth or lower returns. In the data it's mostly lower returns. So price swings come mostly from changing expected returns. Fama reads that as rationally varying risk premia, Shiller as sentiment, and the joint hypothesis problem keeps either from winning outright, although survey evidence that investors expect high returns at the top leans toward Shiller. A slow-moving expected return is invisible month to month and visible decade to decade, but that predictability has been weak out of sample and hard to trade.
+
+Now, five questions. Take a moment with each.
+
+Question one. Why can a test of market efficiency never test efficiency by itself? What else is always being tested along with it, and what are the two ways to interpret a strategy that beats its model?
+
+Question two. Explain why an optimal forecast must have lower variance than the thing it forecasts. Use the idea of a forecast error and say why that error has to be uncorrelated with the forecast.
+
+Question three. Shiller found that prices swing far more than discounted dividends. Explain how allowing the required return to change over time lets prices move a lot even when dividends are calm, without the market being inefficient.
+
+Question four. Suppose a stock's price doubles while its dividend stays the same. Using the idea that dividend yield equals the required return minus the growth rate, what are the two possible explanations, and which one does the historical evidence favor?
+
+Question five. How can stock returns be nearly unpredictable from month to month and yet meaningfully predictable over ten years? And give one reason this long-horizon predictability is not easy money.
+
+That's the episode. Reply with your answers whenever you're ready.

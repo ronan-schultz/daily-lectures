@@ -1168,5 +1168,20 @@
       "In an LSM tree with a size ratio of ten, why does leveled compaction rewrite each byte about ten times per level, while tiered compaction rewrites it about once per level? And what does tiered compaction give up in exchange?",
       "How does a Bloom filter let a point lookup skip most of the sorted files in an LSM tree? Explain why it can never produce a false negative, why it can produce false positives, and why it does nothing to make range scans cheaper."
     ]
+  },
+  {
+    "number": 79,
+    "slug": "079-fama-vs-shiller",
+    "title": "Fama vs Shiller: why prices move too much, and why nobody can prove whose fault it is",
+    "series": "afternoon",
+    "date": "2026-12-25",
+    "summary": "What market efficiency actually claims and why the joint hypothesis problem means it can never be tested alone; Shiller's variance bound (a best forecast is smoother than the truth) and why prices swing far more than discounted dividends; and how the Campbell-Shiller identity shows those swings come from changing expected returns, which Fama reads as rational risk premia and Shiller as sentiment.",
+    "questions": [
+      "Why can a test of market efficiency never test efficiency by itself? What else is always being tested along with it, and what are the two ways to interpret a strategy that beats its model?",
+      "Explain why an optimal forecast must have lower variance than the thing it forecasts. Use the idea of a forecast error and say why that error has to be uncorrelated with the forecast.",
+      "Shiller found that prices swing far more than discounted dividends. Explain how allowing the required return to change over time lets prices move a lot even when dividends are calm, without the market being inefficient.",
+      "Suppose a stock's price doubles while its dividend stays the same. Using the idea that dividend yield equals the required return minus the growth rate, what are the two possible explanations, and which one does the historical evidence favor?",
+      "How can stock returns be nearly unpredictable from month to month and yet meaningfully predictable over ten years? And give one reason this long-horizon predictability is not easy money."
+    ]
   }
 ]
