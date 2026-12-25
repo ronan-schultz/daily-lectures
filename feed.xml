@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 078. Pay now or pay later: B-trees, LSM trees, and the read-write trade-off</title>
+      <description>Why disks make block fetches the real cost and how a B-tree's fanout finds any of a billion keys in about one read; why updating in place makes writes expensive and how LSM trees turn them sequential with memtables and compaction (leveled vs tiered); and how Bloom filters win back point reads, with the read-update-memory trade-off tying it together.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A balanced binary tree on disk needs about thirty block fetches to find a key among a billion, while a B-tree needs about one. Explain where the difference comes from: what the B-tree changes about each node, why its height falls to about four, and why most of those four levels cost no disk fetch at all.
+2. Why does updating a single hundred-byte record in a B-tree produce such high write amplification, and why is that cost made worse by the writes landing at random locations, both on a spinning disk and on flash?
+3. Walk through what happens to a write in an LSM tree, from the moment it arrives until it reaches the bottom level. How can an update or a delete be done without ever finding the old version, and what eventually removes the old version?
+4. In an LSM tree with a size ratio of ten, why does leveled compaction rewrite each byte about ten times per level, while tiered compaction rewrites it about once per level? And what does tiered compaction give up in exchange?
+5. How does a Bloom filter let a point lookup skip most of the sorted files in an LSM tree? Explain why it can never produce a false negative, why it can produce false positives, and why it does nothing to make range scans cheaper.</description>
+      <itunes:summary>Why disks make block fetches the real cost and how a B-tree's fanout finds any of a billion keys in about one read; why updating in place makes writes expensive and how LSM trees turn them sequential with memtables and compaction (leveled vs tiered); and how Bloom filters win back point reads, with the read-update-memory trade-off tying it together.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A balanced binary tree on disk needs about thirty block fetches to find a key among a billion, while a B-tree needs about one. Explain where the difference comes from: what the B-tree changes about each node, why its height falls to about four, and why most of those four levels cost no disk fetch at all.
+2. Why does updating a single hundred-byte record in a B-tree produce such high write amplification, and why is that cost made worse by the writes landing at random locations, both on a spinning disk and on flash?
+3. Walk through what happens to a write in an LSM tree, from the moment it arrives until it reaches the bottom level. How can an update or a delete be done without ever finding the old version, and what eventually removes the old version?
+4. In an LSM tree with a size ratio of ten, why does leveled compaction rewrite each byte about ten times per level, while tiered compaction rewrites it about once per level? And what does tiered compaction give up in exchange?
+5. How does a Bloom filter let a point lookup skip most of the sorted files in an LSM tree? Explain why it can never produce a false negative, why it can produce false positives, and why it does nothing to make range scans cheaper.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/078-btrees-vs-lsm-trees.mp3" length="7128669" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-078-btrees-vs-lsm-trees</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:19:48</itunes:duration>
+      <itunes:episode>78</itunes:episode>
+    </item>
+    <item>
       <title>PM 077. Whatever it takes: debt arithmetic, self-fulfilling runs, and the holdout problem</title>
       <description>How sovereign debt crises work: the interest-minus-growth arithmetic of debt ratios, why a run on a country that cannot print its currency can be self-fulfilling (Spain vs the UK, Greece, Draghi), and why restructuring without a court is a holdout problem (collective action clauses, Greece's retrofit, Argentina and the pari passu ruling).
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Wed, 25 Nov 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:23:38</itunes:duration>
       <itunes:episode>19</itunes:episode>
-    </item>
-    <item>
-      <title>PM 018. How languages are built, and why some are hard for English speakers</title>
-      <description>Languages as systems of a few design choices: phoneme categories and the perceptual magnet, isolating versus agglutinative versus fusional words, case versus word order and Greenberg's head-direction patterns, what the Foreign Service Institute difficulty ranking really measures, and what research says works for adult learners (input, output, explicit instruction, spaced retrieval).
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. A Japanese adult has trouble hearing the difference between English r and l. Why is it not just that the sounds are unfamiliar, but that perception is actively pulled toward a single category?
-2. Turkish has many more word endings than Spanish, yet its morphology is in some ways easier to learn. What difference between agglutinative and fusional systems explains that?
-3. English uses fairly rigid word order while Russian and Finnish allow freer order. What is the connection to case marking, and why did losing case endings make fixed order more necessary in English?
-4. Verb-final languages tend to use postpositions and put relative clauses before the noun. What is the processing explanation for why these features travel together?
-5. Why does comprehension fall off sharply at ninety percent word coverage rather than declining gently, and why does Swain's work with immersion students suggest input alone is not enough?</description>
-      <itunes:summary>Languages as systems of a few design choices: phoneme categories and the perceptual magnet, isolating versus agglutinative versus fusional words, case versus word order and Greenberg's head-direction patterns, what the Foreign Service Institute difficulty ranking really measures, and what research says works for adult learners (input, output, explicit instruction, spaced retrieval).
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. A Japanese adult has trouble hearing the difference between English r and l. Why is it not just that the sounds are unfamiliar, but that perception is actively pulled toward a single category?
-2. Turkish has many more word endings than Spanish, yet its morphology is in some ways easier to learn. What difference between agglutinative and fusional systems explains that?
-3. English uses fairly rigid word order while Russian and Finnish allow freer order. What is the connection to case marking, and why did losing case endings make fixed order more necessary in English?
-4. Verb-final languages tend to use postpositions and put relative clauses before the noun. What is the processing explanation for why these features travel together?
-5. Why does comprehension fall off sharply at ninety percent word coverage rather than declining gently, and why does Swain's work with immersion students suggest input alone is not enough?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/018-how-languages-are-built.mp3" length="8468877" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-018-how-languages-are-built</guid>
-      <pubDate>Tue, 24 Nov 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:23:31</itunes:duration>
-      <itunes:episode>18</itunes:episode>
     </item>
   </channel>
 </rss>

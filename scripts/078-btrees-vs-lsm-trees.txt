@@ -1,0 +1,135 @@
+Every database you have ever used is quietly making a bet. The bet is about which is more expensive for you: reading data, or writing it.
+
+Postgres, MySQL and SQLite bet one way. They store data in a B-tree, invented at Boeing's research labs around 1970. Then, from the mid two thousands, systems like Google's Bigtable and Facebook's RocksDB bet the other way, with a log-structured merge tree, or LSM tree.
+
+Neither one is better. That is the point of tonight. Each one wins by deliberately losing somewhere else, and once you see exactly where each one pays, you can predict which engine a system should use before anyone tells you.
+
+Here is the roadmap. Part one: why disks force a different way of thinking about cost, and how the B-tree exploits that to find any key among a billion with roughly one disk read. Part two: the hidden price of the B-tree, which is what happens when you write, and how the LSM tree dodges it by never overwriting anything. Part three: the bill the LSM tree pays instead, on reads and on space, and the clever trick, the Bloom filter, that pays most of it back. Then we will step back and see all three as one trade-off you cannot escape.
+
+Part one. Counting the right thing.
+
+In an algorithms class you count comparisons. Binary search on a sorted array takes about log base two of the number of items. For a billion items that is about thirty comparisons. Thirty is tiny. So why not just keep a balanced binary search tree on disk and call it a day?
+
+Because on disk, comparisons are free and fetching is expensive. A comparison costs a nanosecond or so. Fetching a piece of data you do not already have in memory costs something like a hundred microseconds on a fast solid state drive, and around ten milliseconds on a spinning hard disk. That is a gap of five to seven orders of magnitude. And critically, the disk never hands you one key. It hands you a whole block, typically four, eight or sixteen kilobytes, whether you wanted one byte of it or all of it.
+
+So the right cost model is not "how many comparisons" but "how many blocks did I fetch." In that model the binary tree looks terrible. Each node is a few dozen bytes, yet you fetch a whole block to learn one comparison's worth of information. Thirty levels, thirty fetches. On a spinning disk that is three tenths of a second for one lookup.
+
+Here is the fix, and it is almost embarrassingly simple. If the disk is going to hand you a whole block anyway, fill the block with keys. Make each node of the tree one block wide.
+
+Suppose your keys plus child pointers take about thirty bytes each. A sixteen kilobyte block holds roughly five hundred of them. So instead of a node that asks one question, "is your key less than this or greater?", you get a node that holds five hundred sorted keys and five hundred and one child pointers. It asks, in effect, "which of these five hundred and one ranges does your key fall in?" You search inside the block in memory, which is cheap, and you follow exactly one pointer down.
+
+That number of children per node is called the fanout, and it changes everything. The height of the tree is no longer log base two of the number of keys. It is log base fanout.
+
+Let's do the arithmetic slowly. With a fanout of five hundred, one level can distinguish five hundred ranges. Two levels, five hundred times five hundred, which is a quarter of a million. Three levels, a hundred and twenty-five million. Four levels, about sixty billion. So a billion keys fit comfortably in a tree four levels tall.
+
+Now the second trick. Which of those four levels are you fetching from disk? The root is a single block. The second level is five hundred blocks, about eight megabytes. The third level is a quarter of a million blocks, about four gigabytes. Any serious database server keeps the top two or three levels permanently in memory, because every single lookup passes through them. So in practice, a lookup among a billion keys walks three levels in memory and does one disk fetch, at the leaf.
+
+Thirty fetches became one. Not by a better algorithm in the comparison sense, but by matching the shape of the data structure to the shape of the hardware.
+
+Let me say that a second way, because it is the idea the whole episode rests on. A binary tree spends one block fetch to cut the search space in half. A B-tree spends one block fetch to cut the search space by a factor of five hundred. Halving is one bit of information per fetch. Dividing by five hundred is about nine bits per fetch. The B-tree simply extracts nine times more information from each expensive trip to the disk.
+
+One more design detail. When a leaf fills up, it splits into two half-full leaves, and occasionally the split ripples up and the tree grows a new root. The tree grows from the top, so every leaf stays at the same depth. And the leaves are usually chained left to right, which makes range scans beautiful: one descent to find the start, then walk sideways, block after block, in sorted order.
+
+As for the name, Rudolf Bayer and Edward McCreight never settled what the B stands for. Boeing, balanced, broad, Bayer. McCreight later joked that the more you think about what the B could mean, the better you understand B-trees. That is the one anecdote you get tonight.
+
+So that is the read side. A B-tree is close to the best you can do for finding a single key, and excellent for scanning a range. If reads were the whole story, we would have stopped in 1972.
+
+Part two. What a write really costs.
+
+Here is the catch. A B-tree is an update-in-place structure. When you change a record, the database finds the leaf block that holds it, modifies the record, and writes the block back to the same place on disk.
+
+Think about what that means in bytes. Say your record is a hundred bytes. You changed a price, or bumped a counter. But the disk does not let you write a hundred bytes. It writes whole blocks. So to persist a hundred-byte change, the database writes a sixteen kilobyte block. That is a ratio of about a hundred and sixty to one.
+
+That ratio has a name: write amplification. It is the number of bytes the storage device actually writes, divided by the number of bytes of real data the application asked to change. For a B-tree doing small random updates, write amplification can be in the tens to the hundreds.
+
+And it gets worse. To survive a power failure mid-write, the database first appends the change to a write-ahead log, then later writes the block, so every change is written at least twice. And those block writes land at random locations all over the disk, because your updates touch random keys.
+
+Random is the expensive word. On a spinning disk, every random write means moving the arm and waiting for the platter, milliseconds each. A spinning disk might do a couple of hundred random writes a second, while writing sequentially at a hundred megabytes or more a second. Do the division. Two hundred random sixteen kilobyte writes a second is about three megabytes a second. Sequential is thirty times faster or more.
+
+Solid state drives help, but they have their own version of the problem. Flash cannot overwrite in place. To reuse space it must erase a much larger unit, often megabytes, so the drive's firmware constantly copies live pages out of the way. Small random writes make the drive do extra writing internally, on top of the database's own. And flash cells wear out after a limited number of erases, so write amplification literally shortens the hardware's life.
+
+So picture a workload where writes dominate: every trade and quote from a market feed, or metrics from a fleet of servers. The B-tree pays a hundred-plus bytes of random writing per byte of real data. That is the problem the LSM tree was built to solve, in a 1996 paper by Patrick O'Neil and colleagues.
+
+The core idea is this: never update anything in place. Turn every write into a sequential write.
+
+Here is how. When a write arrives, the database does two things. It appends the write to a log on disk, which is a purely sequential append, the cheapest thing a disk can do. And it inserts the write into a sorted structure in memory, called the memtable. That is it. The write is durable, because of the log, and it is acknowledged. No block on disk was read or modified.
+
+When the memtable fills up, say at a hundred megabytes, the database freezes it and writes it out to disk in one go, as a single sorted, immutable file. Immutable is the key word. Once that file is written, it is never changed. One long sequential write of a hundred megabytes, at full disk bandwidth. Then the log for those entries can be thrown away, and a fresh memtable starts.
+
+Notice what just happened to updates and deletes. If you update a key, you do not find the old version. You just write the new version, with a newer timestamp, into the memtable. If you delete a key, you write a special marker, called a tombstone, that says "this key is gone as of now." The old versions are still sitting in older files on disk. They are simply out of date. Whoever reads later must know to take the newest version.
+
+Of course, if you only ever add files, you end up with thousands of small files full of stale versions. So in the background the database merges them, exactly like the merge step of merge sort: stream through the inputs in key order, keep only the newest version of each key, drop anything a tombstone killed, write the result out sequentially. This is called compaction. And compaction is itself rewriting data, so the LSM tree has write amplification too. It just pays it in large, sequential, background chunks instead of small, random, foreground ones. The question is how much.
+
+Let's work it out, because this is where the design gets interesting.
+
+The most common layout is called leveled compaction. The data on disk is organized in levels. Level one is small. Level two is ten times bigger. Level three is ten times bigger again, and so on. That factor of ten is called the size ratio. Within each level, the files do not overlap in key range, so each level is effectively one big sorted run chopped into pieces.
+
+How many levels do you need? Use small round numbers. Say the memtable is a hundred megabytes and the total data is a terabyte. A terabyte is ten thousand times a hundred megabytes. With a size ratio of ten, you need about four levels: ten, a hundred, a thousand, ten thousand times the memtable. In general, the number of levels is log base size-ratio of the total data divided by the memtable size. Same logarithm as the B-tree, just a different base and a different thing being counted.
+
+Now, what does it cost to push data down one level? When level one gets too big, the database merges a file from it into level two. But level two is ten times bigger and covers the same key range, so that one file overlaps about ten files there. The database reads those ten plus the one and writes eleven back out. Every byte moving down a level causes about ten bytes of rewriting.
+
+So a byte entering the system gets written once to the log, once when the memtable flushes, and then roughly ten times at each of the four levels as it gets merged downward. Call it forty-odd times in the worst case. In practice it comes in lower, often somewhere around ten to thirty for real workloads, because data does not all travel to the bottom and the overlap is not always full.
+
+Wait. Forty is not obviously better than the B-tree's hundred-plus. Here is why it is still a huge win. First, the B-tree's amplification was against small random writes, and the LSM's is entirely large sequential writes, which on a spinning disk are dozens of times cheaper per byte, and on flash are friendly to the drive's erase blocks, so the drive's own internal amplification nearly disappears. Second, the LSM's cost is in the background. The client's write returns after a log append and a memory insert.
+
+And there is a dial. Instead of leveled compaction, you can use what is called tiered compaction. Here you let several sorted runs of similar size pile up at each level, say ten of them, and only when ten have accumulated do you merge them all together, once, into a single run at the next level. Each byte now gets rewritten roughly once per level instead of ten times per level. With four levels, write amplification drops from about forty to about four or five.
+
+Why would anyone not do that? Because you just made reads worse. Which brings us to the bill.
+
+Part three. Where the LSM tree pays.
+
+Think about a point lookup. You want the current value of one key. In a B-tree, there is exactly one place that key can live, and you walk straight to it.
+
+In an LSM tree, the key could be anywhere. It might be in the memtable, if it was written in the last few seconds. It might be in level one, or level two, or at the bottom. And since newer versions shadow older ones, you have to search from newest to oldest and stop at the first hit. If the key was written long ago, you might search every level before finding it at the bottom. If the key does not exist at all, you search everything and find nothing.
+
+With leveled compaction, each level is one sorted run, so you check about one file per level: say five places for our terabyte example. With tiered compaction, each level can hold up to ten runs, so you might check forty or fifty files. Each check could be a disk fetch. That is read amplification: the number of places you have to look per logical read. Tiered compaction bought cheap writes by making reads up to ten times more expensive. That is the trade in its purest form.
+
+So how do LSM trees ever compete on reads? With an idea from 1970 by Burton Bloom: a data structure that answers the question "is this key possibly in this file?" using only a few bits per key, and can say "definitely not" without touching the disk.
+
+Here is how a Bloom filter works. Take an array of bits, all zeros. For each key in the file, run it through several different hash functions, say seven. Each hash function points at one position in the bit array. Set those seven bits to one. Do this for every key in the file.
+
+Now to ask whether some key is in the file, hash it with the same seven functions and look at those seven bits. If any one of them is zero, the key is definitely not in the file, because if it had been inserted, all seven of its bits would have been set. No false negatives, ever. If all seven bits are one, the key is probably in the file, but maybe not, because other keys might have happened to set those same bits. That is a false positive, and then you go read the file to check.
+
+How often does that happen? This is where it gets lovely. The false positive rate depends only on how many bits you spend per key. The rule of thumb: about ten bits per key, with the right number of hash functions, gives roughly a one percent false positive rate. And each additional five or so bits per key cuts that by about another factor of ten. Ten bits is a bit more than a byte per key. Compared to the keys and values themselves, that is small enough to keep the filters for the whole database in memory.
+
+Let me restate what that buys. Every sorted file on disk carries its own Bloom filter, held in memory. On a point lookup, you check the filter for each run before touching it. For the runs that do not contain your key, the filter says "definitely not" ninety-nine percent of the time, and you skip them for free. So instead of fetching from five or fifty files, you fetch, in expectation, from the one file that actually holds the key, plus a small fraction of a fetch from false positives. A lookup goes back to being about one disk read. The Bloom filter almost completely cancels the read penalty of having many runs, for point lookups.
+
+Now, the honest part. Bloom filters only answer "is this exact key here?" They cannot answer "are there any keys between A and B here?", because hashing destroys order. So for range scans, which in a B-tree are a single descent and a sideways walk, the LSM tree has to open an iterator on every run that might overlap the range, and merge them on the fly. With many runs, range scans stay genuinely more expensive. There are research structures that attack this, but the basic asymmetry remains.
+
+And there are two more bills.
+
+Space. Stale versions and tombstones linger until compaction removes them, so the tree stores more bytes than the live data. Leveled compaction keeps that to roughly ten percent extra, since most data sits in the already-compacted bottom level. Tiered compaction can briefly need close to double, because a big merge needs room for inputs and output at once. And note that deleting a key frees nothing at first. It adds a marker.
+
+And predictability. Compaction competes with foreground work for disk bandwidth. If writes arrive faster than compaction keeps up, runs pile up, reads slow down, and eventually the engine stalls incoming writes to catch up. A B-tree's costs are more boring: each write pays right then, with no deferred debt waiting to come due.
+
+So let's step back and see the shape of the whole thing.
+
+We have been tracking three costs. Read amplification: how many places you look per read. Write amplification: how many bytes you write per byte of real change. Space amplification: how many bytes you store per byte of live data. In 2016 a group of researchers gave this a name, the RUM conjecture, for read, update, and memory. The claim is that you can design a structure that is optimal in any two of these, but you then pay in the third. It is called a conjecture rather than a theorem because it is a design principle rather than a proved bound, but it holds up remarkably well as a map.
+
+Place our structures on it. A B-tree is near optimal for reads with low space overhead, and pays on writes. A leveled LSM tree gives up a little on reads, which Bloom filters mostly recover, and drastically cuts the cost of writes. A tiered LSM tree pushes write cost lower still and pays in reads and temporary space. At the extreme, a plain append-only log is perfect for writes and useless for reads.
+
+Here is an analogy from your world. The B-tree settles every write immediately, like settling each trade gross. The LSM tree nets many writes and settles them in a few big merges. Netting is cheaper, but you carry an unsettled position meanwhile: the pile of overlapping runs and stale versions, which costs you on reads and space until compaction settles it. Let it build too fast and you get a stall, the storage engine's margin call.
+
+So you can read the choice off the workload. A system of record with many reads and range queries at modest write rates, like a ledger or an order database, leans B-tree. A system ingesting a firehose and reading specific keys, like a tick store or metrics, leans LSM. And inside an LSM engine, the size ratio and leveled versus tiered compaction are literally the dial for where on the triangle you sit.
+
+Recap.
+
+First: on disk, the expensive thing is fetching a block, not comparing keys. A B-tree fills each node with a block's worth of keys, so its height is log base fanout, a billion keys fit in four levels, the top levels live in memory, and a lookup costs about one disk read.
+
+Second: the B-tree's weakness is writing a whole block, at a random place, for every small change. The LSM tree never updates in place. Writes go to a sequential log and a memtable, flushed as immutable sorted files, and compaction merges them level by level. Leveled compaction rewrites each byte about ten times per level; tiered about once per level, but leaves many runs.
+
+Third: the LSM tree pays on reads and space instead. Bloom filters, at about ten bits per key for one percent false positives, let point lookups skip nearly every irrelevant file. They cannot help range scans. Read, update, memory: optimize two, pay in the third.
+
+Now the quiz. Five questions. Pause after each one and answer out loud before moving on.
+
+Question one. A balanced binary tree on disk needs about thirty block fetches to find a key among a billion, while a B-tree needs about one. Explain where the difference comes from: what the B-tree changes about each node, why its height falls to about four, and why most of those four levels cost no disk fetch at all.
+
+Question two. Why does updating a single hundred-byte record in a B-tree produce such high write amplification, and why is that cost made worse by the writes landing at random locations, both on a spinning disk and on flash?
+
+Question three. Walk through what happens to a write in an LSM tree, from the moment it arrives until it reaches the bottom level. How can an update or a delete be done without ever finding the old version, and what eventually removes the old version?
+
+Question four. In an LSM tree with a size ratio of ten, why does leveled compaction rewrite each byte about ten times per level, while tiered compaction rewrites it about once per level? And what does tiered compaction give up in exchange?
+
+Question five. How does a Bloom filter let a point lookup skip most of the sorted files in an LSM tree? Explain why it can never produce a false negative, why it can produce false positives, and why it does nothing to make range scans cheaper.
+
+That's the episode. Reply with your answers whenever you like, and we will grade them.

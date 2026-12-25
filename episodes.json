@@ -1153,5 +1153,20 @@
       "Using the hundred-bondholder example, why is each creditor tempted to hold out of a restructuring, and how does a collective action clause change that incentive?",
       "Why did the governing law of the bonds matter so much in Greece versus Argentina, and what did the pari passu ruling let the Argentine holdouts do that a simple lawsuit for payment could not?"
     ]
+  },
+  {
+    "number": 78,
+    "slug": "078-btrees-vs-lsm-trees",
+    "title": "Pay now or pay later: B-trees, LSM trees, and the read-write trade-off",
+    "series": "morning",
+    "date": "2026-12-25",
+    "summary": "Why disks make block fetches the real cost and how a B-tree's fanout finds any of a billion keys in about one read; why updating in place makes writes expensive and how LSM trees turn them sequential with memtables and compaction (leveled vs tiered); and how Bloom filters win back point reads, with the read-update-memory trade-off tying it together.",
+    "questions": [
+      "A balanced binary tree on disk needs about thirty block fetches to find a key among a billion, while a B-tree needs about one. Explain where the difference comes from: what the B-tree changes about each node, why its height falls to about four, and why most of those four levels cost no disk fetch at all.",
+      "Why does updating a single hundred-byte record in a B-tree produce such high write amplification, and why is that cost made worse by the writes landing at random locations, both on a spinning disk and on flash?",
+      "Walk through what happens to a write in an LSM tree, from the moment it arrives until it reaches the bottom level. How can an update or a delete be done without ever finding the old version, and what eventually removes the old version?",
+      "In an LSM tree with a size ratio of ten, why does leveled compaction rewrite each byte about ten times per level, while tiered compaction rewrites it about once per level? And what does tiered compaction give up in exchange?",
+      "How does a Bloom filter let a point lookup skip most of the sorted files in an LSM tree? Explain why it can never produce a false negative, why it can produce false positives, and why it does nothing to make range scans cheaper."
+    ]
   }
 ]
