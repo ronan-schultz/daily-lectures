@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 081. Corporate inversions: the toll at the gate, and how 2017 took it down</title>
+      <description>Why the old US worldwide-with-deferral system locked foreign profits abroad, what an inversion actually does (and doesn't) do, the 60 and 80 percent ownership test and the Pfizer-Allergan rule, and how the 2017 overhaul (21 percent rate, no toll on foreign dividends, transition tax, minimum tax on low-taxed foreign profit) removed the reason to invert.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Under the old system, an American company's subsidiary in Ireland earns a profit and pays the twelve and a half percent Irish tax. Explain why the remaining US tax created a lockout effect, and why that effect could keep money abroad even when the American parent had better investment projects than the subsidiary did.
+2. A friend says an inverted company "no longer pays American tax on its American profits." What's wrong with that statement, and what are the actual ways an inversion lowers the group's tax bill?
+3. In the earnings-stripping example, the American company pays thirty dollars of interest to its own foreign parent. Walk through why that lowers the group's total tax even though no money leaves the group, and why the 2017 rate cut made the trick less valuable even before counting the new limits on interest deductions.
+4. An American company worth eighty billion dollars wants to invert by merging with a foreign company. Roughly how large must the foreign company be to keep the American shareholders below eighty percent of the combined parent, and why did Treasury's 2016 rule about stock issued to acquire American companies push the Pfizer-Allergan deal over the line?
+5. The 2017 law removed the tax on dividends that foreign subsidiaries pay to American parents. Why did that create a new incentive problem, and how is the minimum tax on low-taxed foreign profit designed to target a zero-tax subsidiary while adding little to one in a country that already taxes at a moderate rate?</description>
+      <itunes:summary>Why the old US worldwide-with-deferral system locked foreign profits abroad, what an inversion actually does (and doesn't) do, the 60 and 80 percent ownership test and the Pfizer-Allergan rule, and how the 2017 overhaul (21 percent rate, no toll on foreign dividends, transition tax, minimum tax on low-taxed foreign profit) removed the reason to invert.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Under the old system, an American company's subsidiary in Ireland earns a profit and pays the twelve and a half percent Irish tax. Explain why the remaining US tax created a lockout effect, and why that effect could keep money abroad even when the American parent had better investment projects than the subsidiary did.
+2. A friend says an inverted company "no longer pays American tax on its American profits." What's wrong with that statement, and what are the actual ways an inversion lowers the group's tax bill?
+3. In the earnings-stripping example, the American company pays thirty dollars of interest to its own foreign parent. Walk through why that lowers the group's total tax even though no money leaves the group, and why the 2017 rate cut made the trick less valuable even before counting the new limits on interest deductions.
+4. An American company worth eighty billion dollars wants to invert by merging with a foreign company. Roughly how large must the foreign company be to keep the American shareholders below eighty percent of the combined parent, and why did Treasury's 2016 rule about stock issued to acquire American companies push the Pfizer-Allergan deal over the line?
+5. The 2017 law removed the tax on dividends that foreign subsidiaries pay to American parents. Why did that create a new incentive problem, and how is the minimum tax on low-taxed foreign profit designed to target a zero-tax subsidiary while adding little to one in a country that already taxes at a moderate rate?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/081-corporate-inversions.mp3" length="7931325" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-081-corporate-inversions</guid>
+      <pubDate>Sat, 26 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:22:01</itunes:duration>
+      <itunes:episode>81</itunes:episode>
+    </item>
+    <item>
       <title>AM 080. The Kalman filter: how much to trust the new number</title>
       <description>How to fuse a belief with a noisy measurement (the gain as a ratio of variances, precisions add), why a filter tracking a random walk settles into an exponentially weighted moving average whose memory is set by the ratio of process noise to measurement noise, and how to track a drifting hedge ratio and use the filter's surprises to tell whether it is too slow, too jumpy or overconfident.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Thu, 26 Nov 2026 14:00:00 +0000</pubDate>
       <itunes:duration>00:22:11</itunes:duration>
       <itunes:episode>22</itunes:episode>
-    </item>
-    <item>
-      <title>AM 021. How a language model is trained: from tokens to gradient descent</title>
-      <description>The full pipeline behind large language models: byte pair tokenization, next-token prediction as compression, attention and the transformer, backpropagation and Adam across thousands of chips, scaling laws and the Chinchilla correction, and post-training with human feedback and checkable rewards.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Why do language models use subword tokens rather than whole words or single characters? And how does that choice explain why a model can struggle to count the letters in a word?
-2. The training loss is the negative logarithm of the probability assigned to the correct next token. Why does that loss punish a confident wrong answer so much more than a hesitant one? And why can minimizing it force a model to learn structure that nobody explicitly taught it?
-3. Walk through what attention does with queries, keys and values. Why does its cost grow with the square of the context length?
-4. Given a fixed training compute budget, what did the Chinchilla paper conclude about how to split it between model size and training data? And why might a lab deliberately train a smaller model well past that point anyway?
-5. In reinforcement learning from human feedback, why is there a penalty for drifting too far from the original model? What would go wrong without it?</description>
-      <itunes:summary>The full pipeline behind large language models: byte pair tokenization, next-token prediction as compression, attention and the transformer, backpropagation and Adam across thousands of chips, scaling laws and the Chinchilla correction, and post-training with human feedback and checkable rewards.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Why do language models use subword tokens rather than whole words or single characters? And how does that choice explain why a model can struggle to count the letters in a word?
-2. The training loss is the negative logarithm of the probability assigned to the correct next token. Why does that loss punish a confident wrong answer so much more than a hesitant one? And why can minimizing it force a model to learn structure that nobody explicitly taught it?
-3. Walk through what attention does with queries, keys and values. Why does its cost grow with the square of the context length?
-4. Given a fixed training compute budget, what did the Chinchilla paper conclude about how to split it between model size and training data? And why might a lab deliberately train a smaller model well past that point anyway?
-5. In reinforcement learning from human feedback, why is there a penalty for drifting too far from the original model? What would go wrong without it?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/021-how-a-language-model-is-trained.mp3" length="8478813" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-021-how-a-language-model-is-trained</guid>
-      <pubDate>Thu, 26 Nov 2026 09:00:00 +0000</pubDate>
-      <itunes:duration>00:23:33</itunes:duration>
-      <itunes:episode>21</itunes:episode>
     </item>
   </channel>
 </rss>

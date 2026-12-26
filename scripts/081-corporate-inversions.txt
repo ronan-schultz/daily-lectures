@@ -1,0 +1,135 @@
+In the summer of 2014, Burger King announced it was buying Tim Hortons, the Canadian coffee and doughnut chain, and that the combined company would be headquartered in Canada. The headlines called it a tax dodge. Some people threatened to stop eating Whoppers. And here is the strange part. Burger King's American restaurants would keep paying American tax on American profits, exactly as before. Nothing about the burgers sold in Ohio changed. So what, exactly, was being dodged?
+
+That question is the whole lecture. The answer is not "they moved abroad to escape tax." That is the popular version, and it is mostly wrong. The real version is about a quirk in how the United States used to tax profits earned in other countries, a quirk that turned billions of dollars into a kind of hostage, and a set of rules so mechanical that lawyers could compute, to the percentage point, how big a foreign partner a company needed to escape it.
+
+Here is the roadmap. We'll build three ideas, slowly. First, the old system: worldwide taxation with deferral, and why it trapped cash offshore. Second, the inversion itself: what it actually does, what it does not do, and the ownership test Congress wrote to stop it. Third, the 2017 overhaul, which attacked the problem from the other side, by changing the system that made inversions worth doing, and the 2025 changes layered on top.
+
+But first, a short callback, because the first idea rests on something we built about ten days ago.
+
+In episode sixty-three, on brackets and the wash sale rule, we said that an unrealized capital gain is an interest-free loan from the Treasury. You owe tax on the gain eventually, but only when you sell. Until then, the money that would have gone to the government stays invested and compounds for you. Ten thousand dollars at seven percent for thirty years grew to about sixty-three thousand held, versus about fifty-one thousand if taxed every year. Same rate. Timing alone was worth twelve thousand dollars.
+
+Keep that picture in mind, because the old corporate system handed every multinational the same loan, on a much bigger scale, and with one twist that made it perverse.
+
+Part one. The old system, and the hostage.
+
+Before 2018, the United States taxed its corporations on their worldwide income. A company incorporated in Delaware owed American tax on profits earned in Delaware, and also, in principle, on profits earned in Ireland, Singapore or Switzerland. The federal corporate rate was thirty-five percent, one of the highest in the developed world.
+
+Now, taxing foreign profits creates an obvious double-tax problem. Ireland taxes the profit first. If the US then taxed the whole thing again at thirty-five percent, the company would pay almost half. So the system gave a foreign tax credit: whatever you paid abroad, you subtract from what you owe at home. In effect, the US collected only the top-up, the gap between thirty-five percent and whatever the foreign country charged.
+
+Let's put numbers on it. An American company's Irish subsidiary earns one hundred dollars. Ireland's rate on trading income is twelve and a half percent, so Ireland takes twelve fifty. The subsidiary keeps eighty-seven fifty. If it sends that money home as a dividend to the American parent, the US says: thirty-five percent of one hundred is thirty-five, minus the twelve fifty you already paid, so you owe us twenty-two fifty more.
+
+Here is the catch. The twenty-two fifty was due only when the money came home. As long as the profit stayed inside the foreign subsidiary, the US got nothing. That is deferral. And you already know what deferral is. It is the interest-free loan from episode sixty-three. The company keeps the twenty-two fifty working for it, for as long as it likes, and the longer it waits, the smaller the present value of the eventual bill.
+
+So far, that sounds like a nice perk. Why call it a hostage?
+
+Because of what the money could and could not do while it waited. The foreign subsidiary could reinvest the money in its own business abroad: build a factory in Poland, buy a company in Germany. What it could not do, without triggering the twenty-two fifty, was send the money to the American parent. And the parent is where shareholders get paid. Dividends to shareholders, stock buybacks, investment in American plants, all of that needed money at the parent level.
+
+Suppose the subsidiary's best option abroad earns three percent, and the parent has a good American project earning ten percent. In a world without tax, you'd obviously move the money home. But moving it costs an immediate twenty-two fifty on every hundred-dollar profit, roughly a quarter of what's left. A ten percent project has to clear that toll first. So the money sits abroad in the three percent option, or in cash and bonds. Economists call this the lockout effect. It is a pure distortion: capital stuck in the wrong place, not because of where the best investments are, but because of a toll at the border.
+
+And waiting was not just a cheap loan. It was an option. In 2004 Congress had passed a one-time repatriation holiday, letting companies bring money home at about five and a quarter percent. The lesson companies took was simple: holidays happen. So hold the cash and wait for the next one.
+
+By the mid-2010s, estimates of untaxed profits parked in foreign subsidiaries ran above two trillion dollars. And companies did something that looks absurd until you understand the toll. In 2013, Apple, sitting on well over a hundred billion dollars of cash, most of it abroad, borrowed seventeen billion dollars, then the largest corporate bond deal ever, to fund buybacks and dividends. It was cheaper to borrow at home against the cash abroad than to bring the cash home and pay the toll.
+
+Let me restate the whole idea a second way, because it's the engine of everything that follows. The old system had a high rate, a credit for foreign tax, and a toll that was triggered by one specific act: moving money from a foreign subsidiary up to the American parent. So the problem was not foreign profit as such. The problem was being an American parent. If the parent of the group were not American, there would be no toll to trigger, ever.
+
+And that is precisely what an inversion changes.
+
+Part two. What an inversion actually does.
+
+An inversion is a corporate reorganization in which an American company ends up as a subsidiary of a new foreign parent. The shareholders swap their old shares for shares of the new parent. The headquarters building usually doesn't move. Medtronic, which inverted into Ireland by merging with Covidien in 2015, kept its operational headquarters in Minneapolis. The executives didn't move. The factories didn't move. What moved was a legal address at the top of the org chart.
+
+So let's be careful about what this does and doesn't do, because this is where the popular story goes wrong.
+
+What it does not do: it does not exempt the American business from American tax. The American operating company is still an American corporation. Its profits from selling burgers in Ohio are still taxed in the United States, at the American rate, exactly as before. Burger King's critics who imagined that the Whopper had become a Canadian tax-free Whopper had it wrong.
+
+What it does do comes in three pieces.
+
+First, future foreign growth escapes the US system entirely. After the inversion, the new foreign parent can own new foreign businesses directly, side by side with the American company rather than underneath it. Profits from those businesses never pass through an American parent, so the toll never applies. Over time, as the foreign part of the business grows, more and more of the group's profit sits outside the American net.
+
+Second, the trapped cash becomes easier to reach. The money already sitting in foreign subsidiaries of the old American company was still, legally, subject to the toll. But with a foreign parent above it, there were clever routes around the American company, for example, having those foreign subsidiaries lend money directly up to the new foreign parent, skipping over the American layer. Treasury started closing these routes in 2014.
+
+Third, and this one hits the American profits after all, but indirectly: earnings stripping. Here's the mechanism, with numbers. The American operating company earns one hundred dollars of profit before interest. Its new foreign parent lends it five hundred dollars at six percent. Now the American company owes thirty dollars of interest a year to its own parent. Interest is deductible in the US, so American taxable profit falls from one hundred to seventy. At thirty-five percent, that's a tax saving of ten fifty. Where does the thirty dollars of interest income go? To an affiliate in a country that taxes it lightly, or hardly at all. Nothing real happened. The same group owns both sides of the loan. But ten fifty of American tax has turned into a much smaller foreign tax.
+
+So an inversion doesn't move the business. It moves the parent, and the parent is the gate through which the old system collected its toll and the lever by which profits can be shifted out.
+
+Now, you might ask: if all it takes is a new legal parent, why didn't every American multinational just set up a shell company in Bermuda and swap shares into it?
+
+Around 2000, a few did exactly that. Congress responded in 2004 with a section of the tax code built around a single number: what fraction of the new foreign parent is owned by the old American company's shareholders?
+
+The logic is this. If the old American shareholders own almost all of the new foreign company, then nothing real has happened. It's the same company with a new mailing address. So the law draws two lines.
+
+If the former shareholders of the American company end up owning eighty percent or more of the new foreign parent, the inversion is simply ignored for tax purposes. The new foreign parent is treated as an American corporation. Game over, nothing gained.
+
+If they own at least sixty but less than eighty percent, the new parent is respected as foreign, but with penalties. The most important one is that the company cannot use its tax losses and credits to shelter the gains it triggers in the course of the inversion itself, and later rules added more restrictions on top.
+
+And if they own less than sixty percent, the inversion is generally respected with neither of those consequences.
+
+Let's run the numbers to see how the test shapes deals. Call our American company Homestead, worth seventy billion dollars. It wants to invert, so it needs a real foreign merger partner. Suppose it finds an Irish company, Shamrock, worth thirty billion. They combine under a new Irish parent, and shareholders get shares in proportion to value. Homestead's old shareholders own seventy out of one hundred, so seventy percent. That's in the middle band, between sixty and eighty. The inversion works, with penalties.
+
+Now suppose Shamrock were worth only fifteen billion. Homestead's holders would own seventy out of eighty-five, about eighty-two percent. Over the line. The new Irish parent is treated as American, and the whole deal is pointless.
+
+So here's the rule of thumb the lawyers worked with: to stay under eighty percent, the foreign partner has to bring at least a fifth of the combined company. The American shareholders' fraction is their value over total value. To get that below four fifths, the foreign side must be worth at least a quarter of the American company. A seventy-billion-dollar American company needs a foreign partner worth at least seventeen and a half billion. This is why the tax press talked about the minnow swallowing the whale. Legally, the smaller foreign company was acquiring the bigger American one.
+
+And notice something important about a rule built on a ratio. A ratio can be managed from both sides. You can make the foreign partner bigger, or make yourself smaller. Companies did both. A foreign partner could bulk up first by buying other companies with its stock. An American company could slim down before the deal, for example by paying out a large special dividend, which shrinks its value and lowers its shareholders' fraction. Every one of those maneuvers was a way to move a number across a line.
+
+Which brings us to the deal that ended the era. In late 2015, Pfizer agreed to combine with Allergan, an Irish-domiciled drugmaker, in a deal worth around a hundred and sixty billion dollars, which would have been one of the largest mergers in history. It was structured so that Pfizer's shareholders would own only a bit over half of the combined company, comfortably below sixty percent, so even the lighter penalties wouldn't bite.
+
+Here's the twist. Allergan was big partly because it was itself the product of earlier inversions and acquisitions of American companies. It had bulked up, in other words, by buying American businesses with its own stock. In April 2016, Treasury issued a rule aimed squarely at that pattern. When you compute the ownership fraction, you have to disregard the foreign partner's stock that was issued to acquire American companies in the previous three years. In plain words: you can't count the size you got by swallowing other Americans. Strip that out of Allergan's value, and Pfizer's shareholders' fraction jumped over the line where the benefits fell away. Two days after the rule came out, the companies called the deal off.
+
+Let me restate part two a second way. The inversion was an attack on the gate. Congress's answer in 2004 was a guard at the gate who asks one question: how much of the new parent do the old owners hold? Treasury's later rules were the guard learning to see through disguises: fattened partners, slimmed-down Americans, routes around the American layer. But every new rule chased the same deeper fact. As long as being an American parent carried a toll, there would be a reward for not being one, and clever people would keep looking for the next disguise.
+
+Which suggests a different fix. Instead of guarding the gate harder, what if you lowered the toll?
+
+Part three. The 2017 overhaul, and what came after.
+
+The Tax Cuts and Jobs Act, passed in December 2017 and effective for 2018, did three things that matter for our story. Each one hits a specific piece of what we just built.
+
+The first is the rate. The corporate rate fell from thirty-five percent to twenty-one. That shrinks everything at once: the top-up on foreign profits, and the value of stripping a dollar of income out of the United States. Go back to the earnings-stripping example. Thirty dollars of interest at thirty-five percent saved ten fifty. At twenty-one percent it saves six thirty. Same trick, forty percent less reward. The law also capped how much net interest a company can deduct, at roughly thirty percent of a measure of operating income. So stripping got both less valuable and more limited.
+
+The second, and the one that goes straight at the hostage problem, is that the US mostly stopped taxing dividends from foreign subsidiaries to their American parents. This is called a participation exemption. Go back to the Irish subsidiary: it earns one hundred, pays twelve fifty to Ireland, and now sends eighty-seven fifty home. Under the new rules, the toll on that dividend is gone. No twenty-two fifty. The gate is open.
+
+But wait. If the toll disappears, what about the two trillion dollars that had been sitting abroad, untaxed, waiting? Letting all of that come home free would be the biggest holiday of all, and it would reward exactly the companies that had deferred the longest. So the law imposed a one-time transition tax on those accumulated profits, whether or not they were ever brought home: fifteen and a half percent on the part held in cash and liquid assets, eight percent on the part already reinvested in factories and other illiquid things, payable over eight years. The logic of the two rates is that cash can come home easily, so it's taxed more like money about to move, while a factory in Poland isn't going anywhere.
+
+Then something visible happened. In 2018, American companies brought home a record amount of foreign earnings, roughly six hundred and sixty-five billion dollars according to government data, several times a normal year. The hostages walked out.
+
+Here's the catch, and it's the third piece. If the US no longer taxes foreign profits when they come home, what stops a company from shifting as much profit as possible into a low-tax country and leaving it there forever? Under the old system, the toll was at least a threat in the background. Remove it, and you've created a pure incentive to book profit abroad.
+
+So the 2017 law added a minimum tax on foreign profit, with the unlovely name global intangible low-taxed income, which everyone calls GILTI, pronounced guilty. The idea is roughly this. A normal return on real foreign assets, factories and equipment, was exempt. Profit above that normal return, which is where intellectual property and paper profit shifting tend to show up, was taxed currently in the US, every year, whether or not it came home, but at a reduced rate, about ten and a half percent, with credit for most of the foreign tax paid.
+
+Think about what that does to the Irish subsidiary. If Ireland already taxes the profit at twelve and a half percent, and the US minimum is around ten and a half with a credit for most foreign tax, the US adds little or nothing. But if the profit sits in a zero-tax island, the US now collects something every year. The minimum tax is aimed at the zero, not at the twelve and a half.
+
+Congress adjusted this in July 2025: it dropped the exemption for the normal return on factories and set the rate at about twelve point six percent. Roughly, a subsidiary paying around fourteen percent or more abroad now owes little or nothing extra. The architecture is unchanged: no toll on bringing money home, plus a yearly minimum tax on low-taxed foreign profit.
+
+Now put it all together and ask our original question again. Why would an American company invert after 2018?
+
+Before, the prize was escaping a thirty-five percent system with a toll on repatriation, plus the stripping game. After, the rate is twenty-one, there's no toll, stripping is capped and worth less, and an American parent owes a fairly modest minimum tax on low-taxed foreign profit. The prize shrank, while the penalties from the ownership test and Treasury's rules were still there. And that's what happened. The wave of inversions that ran through 2014 and 2015 essentially stopped. Notice the method: the 2004 rule guarded the gate; the 2017 law mostly removed the reason to go through it.
+
+So did the 2017 overhaul work? This is where I describe the arguments and leave the verdict to you.
+
+Supporters point to the things we just built. Inversions stopped. The lockout ended, and trapped cash came home. The American rate went from among the highest in the developed world to roughly the middle of the pack, which reduces the reward for every profit-shifting trick at once. And careful research on the domestic side of the law, notably by Gabriel Chodorow-Reich, Owen Zidar and Eric Zwick, found that firms that got bigger tax cuts did invest substantially more than firms that got smaller ones.
+
+Critics point to other facts. The same research found that the wage gains were much smaller than the law's backers had projected, and that the extra growth didn't come close to paying for the revenue lost. Much of the repatriated money flowed to shareholders through buybacks rather than new investment, and that comes back to Apple's bond: a company that can borrow cheaply was never really short of cash at home. And the old minimum tax, by exempting a normal return on foreign factories, gave companies a reason to put more tangible assets abroad, which is part of why Congress changed it in 2025.
+
+A neutral summary: the overhaul solved the narrow problem of this lecture, the toll at the gate and the inversions it created. Whether the price was worth paying is a broader argument about growth, revenue and who really bears a corporate tax, and it is still going on.
+
+Let's recap.
+
+Idea one. The old system taxed worldwide profit at thirty-five percent, credited foreign tax, and collected the top-up only when money came home to the American parent. That deferral was the same interest-free loan we saw with capital gains, but with a toll at the gate, and the toll locked cash abroad.
+
+Idea two. An inversion puts a foreign parent above the American company. It does not exempt American profits. It lets future foreign growth bypass the American parent, opens routes to the trapped cash, and enables earnings stripping. Congress answered with an ownership ratio, eighty and sixty percent lines, and because a ratio can be gamed from both sides, Treasury kept writing rules, one of which killed Pfizer-Allergan.
+
+Idea three. The 2017 law attacked the reason for inverting rather than the act: a twenty-one percent rate, no toll on dividends from foreign subsidiaries, a one-time tax on the hoard, and an annual minimum tax on low-taxed foreign profit, adjusted in 2025. With the prize shrunk, inversions stopped. Whether the overhaul was worth its cost is still argued from both sides.
+
+Now, five questions. Pause after each one and answer out loud before moving on.
+
+Question one. Under the old system, an American company's subsidiary in Ireland earns a profit and pays the twelve and a half percent Irish tax. Explain why the remaining US tax created a lockout effect, and why that effect could keep money abroad even when the American parent had better investment projects than the subsidiary did.
+
+Question two. A friend says an inverted company "no longer pays American tax on its American profits." What's wrong with that statement, and what are the actual ways an inversion lowers the group's tax bill?
+
+Question three. In the earnings-stripping example, the American company pays thirty dollars of interest to its own foreign parent. Walk through why that lowers the group's total tax even though no money leaves the group, and why the 2017 rate cut made the trick less valuable even before counting the new limits on interest deductions.
+
+Question four. An American company worth eighty billion dollars wants to invert by merging with a foreign company. Roughly how large must the foreign company be to keep the American shareholders below eighty percent of the combined parent, and why did Treasury's 2016 rule about stock issued to acquire American companies push the Pfizer-Allergan deal over the line?
+
+Question five. The 2017 law removed the tax on dividends that foreign subsidiaries pay to American parents. Why did that create a new incentive problem, and how is the minimum tax on low-taxed foreign profit designed to target a zero-tax subsidiary while adding little to one in a country that already taxes at a moderate rate?
+
+That's the lecture. Reply with your answers whenever you're ready.
