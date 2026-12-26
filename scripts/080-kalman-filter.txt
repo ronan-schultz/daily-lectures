@@ -1,0 +1,143 @@
+You want to trade a pair. Stock A and stock B move together, and you hold A against some number of shares of B. That number, the hedge ratio, is the whole game. Get it right and the spread is clean. Get it wrong and you are just making a directional bet you did not mean to make.
+
+The trouble is, the hedge ratio drifts. So you estimate it with a rolling regression. And immediately you face a question nobody can answer for you. How long should the window be? Sixty days? Two hundred and fifty? A short window reacts quickly but jumps around on noise. A long window is calm but slow, and when the relationship really does change, it takes months to notice.
+
+Tonight is about the tool that answers that question for you, from the data, instead of by taste. It is the Kalman filter. It guided Apollo to the Moon, it sits inside most GPS receivers, and it is quietly running in a lot of trading systems. And underneath, it is built from one idea you already know.
+
+Before we start, a quick callback, because this connects straight back to our very first episode.
+
+Remember how a GPS receiver deals with its own cheap clock. The clock is off by some unknown amount, and that error shifts every satellite distance by the same amount. The trick was not to fix the clock. The trick was to make the clock error a fourth unknown, alongside the three position coordinates, and solve for it. That is why you need four satellites, not three. Make the nuisance an unknown, and solve for it.
+
+Here is the part we did not cover. A receiver in a moving car does not solve that problem from scratch every second. Its position moves, and its clock error drifts. So it carries forward an estimate of both, predicts where they will be a moment later, and corrects that prediction with each new batch of satellite signals. That predict-and-correct loop is a Kalman filter. By the end of tonight you will know exactly what it is doing.
+
+Here is the roadmap. Part one: how to combine two noisy estimates of the same thing, which is the entire engine. Part two: what happens when the hidden thing keeps moving, and why the filter settles into something you have probably used without knowing its name. Part three: back to the hedge ratio, how the filter tracks it, how to tell when the filter is lying to you, and what it does not solve.
+
+Part one. Two opinions about one number.
+
+Let's start with something with no time in it at all. There is one hidden number you care about. Call it the true value. You have a belief about it, and you have a new measurement of it, and both are noisy.
+
+Concretely. Your current belief is that the true value is one hundred, and you are fairly confident: your uncertainty has a variance of four, so a standard deviation of two. Then a measurement comes in reading one hundred and six. But the measurement is noisier. Its variance is twelve, a standard deviation of about three and a half.
+
+What should you believe now?
+
+Not one hundred, because you would be ignoring the data. Not one hundred and six, because you would be throwing away a belief that was actually more precise than the measurement. The answer is somewhere in between, and the only question is where.
+
+The rule is this. Weight each source by how precise it is, where precision just means one over the variance. Your belief has precision one quarter. The measurement has precision one twelfth. Add those up and you get four twelfths. So your belief gets three quarters of the weight and the measurement gets one quarter.
+
+There is a neater way to say that, and it is the way the Kalman filter says it. Start from your belief, and move toward the measurement by a fraction. That fraction is called the gain. And the gain is the variance of your belief, divided by the variance of your belief plus the variance of the measurement. Here that is four over four plus twelve, which is four sixteenths, one quarter.
+
+So the update is: new estimate equals old estimate, plus the gain times the surprise. The surprise is the measurement minus what you expected, six. One quarter of six is one and a half. New estimate, one hundred and one and a half.
+
+Pause on the structure, because everything tonight is built on it. You do not average two numbers. You take your prediction, you look at how wrong it was, and you correct by a fraction of the error. The fraction is large when you are unsure of yourself, and small when you trust yourself more than the instrument.
+
+Check the extremes. If your belief had huge variance, you knew nothing, and the gain goes to one: just take the measurement. If the measurement had huge variance, it is garbage, and the gain goes to zero: ignore it. Everything in between is a sliding scale set by a ratio of variances. Nothing else.
+
+Now the second half of the engine. How uncertain are you afterward?
+
+Here is the rule, and it is the cleanest fact in this whole subject: precisions add. Before, you had precision one quarter. The measurement brought one twelfth. Afterward you have one third. So your new variance is three. Not four, not twelve. Three. Smaller than either source alone.
+
+That is worth saying a second way. Combining two independent noisy readings always leaves you more certain than the better of the two. Even a bad measurement helps, a little. It never hurts, as long as you weight it correctly.
+
+And if this feels familiar, it should. A few episodes ago, in the Bayesian versus frequentist lecture, we shrank a fund manager's estimated alpha. The data said six percent with an uncertainty of four. The prior said zero with an uncertainty of two. The weight on the data was the prior variance over the sum of the variances, four over twenty, one fifth, and the shrunk estimate came out at one point two percent. That was this exact formula. The Kalman update is Bayesian updating with Gaussian beliefs. Same arithmetic, new clothes.
+
+One more thing to notice before we move on. The new variance did not depend on the measurement value. It did not matter whether the reading was one hundred and six or two hundred. You knew, before the data arrived, how certain you would be after. Hold onto that, because it is about to give us something surprising.
+
+Part two. The target moves.
+
+So far the true value sat still. Now let it drift. Every period, it takes a small random step. It is a random walk, and the steps have their own variance. We will call that the process noise, because it is the noise in the process itself, as opposed to the measurement noise, which is the noise in how you observe it.
+
+Now the filter has two moves, and it alternates them forever.
+
+Move one: predict. Before the new data arrives, ask what you believe now that one period has passed. For a random walk, your best guess for where the value is now is just where you thought it was. The steps are equally likely up or down. So the estimate does not change. But your uncertainty does. The value has wandered by a step you did not see. So you add the process noise variance to your variance. Time makes you less sure.
+
+Move two: update. A measurement arrives. You do exactly what we did in part one. Compute the gain, correct by the gain times the surprise, and shrink the variance by adding precisions.
+
+Predict, update. Predict, update. Uncertainty grows during the prediction and shrinks during the update. That is the whole filter.
+
+Here is where it gets interesting. Let's run it with numbers. Say the process noise variance is one: each period the truth steps by about one unit. The measurement noise variance is two. And we start knowing almost nothing: initial variance one hundred.
+
+Step one. Predict: variance goes from one hundred to one hundred and one. Update: the gain is one hundred and one over one hundred and three, about ninety-eight percent. You basically just take the first reading, which makes sense, because you knew nothing. Your variance drops to about two.
+
+Step two. Predict: variance goes up by one, to about three. Gain: three over three plus two, about sixty percent. Variance afterward, a bit over one.
+
+Step three. Predict to a bit over two. Gain about fifty-two percent.
+
+And then it locks. By step five or six, the gain is one half, every single period, and the variance after each update is one. Prior variance two, add measurement variance two, gain one half. Then the process noise adds one, back to two, and the cycle repeats.
+
+Why does it settle? Because, remember, the variance updates never looked at the data. They are a deterministic recursion. Each prediction adds a fixed amount of uncertainty, each update removes a fraction of what is there, and there is exactly one level where what time adds equals what the measurement removes. The filter finds that balance point and stays there.
+
+Now look at what the filter is doing once it has settled. Every period: new estimate equals old estimate, plus one half of today's reading minus the old estimate. Rearrange that, and the new estimate is half the old estimate plus half today's reading.
+
+That is an exponentially weighted moving average.
+
+Today's reading gets weight one half. Yesterday's gets one quarter, because it got a half and then was halved again. The day before gets one eighth. The weights decay geometrically into the past.
+
+This was proved formally in 1960, the same year as Kalman's paper, by the economist John Muth. He showed that if the thing you are forecasting is a random walk observed with noise, the exponentially weighted moving average is not just a handy heuristic. It is the optimal forecast. And the Kalman filter tells you what the decay weight should be.
+
+So what sets the weight? Only one thing: the ratio of process noise to measurement noise. Think of it as a signal-to-noise ratio for change. How much does the truth really move each period, compared with how much the readings jitter around it?
+
+In our example the ratio was one half, and the gain was one half. That is a filter with a short memory, a couple of periods. It trusts each new reading a lot, because the truth moves a lot relative to the noise.
+
+Now make the truth move slowly. Say the process noise is one hundredth of the measurement noise. Work out the balance point and the steady gain comes out at almost exactly one in ten. For small ratios there is a nice approximation: the gain is roughly the square root of the ratio. Square root of one hundredth, one tenth. That filter has a memory of around ten periods. It mostly trusts its accumulated estimate and nudges it a little toward each reading.
+
+Let's restate the whole of part two in one sentence, because it is the payoff. The window length you were agonizing over in the rolling regression is not a matter of taste. It is a consequence of how fast the hidden thing truly moves relative to how noisy your view of it is. If the truth moves fast compared to the noise, use a short memory. If the truth moves slowly compared to the noise, use a long memory. The filter computes the exact trade-off.
+
+And notice it gives you something a rolling window never does. A rolling window is a cliff: sixty days get full weight, day sixty-one gets zero. That is a strange belief to hold. Is a price from sixty days ago really as informative as yesterday's, and the one from sixty-one days ago worthless? The filter's weights fade smoothly, which is what you actually believe.
+
+One historical moment, since this is where it earned its reputation. Rudolf Kalman published the method in 1960. Stanley Schmidt, at NASA's Ames Research Center, saw that it could solve the problem of navigating a spacecraft between the Earth and the Moon, where you have a physics model of where the craft should be and a stream of noisy measurements of where it seems to be. The orbital physics is not linear, so Schmidt's group extended the idea by linearizing around the current estimate at each step. That version, the extended Kalman filter, ended up in the Apollo navigation system. Predict with physics, correct with measurements, weight by uncertainty. Exactly what we just did, in more dimensions.
+
+Part three. Tracking a hedge ratio, and knowing when to distrust it.
+
+Back to the pair. Now the hidden thing is the hedge ratio. Our model says: the price of A equals the hedge ratio times the price of B, plus some noise. And the hedge ratio itself drifts as a random walk.
+
+This looks different from part one, because the measurement is a price, not a hedge ratio. But it is the same problem in disguise. Each day, the ratio of A's price to B's price is a noisy reading of the hedge ratio. So convert the measurement into hedge-ratio units, and you are back to fusing two opinions.
+
+Let's do one day with numbers. Your current belief: the hedge ratio is one and a half, with a standard deviation of a tenth, so a variance of one hundredth. Today, B trades at twenty dollars, and A at thirty-one. Thirty-one over twenty is one point five five. So today's reading says one point five five.
+
+How noisy is that reading? Say the noise in A's price, after accounting for B, has a standard deviation of one dollar. A one-dollar error in A, divided by B's price of twenty, is an error of one twentieth in the hedge ratio, five hundredths. So the reading has a standard deviation of five hundredths and a variance of twenty-five ten-thousandths.
+
+Now it is part one again. The gain is your belief's variance over the total: one hundredth over one hundredth plus a quarter of a hundredth. That is one over one and a quarter, which is eighty percent. The surprise is one point five five minus one point five, five hundredths. Eighty percent of that is four hundredths. New hedge ratio: one point five four. And your variance drops to two thousandths, a standard deviation of about four and a half hundredths.
+
+There is a detail hiding in that example that is genuinely useful. The reading's noise was the price noise divided by B's price. So when B is expensive, each day tells you more about the hedge ratio, and the filter automatically listens harder. More generally, the filter weights each observation by how informative it actually is, rather than giving every day in the window an equal vote. A rolling regression cannot do that.
+
+And you get a second output for free: the variance. Every day, the filter tells you not just its best hedge ratio but how sure it is. You can use that. When the filter is unsure, after a shock or a regime change, you can trade smaller. When it is confident, you can trade bigger. A point estimate from a rolling window gives you no such dial.
+
+Now, the most important practical idea in this whole lecture. How do you know if the filter is any good?
+
+Look at the surprises. Every day, before the reading comes in, the filter makes a prediction. Then the reading arrives and there is a gap between them. That gap has a technical name, the innovation, but surprise is the right word for it.
+
+Here is the key fact. If your model is right, the surprises should be completely unpredictable. Each one should be pure news. And the filter even tells you how big they should be: the predicted variance plus the measurement variance. So you can check two things. First, are the surprises correlated with each other over time? Second, are they the size the filter claims they will be?
+
+Think about why this works. If the surprises are consistently positive several days in a row, the filter is lagging behind something real. It should have moved faster. Its process noise is too small; it thinks the truth is stickier than it is. If, instead, the surprises flip sign day after day, the filter is overreacting, chasing noise and then correcting. Its process noise is too large.
+
+And if the surprises are much bigger than the filter's own forecast of their size, the filter is overconfident. This is the classic failure, and it bit the early engineers. A filter that becomes too sure of itself shrinks its gain toward zero. Then it stops listening to the measurements. Then reality drifts away while the filter sits there certain and wrong. The standard engineering fix is almost philosophical: deliberately add a little extra process noise, so the filter never fully believes it has the answer. Some humility, built in.
+
+The surprises also solve the problem I have been quietly ignoring. You need the process noise and the measurement noise to run the filter. Where do they come from? You estimate them. If the surprises should be unpredictable and of a known size, then you can write down the likelihood of the whole history of surprises for any choice of the two noise variances, and choose the pair that makes the observed surprises most plausible. That is maximum likelihood, and the filter's surprises make it cheap to compute.
+
+But here is the honest catch. The window problem did not vanish. It moved. Instead of choosing a window length by taste, you are choosing a model, a random walk for the hedge ratio, and estimating its noise ratio from history. If the hedge ratio does not really behave like a random walk, if it jumps at mergers or index changes and is otherwise still, the estimated noise ratio is an average over calm and chaos that fits neither. The filter is optimal for the model you gave it. It is not optimal for the world.
+
+Two more limits, briefly. First, the filter is linear. Every correction is a fixed fraction of the surprise. So one fat-tailed outlier, a bad print or a news shock, produces a big surprise and a big jerk in the estimate. Remember from the fat tails episode that markets produce those far more often than Gaussian models expect. Practitioners clip the surprise, or use robust variants, for exactly this reason. Second, if the relationship is genuinely non-linear, you are into extended filters and their cousins, which work by approximating, and the approximations can fail in exactly the moments you care about.
+
+So, is it better than a rolling regression? Usually, yes, for three reasons. Its memory is set by the data. Its weights fade smoothly instead of falling off a cliff. And it tells you how uncertain it is, every single day, with a built-in test of whether that uncertainty is honest. But it is a model, and it will be confidently wrong whenever the model is.
+
+Let's recap.
+
+Part one. To fuse a belief with a measurement, move from your belief toward the measurement by a fraction called the gain. The gain is your variance divided by your variance plus the measurement's variance. Afterward, precisions add, so you are more certain than either source alone. It is the same shrinkage formula from the Bayesian episode.
+
+Part two. When the hidden value drifts, the filter alternates predict and update. Prediction adds the process noise to your uncertainty. The update removes some. Because those variance steps never look at the data, the gain settles to a fixed value, and the filter becomes an exponentially weighted moving average. The decay weight is set by the ratio of how fast the truth moves to how noisy the readings are, roughly the square root of that ratio when it is small. The window length is not taste; it falls out of the noise.
+
+Part three. For a hedge ratio, convert each day's prices into a reading of the ratio, with noise that shrinks when the price of B is high, and it is part one again. The filter's surprises are the diagnostic: they should be unpredictable and of a known size. Surprises that persist mean the filter is too slow; surprises that flip mean it is too jumpy; surprises that are too large mean it is overconfident and has stopped listening. And you still own the model, so the problem of choosing a window has moved, not disappeared.
+
+And GPS, our callback: the clock error is just one more hidden state in that vector, predicted forward and corrected each second, alongside position. Make the nuisance an unknown, and if it moves, track it.
+
+Now, five questions. Answer them out loud, or reply in the chat.
+
+Question one. Your belief about a hidden value has a variance of three, and a new measurement has a variance of six. What fraction of the surprise does the filter move by, and why must your uncertainty afterward be smaller than three, even though the measurement is worse than your belief?
+
+Question two. In the update step, the new variance does not depend on the value the measurement actually showed. Explain why that fact forces the gain of a random-walk filter to settle to a constant, and what kind of moving average the filter becomes once it does.
+
+Question three. You run two Kalman filters on the same noisy price series. In one, the truth is assumed to move a lot per period relative to the measurement noise; in the other, very little. Which filter has the shorter memory, and why, in terms of what each one trusts?
+
+Question four. Your hedge-ratio filter produces surprises that are positive five days in a row, then negative five days in a row, in long runs. What does that tell you about the process noise you assumed, and which way would you adjust it?
+
+Question five. Why do engineers sometimes add extra process noise to a filter on purpose, even when they believe the true noise is smaller? What goes wrong if they don't?

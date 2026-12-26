@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 080. The Kalman filter: how much to trust the new number</title>
+      <description>How to fuse a belief with a noisy measurement (the gain as a ratio of variances, precisions add), why a filter tracking a random walk settles into an exponentially weighted moving average whose memory is set by the ratio of process noise to measurement noise, and how to track a drifting hedge ratio and use the filter's surprises to tell whether it is too slow, too jumpy or overconfident.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Your belief about a hidden value has a variance of three, and a new measurement has a variance of six. What fraction of the surprise does the filter move by, and why must your uncertainty afterward be smaller than three, even though the measurement is worse than your belief?
+2. In the update step, the new variance does not depend on the value the measurement actually showed. Explain why that fact forces the gain of a random-walk filter to settle to a constant, and what kind of moving average the filter becomes once it does.
+3. You run two Kalman filters on the same noisy price series. In one, the truth is assumed to move a lot per period relative to the measurement noise; in the other, very little. Which filter has the shorter memory, and why, in terms of what each one trusts?
+4. Your hedge-ratio filter produces surprises that are positive five days in a row, then negative five days in a row, in long runs. What does that tell you about the process noise you assumed, and which way would you adjust it?
+5. Why do engineers sometimes add extra process noise to a filter on purpose, even when they believe the true noise is smaller? What goes wrong if they don't?</description>
+      <itunes:summary>How to fuse a belief with a noisy measurement (the gain as a ratio of variances, precisions add), why a filter tracking a random walk settles into an exponentially weighted moving average whose memory is set by the ratio of process noise to measurement noise, and how to track a drifting hedge ratio and use the filter's surprises to tell whether it is too slow, too jumpy or overconfident.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Your belief about a hidden value has a variance of three, and a new measurement has a variance of six. What fraction of the surprise does the filter move by, and why must your uncertainty afterward be smaller than three, even though the measurement is worse than your belief?
+2. In the update step, the new variance does not depend on the value the measurement actually showed. Explain why that fact forces the gain of a random-walk filter to settle to a constant, and what kind of moving average the filter becomes once it does.
+3. You run two Kalman filters on the same noisy price series. In one, the truth is assumed to move a lot per period relative to the measurement noise; in the other, very little. Which filter has the shorter memory, and why, in terms of what each one trusts?
+4. Your hedge-ratio filter produces surprises that are positive five days in a row, then negative five days in a row, in long runs. What does that tell you about the process noise you assumed, and which way would you adjust it?
+5. Why do engineers sometimes add extra process noise to a filter on purpose, even when they believe the true noise is smaller? What goes wrong if they don't?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/080-kalman-filter.mp3" length="6942189" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-080-kalman-filter</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:19:16</itunes:duration>
+      <itunes:episode>80</itunes:episode>
+    </item>
+    <item>
       <title>PM 079. Fama vs Shiller: why prices move too much, and why nobody can prove whose fault it is</title>
       <description>What market efficiency actually claims and why the joint hypothesis problem means it can never be tested alone; Shiller's variance bound (a best forecast is smoother than the truth) and why prices swing far more than discounted dividends; and how the Campbell-Shiller identity shows those swings come from changing expected returns, which Fama reads as rational risk premia and Shiller as sentiment.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Thu, 26 Nov 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:23:33</itunes:duration>
       <itunes:episode>21</itunes:episode>
-    </item>
-    <item>
-      <title>PM 020. The Cuban Missile Crisis: game theory, groupthink, and the secret deal</title>
-      <description>The thirteen days as a laboratory for theories of decision-making: chicken and Schelling's threat that leaves something to chance, the Trollope-ploy myth and the secret Jupiter trade, Allison's three models, Janis's groupthink and what the tapes revised, and the near misses (tactical warheads, Black Saturday, submarine B-59) neither leader knew about.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In the game of chicken, why can a player gain by visibly reducing their own options, like throwing away the steering wheel? And what makes such a commitment credible rather than a bluff?
-2. Explain Schelling's idea of the threat that leaves something to chance. Why might a leader deliberately create a risk he cannot fully control, and how does the quarantine fit that description?
-3. What was the Trollope ploy story, and why do historians now call it misleading? How does the secret Jupiter deal change the crisis from a pure game of chicken into a different kind of bargain?
-4. Using Allison's organizational process model, explain why the Soviet missile sites were relatively easy to spot from the air. Why does a rational actor model struggle to explain the same fact?
-5. Janis held up the Missile Crisis as the cure for groupthink. Give one reason from psychology research and one from the historical record why that showcase is weaker than it first appeared. And why is 'it ended peacefully, so the decisions were good' a flawed inference?</description>
-      <itunes:summary>The thirteen days as a laboratory for theories of decision-making: chicken and Schelling's threat that leaves something to chance, the Trollope-ploy myth and the secret Jupiter trade, Allison's three models, Janis's groupthink and what the tapes revised, and the near misses (tactical warheads, Black Saturday, submarine B-59) neither leader knew about.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In the game of chicken, why can a player gain by visibly reducing their own options, like throwing away the steering wheel? And what makes such a commitment credible rather than a bluff?
-2. Explain Schelling's idea of the threat that leaves something to chance. Why might a leader deliberately create a risk he cannot fully control, and how does the quarantine fit that description?
-3. What was the Trollope ploy story, and why do historians now call it misleading? How does the secret Jupiter deal change the crisis from a pure game of chicken into a different kind of bargain?
-4. Using Allison's organizational process model, explain why the Soviet missile sites were relatively easy to spot from the air. Why does a rational actor model struggle to explain the same fact?
-5. Janis held up the Missile Crisis as the cure for groupthink. Give one reason from psychology research and one from the historical record why that showcase is weaker than it first appeared. And why is 'it ended peacefully, so the decisions were good' a flawed inference?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/020-cuban-missile-crisis-game-theory.mp3" length="9050493" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-020-cuban-missile-crisis-game-theory</guid>
-      <pubDate>Wed, 25 Nov 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:25:08</itunes:duration>
-      <itunes:episode>20</itunes:episode>
     </item>
   </channel>
 </rss>

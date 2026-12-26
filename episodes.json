@@ -1183,5 +1183,20 @@
       "Suppose a stock's price doubles while its dividend stays the same. Using the idea that dividend yield equals the required return minus the growth rate, what are the two possible explanations, and which one does the historical evidence favor?",
       "How can stock returns be nearly unpredictable from month to month and yet meaningfully predictable over ten years? And give one reason this long-horizon predictability is not easy money."
     ]
+  },
+  {
+    "number": 80,
+    "slug": "080-kalman-filter",
+    "title": "The Kalman filter: how much to trust the new number",
+    "series": "morning",
+    "date": "2026-12-26",
+    "summary": "How to fuse a belief with a noisy measurement (the gain as a ratio of variances, precisions add), why a filter tracking a random walk settles into an exponentially weighted moving average whose memory is set by the ratio of process noise to measurement noise, and how to track a drifting hedge ratio and use the filter's surprises to tell whether it is too slow, too jumpy or overconfident.",
+    "questions": [
+      "Your belief about a hidden value has a variance of three, and a new measurement has a variance of six. What fraction of the surprise does the filter move by, and why must your uncertainty afterward be smaller than three, even though the measurement is worse than your belief?",
+      "In the update step, the new variance does not depend on the value the measurement actually showed. Explain why that fact forces the gain of a random-walk filter to settle to a constant, and what kind of moving average the filter becomes once it does.",
+      "You run two Kalman filters on the same noisy price series. In one, the truth is assumed to move a lot per period relative to the measurement noise; in the other, very little. Which filter has the shorter memory, and why, in terms of what each one trusts?",
+      "Your hedge-ratio filter produces surprises that are positive five days in a row, then negative five days in a row, in long runs. What does that tell you about the process noise you assumed, and which way would you adjust it?",
+      "Why do engineers sometimes add extra process noise to a filter on purpose, even when they believe the true noise is smaller? What goes wrong if they don't?"
+    ]
   }
 ]
