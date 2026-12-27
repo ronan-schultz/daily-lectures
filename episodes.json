@@ -1213,5 +1213,20 @@
    "An American company worth eighty billion dollars wants to invert by merging with a foreign company. Roughly how large must the foreign company be to keep the American shareholders below eighty percent of the combined parent, and why did Treasury's 2016 rule about stock issued to acquire American companies push the Pfizer-Allergan deal over the line?",
    "The 2017 law removed the tax on dividends that foreign subsidiaries pay to American parents. Why did that create a new incentive problem, and how is the minimum tax on low-taxed foreign profit designed to target a zero-tax subsidiary while adding little to one in a country that already taxes at a moderate rate?"
   ]
+ },
+ {
+  "number": 82,
+  "slug": "082-floating-point",
+  "title": "Floating point: the grid under every number, and why your variance can come out negative",
+  "series": "morning",
+  "date": "2026-12-27",
+  "summary": "How doubles store numbers on a relative grid (and how chopping instead of rounding halved the Vancouver index), why subtracting nearly equal numbers exposes rounding error, using the shortcut variance formula as the running example, and the difference between an ill-conditioned problem and an unstable algorithm, from two-pass variance to QR versus the normal equations.",
+  "questions": [
+   "A double has about sixteen significant digits whether the number is one millionth or one trillion. Explain why that means the absolute gap between neighboring doubles depends on the size of the number, and use that to explain why adding a tiny trade to an enormous running total can make the trade disappear.",
+   "The Vancouver index chopped to three decimals after every update and lost about half its value in under two years. Explain why rounding to the nearest value, with the same three decimals, would have produced a drift so small nobody would have noticed, and why the chopped error grew so much faster with the number of updates.",
+   "In the example with prices of one thousand and one, one thousand and two, and one thousand and three, the final subtraction was exact, and yet the shortcut formula reported a variance of zero. Where did the error actually come from, and why does subtracting the mean before squaring fix it?",
+   "Explain the difference between an ill-conditioned problem and an unstable algorithm. Then explain what it means to say that both the shortcut variance formula and the normal equations \"square the condition number,\" and why the QR decomposition avoids that.",
+   "A colleague's regression on two nearly identical signals gives huge coefficients of opposite sign, and he says the fix is to switch to quadruple precision. When would extra precision genuinely help, and why, in his case, is it probably the wrong fix?"
+  ]
  }
 ]

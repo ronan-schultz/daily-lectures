@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 082. Floating point: the grid under every number, and why your variance can come out negative</title>
+      <description>How doubles store numbers on a relative grid (and how chopping instead of rounding halved the Vancouver index), why subtracting nearly equal numbers exposes rounding error, using the shortcut variance formula as the running example, and the difference between an ill-conditioned problem and an unstable algorithm, from two-pass variance to QR versus the normal equations.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A double has about sixteen significant digits whether the number is one millionth or one trillion. Explain why that means the absolute gap between neighboring doubles depends on the size of the number, and use that to explain why adding a tiny trade to an enormous running total can make the trade disappear.
+2. The Vancouver index chopped to three decimals after every update and lost about half its value in under two years. Explain why rounding to the nearest value, with the same three decimals, would have produced a drift so small nobody would have noticed, and why the chopped error grew so much faster with the number of updates.
+3. In the example with prices of one thousand and one, one thousand and two, and one thousand and three, the final subtraction was exact, and yet the shortcut formula reported a variance of zero. Where did the error actually come from, and why does subtracting the mean before squaring fix it?
+4. Explain the difference between an ill-conditioned problem and an unstable algorithm. Then explain what it means to say that both the shortcut variance formula and the normal equations "square the condition number," and why the QR decomposition avoids that.
+5. A colleague's regression on two nearly identical signals gives huge coefficients of opposite sign, and he says the fix is to switch to quadruple precision. When would extra precision genuinely help, and why, in his case, is it probably the wrong fix?</description>
+      <itunes:summary>How doubles store numbers on a relative grid (and how chopping instead of rounding halved the Vancouver index), why subtracting nearly equal numbers exposes rounding error, using the shortcut variance formula as the running example, and the difference between an ill-conditioned problem and an unstable algorithm, from two-pass variance to QR versus the normal equations.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. A double has about sixteen significant digits whether the number is one millionth or one trillion. Explain why that means the absolute gap between neighboring doubles depends on the size of the number, and use that to explain why adding a tiny trade to an enormous running total can make the trade disappear.
+2. The Vancouver index chopped to three decimals after every update and lost about half its value in under two years. Explain why rounding to the nearest value, with the same three decimals, would have produced a drift so small nobody would have noticed, and why the chopped error grew so much faster with the number of updates.
+3. In the example with prices of one thousand and one, one thousand and two, and one thousand and three, the final subtraction was exact, and yet the shortcut formula reported a variance of zero. Where did the error actually come from, and why does subtracting the mean before squaring fix it?
+4. Explain the difference between an ill-conditioned problem and an unstable algorithm. Then explain what it means to say that both the shortcut variance formula and the normal equations "square the condition number," and why the QR decomposition avoids that.
+5. A colleague's regression on two nearly identical signals gives huge coefficients of opposite sign, and he says the fix is to switch to quadruple precision. When would extra precision genuinely help, and why, in his case, is it probably the wrong fix?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/082-floating-point.mp3" length="7456269" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-082-floating-point</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:20:42</itunes:duration>
+      <itunes:episode>82</itunes:episode>
+    </item>
+    <item>
       <title>PM 081. Corporate inversions: the toll at the gate, and how 2017 took it down</title>
       <description>Why the old US worldwide-with-deferral system locked foreign profits abroad, what an inversion actually does (and doesn't) do, the 60 and 80 percent ownership test and the Pfizer-Allergan rule, and how the 2017 overhaul (21 percent rate, no toll on foreign dividends, transition tax, minimum tax on low-taxed foreign profit) removed the reason to invert.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Fri, 27 Nov 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:22:22</itunes:duration>
       <itunes:episode>23</itunes:episode>
-    </item>
-    <item>
-      <title>PM 022. How a bill actually becomes law: what the civics version leaves out</title>
-      <description>Past the cartoon: the funnel of bills, who drafts them and what committees do, the House Rules Committee and the discharge petition's revival, the Senate's unanimous consent, holds and sixty-vote cloture, shell bills and the veto, and where law really gets made: must-pass vehicles, reconciliation and the Byrd rule, and the Congressional Review Act.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In the Senate, why did the move to a two-track system in the early nineteen-seventies make the filibuster more common rather than less, even though it made the Senate more productive in the short run?
-2. The Speaker of the House rarely loses floor votes on major bills. Explain how the Rules Committee and the special rule give the majority leadership that control, and why the vote on the rule matters as much as the vote on the bill.
-3. Why has the discharge petition become a working tool in the current Congress when for most of its history it rarely produced a law? What does that tell you about where the Speaker's power actually comes from?
-4. Budget reconciliation lets a bill pass the Senate with a simple majority. What stops a majority from putting any policy it wants into a reconciliation bill, and how does that constraint end up shaping the design of the laws that pass this way?
-5. Why does the President's veto power do most of its work before a bill ever reaches the President's desk? And why can Congress not override a pocket veto?</description>
-      <itunes:summary>Past the cartoon: the funnel of bills, who drafts them and what committees do, the House Rules Committee and the discharge petition's revival, the Senate's unanimous consent, holds and sixty-vote cloture, shell bills and the veto, and where law really gets made: must-pass vehicles, reconciliation and the Byrd rule, and the Congressional Review Act.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In the Senate, why did the move to a two-track system in the early nineteen-seventies make the filibuster more common rather than less, even though it made the Senate more productive in the short run?
-2. The Speaker of the House rarely loses floor votes on major bills. Explain how the Rules Committee and the special rule give the majority leadership that control, and why the vote on the rule matters as much as the vote on the bill.
-3. Why has the discharge petition become a working tool in the current Congress when for most of its history it rarely produced a law? What does that tell you about where the Speaker's power actually comes from?
-4. Budget reconciliation lets a bill pass the Senate with a simple majority. What stops a majority from putting any policy it wants into a reconciliation bill, and how does that constraint end up shaping the design of the laws that pass this way?
-5. Why does the President's veto power do most of its work before a bill ever reaches the President's desk? And why can Congress not override a pocket veto?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/022-how-a-bill-actually-becomes-law.mp3" length="7990365" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-022-how-a-bill-actually-becomes-law</guid>
-      <pubDate>Thu, 26 Nov 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:22:11</itunes:duration>
-      <itunes:episode>22</itunes:episode>
     </item>
   </channel>
 </rss>

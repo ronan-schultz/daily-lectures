@@ -1,0 +1,125 @@
+In January of nineteen eighty-two, the Vancouver Stock Exchange launched a new stock index. It started at one thousand points. Nearly two years later, the market had been fairly healthy, and yet the index was sitting at around five hundred and twenty. Half its value, gone.
+
+Except nothing was gone. Nobody had lost that money. When the exchange finally brought in consultants to look, they found the problem in the arithmetic. Every time a trade happened, the computer recalculated the index and then chopped it to three decimal places. Not rounded. Chopped. Throw away everything past the third decimal. That happened thousands of times a day. Each chop shaved off, on average, half of one thousandth of a point. A tiny amount. But it was always in the same direction.
+
+When they recomputed the index properly, in late nineteen eighty-three, it jumped overnight from about five hundred and twenty-five to about one thousand and ninety-nine. The market had actually gone up. The computer had been quietly eating it.
+
+That story is today's subject in miniature. Computers do arithmetic on a finite grid of numbers, and every operation snaps the true answer onto that grid. Usually the snapping is harmless. Sometimes it is catastrophic. And which case you are in is not luck. It is predictable.
+
+Here is the roadmap. First, we will build the grid: what a floating point number actually is, and why its spacing is relative rather than absolute. Second, we will look at the single most dangerous operation on that grid, which is subtracting two numbers that are nearly equal, using the variance of a price series as the running example. Third, we will separate two ideas that people constantly blur together: a problem that is sensitive, and an algorithm that is careless. That distinction is the real takeaway, and it explains how your regression code solves least squares.
+
+Part one. The grid.
+
+Let's start with a toy computer, because the real one has too many digits to say out loud. Our toy computer stores every number in decimal scientific notation with exactly four significant digits. So it can store one point two three four. It can store one thousand two hundred and thirty-four. It can store zero point zero zero one two three four. But it cannot store one thousand two hundred and thirty-four point five. That has five significant digits. It has to snap to either one thousand two hundred and thirty-four or one thousand two hundred and thirty-five.
+
+Notice what that does to the spacing. Between one and ten, the representable numbers are one point zero zero zero, one point zero zero one, one point zero zero two, and so on. They are one thousandth apart. Between one thousand and ten thousand, they are one thousand, one thousand and one, one thousand and two. They are one whole unit apart. The grid gets coarser as numbers get bigger, in exact proportion.
+
+So the absolute gap changes, but the relative gap stays roughly constant. Anywhere on the grid, neighboring numbers differ by about one part in a thousand to one part in ten thousand. That is the whole design philosophy of floating point. The exponent says where you are. The digits say how precisely you know it. The precision is a fixed number of digits, not a fixed number of decimal places.
+
+The real thing, the sixty-four bit double that Python, C plus plus and your spreadsheet all use, works the same way in binary, with fifty-three binary digits of precision. That is a little under sixteen decimal digits. So the rule of thumb is: a double knows any number to about sixteen significant digits, and every arithmetic operation introduces a relative error of at most about one part in ten to the sixteenth. Numerical analysts call that worst-case relative error the unit roundoff.
+
+And here is the guarantee the standard makes. When you add, subtract, multiply, divide or take a square root, the result is the exact true answer, correctly rounded to the nearest grid point. Every single operation is as accurate as it can possibly be. So the trouble never comes from one sloppy operation. It comes from how errors in one step get carried into, and magnified by, the next. One aside: this is also why zero point one plus zero point two doesn't print as zero point three. One tenth is a repeating fraction in binary, so it was never on the grid to begin with.
+
+Now the first real trap: absorption. Go back to our four-digit toy computer. Suppose you have a running total of one thousand, and you add zero point four. The true answer is one thousand point four. But near one thousand the grid spacing is one, so the answer snaps back to one thousand. The zero point four vanished. Now add another zero point four. Gone again. You could add zero point four ten thousand times, which should add four thousand, and the total would sit at one thousand forever.
+
+With sixteen digits the same thing happens, just further out. Accumulate profit and loss across millions of fills in one running total, and each small addend loses its last few digits to the big total. If an addend is smaller than about ten to the minus sixteen times the total, it vanishes completely.
+
+The fixes are simple once you see the mechanism. Add small numbers together first, so they grow big enough to stand next to the total; pairwise summation, which NumPy uses when it sums an array, does exactly that. Or use compensated summation, usually credited to William Kahan: keep a second variable holding the bit you just lost, and feed it back into the next addition. A jar for the pennies that fell off the table.
+
+Now let's return to Vancouver and say precisely what went wrong, because it adds one more idea.
+
+Rounding to the nearest grid point makes errors that are sometimes up and sometimes down. Over many operations they mostly cancel, the way a random walk wanders. We saw in the stochastic calculus episode that a random walk's typical distance grows like the square root of the number of steps. A million roundings, each off by up to half a thousandth, would typically drift by something on the order of a thousand times a fraction of a thousandth. Well under a point. Nobody would notice.
+
+Chopping is different. Chopping always throws away a positive amount. The errors do not cancel; they add. A million chops, each throwing away about half a thousandth on average, lose about five hundred points. That is a drift that grows like the number of steps, not its square root. And that is roughly what Vancouver saw: about a point and a half a day, about twenty-five or thirty points a month, for twenty-two months.
+
+So part one has two layers. Every operation snaps to a grid whose spacing is relative. And unbiased rounding errors grow slowly, like a random walk, while any systematic bias grows linearly and eventually eats you.
+
+Part two. Catastrophic cancellation.
+
+Here is a fact that surprises people. When you subtract two floating point numbers that are close together, within a factor of two of each other, the subtraction itself is exact. No rounding at all. The result is on the grid. So how can subtraction be the most dangerous operation?
+
+Because subtraction does not create error. It reveals it.
+
+Let me make that concrete with the toy computer. Suppose the true value of some quantity is one thousand and one point four, and another is one thousand point six. Each gets stored with four significant digits. The first rounds down to one thousand and one. The second rounds up, also to one thousand and one. Their stored difference is zero. The true difference is zero point eight. You started with two numbers that were each accurate to about one part in two thousand, which is excellent, and you ended with a difference that is one hundred percent wrong.
+
+What happened? The leading digits, one zero zero, were identical in both numbers, and they cancelled. All that was left was the last digit, and the last digit is exactly where the rounding error lives. Subtraction threw away the good digits and kept the bad ones. That is why it is called catastrophic cancellation.
+
+There is a clean way to say how bad it gets. The relative error of the difference is roughly the relative error of the inputs, multiplied by the size of the inputs divided by the size of the difference. If you subtract two numbers around one thousand and get an answer around one, you have multiplied your relative error by about a thousand. With sixteen digits to start with, you just lost three of them. If you subtract two numbers around a hundred million and get an answer around one, you lose eight digits. If the inputs are ten to the sixteen times bigger than the difference, you lose everything.
+
+Now the running example, and it is one you have probably written yourself.
+
+You want the variance of a series of prices. There is a formula everybody learns: the variance equals the average of the squares minus the square of the average. It is algebraically correct. It is also attractive in code, because you can compute it in one pass, keeping a running sum of the prices and a running sum of their squares.
+
+Let's run it on the toy computer with three prices: one thousand and one, one thousand and two, and one thousand and three. The true variance, dividing by three, is two thirds. The deviations from the mean are minus one, zero and plus one; square them, you get one, zero and one; average them, two thirds.
+
+Now the shortcut formula. Square each price. One thousand and one squared is one million, two thousand and one. But our computer only keeps four digits, so that becomes one million and two thousand. One thousand and two squared is one million four thousand and four, which becomes one million and four thousand. One thousand and three squared is one million six thousand and nine, which becomes one million and six thousand. The average of those three is one million and four thousand.
+
+The average price is one thousand and two. Its square is one million four thousand and four, which rounds to one million and four thousand.
+
+Average of squares minus square of average: one million and four thousand minus one million and four thousand. Zero.
+
+The computer says the variance is zero. The prices visibly move, and the variance is zero. With slightly different numbers, the shortcut can even return a negative variance, and then your volatility estimate takes the square root of a negative number and your risk system fills with not-a-number values at two in the morning.
+
+Why did it fail? Restate it with the cancellation rule. The two quantities being subtracted were each about a million. The answer was less than one. So the subtraction magnified the relative error by more than a million. And the inputs only had four digits. Squaring the prices made it worse, too: the squares are about a million, so the information about the small differences was pushed off the end of the four available digits before the subtraction ever happened.
+
+With real doubles, it's the same story with bigger numbers. Raw prices around a hundred dollars with moves of a cent give squares around ten thousand and a variance around one ten-thousandth, a ratio of a hundred million. You lose about eight of sixteen digits. Survivable. Now try it on raw nanosecond timestamps, which are numbers around ten to the eighteenth, say to measure how spread out a burst of orders was. The squares are around ten to the thirty-six. You have nothing left.
+
+The fix is to subtract the big common part before you square anything. Compute the mean first, subtract it from each price, then square the deviations. On the toy computer, the deviations are minus one, zero and one. Exactly representable. Squares one, zero, one. Average two thirds, stored as zero point six six six seven. Correct to four digits.
+
+This is the two-pass algorithm. If you need one pass, because the data is streaming, there is an update rule usually credited to B. P. Welford that maintains the running mean and the running sum of squared deviations from it, adjusting both as each new price arrives. It never forms the giant sum of squares, so it never sets up the catastrophic subtraction.
+
+Notice the pattern. The big common level of the prices, one thousand, carries no information about the variance. The shortcut drags it through the squaring and tries to subtract it out at the end, after it has already destroyed the small digits. The stable formula takes it out first.
+
+Part three. Conditioning versus stability.
+
+So far we have been finding bad algorithms and replacing them with good ones. But there is a deeper question lurking. When a computation gives you a garbage answer, is it the algorithm's fault, or is the question itself impossible to answer accurately? Those are different problems with different fixes, and the vocabulary for them is conditioning and stability.
+
+Conditioning is a property of the problem, not of any algorithm. Imagine perfect, infinite-precision arithmetic. Nudge the input by a tiny relative amount. How much does the true answer move, relatively? That amplification factor is the condition number. Condition number ten turns a one-in-a-million wobble in the input into ten in a million in the answer. Condition number a million turns it into a hundred percent.
+
+Subtraction is the simplest example. The condition number of subtracting two numbers is about the size of the numbers divided by the size of their difference. That is exactly the magnification factor we found in part two. So subtracting nearly equal numbers is not an algorithm being careless. It is an ill-conditioned problem. If your inputs have any error at all, even measurement error before the computer ever sees them, the difference is uncertain. No algorithm can fix that.
+
+Stability is a property of the algorithm. The cleanest definition is called backward stability. An algorithm is backward stable if the answer it gives you is the exact answer to a slightly different input, where "slightly" means about the size of the unit roundoff. In other words, the algorithm's errors are no worse than if you had wobbled the data by one part in ten to the sixteenth and then computed perfectly.
+
+Put the two together and you get the most useful rule of thumb in numerical computing. The relative error you should expect is about the condition number times the unit roundoff. Or in digits: with a backward stable algorithm, you lose about as many decimal digits as the number of digits in the condition number. Condition number a thousand, you lose three of your sixteen digits and keep thirteen. Condition number ten to the tenth, you keep about six. Condition number ten to the sixteenth, you keep nothing, and no backward stable algorithm can save you, because the question has no stable answer at double precision.
+
+Now go back to the variance and look at it through this lens. Is computing the variance of one thousand and one, one thousand and two, one thousand and three an ill-conditioned problem? Partly, yes. If each price were uncertain by one part in a thousand, which is a whole unit at that scale, the variance would be completely uncertain too. So the problem has a condition number that grows with the ratio of the price level to the spread of the prices, roughly the mean divided by the standard deviation. Call that ratio the level-to-spread ratio.
+
+But here is the point. The two-pass algorithm has error roughly proportional to that ratio. The shortcut formula has error roughly proportional to the square of that ratio. The shortcut takes an inherent sensitivity and squares it. That is what made it a bad algorithm, not merely a hard problem. With a level-to-spread ratio of ten thousand, the two-pass method loses roughly four digits. The shortcut loses roughly eight.
+
+Hold that phrase in your head. Squaring the condition number. Because it shows up in exactly the place a quant meets numerical analysis most often: least squares regression.
+
+You have a matrix of factor exposures, call it the design matrix, and a vector of returns, and you want the coefficients that best fit. The textbook formula says: multiply the design matrix's transpose by the design matrix, multiply the transpose by the returns, and solve that small square system. These are the normal equations. They are correct, fast and easy to code.
+
+They also square the condition number. The condition number of the design matrix's transpose times itself is exactly the square of the condition number of the design matrix. Forming that product is the regression equivalent of forming the sum of squared prices. It pushes the small, informative directions of your data off the end of the available digits before the solve ever happens.
+
+Let's see where that bites. Suppose the design matrix has a condition number around ten to the eighth. That is not exotic. You get there with columns that are nearly collinear, like two momentum signals built with slightly different lookback windows, especially when columns also live on wildly different scales, say a volume factor counted in shares next to a return factor written as a fraction. A careful method keeps about sixteen minus eight, so eight digits in the coefficients. That is fine. But the normal equations work with a condition number of ten to the eighth squared, ten to the sixteenth. Sixteen minus sixteen. Zero digits. Your coefficients are noise, and your attribution report confidently tells you that one signal has a huge positive loading and its twin has a huge negative one.
+
+The careful method is the QR decomposition. It turns the design matrix into a triangular form using rotations and reflections. Rotations do not stretch anything, so they do not amplify errors, and you never form the squared matrix at all. That is why R's linear model function and NumPy's least squares routine use QR or the singular value decomposition, not the normal equations.
+
+And notice the parallel. The shortcut variance and the normal equations are the same mistake. Both form a sum of squares of raw data, which squares the sensitivity, and then try to extract a small quantity from it. The two-pass variance and QR are the same fix. Both remove or rotate out the structure first, and never square the raw data.
+
+Now, the other half of the lesson, and it is the half people forget. Suppose you switch to QR, and the condition number of the design matrix itself is ten to the fifteenth. You are still in trouble. QR is backward stable, so it gives you the exact answer to a problem whose data differ from yours by one part in ten to the sixteenth. But with condition number ten to the fifteenth, that tiny difference moves the answer by about ten percent. And honestly, your return data are not accurate to one part in ten to the sixteenth anyway. They are accurate to a few digits at best. So the real condition number you should care about is relative to your data's actual noise, not to the machine's grid.
+
+That is the moment where numerical analysis hands you back to statistics. An ill-conditioned problem is telling you that the data do not pin down the answer. Two nearly identical factors cannot be separated, no matter how many digits your computer has. The right response is not more precision. It is a different question: drop one factor, combine them, or regularize. Ridge regression, which adds a small constant to the diagonal of that squared matrix, is exactly a way of improving the conditioning by accepting a little bias. We met the same idea in the random matrix theory episode, where the smallest eigenvalues of a sample covariance matrix were mostly noise, and inverting them for a portfolio blew that noise up. Shrinkage there, ridge here: same cure for the same disease.
+
+Let's recap.
+
+First, the grid. A double stores about sixteen significant digits, so its spacing is relative. Each operation is correctly rounded. Small numbers added to big totals get absorbed. And unbiased rounding errors drift like a random walk, with the square root of the number of steps, while a biased rule like Vancouver's chopping drifts in proportion to the number of steps.
+
+Second, cancellation. Subtracting nearly equal numbers is exact as an operation, but it exposes the error already in the last digits, magnifying it by the size of the inputs over the size of the difference. The shortcut variance formula falls straight into this. Remove the mean first, or use Welford's update.
+
+Third, conditioning versus stability. Conditioning is how sensitive the problem is. Stability is whether the algorithm adds more error than that. Expect to lose about as many digits as the condition number has. The shortcut variance and the normal equations square the condition number; two-pass and QR do not. And when the problem itself is ill-conditioned, more precision is the wrong medicine. Change the question.
+
+Now, five questions. Pause after each one and answer out loud before moving on.
+
+Question one. A double has about sixteen significant digits whether the number is one millionth or one trillion. Explain why that means the absolute gap between neighboring doubles depends on the size of the number, and use that to explain why adding a tiny trade to an enormous running total can make the trade disappear.
+
+Question two. The Vancouver index chopped to three decimals after every update and lost about half its value in under two years. Explain why rounding to the nearest value, with the same three decimals, would have produced a drift so small nobody would have noticed, and why the chopped error grew so much faster with the number of updates.
+
+Question three. In the example with prices of one thousand and one, one thousand and two, and one thousand and three, the final subtraction was exact, and yet the shortcut formula reported a variance of zero. Where did the error actually come from, and why does subtracting the mean before squaring fix it?
+
+Question four. Explain the difference between an ill-conditioned problem and an unstable algorithm. Then explain what it means to say that both the shortcut variance formula and the normal equations "square the condition number," and why the QR decomposition avoids that.
+
+Question five. A colleague's regression on two nearly identical signals gives huge coefficients of opposite sign, and he says the fix is to switch to quadruple precision. When would extra precision genuinely help, and why, in his case, is it probably the wrong fix?
+
+That's the episode. Reply with your answers whenever you're ready.
