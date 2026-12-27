@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 083. One interest rate, twenty economies: the design flaw inside the euro</title>
+      <description>Why one nominal rate gives a booming euro member the lowest real rate (the Walters critique), why adjusting without your own currency means years of internal devaluation and what shock absorbers the United States has instead, and how the bank-sovereign doom loop works, with what Europe has repaired since 2012 and what each side argues is still missing.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The European Central Bank set the same nominal interest rate for Germany and Spain. Explain why that one rate was loose for Spain and tighter for Germany, and why, for any single country inside the euro, that creates a self-reinforcing loop rather than the stabilizing response a national central bank would give.
+2. Suppose a euro country needs to become twenty percent cheaper relative to Germany. Explain why a currency devaluation can do this almost overnight, why internal devaluation instead takes years, and why in practice that adjustment comes largely through unemployment rather than through wage cuts.
+3. Nevada's housing bust was as severe as Spain's, but nobody talked about Nevada leaving the dollar. Name the shock absorbers that work between American states, and explain which one the evidence suggests did the most smoothing.
+4. Walk through the doom loop using the toy bank: one hundred euros of assets, twenty in its own government's bonds, five of equity. What happens when those bonds fall ten percent, and why does that feed back into the government's own borrowing costs?
+5. Britain's banks were in trouble in 2008, and Nevada cannot print dollars, yet neither faced a doom loop like Italy's or Ireland's. Explain what each of them has that a euro country lacked, and why it took the combination of both missing pieces to create the loop.</description>
+      <itunes:summary>Why one nominal rate gives a booming euro member the lowest real rate (the Walters critique), why adjusting without your own currency means years of internal devaluation and what shock absorbers the United States has instead, and how the bank-sovereign doom loop works, with what Europe has repaired since 2012 and what each side argues is still missing.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The European Central Bank set the same nominal interest rate for Germany and Spain. Explain why that one rate was loose for Spain and tighter for Germany, and why, for any single country inside the euro, that creates a self-reinforcing loop rather than the stabilizing response a national central bank would give.
+2. Suppose a euro country needs to become twenty percent cheaper relative to Germany. Explain why a currency devaluation can do this almost overnight, why internal devaluation instead takes years, and why in practice that adjustment comes largely through unemployment rather than through wage cuts.
+3. Nevada's housing bust was as severe as Spain's, but nobody talked about Nevada leaving the dollar. Name the shock absorbers that work between American states, and explain which one the evidence suggests did the most smoothing.
+4. Walk through the doom loop using the toy bank: one hundred euros of assets, twenty in its own government's bonds, five of equity. What happens when those bonds fall ten percent, and why does that feed back into the government's own borrowing costs?
+5. Britain's banks were in trouble in 2008, and Nevada cannot print dollars, yet neither faced a doom loop like Italy's or Ireland's. Explain what each of them has that a euro country lacked, and why it took the combination of both missing pieces to create the loop.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/083-euro-design-flaw.mp3" length="7906845" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-083-euro-design-flaw</guid>
+      <pubDate>Sun, 27 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:21:57</itunes:duration>
+      <itunes:episode>83</itunes:episode>
+    </item>
+    <item>
       <title>AM 082. Floating point: the grid under every number, and why your variance can come out negative</title>
       <description>How doubles store numbers on a relative grid (and how chopping instead of rounding halved the Vancouver index), why subtracting nearly equal numbers exposes rounding error, using the shortcut variance formula as the running example, and the difference between an ill-conditioned problem and an unstable algorithm, from two-pass variance to QR versus the normal equations.
 

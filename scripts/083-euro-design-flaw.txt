@@ -1,0 +1,169 @@
+One interest rate, twenty economies. The design flaw inside the euro.
+
+Picture the middle of the two thousands. The European Central Bank holds its main policy rate at two percent, and it holds it there for about two and a half years. One rate, set in Frankfurt, for everyone who uses the euro.
+
+Now picture two borrowers. One is a German family in Cologne. Prices around them are rising slowly, somewhere under two percent a year. The other is a Spanish family outside Valencia. Prices around them, and especially house prices, are rising much faster. Both families can borrow at roughly the same rate. Who is getting the better deal?
+
+The Spanish family, by a mile. And that small observation, repeated across millions of households and thousands of banks, is the first half of the story of what went wrong with the euro.
+
+We touched this in the sovereign debt episode a few days ago, which was about the run itself. Today is the machinery underneath: why a shared currency without a shared government makes those crises more likely, and harder to fix.
+
+Here is the roadmap. Three ideas, built slowly.
+
+First, one interest rate means different real interest rates. The same nominal rate is loose money in one country and tight money in another, and the gap feeds on itself.
+
+Second, once a country is in trouble inside a currency union, it has lost its main shock absorber. We will look at what replaces it, and at how the United States handles the same problem with fifty states and one dollar.
+
+Third, the doom loop. Inside the euro, banks and their own governments are chained together, so that a problem in either one drags down the other. We will build that with a toy balance sheet.
+
+At the end we will look at what Europe has repaired since twenty twelve, and what both sides of the argument say about what is still missing. Then the recap and five questions.
+
+Part one. One nominal rate, many real rates.
+
+Start with the idea every borrower actually cares about. Not the interest rate on the loan document, but the real interest rate: the nominal rate minus the inflation rate you expect over the life of the loan.
+
+Why does inflation come off? Because you repay in future money. If you borrow at two percent, and prices and wages around you rise at four percent, then the debt shrinks relative to your income every year. In real terms, you are being paid to borrow. Your real rate is two minus four, so minus two percent.
+
+Let's put the two families side by side, with round numbers. These are toy numbers, close to the flavor of the mid two thousands but not exact statistics.
+
+Germany: nominal rate two percent, inflation one and a half percent. Real rate: plus one half percent. Money is roughly neutral, maybe slightly tight for an economy that was then growing slowly and had high unemployment.
+
+Spain: nominal rate two percent, inflation around three and a half percent. Real rate: minus one and a half percent. Money is loose. Very loose.
+
+Here is the catch. Why was Spanish inflation higher in the first place? Partly because Spain was booming. Growth was strong, wages were rising, construction was everywhere. So the country that was already running hot got the lowest real rate, which made it run hotter. And the country that was sluggish got the higher real rate, which kept it sluggish.
+
+That is the opposite of what a central bank is supposed to do. A national central bank sees an overheating economy and raises rates. A national central bank sees a slack one and cuts. Inside the euro, the European Central Bank sets one rate for the average, and the average describes no one.
+
+This argument has a name: the Walters critique, after Alan Walters, an adviser to Margaret Thatcher who made it in the late nineteen eighties about European currency pegs.
+
+Said a second way: under its own currency, Spain's interest rate would have been a thermostat: the hotter the room, the more cooling. Inside the euro, for any one country, the interest rate is closer to a fixed setting, and inflation itself works like a heater that turns up as the room gets warmer. Higher inflation lowers the real rate, which raises spending, which raises inflation. A self-reinforcing loop, at least for a while.
+
+Now, it would be an oversimplification to say the euro alone caused the Spanish and Irish housing booms. Spain also had politically run savings banks and lax lending, and Britain and the United States had housing bubbles of their own, with their own central banks. So the honest version is this. The euro did not invent the boom. It removed one of the tools that could have leaned against it, and it actively pushed in the wrong direction through the real rate.
+
+There was a second, quieter channel. Before the euro, lending to Spain carried currency risk. After the euro, that risk was gone, and markets seemed to assume default risk was gone too. Greek ten-year bonds traded within a fraction of a percent of German ones for years. Capital rushed from the slow core to the fast periphery, much of it into property and consumption.
+
+So by around two thousand eight, the setup was in place. The periphery had borrowed heavily from abroad. Its wages and prices had risen faster than Germany's for nearly a decade. And then the music stopped.
+
+Part two. The missing shock absorber.
+
+Let's start with what that decade of faster inflation did to competitiveness. There is a useful measure called unit labor cost. It is the wage cost of producing one unit of output: total wages divided by real output. If wages rise ten percent and productivity rises ten percent, unit labor cost is flat. If wages rise ten percent and productivity is flat, unit labor cost rises ten percent.
+
+Over the euro's first decade, German unit labor costs barely moved, held down by wage restraint and labor market reforms. In Spain, Portugal, Greece and Ireland they rose substantially. The figures depend on the measure, but Spain's rose by something like a quarter to a third relative to Germany's.
+
+Now suppose the boom ends and Spain needs to sell more abroad and import less. It needs to become, say, twenty percent cheaper relative to Germany. How does it get there?
+
+Before the euro, the answer was simple, at least mechanically. The peseta falls twenty percent against the mark. Overnight, every Spanish wage, every Spanish hotel room, every Spanish orange is twenty percent cheaper in marks. Nobody's paycheck is cut in pesetas. The adjustment is done by one price, the exchange rate, instead of by millions of prices.
+
+Milton Friedman's analogy was daylight saving time. You could ask everyone to get up an hour earlier, open shops an hour earlier, move every meeting. Or you could just change the clock.
+
+Inside the euro, there is no clock to change. So Spain has to do it the hard way, which economists call internal devaluation. Spanish wages and prices have to rise more slowly than German ones, or actually fall, for years, until the gap closes.
+
+Let's do the arithmetic. Suppose German wages rise two percent a year. To close a twenty percent gap, Spanish wages could rise zero percent a year, falling two percent a year behind. That takes about ten years. If Germany only manages one percent a year, it takes about twenty. Or Spain can cut wages outright. But wages are sticky downward. Workers and unions resist nominal cuts, contracts lock them in, and firms often prefer to lay people off rather than cut pay. So in practice, a large part of the adjustment comes through unemployment: firms shed workers, demand collapses, and the slack slowly pushes wages down.
+
+That is roughly what happened. Spanish unemployment went above twenty-five percent in twenty thirteen, Greek unemployment higher. The adjustment did happen: Spain's exports recovered and its current account swung from a big deficit to a surplus. But it was paid for in years of lost jobs.
+
+Here is the deeper idea behind all of this, and it has a name: optimum currency area theory, from Robert Mundell in nineteen sixty one. Mundell asked a simple question. When does it make sense for a group of regions to share one currency? His answer: when they have some other way to absorb shocks that hit one region and not the others. A shared currency throws away the exchange rate, so you need a substitute.
+
+The list of substitutes is short. Three matter most.
+
+One: people move. If the jobs in Spain disappear, Spanish workers move to where the jobs are. Two: wages and prices are flexible, so the internal devaluation happens quickly instead of through years of unemployment. Three: money moves to the struggling region automatically, through taxes and spending, or through people owning assets spread across the whole union.
+
+Now let's compare with the United States, because it is the natural benchmark. Fifty states, one dollar, one Federal Reserve. Nevada had a housing bust in two thousand eight that was every bit as brutal as Spain's. Nobody talked about Nevada leaving the dollar. Why not?
+
+Go through the three substitutes. People move between American states far more readily than between European countries, where language, pensions and licenses get in the way.
+
+Then the money. When Nevada's economy collapses, Nevadans pay less federal income tax, automatically, because their incomes fell. They receive more federal unemployment support, food assistance and the like. Social Security and Medicare checks keep arriving from Washington regardless of how Nevada's budget is doing. And the losses at Nevada's failed banks land on the federal deposit insurer, not on the state of Nevada.
+
+There is a well-known study of exactly this question, by Asdrubali, Sørensen and Yosha in the mid nineteen nineties. They asked: when one American state's output falls, how much of that shock does it pass on to its residents' consumption, and how much gets smoothed away? Their answer, roughly: the federal government's taxes and transfers smoothed somewhere around an eighth of the shock. But the biggest single channel was not government at all. It was capital markets. People in Nevada own shares in companies headquartered everywhere, and companies in Nevada are owned by people everywhere. When Nevada's output falls, a large part of the loss falls on shareholders in other states. Credit markets, borrowing and lending across states, smoothed another chunk. Altogether, only around a quarter of the shock was left unsmoothed for the state's residents.
+
+Later studies argue over the exact shares, but the lesson has held up. In the euro area, much more of a country-specific shock stays inside the country. Europeans mostly own domestic assets and bank with domestic banks, cross-border transfers are small, and the European Union's own budget is around one percent of its economy, versus a federal government in the United States that spends something like a fifth to a quarter of American output.
+
+So, a second way to say part two. The exchange rate was a shock absorber. The euro removed it. The United States lives without that absorber between its states because it has three others: mobile people, a big federal budget, and an integrated capital market. In twenty ten, the euro had much less of all three.
+
+Part three. The doom loop.
+
+Now we get to the part that turned a painful recession into an existential crisis for the currency. And here the key word is not wages. It is banks.
+
+Start with the United States. A large bank in Nevada fails. Its depositors are backed by the federal deposit insurer, it was supervised by federal regulators, and the Federal Reserve can lend to it. Nevada's own finances are irrelevant.
+
+Now Ireland in two thousand eight. Irish banks had lent enormous sums into a property bubble. When it burst, they faced a funding run. At the end of September two thousand eight, the Irish government guaranteed essentially all the liabilities of its main banks, deposits and much of their bond debt. The amounts guaranteed were more than twice the size of the entire Irish economy.
+
+Who stood behind Irish banks? The Irish state. Not Europe. Ireland, a country of under five million people.
+
+As the losses came in, the government had to make good on that promise, recapitalizing and nationalizing banks. Irish government debt went from about a quarter of the economy before the crisis to well over one hundred percent within about five years. A country with one of the lowest debt levels in Europe was in a bailout program by late twenty ten. Its fiscal policy had not been reckless. Its banks had.
+
+That is one direction of the loop: bank losses become government debt.
+
+Now the other direction. What do European banks hold as their safest asset? Government bonds. And mostly their own government's bonds. Under the bank capital rules, euro area government bonds were treated as needing no capital at all, as if they were riskless. And in a crisis, governments sometimes leaned on domestic banks to buy more.
+
+Let's build a toy balance sheet so you can see the loop turn.
+
+Imagine an Italian bank with one hundred euros of assets. Twenty of those are Italian government bonds. Eighty are loans to Italian households and firms. Funding it: ninety-five euros of deposits and borrowing, and five euros of shareholders' equity. Five percent equity, a thin cushion.
+
+Step one. Markets get nervous about Italy's government. Italian bond prices fall ten percent. The bank's twenty euros of bonds are now worth eighteen. It has lost two euros. Its equity falls from five to three. Its cushion has nearly halved, from a hit to the asset that the rules called riskless.
+
+Step two. Now the bank looks fragile. Its funding costs rise and it may need new capital. Who would backstop it? The Italian government.
+
+Step three. So the government's expected bill for supporting its banks just went up. That makes the government look riskier. Its bonds fall further.
+
+Step four. Back to step one. The bank's bond holdings fall again.
+
+Each turn of the loop makes the next turn more likely. The bank is weak because the sovereign is weak, and the sovereign is weak because the bank is weak. And it does not stop at the banks: a bank that is losing its cushion lends less to Italian firms, which slows the economy, which shrinks tax revenue, which worsens the government's finances. This is why the phrase "doom loop," or "diabolic loop," caught on in two thousand eleven and twenty twelve.
+
+Here is the part worth slowing down on. Why is this specific to the euro, rather than just a general fact about banks and governments?
+
+Two reasons, and they are what make the design flaw a design flaw.
+
+The first reason connects to the sovereign debt episode. Inside the euro, a government borrows in a currency it cannot print. Britain's government also had banks in trouble in two thousand eight, but the Bank of England was always there as the issuer of the pound, so investors never seriously feared a British default in its own currency. Italy and Spain had no such backstop. Their debt behaved more like the debt of a large company, or of an American state, and could be run on.
+
+The second reason is the mismatch. The euro unified the currency and monetary policy at the European level, but left bank supervision, bank rescues and deposit insurance at the national level. So the euro gave each country a currency it could not print, and also left each country solely responsible for rescuing its own banks. Neither alone is fatal. Nevada cannot print dollars either, but Nevada does not rescue banks. Britain rescues its own banks, but it prints its own currency. The euro, as originally built, had both at once.
+
+Restate it once more in a single line. The doom loop exists when a government that cannot print money is the only backstop for banks that hold its debt.
+
+One more twist. A Spanish depositor in twenty twelve who feared her euros might be converted into a new, weaker peseta could move them to a German bank, still in euros, at no cost. That is a run on an entire national banking system, and in the worst months, deposits did flow out of the periphery.
+
+Part four. What has been repaired, and the argument about the rest.
+
+So what did Europe actually do? Four big repairs.
+
+First, the lender-of-last-resort gap for governments. Mario Draghi's "whatever it takes" in July twenty twelve, backed by a bond-buying program called Outright Monetary Transactions, told markets the European Central Bank would stand behind a government facing a self-fulfilling run, under conditions. It was never used, and spreads fell anyway. We covered that in the sovereign debt episode, so I will leave it there.
+
+Second, a permanent rescue fund. The European Stability Mechanism lends to member governments in trouble, with conditions attached.
+
+Third, banking union. Since late twenty fourteen, the largest euro area banks are supervised directly by the European Central Bank, not by national regulators. And there is a single resolution system for failing banks, meant to impose losses on shareholders and bondholders before taxpayers, which is a direct attack on the first half of the doom loop, bank losses turning into government debt.
+
+Fourth, in twenty twenty, during the pandemic, the European Union borrowed jointly on a large scale for the first time, a recovery package of roughly three quarters of a trillion euros, and passed much of it on to member states, more to the hardest hit. Whether that was a one-off or a precedent is one of the live arguments.
+
+What is still missing? Two things come up again and again. A common deposit insurance scheme, proposed in twenty fifteen and still not agreed. Without it, a Spanish euro in a Spanish bank is still ultimately backed by Spain. And banks still hold large amounts of their own government's debt, with capital rules that treat it as riskless. So the second half of the loop, sovereign weakness hitting the banks, is weaker than in twenty twelve but not gone.
+
+Now the argument, and there are two broad camps. I will give each one its best case.
+
+The first camp, often associated with Germany, the Netherlands and the other northern creditors, says the problem was never the design. It was that countries broke the rules. The treaties include a no-bailout clause, and fiscal rules: deficits under three percent of output, debt under sixty percent. Greece hid its deficits. Others ran booms and let wages run away. In this view, risk sharing before risk reduction is moral hazard: if Germany's taxpayers stand behind Italian banks and Italian debt, Italy has less reason to reform, and markets lose their power to discipline bad policy. Their condition for things like common deposit insurance is that banks first cut their holdings of their own government's debt and clean up bad loans. And they point out that countries that went through hard adjustment, Ireland, Spain, Portugal, came out with growing economies and lower debt, which suggests adjustment inside the euro works.
+
+The second camp, often associated with southern governments and many macroeconomists, says the design was the problem. Ireland and Spain had lower debt than Germany before the crisis. Rules on government deficits would not have caught a private credit boom. Adjustment was forced entirely onto the deficit countries, while surplus countries like Germany faced no matching pressure to spend more, which made the whole euro area's recession deeper. In this view, a currency union needs a fiscal capacity and complete banking union to work, the way the United States has them, and the twenty twenty joint borrowing should become permanent. Asking countries to absorb shocks alone, without their own currency, is asking for the next crisis.
+
+The two sides agree on much of the mechanism. The disagreement is about sequence: share risk first, or reduce it first. Each fears the other's sequence will never finish.
+
+And meanwhile the currency keeps growing. Croatia joined in twenty twenty three, and Bulgaria became the twenty-first member at the start of this year. Whatever the design flaws, countries outside still see joining as worth it, often for the credibility and the cheaper borrowing it brings. Which, if you have been following, is also how the trouble started the first time.
+
+Let's recap.
+
+Idea one. Borrowers care about the real rate, the nominal rate minus expected inflation. One nominal rate for the whole euro area gives the hot, high-inflation country the lowest real rate, which pushes it hotter. The euro did not cause the booms alone, but it took away the national thermostat and pushed the wrong way.
+
+Idea two. When the boom ended, the periphery had to get cheaper relative to Germany. A devaluation does that with one price. Inside the euro, it took years of internal devaluation, paid for largely in unemployment, because wages are sticky downward. Mundell's question is what replaces the exchange rate. Between American states, the answer is mobile people, a big federal budget, and above all cross-state ownership of assets. The euro area had much less of each.
+
+Idea three. The doom loop. Banks hold their own government's bonds, and that government is their only backstop, so weakness in either one feeds the other. It needs both missing pieces: a government that cannot print its currency, and sole national responsibility for its banks. Since twenty twelve the loop has been weakened, but common deposit insurance is still missing, and the two camps disagree about whether to share risk first or reduce it first.
+
+Now the quiz. Five questions. Take your time, and answer in your own words.
+
+Question one. The European Central Bank set the same nominal interest rate for Germany and Spain. Explain why that one rate was loose for Spain and tighter for Germany, and why, for any single country inside the euro, that creates a self-reinforcing loop rather than the stabilizing response a national central bank would give.
+
+Question two. Suppose a euro country needs to become twenty percent cheaper relative to Germany. Explain why a currency devaluation can do this almost overnight, why internal devaluation instead takes years, and why in practice that adjustment comes largely through unemployment rather than through wage cuts.
+
+Question three. Nevada's housing bust was as severe as Spain's, but nobody talked about Nevada leaving the dollar. Name the shock absorbers that work between American states, and explain which one the evidence suggests did the most smoothing. Hint: it was not the federal budget.
+
+Question four. Walk through the doom loop using the toy bank: one hundred euros of assets, twenty in its own government's bonds, five of equity. What happens when those bonds fall ten percent, and why does that feed back into the government's own borrowing costs?
+
+Question five. Britain's banks were in trouble in two thousand eight, and Nevada cannot print dollars, yet neither faced a doom loop like Italy's or Ireland's. Explain what each of them has that a euro country lacked, and why it took the combination of both missing pieces to create the loop.
+
+That's the episode. Reply with your answers whenever you're ready, and enjoy the rest of the drive home.
