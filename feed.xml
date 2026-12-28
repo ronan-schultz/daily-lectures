@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 084. Multi-armed bandits: why greedy gets stuck, and the logarithm of exploration</title>
+      <description>Why always picking what looks best can lock onto the worse option forever (pessimistic errors never get corrected), how optimism in the face of uncertainty and the upper confidence bound achieve regret that grows only like the log of time and why no algorithm can do better, and how Thompson sampling explores by probability matching. Ends with why data a bandit collected is biased low.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. With two machines, blue paying half the time and red paying sixty percent of the time, explain how the greedy strategy can end up pulling blue for the entire game, and explain why an underestimate of a machine is permanent under greedy while an overestimate corrects itself.
+2. Epsilon greedy explores at random ten percent of the time and fixes greedy's lock-in. Why does its regret still grow in proportion to the length of the game, and what property would a strategy need to have for its regret to grow only logarithmically?
+3. In the upper confidence bound score, the bonus is the square root of two times the log of total pulls, divided by this machine's pull count. Explain what job the pull count in the denominator does, and what job the log of total pulls in the numerator does. What would go wrong if the numerator were a fixed constant instead of growing with time?
+4. Explain why no algorithm can avoid pulling a worse machine roughly the log of time many times. Connect how fast the chance of being fooled falls with more samples to how small that chance needs to be when the game is long.
+5. Thompson sampling draws one random value from each machine's belief and pulls the machine with the highest draw. Explain why this pulls each machine with probability equal to the chance it is the best, and why, after running any bandit, the sample averages of the machines it pulled least tend to be biased low.</description>
+      <itunes:summary>Why always picking what looks best can lock onto the worse option forever (pessimistic errors never get corrected), how optimism in the face of uncertainty and the upper confidence bound achieve regret that grows only like the log of time and why no algorithm can do better, and how Thompson sampling explores by probability matching. Ends with why data a bandit collected is biased low.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. With two machines, blue paying half the time and red paying sixty percent of the time, explain how the greedy strategy can end up pulling blue for the entire game, and explain why an underestimate of a machine is permanent under greedy while an overestimate corrects itself.
+2. Epsilon greedy explores at random ten percent of the time and fixes greedy's lock-in. Why does its regret still grow in proportion to the length of the game, and what property would a strategy need to have for its regret to grow only logarithmically?
+3. In the upper confidence bound score, the bonus is the square root of two times the log of total pulls, divided by this machine's pull count. Explain what job the pull count in the denominator does, and what job the log of total pulls in the numerator does. What would go wrong if the numerator were a fixed constant instead of growing with time?
+4. Explain why no algorithm can avoid pulling a worse machine roughly the log of time many times. Connect how fast the chance of being fooled falls with more samples to how small that chance needs to be when the game is long.
+5. Thompson sampling draws one random value from each machine's belief and pulls the machine with the highest draw. Explain why this pulls each machine with probability equal to the chance it is the best, and why, after running any bandit, the sample averages of the machines it pulled least tend to be biased low.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/084-multi-armed-bandits.mp3" length="7322637" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-084-multi-armed-bandits</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:20:20</itunes:duration>
+      <itunes:episode>84</itunes:episode>
+    </item>
+    <item>
       <title>PM 083. One interest rate, twenty economies: the design flaw inside the euro</title>
       <description>Why one nominal rate gives a booming euro member the lowest real rate (the Walters critique), why adjusting without your own currency means years of internal devaluation and what shock absorbers the United States has instead, and how the bank-sovereign doom loop works, with what Europe has repaired since 2012 and what each side argues is still missing.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Sat, 28 Nov 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:23:15</itunes:duration>
       <itunes:episode>25</itunes:episode>
-    </item>
-    <item>
-      <title>PM 024. How science actually works: Popper, Kuhn, and one funeral at a time</title>
-      <description>Hume's problem of induction, Popper's falsification and the real story of the 1919 eclipse, the Duhem-Quine problem through Neptune and Vulcan, Kuhn's paradigms and revolutions, Lakatos's research programmes, and the sociology: Merton's norms, the 'one funeral at a time' study, and the replication crisis as a failure of refutation.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Popper said a single counterexample can refute a universal law, but in practice scientists rarely abandon a theory over one failed prediction. Using the Duhem-Quine problem, explain why the logic doesn't force them to, and why that isn't simply stubbornness.
-2. The Neptune prediction and the Vulcan prediction were the same kind of move. Using Lakatos's framework, explain what distinguishes a progressive adjustment from a degenerating one, and why that distinction is easier to apply in hindsight.
-3. Kuhn argued that the dogmatism of normal science is actually productive. What is the mechanism? Why might a community that refuses to question its foundations be better at discovering that those foundations are wrong?
-4. In the 'one funeral at a time' study, why did the researchers focus on stars who died suddenly rather than all stars who died, and what does the result tell us, and not tell us, about whether the star's ideas were correct?
-5. Explain how flexibility in data analysis connects to Popper's criticism of Adler, and why preregistration addresses the problem at its root rather than just catching bad actors.</description>
-      <itunes:summary>Hume's problem of induction, Popper's falsification and the real story of the 1919 eclipse, the Duhem-Quine problem through Neptune and Vulcan, Kuhn's paradigms and revolutions, Lakatos's research programmes, and the sociology: Merton's norms, the 'one funeral at a time' study, and the replication crisis as a failure of refutation.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Popper said a single counterexample can refute a universal law, but in practice scientists rarely abandon a theory over one failed prediction. Using the Duhem-Quine problem, explain why the logic doesn't force them to, and why that isn't simply stubbornness.
-2. The Neptune prediction and the Vulcan prediction were the same kind of move. Using Lakatos's framework, explain what distinguishes a progressive adjustment from a degenerating one, and why that distinction is easier to apply in hindsight.
-3. Kuhn argued that the dogmatism of normal science is actually productive. What is the mechanism? Why might a community that refuses to question its foundations be better at discovering that those foundations are wrong?
-4. In the 'one funeral at a time' study, why did the researchers focus on stars who died suddenly rather than all stars who died, and what does the result tell us, and not tell us, about whether the star's ideas were correct?
-5. Explain how flexibility in data analysis connects to Popper's criticism of Adler, and why preregistration addresses the problem at its root rather than just catching bad actors.</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/024-how-science-actually-works.mp3" length="8853933" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-024-how-science-actually-works</guid>
-      <pubDate>Fri, 27 Nov 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:24:35</itunes:duration>
-      <itunes:episode>24</itunes:episode>
     </item>
   </channel>
 </rss>

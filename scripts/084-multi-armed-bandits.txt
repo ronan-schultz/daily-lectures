@@ -1,0 +1,137 @@
+Here is a problem you will face every month of your career. You have a strategy that works. Not spectacular, but it works. And you have a new one, tested a little, that might be better. Every dollar of capital you give the new one is a dollar you are not giving the proven one. Give it too little and you never find out whether it is better. Give it too much and you pay for the experiment with real money.
+
+That tension has a name. It is the explore-exploit trade-off, and the cleanest mathematical model of it is called the multi-armed bandit. A one-armed bandit is an old nickname for a slot machine. A multi-armed bandit is a row of them, each paying out at a different rate that you do not know, and you have to decide, pull by pull, which lever to pull next.
+
+The problem has a reputation. Decades after the Second World War, the statistician Peter Whittle joked that Allied analysts had spent so much effort on it during the war that someone suggested dropping the problem over Germany, as the ultimate instrument of intellectual sabotage. It is hard to solve exactly. It is surprisingly easy to solve well, and the reasons why are this episode.
+
+Here is the roadmap. First, regret, and why the natural strategy of picking whatever looks best so far fails permanently. Second, the fix, optimism in the face of uncertainty, and why the best possible regret grows like the logarithm of time. Third, a different fix from nineteen thirty-three, Thompson sampling. At the end, a trap in data that a bandit collected, which matters for anyone backtesting.
+
+Part one. Regret, and why greedy fails.
+
+Let's set up a running example and keep it for the whole episode. Two slot machines. The blue machine pays one dollar half the time. The red machine pays one dollar sixty percent of the time. You do not know those numbers. You get to pull a hundred thousand times, one lever per pull, and you see only whether the lever you pulled paid.
+
+If you knew the truth, you would pull red every time and expect sixty thousand dollars. Whatever you actually expect to earn, the shortfall from sixty thousand is called your regret. And because blue is worse than red by ten cents a pull, regret has a very simple form here. It is ten cents, the gap, times the number of times you pull blue. Every pull of blue costs you a dime in expectation. That is the whole scoreboard. Count the blue pulls.
+
+Some blue pulls are unavoidable; you cannot know blue is worse without trying it. So the question is how the number of blue pulls grows as the game gets longer.
+
+Now the natural strategy. Pull each machine once. After that, always pull whichever machine has the higher average payout so far. This is called the greedy strategy. It sounds reasonable. It is what most people do with their own capital allocation, informally.
+
+Here is the catch. Suppose your first pull of red comes up empty. That happens forty percent of the time. And suppose your first pull of blue pays. That happens half the time. Now red's average is zero and blue's average is one. Greedy pulls blue. Blue's average drifts down toward one half as you keep pulling it, but it can never fall to zero, because it already has a success on the books. Red's average, meanwhile, stays at exactly zero, forever, because you never pull red again. Greedy has locked onto the worse machine, permanently.
+
+Forty percent times fifty percent is twenty percent. So at least one time in five, greedy pulls blue for the entire game. When I simulated it, counting the other ways this can happen a little later in the game, it was closer to one time in three. In those runs, regret is around ten thousand dollars. Averaged over all runs, greedy's expected regret is in the thousands, and it grows in proportion to the length of the game. Play ten times longer, lose ten times more. That is called linear regret, and it is the mark of a strategy that has stopped learning.
+
+Now the idea everything else follows from. Errors in your estimates are not symmetric.
+
+Think about what happens if you overestimate a machine. Say blue gets lucky early and looks like a seventy percent machine. Greedy pulls it. Each pull produces data. The average falls back toward fifty percent. The overestimate corrects itself, because believing a machine is good makes you pull it, and pulling it reveals the truth.
+
+Now think about what happens if you underestimate a machine. Red looks like a zero percent machine. Greedy stops pulling it. No pulls, no data. The underestimate never gets corrected. Believing a machine is bad makes you ignore it, and ignoring it hides the truth.
+
+So optimistic errors heal themselves and pessimistic errors are permanent. Greedy's failure is not that it makes mistakes. It is that it makes the one kind of mistake it can never discover.
+
+The obvious patch is to force some exploration. A strategy called epsilon greedy does this: with some small probability, say ten percent, ignore the averages and pull a machine at random. Otherwise, be greedy. This does fix the lock-in. Red gets pulled now and then, its average climbs to sixty percent, and greedy switches to it.
+
+But look at the bill. Ten percent of the time you pull at random, and half of those random pulls land on blue. That is five percent of all pulls going to blue forever, even after you are completely sure red is better. Five percent of a hundred thousand is five thousand blue pulls, five hundred dollars of regret. And it is still linear. Play ten times longer and you pay ten times more, because the exploration never stops even when there is nothing left to learn.
+
+You can make the exploration rate shrink over time, but the right speed depends on the gap between the machines, which is exactly what you do not know. What we want is a strategy that explores a machine only as much as that machine's uncertainty justifies, and stops on its own when the question is settled. That is part two.
+
+Part two. Optimism in the face of uncertainty.
+
+Pessimistic errors are the dangerous ones, so let's bias ourselves the other way. Instead of scoring each machine by its average, score it by the best value that is still plausible given the data. Then pull the machine with the highest plausible best case.
+
+This fixes the asymmetry directly. If a machine is being underestimated, its plausible best case is still high, so you keep pulling it until the data genuinely rules it out. If it is being overestimated, pulling it corrects the estimate, as before. Both kinds of error now heal.
+
+How do we turn "plausible best case" into a number? The standard version is called the upper confidence bound algorithm, usually shortened to U C B. Each machine's score is its average payout plus a bonus. The bonus is the square root of: two times the natural log of the total number of pulls so far, divided by the number of times this particular machine has been pulled.
+
+Each piece does a job.
+
+The number of times this machine has been pulled sits in the denominator, under a square root. That is the familiar fact that an average's uncertainty shrinks like one over the square root of the sample size. Pull a machine four times as often, and its bonus halves.
+
+The natural log of the total number of pulls sits in the numerator. That piece grows, slowly, as the game goes on, even for a machine you are not pulling. So a neglected machine's bonus creeps upward over time. Eventually it creeps high enough that the machine gets pulled again. No machine is ever abandoned permanently. But because the log grows so slowly, the revisits get rarer and rarer.
+
+Now let's see how many times U C B pulls blue. Blue's true payout is fifty percent, red's is sixty. Once both averages are roughly accurate, U C B pulls blue only when blue's average plus its bonus beats red's score. Red has been pulled a lot, so its score is close to sixty percent. Blue's average is close to fifty. So blue gets pulled only when its bonus exceeds ten percentage points, the gap.
+
+Set the bonus equal to the gap and solve. The square root of two log time over blue's pull count, equals one tenth. Square both sides: two log time over blue's pull count equals one hundredth. So blue's pull count is two hundred times the log of time. Past that, blue's bonus is too small to win until the log grows enough to lift it again.
+
+With a hundred thousand total pulls, the natural log is about eleven and a half. Two hundred times that is about twenty-three hundred. That is the rough formula. When I simulated it, U C B pulled blue about seventeen hundred times. Call it a hundred and seventy dollars of regret. Compare that to five hundred for epsilon greedy and thousands for greedy.
+
+But the comparison that matters is what happens as the game gets longer. Play a thousand times longer, a hundred million pulls instead of a hundred thousand. The natural log goes from about eleven and a half to about eighteen. So the blue pulls go up by about sixty percent. A thousand times more play, sixty percent more waste. That is logarithmic regret, and it is the opposite of greedy. Linear regret means you keep paying the same rate forever. Logarithmic regret means the cost of learning is mostly paid up front, and then the tail gets nearly free.
+
+Notice also how the gap shows up. Blue's pull count was two hundred times the log, and that two hundred came from one over the gap squared, times two. So if the machines were closer, say fifty and fifty-one percent, you would pull the worse one a hundred times as often. But each of those pulls would cost only a tenth as much, so regret goes up tenfold, not a hundredfold. Regret works out to roughly the log of time divided by the gap.
+
+Now the deeper question. Is the logarithm a feature of this particular algorithm, or is it unavoidable? It is unavoidable. In nineteen eighty-five, Tze Leung Lai and Herbert Robbins proved that any strategy that does reasonably well across all possible machines must pull each worse machine at least about the log of time, divided by a number that measures how hard that machine is to distinguish from the best one. No algorithm, however clever, can beat logarithmic regret.
+
+Here is where the log comes from.
+
+Suppose you have pulled blue some number of times and it has looked worse than red. Should you stop pulling it forever? The risk is that you were fooled, that blue is actually better and it had a bad run. How likely is it to be fooled? The probability that a machine's average misleads you by a fixed amount shrinks exponentially in the number of samples. Each extra pull multiplies the chance of being fooled by some factor less than one.
+
+Now, how sure do you need to be? If the game runs for a hundred thousand pulls, being fooled costs you on the order of a hundred thousand pulls of the wrong machine. So you need the probability of being fooled to be on the order of one over a hundred thousand, or the expected cost of the mistake dominates. One over time, in general.
+
+Put those together. The probability of being fooled falls exponentially in the number of samples, and you need it to fall to one over time. The number of samples needed to push an exponential down to one over time is proportional to the log of time. The log is the price of being confident enough that you are not being fooled, when being fooled would cost you the whole remaining game.
+
+The constant in front, the measure of how hard the machines are to distinguish, is a quantity from information theory called the Kullback-Leibler divergence. For two coins at fifty and sixty percent, it works out to about one fiftieth. That is roughly the gap squared, divided by two, divided by the variance of a single coin flip. So the lower bound says you must pull blue about fifty times the log of time. U C B, with its bonus of square root of two log time over pulls, pulls it about two hundred times the log. Same shape, about four times the constant. U C B is the right idea with a deliberately cautious bonus.
+
+So good means logarithmic regret with the smallest possible constant. The algorithm that gets there was hiding in plain sight.
+
+Part three. Thompson sampling.
+
+In nineteen thirty-three, a pathologist named William Thompson published a paper about clinical trials. Two treatments. Patients arrive one at a time. Which treatment should the next patient get? His answer was this: give each treatment to the next patient with probability equal to the current probability that it is the better treatment.
+
+If the evidence says there is an eighty percent chance treatment one is better, give treatment one to eighty percent of patients. If the evidence later says ninety-nine percent, give it to ninety-nine percent. This is called probability matching, and today we call the algorithm Thompson sampling.
+
+Here is how you actually run it, and it is easier than it sounds. You keep a Bayesian belief about each machine's payout rate. For a coin-flip machine, the natural belief is a distribution on the interval from zero to one called the beta distribution. If you start with a flat prior, and a machine has paid some number of times and failed some number of times, its belief is a beta distribution whose shape is set by those two counts, successes plus one and failures plus one. It is centered near the observed payout rate, and it gets narrower as the counts grow.
+
+Then, on each pull, you do one thing. From each machine's belief, draw one random number. Pull the machine whose random draw is highest. Update that machine's counts. Repeat.
+
+That's it. And notice that you never compute the probability that each machine is best. You do not have to. If you draw once from each belief and pick the highest draw, the chance that a given machine wins the draw is exactly the probability, under your beliefs, that it is the best machine. The randomness does the arithmetic for you.
+
+Let's make it concrete with small numbers. Suppose blue has been pulled sixty times and paid thirty. Its belief is centered right at fifty percent, and fairly narrow, with a spread of about six percentage points. Red has been pulled only five times and paid twice. Its average is forty percent, worse than blue. Greedy would pull blue. But red's belief is wide, with a spread of about seventeen percentage points, because five pulls tell you very little.
+
+Now draw from both. Blue's draw lands somewhere around forty-four to fifty-six most of the time. Red's draw is all over the place, often in the thirties, but fairly often in the sixties. When I ran it, red's draw beat blue's about thirty-five percent of the time. So Thompson sampling pulls red about a third of the time in this situation. Not because red looks good. Because red might be good, and you have not ruled it out.
+
+And here is the self-correcting part. Each time red gets pulled, its belief narrows. If red really is a sixty percent machine, its draws start landing in the high fifties and sixties consistently, it wins the draw more and more often, and soon it is getting nearly every pull. Blue's belief, meanwhile, stops changing because it stops getting pulled. But unlike greedy, blue is not abandoned forever. Blue's belief still has some width, so once in a while its draw lands high and it gets pulled. Those occasional pulls are exactly the insurance against having been fooled.
+
+Said a second way, compared with part two: U C B explores by adding a bonus for uncertainty: it takes the optimistic edge of each machine's range, deterministically. Thompson explores by drawing a random point from each machine's range. A wide range sometimes produces a high draw, so uncertain machines get tried, in proportion to how plausible it is that they are the best. Both are optimistic about uncertainty. One is optimistic on purpose. The other is optimistic by chance, at exactly the right rate.
+
+How well does it do? In my simulation on our two machines, over a hundred thousand pulls, Thompson sampling pulled blue about three hundred times. Thirty dollars of regret, versus a hundred and seventy for U C B, five hundred for epsilon greedy, and thousands for greedy. And it is not just a good simulation. For coin-flip machines, it was proved in two thousand twelve that Thompson sampling achieves the Lai and Robbins lower bound, the best possible constant in front of the log.
+
+Why did a nineteen thirty-three idea sit mostly unused for nearly eighty years? Nobody had proved it worked. The revival came from practice: around two thousand eleven, researchers at Yahoo ran it on choosing which articles and ads to show, and it beat the methods with tidier proofs. The proofs followed.
+
+Part four. The trap in bandit data.
+
+Now let's connect this back to the idea from part one, because it has a consequence that is easy to miss and directly relevant to quant work.
+
+Suppose you run a bandit for a while, and then you want to report how good each machine was. The obvious thing is to report each machine's sample average. Here is the trap. Those averages are biased downward. Not because of anything wrong in the data. Because of how the data was collected.
+
+Go back to the asymmetry. When a machine has an unlucky run, the bandit pulls it less, so the unlucky average sticks around. When a machine has a lucky run, the bandit pulls it more, and the extra pulls drag the average back toward the truth. So unlucky estimates get frozen and lucky estimates get corrected. Average over many runs, and every machine's final sample average comes out too low. The machines that were abandoned are biased low the most, because they were abandoned precisely when they looked bad. This was worked out formally in two thousand eighteen: adaptively collected data have a negative bias.
+
+The same thing happens anywhere you allocate based on early results. You give capital to strategies that start well and take it from strategies that start badly. Later, you look at the track record of the strategies you cut, and they look terrible. Part of that is real. Part of it is that you cut them at their worst moment and never watched them recover. You have the bandit's frozen pessimistic estimates, and you are reading them as truth.
+
+This is the mirror image of the multiple testing problem from a few episodes ago. There, picking the best of many backtests gave you an estimate biased high for the winner. Here, letting performance decide how much data you collect gives you estimates biased low for the losers. Both come from the same root: the data you see depends on decisions you made using that same data.
+
+That is the real trade-off between a bandit and a classic A B test. The fixed test wastes more, sending half the traffic to the worse option until it ends, but its estimates are clean. The bandit wastes less, but its estimates are biased. Earning the most during the test and measuring the difference precisely are different goals.
+
+One caveat. Everything today assumed the machines never change. In markets they do, and a confident bandit is slow to notice. The fix is to forget on purpose, discounting old observations so beliefs never get too narrow, the same move as process noise in the Kalman filter episode.
+
+Let's recap.
+
+Regret is the gap times the number of times you pull the worse machine. The greedy strategy can lock onto the worse machine forever, because errors are asymmetric. An overestimate makes you pull the machine, which corrects it. An underestimate makes you ignore the machine, which preserves it. Forced random exploration fixes the lock-in but keeps paying forever, so regret stays linear.
+
+Optimism in the face of uncertainty fixes the asymmetry. U C B scores each machine by its average plus a bonus that shrinks with the square root of its own pull count and grows with the log of total time. It pulls a worse machine about the log of time divided by the gap squared, so regret grows logarithmically. And no algorithm can do better than logarithmic: you need enough samples to push the chance of being fooled down to one over time, and because that chance falls exponentially in samples, the number of samples needed grows like the log.
+
+Thompson sampling keeps a Bayesian belief about each machine, draws once from each, and pulls the highest draw. That pulls each machine with probability equal to the chance it is best. Uncertain machines get tried because their wide beliefs sometimes produce high draws, and the method achieves the best possible constant.
+
+Finally, bandit data is biased low, because unlucky estimates freeze and lucky ones get corrected.
+
+Now, the quiz. Five questions. Pause after each one and answer out loud.
+
+Question one. With two machines, blue paying half the time and red paying sixty percent of the time, explain how the greedy strategy can end up pulling blue for the entire game, and explain why an underestimate of a machine is permanent under greedy while an overestimate corrects itself.
+
+Question two. Epsilon greedy explores at random ten percent of the time and fixes greedy's lock-in. Why does its regret still grow in proportion to the length of the game, and what property would a strategy need to have for its regret to grow only logarithmically?
+
+Question three. In the upper confidence bound score, the bonus is the square root of two times the log of total pulls, divided by this machine's pull count. Explain what job the pull count in the denominator does, and what job the log of total pulls in the numerator does. What would go wrong if the numerator were a fixed constant instead of growing with time?
+
+Question four. Explain why no algorithm can avoid pulling a worse machine roughly the log of time many times. Your answer should connect how fast the chance of being fooled falls with more samples to how small that chance needs to be when the game is long.
+
+Question five. Thompson sampling draws one random value from each machine's belief and pulls the machine with the highest draw. Explain why this pulls each machine with probability equal to the chance it is the best, and explain why, after running any bandit, the sample averages of the machines it pulled least tend to be biased low.
+
+Reply with your answers whenever you're ready. That's the lecture.

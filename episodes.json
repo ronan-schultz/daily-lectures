@@ -1243,5 +1243,20 @@
    "Walk through the doom loop using the toy bank: one hundred euros of assets, twenty in its own government's bonds, five of equity. What happens when those bonds fall ten percent, and why does that feed back into the government's own borrowing costs?",
    "Britain's banks were in trouble in 2008, and Nevada cannot print dollars, yet neither faced a doom loop like Italy's or Ireland's. Explain what each of them has that a euro country lacked, and why it took the combination of both missing pieces to create the loop."
   ]
+ },
+ {
+  "number": 84,
+  "slug": "084-multi-armed-bandits",
+  "title": "Multi-armed bandits: why greedy gets stuck, and the logarithm of exploration",
+  "series": "morning",
+  "date": "2026-12-28",
+  "summary": "Why always picking what looks best can lock onto the worse option forever (pessimistic errors never get corrected), how optimism in the face of uncertainty and the upper confidence bound achieve regret that grows only like the log of time and why no algorithm can do better, and how Thompson sampling explores by probability matching. Ends with why data a bandit collected is biased low.",
+  "questions": [
+   "With two machines, blue paying half the time and red paying sixty percent of the time, explain how the greedy strategy can end up pulling blue for the entire game, and explain why an underestimate of a machine is permanent under greedy while an overestimate corrects itself.",
+   "Epsilon greedy explores at random ten percent of the time and fixes greedy's lock-in. Why does its regret still grow in proportion to the length of the game, and what property would a strategy need to have for its regret to grow only logarithmically?",
+   "In the upper confidence bound score, the bonus is the square root of two times the log of total pulls, divided by this machine's pull count. Explain what job the pull count in the denominator does, and what job the log of total pulls in the numerator does. What would go wrong if the numerator were a fixed constant instead of growing with time?",
+   "Explain why no algorithm can avoid pulling a worse machine roughly the log of time many times. Connect how fast the chance of being fooled falls with more samples to how small that chance needs to be when the game is long.",
+   "Thompson sampling draws one random value from each machine's belief and pulls the machine with the highest draw. Explain why this pulls each machine with probability equal to the chance it is the best, and why, after running any bandit, the sample averages of the machines it pulled least tend to be biased low."
+  ]
  }
 ]
