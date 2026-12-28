@@ -1,0 +1,131 @@
+In August of 2007, the head of a small London unit of the American International Group got on a call with investors. His name was Joseph Cassano, and his unit, AIG Financial Products, had sold insurance on tens of billions of dollars of mortgage-backed securities. He told the investors that it was hard, and he said this without being flippant, to see any scenario within the realm of reason in which the unit would lose one dollar on those deals.
+
+Thirteen months later, the United States government lent AIG eighty-five billion dollars and took nearly eighty percent of the company. That was only the opening offer. The total commitment eventually climbed well past one hundred and fifty billion.
+
+Here is the strange part, and it is the part this lecture is about. On the day AIG was rescued, the securities it had insured had not yet defaulted in any way that triggered a big payout. Cassano was not exactly lying. The losses that would come from actual defaults were still in the future. What killed AIG was something else. It was cash. Specifically, it was collateral, demanded day after day by the banks that had bought the insurance, because the market prices of the insured securities were falling and because AIG's own credit rating was falling.
+
+So the popular version, that AIG bet on mortgages and the mortgages defaulted, is not wrong, but it is incomplete in a way that matters. AIG died of a liquidity problem attached to a solvency problem, and the attachment was a few clauses in a contract.
+
+Here is the roadmap. We will build three ideas, slowly.
+
+First, how you take a pool of risky mortgage bonds and carve out a slice that looks almost perfectly safe, and why the safety of that slice depends almost entirely on one number: how correlated the defaults are. We will do this with a toy pool of one hundred bonds.
+
+Second, how a credit default swap with collateral clauses turns a long-dated risk, will these bonds eventually lose money, into a daily risk, what are these bonds worth today, and what is my credit rating today. That is the mechanism that drained AIG.
+
+Third, the rescue, and the most controversial piece of it: why the banks on the other side of AIG's contracts ended up being paid, in effect, one hundred cents on the dollar, and what each side of that argument says.
+
+Let us start with the slicing.
+
+Part one. The safest slice.
+
+Imagine a pool of one hundred bonds, each with a face value of one dollar, so the pool is worth a hundred dollars. Each bond either pays in full or defaults and pays nothing. To keep the arithmetic clean, assume nothing is recovered from a default. And assume each bond has a five percent chance of defaulting over the life of the deal.
+
+Now, instead of selling the pool as one thing, we cut it into layers, and we decide in advance who absorbs losses first. The bottom layer, called the equity tranche, takes the first five dollars of losses. Above that sits a mezzanine layer that takes losses from five dollars up to fifteen. Above that, a senior layer from fifteen up to thirty. And on top, the biggest piece of all, the super senior tranche, which only loses money once losses pass thirty dollars. It covers everything from thirty to a hundred, so it is seventy percent of the deal.
+
+So how risky is the top floor? That depends on how the defaults behave together, and here is where everything turns.
+
+Case one. The defaults are independent, like separate coin flips. Each bond has a five percent chance, so on average you expect five defaults out of a hundred. How much does that number wobble? For independent defaults, the spread is about two bonds either way. To reach thirty defaults, you would need to be more than ten of those spreads above average. The probability of that is not small. It is absurd. It is far less than one in a trillion. Under independence, the super senior tranche is safer than almost anything on earth.
+
+Case two. Same pool, same five percent average, but now the bonds share a common fate. Say the world has two possible states. Ninety percent of the time, housing is fine, and each bond has about a one percent chance of default. Ten percent of the time, there is a national housing bust, and each bond has a forty percent chance of default. Check the average: ninety percent times one, plus ten percent times forty, is about five. Same average default rate as before.
+
+But look at what happens to the top floor. In the good world, you get roughly one default. The equity tranche absorbs it and nobody else notices. In the bust world, you get roughly forty defaults. Forty dollars of losses. The equity tranche is gone, the mezzanine is gone, the senior is gone, and the super senior loses ten dollars of its seventy. And the bust world happens one time in ten.
+
+So with exactly the same average default rate, the super senior tranche went from less than one in a trillion to one in ten. Nothing about the individual bonds changed. Only the correlation changed.
+
+That is the first core idea, so let me say it a second way. The average default rate tells you how deep the water is on a typical day. The correlation tells you whether the water rises a little everywhere, or whether, now and then, it rises a lot everywhere at once. The top floor of a building does not care about typical days. It only cares about the rare day when everything floods together. So the super senior tranche is not really a bet on mortgages. It is a bet against one specific catastrophe: a common shock that hits all the loans at the same time.
+
+And there is a second twist that made AIG's book much worse than this toy. Most of the deals AIG insured were not built from mortgages directly. They were built from slices of other mortgage deals. Often from mezzanine slices.
+
+Think about what a mezzanine slice looks like in our toy. In the good world, about one dollar of losses, and the mezzanine, which starts at five, is untouched. In the bust world, forty dollars of losses, and the mezzanine, which only spans five to fifteen, is completely wiped out. So the mezzanine slice is nearly binary. It is fine, or it is zero. Thin slices behave like cliffs.
+
+Now take a hundred mezzanine slices from a hundred different mortgage deals, pool them, and slice that pool again. If housing busts are regional, if California and Ohio and Florida go bad at different times, then those hundred cliffs are separate, and a super senior slice of the new pool might still look very safe. But if the bust is national, every one of those cliffs goes over at once. The correlation among them is close to one. The super senior slice of a pool of mezzanine slices does not lose a little in a national bust. It can lose most of its value.
+
+So the question of whether AIG's insurance was safe reduced almost entirely to one judgment: could American house prices fall nationally, all at once, by a lot? The historical data the models leaned on mostly said no. There had not been a broad national decline in nominal house prices since the Great Depression. The models were calibrated on a world in which housing busts were local. That calibration was the single assumption holding up the building.
+
+To be fair to AIG's unit, someone inside did see part of this. By early 2006, the unit stopped writing new protection on deals stuffed with subprime mortgages. But it kept the book it already had. About seventy-two billion dollars of protection on these multi-sector mortgage deals stayed on, and that book is what nearly destroyed the company.
+
+Part two. How collateral turns a slow risk into a fast one.
+
+Now let us look at what AIG actually sold. It was a credit default swap. Strip away the jargon and it is an insurance contract on a bond. The buyer, typically a big bank holding a super senior tranche, pays AIG a small annual premium. In return, if the tranche suffers losses, AIG pays the buyer for them. For super senior protection, the premium was tiny, well under a quarter of a percent of the amount insured each year, because the risk was supposed to be tiny.
+
+Why would a bank buy this? Largely because of capital rules. A bank holding a super senior tranche insured by a AAA-rated company could hold very little capital against it. AIG was, in effect, renting out its AAA rating. And because it was AAA, AIG at first did not have to post any collateral at all. It collected premiums and set aside essentially nothing.
+
+But the contracts had two clauses that mattered enormously.
+
+The first was a market-value clause. If the market value of the insured tranche fell, AIG had to post collateral to the buyer, roughly equal to the decline. The logic, from the buyer's side, is sensible. If the bond I am insured on is now worth eighty cents, my insurance is now worth twenty cents to me, and I want that twenty cents held safely in my hands in case my insurer fails before the losses arrive.
+
+The second was a rating clause. If AIG's own credit rating fell below certain levels, it had to post additional collateral, regardless of what the bonds were doing.
+
+Let me make this concrete with small numbers. Suppose AIG has insured one billion dollars of a super senior tranche. On day one, the tranche is priced at one hundred cents on the dollar. AIG posts nothing.
+
+Now the housing market starts to wobble. Nobody has defaulted on anything that reaches this tranche. But traders start to fear the bust world. The price of the tranche drops to ninety. AIG must post one hundred million dollars in cash or safe securities. A few months later, the price is seventy. AIG must post three hundred million. Later, sixty. Four hundred million.
+
+Notice what has happened. AIG might believe, and might even be right, that the tranche will eventually pay off far better than sixty cents. Suppose the true eventual loss is only ten cents. Then in the long run AIG will owe one hundred million, and it will get the rest of its collateral back. But that is the long run. Today, it has to find four hundred million dollars in cash, because the contract settles the argument at today's price, not at the eventual loss.
+
+That is the second core idea. Collateral clauses convert a solvency question, will I eventually lose money, into a liquidity question, can I come up with cash today. Put another way: without collateral, AIG's insurance paid out slowly, as mortgages actually defaulted. With collateral, AIG paid out on fear, in advance, every time the market's estimate of future losses rose. And it paid at the worst moment, when cash was scarcest.
+
+If this sounds familiar, it should. Back in the episode on the run on repo, we saw the same machinery from the other side: lenders raising haircuts, dealers forced to find cash or dump assets, falling prices raising haircuts further. AIG's collateral calls were a margin spiral on a single, enormous, concentrated position.
+
+Here is the catch, and it is the most interesting part of the mechanics. Who decides what the tranche is worth?
+
+These were not securities that traded every day on an exchange. By late 2007, they barely traded at all. So the price was a judgment, built from models, dealer quotes and the prices of related indices. And the two sides of the contract had opposite incentives. The bank collecting collateral wanted a low mark. AIG, paying collateral, wanted a high one.
+
+The first big call came from Goldman Sachs, in the summer of 2007. Goldman demanded about one and a half billion dollars. AIG disputed the marks, argued, and agreed to post about four hundred and fifty million. In the fall, Goldman asked for roughly three billion more, and AIG agreed to about one and a half. Goldman, meanwhile, protected itself against the possibility that AIG would fail, partly by buying credit default swaps on AIG itself. Whether Goldman's marks were too aggressive is still argued about. Goldman's defense is simple: its marks turned out to be closer to where these securities actually traded later. AIG's defense is that in a frozen market, the lowest bidder sets the price, and the lowest bidder is not the truth.
+
+Either way, the drain was steady. By late February of 2008, AIG had posted about five billion dollars. By early August, about sixteen and a half billion. Each quarter, the losses AIG had to report on the swaps hit its earnings. Bad earnings put pressure on its rating.
+
+And now the second clause comes into play. On September fifteenth, 2008, the same day Lehman Brothers filed for bankruptcy, the rating agencies cut AIG. Standard and Poor's took it down three notches. The downgrade alone triggered demands for roughly another fourteen and a half billion dollars of collateral, on top of everything the falling prices were already demanding.
+
+Look at the shape of that loop. Falling prices force collateral calls. Collateral calls drain cash and produce reported losses. Losses and drained cash threaten the rating. A downgrade triggers more collateral calls. The rating clause turns the whole thing into a feedback loop, and it bites hardest exactly when the firm is weakest.
+
+Part three. The rescue, and the hundred cents on the dollar.
+
+On September sixteenth, 2008, the Federal Reserve Bank of New York lent AIG up to eighty-five billion dollars, at a steep interest rate, in exchange for a stake of nearly eighty percent of the company. Why rescue an insurance company at all? Because of who was on the other side of those swaps. The banks that bought protection, in the United States and Europe, were holding super senior tranches and treating them as safe because AIG stood behind them. If AIG had defaulted, all of that protection would have vanished at once. Those banks would have had to recognize the losses, hold far more capital, and do it the day after Lehman. Nobody knew exactly how large the damage would be, and that uncertainty was itself the danger.
+
+The first loan did not stop the bleeding. The collateral calls kept coming, because the prices kept falling. So in November, the government restructured the whole thing, and part of that restructuring was a vehicle called Maiden Lane III.
+
+Here is how Maiden Lane III worked, and I want to walk through it carefully, because the controversy lives in the details.
+
+The New York Fed lent about twenty-four billion dollars to a new company, Maiden Lane III. AIG chipped in about five billion. That company then went to the banks and bought the insured securities from them, at roughly their market price at the time, a bit over twenty-seven billion dollars. Once the securities were bought, the swaps on them were cancelled, because there was nothing left to insure. And the banks kept the collateral AIG had already posted, about thirty-five billion dollars.
+
+Add those two together. Twenty-seven billion for the securities, plus thirty-five billion in collateral the banks had already pocketed. About sixty-two billion. That was roughly the full face value of the securities. The banks, in effect, got one hundred cents on the dollar, on securities the market valued at a little under half that.
+
+Restate it with one bond. A bank holds a one-dollar bond insured by AIG, now worth fifty cents. AIG has already handed over fifty cents of collateral, much of it paid with money the government had lent AIG. Maiden Lane III buys the bond for fifty cents. The bank walks away with a dollar, exactly as if the bond had never been in danger.
+
+Why not negotiate a discount? The New York Fed did try, briefly. It called eight of the largest counterparties. One, the Swiss bank UBS, offered a two percent haircut, but only if everyone else agreed too. Nobody else did, and the Fed decided not to push. Its reasons, as it later explained them: the contracts were legal claims that AIG, now government-backed, could pay. Using its power as a bank supervisor to squeeze banks out of money they were legally owed would have been an abuse of that power. And the whole point of the rescue was to make AIG's obligations credible; threatening to haircut them would undermine exactly that.
+
+Now, the argument. And there are two serious sides.
+
+The critics' case, made most forcefully by the special inspector general for the bailout fund, goes like this. The rescue of AIG was, in substance, a rescue of its counterparties, large banks, many of them foreign, that had chosen to rely on a single insurer. They got par, so their bad judgment cost them nothing. The Fed gave up its leverage too quickly and did not disclose for months who was being paid. That deepens moral hazard: if a big enough counterparty will always be made whole, nobody bothers to check whether it can actually pay.
+
+The defenders' case goes like this. In the week after Lehman, the cost of AIG failing was not knowable, and the downside was a cascade through the banking system. Forcing haircuts would have meant either a default, which was exactly what the rescue was meant to prevent, or coercion, which the Fed had no clean legal authority for. And the ending supports them in a narrow sense. The securities in Maiden Lane III were held and later sold, and the vehicle finished with a profit. When the Treasury sold its last AIG shares in December 2012, the Treasury and the Fed together reported a combined positive return of about twenty-two to twenty-three billion dollars on the whole rescue.
+
+Here is the catch with that last point, and it cuts both ways. The fact that the securities later recovered is evidence for AIG's old argument: the marks in 2008 were fire-sale prices, and the problem was liquidity more than solvency. But the recovery happened in a world where the government had stopped the panic, by standing behind AIG and much of the rest of the financial system. You cannot use an outcome that depended on the rescue to prove that the rescue was unnecessary. And a profit after the fact does not tell you whether the price charged up front was fair for the risk taken at the time.
+
+So, the honest summary. AIG's super senior book did lose real money. These were not perfectly sound securities that fell victim to a mood. But a large part of the damage that forced the rescue came from the timing mismatch: collateral was due on today's frightened prices, years before the actual losses would have been known.
+
+Let me pull it all together.
+
+Recap.
+
+We started with a pool of one hundred bonds and cut it into layers, with the super senior tranche on the top floor. We saw that with independent defaults, that top floor is absurdly safe, and with a common housing shock, the same average default rate makes it lose money one time in ten. The safety of the safest slice is a bet on correlation, not on averages. And slicing slices, building deals from mezzanine pieces of other deals, turns those pieces into cliffs that all go over together in a national bust.
+
+Then we looked at the contract AIG wrote. The collateral clauses meant AIG had to pay on falling prices and on its own falling rating, today, in cash, long before the real losses showed up. A slow solvency risk became a fast liquidity risk, the fight over marks became a fight over cash, and the rating clause closed the loop.
+
+Finally, the rescue. Through Maiden Lane III, the counterparties ended up with roughly par: market value for the securities, plus the collateral they already held. Critics call it a backdoor bailout of the banks, with leverage given up too fast. Defenders say there was no clean alternative and point to the eventual profit, which cannot settle the argument, because it was earned in a world the rescue helped create.
+
+If you want one sentence to carry home, here it is. When you sell insurance against a catastrophe, the contract's cash terms matter as much as the catastrophe, because the market can make you pay for the fear long before it makes you pay for the event.
+
+Quiz time. Five questions. Pause after each one and answer out loud, or reply in the chat with your answers.
+
+Question one. In our toy pool of one hundred bonds, both scenarios had about the same five percent average default rate. Why did the super senior tranche go from essentially riskless to losing money one time in ten? What exactly changed, and why does the top tranche care about it so much more than the equity tranche does?
+
+Question two. Explain why a thin mezzanine slice behaves like a cliff, fine or zero. Then explain why building a new pool out of a hundred such slices, and selling the top of it as super senior, is safe if housing busts are regional and dangerous if they are national.
+
+Question three. Suppose AIG insured one billion dollars of a tranche, and the price falls to sixty cents, while AIG correctly believes the eventual loss will be only ten cents. How much collateral does it owe now, how much will it owe in the long run, and why can it still be destroyed even though it is right about the long run?
+
+Question four. Why was the rating-downgrade clause especially dangerous, compared with the market-value clause alone? Describe the feedback loop it creates.
+
+Question five. Under Maiden Lane III, the counterparties ended up with roughly one hundred cents on the dollar. Where did that money come from, in its two pieces? Then give the strongest argument that paying par was necessary, and the strongest argument that it was a subsidy. And explain why the rescue's eventual profit cannot, by itself, settle which side is right.
+
+That is the episode. Thanks for listening, and safe drive home.
