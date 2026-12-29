@@ -1,0 +1,119 @@
+In April of 2012, Jamie Dimon, the head of JPMorgan Chase, was asked on an earnings call about press reports of a giant position sitting in a London office of his bank. He called the story a tempest in a teapot. Within a month he was announcing a loss of at least two billion dollars. By the end of the year the figure was a little over six billion.
+
+The office in question was not a hedge fund. It was not even a trading desk in the usual sense. It was the bank's Chief Investment Office, the group that invested the bank's spare deposits, and the bank described the position as a hedge. A hedge that lost six billion dollars.
+
+Here is what makes the timing so sharp. At that exact moment, five federal agencies were in the middle of writing a rule whose whole purpose was to stop banks from making bets with their own money while letting them keep hedging and serving customers. The London trade landed on their desks like a test case. Was it a hedge? Was it a bet? And how would you even tell?
+
+That is today's episode. The Volcker rule, section six nineteen of the Dodd-Frank Act of 2010, which bans banks from proprietary trading. We are in the law lane today, but this is really a lecture about a single hard problem. The rule bans one activity and protects two others, and from the outside, on the trade blotter, all three look exactly the same.
+
+Here is the roadmap. First, why anyone would ban trading inside a bank at all, built with a tiny bank and a bad bet, plus one popular story that is oversimplified. Second, the market maker problem: why serving a customer and making a bet can be the same trade. Third, the hedge problem, where we come back to London. Then a short look at the evidence and what each side argues.
+
+Part one. Why ban bets inside a bank?
+
+Start with what makes a bank different from a hedge fund. A bank funds itself mostly with deposits, and in the United States most of those deposits are insured by the government, through the Federal Deposit Insurance Corporation. On top of that, the largest banks are widely believed to have an implicit backstop: if they got into real trouble, the government would probably not let them fail in a disorderly way.
+
+Insured depositors have no reason to watch what the bank does with their money. That is the point of insurance. But it means the bank's funding cost does not rise when the bank takes more risk. A hedge fund that doubles its risk will find its lenders demanding more collateral and higher rates. A bank that doubles its risk may find its depositors do not notice at all.
+
+Let me make that concrete with a toy bank. It has one hundred dollars of assets. Ten dollars of that is the shareholders' own money, its equity. The other ninety is insured deposits.
+
+Now the bank is offered a bet. It can put the whole hundred into a trade that, with equal chances, either gains fifteen dollars or loses twenty-five. Notice that this is a bad bet. Half the time plus fifteen, half the time minus twenty-five, so on average it loses five dollars. Nobody investing their own money should take it.
+
+But look at it from the shareholders' chair. If the bet wins, assets go to one hundred and fifteen, deposits are still ninety, and equity is twenty-five. If the bet loses, assets fall to seventy-five, which is less than the ninety owed to depositors. The bank is insolvent. Shareholders lose their ten dollars, but not a penny more, because of limited liability. The remaining fifteen-dollar hole falls on the deposit insurance fund.
+
+So the shareholders' outcome is twenty-five half the time and zero half the time. That averages to twelve and a half. Without the bet, they simply have ten. The bad bet raises the expected value of their stake from ten to twelve and a half.
+
+Where did the extra two and a half come from? From the insurance fund, which loses fifteen dollars half the time, an expected loss of seven and a half. The bet destroys five dollars of value overall, and it moves seven and a half dollars from the insurer to the shareholders along the way. Heads the shareholders win, tails the public loses.
+
+Let me say that a second way, because it is the engine of the whole rule. Equity in a leveraged firm behaves like a call option on the firm's assets. A call option loves volatility, because the downside is capped at zero and the upside is not. When the lenders cannot or will not charge for the extra risk, as insured depositors do not, the owners are rewarded for adding volatility, even volatility that loses money on average. Economists call this risk shifting.
+
+That is the case for regulation. But here is the catch, and it is important. Nothing in that example is special to trading. The bank could make a bad loan with the same payoff, plus fifteen or minus twenty-five, and the arithmetic would be identical. So the subsidy argument explains why banks are regulated in general, with capital requirements and supervision. By itself, it does not explain why trading should be singled out for an outright ban.
+
+Paul Volcker, the former Fed chairman whose name the rule carries, had an answer to that. His argument was roughly this. Lending is the core function that justifies the safety net. Short-term trading for the bank's own account is not; it can be done perfectly well by hedge funds that carry their own risk. Trading positions can also change size in hours, which makes them hard for supervisors to watch, and a trading culture can come to dominate the culture of a bank. So, keep the safety net for the boring business and push the speculative business outside it.
+
+Now the oversimplified story. You will often hear that the Volcker rule was a response to proprietary trading causing the 2008 crisis. That is not really right, and critics of the rule make the point loudly. The big losses in 2008 came mostly from mortgage loans and mortgage-linked securities that banks held as long-term investments, and from funding runs, which we covered in the repo episode. Bear Stearns and Lehman Brothers were investment banks, not bank holding companies, so a ban on banks would not have touched them. AIG was an insurer. Supporters reply that the rule was never meant to be a forensic reconstruction of 2008. It was meant to close off a channel through which subsidized money could be gambled, before the next crisis rather than the last one. Both of those things can be true at once. Just do not repeat the line that prop trading caused the crisis.
+
+So that is idea one: deposit insurance plus limited liability turns bad bets into good deals for shareholders, and the Volcker rule draws a line around one category of bets. The trouble is drawing that line.
+
+Part two. The market maker problem.
+
+The statute does not just say "no trading." It bans proprietary trading, meaning trading as principal for the bank's own account with short-term intent, and then it carves out a list of permitted activities. The big three are underwriting, market making, and risk-mitigating hedging. Trading in Treasury bonds and certain other government debt is also allowed, as is trading on behalf of customers.
+
+Market making is the one that causes the most grief, so let us build it slowly.
+
+Imagine a corporate bond that trades rarely, maybe a few times a week. A pension fund calls a bank's bond desk and wants to sell ten million dollars of it today. There is no other buyer waiting at that moment. So the dealer buys the bonds itself, at a price of ninety-nine. It now holds them in inventory and hopes that over the next few days or weeks some insurance company will want that bond, at which point it sells at, say, ninety-nine and a half. The half point is the dealer's reward for providing immediacy, for being there when the pension fund needed to sell.
+
+Now imagine a different trader at the same bank. She has studied this bond, she thinks it is underpriced, and she buys ten million dollars of it at ninety-nine because she expects the price to rise to one hundred and one.
+
+Put those two trades side by side on a blotter. Same bond. Same size. Same price. Same bank account. Both traders are now holding risk, and both will gain if the price goes up and lose if it falls. One of them is doing the permitted, socially useful thing. The other is doing the banned thing. Nothing in the trade itself tells you which is which.
+
+The difference is in purpose, and purpose does not appear on a trade ticket. So the regulators had to infer purpose from patterns. Think about what distinguishes the two traders over a few months rather than a single day.
+
+First, who starts the trade. The market maker mostly trades because a customer called. The proprietary trader mostly trades because she had an idea. So the share of trades that face a customer is a clue.
+
+Second, how long positions are held. The market maker wants to turn over inventory. A bond that sits on her books for six months is not inventory; it is a position. So the age of inventory is a clue.
+
+Third, where the profit comes from. This is the sharpest one. A market maker's income should come mostly from the spread, the half point between buying from one customer and selling to another, and from fees. A proprietary trader's income comes mostly from price moves, from being right about direction. Suppose a desk earns ten million dollars in a quarter. If eight million of it came from captured spreads and two million from price changes on inventory, that looks like market making. If two million came from spreads and eight million from the market moving its way, that looks like a bet with a customer veneer.
+
+The 2013 final rule, adopted that December, tried to build exactly these clues into reporting. Large banks had to report metrics for each trading desk, including measures of inventory aging, customer-facing activity, and a breakdown of profit and loss into its sources.
+
+The legal heart of the market making exemption is a phrase you will see over and over: reasonably expected near-term demand of clients, customers, or counterparties. Compliance people shorten it to "rent," spelled R-E-N-T-D. The idea is that a market making desk may hold inventory, but only as much as it reasonably expects customers to want in the near term. If the bond desk expects customers to buy and sell around twenty million dollars of a bond over the next couple of weeks, holding ten million in inventory is market making. Holding three hundred million is not; at that point the inventory is far bigger than any plausible customer flow, and the excess is a directional position.
+
+Let me restate the whole market making idea in one sentence. The rule cannot ban the trade, because the permitted and banned versions are the same trade, so instead it caps the size and duration of inventory relative to customer demand, and it watches where the profits come from.
+
+One wrinkle made the 2013 version especially contentious. Because the statute targets short-term trading, the 2013 rule presumed that anything held under sixty days was trading, which swept nearly all market making into the zone of suspicion and forced banks to prove, desk by desk, that they fit the exemption. In 2019, in what people call Volcker two point oh, that presumption was flipped, and a market making desk that stays inside internal limits built around expected customer demand is now presumed compliant. Supporters called it tailoring. Critics said it handed the definition of customer demand back to the banks themselves.
+
+That is idea two. Market making and proprietary trading are the same trade with different purposes, and the law has to read purpose from patterns: who initiates, how long you hold, how big inventory is relative to customer demand, and whether you earn the spread or the move.
+
+Part three. The hedge problem, and back to London.
+
+Hedging is the second permitted activity, and it has the same structure as market making. A hedge and a bet are often the same instrument. The difference is what the position is attached to.
+
+Let me build a toy. A bank has made ten billion dollars of loans to large corporations. If corporate credit sours, those loans lose value. To protect itself, the bank buys credit default swaps, which are insurance contracts that pay off when corporate borrowers default or when their credit worsens. Say it buys protection on ten billion dollars of corporate credit. When the loan book loses money, the protection gains, and the two roughly offset. The bank pays a premium for this, a small, steady cost. That is a hedge, and the test of a hedge is simple to state: its gains and losses move opposite to a specific risk the bank already has, and it is sized to that risk.
+
+Now suppose the bank buys protection on thirty billion dollars instead. The first ten billion still offsets the loans. The other twenty billion is not attached to anything. If credit worsens, the bank makes a large net profit; if credit improves, it bleeds premium on protection it did not need. That extra twenty billion is a bet that credit will deteriorate, wearing the label of a hedge.
+
+Now make it subtler. Suppose the bank, instead of simply buying protection, buys protection on one index of companies and sells protection on another, slightly different index. The net position now pays off depending on the gap between the two indexes. That gap may have very little to do with whether the bank's own loans go bad. The position might be enormous in gross terms and still not hedge anything in particular. It is a relative value trade.
+
+That is, in broad outline, what happened in London. The Chief Investment Office had a portfolio of credit derivatives, called the synthetic credit portfolio, that had started out as protection, the kind of thing that would pay off if corporate credit broadly went bad. In early 2012 management wanted the portfolio's risk, and the capital it consumed, reduced. Rather than simply unwinding the protection, the traders layered on large offsetting positions, selling protection on an index of investment grade companies. The book grew instead of shrinking. It got so large in certain index contracts that it moved prices, and hedge funds noticed and took the other side. One of the traders became known in the market as the London Whale. When prices moved against the book, the losses ran past six billion dollars. A Senate investigation the following year concluded that whatever it had been at the start, by then it was functioning as a proprietary bet. The bank later paid about nine hundred and twenty million dollars in fines to American and British regulators, mostly for failures of risk controls and oversight.
+
+Notice what this did to the rule. Bank lobbyists had been arguing for something called portfolio hedging: the freedom to hedge the overall risk of a whole portfolio rather than position by position, which is how risk managers genuinely think. The London trade showed how a portfolio hedge could drift, one sensible-sounding step at a time, into a bet. So the 2013 final rule kept the ability to hedge groups of positions, but tightened the conditions. A hedge had to be designed to reduce specific, identifiable risks, it had to be supported by analysis, including correlation analysis showing it would actually offset those risks, and it had to be monitored and recalibrated so that it stayed a hedge as the underlying positions changed. Some of those requirements, including the formal correlation analysis, were relaxed in the 2019 revision.
+
+Let me restate the hedge test a second way, because it is the same logic as market making. You cannot ban the instrument, since the hedge and the bet use the same swaps. So you anchor the position to something the bank already owns. Ask three questions. What existing risk is this offsetting? Is it sized to that risk? And as the underlying risk changes, does the hedge change with it? If the answers are "nothing in particular," "much bigger," and "no," you are looking at a bet.
+
+So that is idea three. And it is really idea two again. Both permitted activities are defined by their relationship to something outside the trade: customer demand for market making, an identifiable existing risk for hedging. Strip away that relationship and what remains is proprietary trading.
+
+Part four. What did the rule do?
+
+The rule took full effect in July of 2015. Named proprietary trading desks largely disappeared from big banks, and many of their traders moved to hedge funds. The live question is what happened to market making, since the fear from the start was that banks, unsure where the line sat, would hold less inventory and the markets they served would get less liquid.
+
+The most cited study here is by Jack Bao, Maureen O'Hara and Xing Zhou, published in 2018. They had a clever design. Instead of asking whether corporate bonds became harder to trade on an ordinary day, they looked at moments of stress: when a bond gets downgraded, many investors are forced or eager to sell, and somebody has to absorb that selling. That is exactly when you need a market maker with a balance sheet. They found that after the Volcker rule, downgraded bonds became less liquid, that the dealers covered by the rule cut back on absorbing that selling, and that dealers not covered by the rule only partly filled the gap. They also checked whether other post-crisis rules, like the new capital requirements, explained it, and found the effect showed up even among Volcker-covered dealers not bound by those rules.
+
+Meanwhile, a number of other studies found that on ordinary days, trading costs in corporate bonds did not rise much, or at all, after the crisis rules. That combination is worth sitting with, because it is exactly what our toy model of market making predicts. On a quiet day, customer flow is balanced and the dealer barely needs inventory. On a stress day, flow is all one way and the dealer must hold a large position for a while. A rule that limits inventory relative to expected demand, and makes desks nervous about holding positions, will bite hardest exactly when the flow is lopsided. So the rule's cost, if it has one, lives in the tails.
+
+Now the two sides, because this remains a live political argument, with periodic calls to repeal, simplify, or strengthen the rule.
+
+Supporters argue that the rule did what it was meant to do: it pushed directional risk-taking out of institutions funded by insured deposits and into hedge funds whose investors bear their own losses. Thinner liquidity in stressed corporate bonds, on this view, is not a bug. Banks were previously providing that liquidity partly with subsidized balance sheets, and the price of immediacy now reflects its true cost. Some supporters also argue the 2019 revision went too far by letting banks set their own customer-demand limits.
+
+Critics argue that the rule is enormously complex for a small benefit, because proprietary trading was not where the 2008 losses came from, and that capital requirements already address the risk-shifting problem in a cleaner, activity-neutral way: if a bank must hold more equity against risky positions, the incentive to gamble subsidized money shrinks, whether the risk sits in a loan or a trade. They point to the stressed-bond evidence as a real cost borne by investors who need to sell in bad times, and argue that the activity simply migrated to less regulated firms that may not be there in a panic.
+
+Recap.
+
+Our toy bank showed that a bet losing five dollars on average raised the shareholders' expected stake from ten to twelve and a half, because limited liability caps their loss and the insurer eats the hole. That is risk shifting. But it applies to bad loans too, so it does not by itself single out trading, and the story that prop trading caused 2008 is oversimplified.
+
+The central design problem is that the banned and permitted activities are the same trades. Market making is recognized by its relationship to customer demand; hedging by its relationship to an identifiable existing risk. London showed how a hedge drifts into a bet when that anchor slips.
+
+And the evidence suggests the rule's main cost shows up in stress, not on ordinary days, a fact the two sides read as either the removal of a subsidy or a real loss of liquidity when it is needed most.
+
+Now, your five questions.
+
+Question one. In the toy bank with ten dollars of equity and ninety of insured deposits, why do the shareholders prefer a bet that loses money on average? Who bears the difference, and why does this argument support regulating banks without, by itself, explaining why trading should be banned while lending is not?
+
+Question two. A dealer buys ten million dollars of a rarely traded bond from a pension fund at ninety-nine. Why can a regulator not tell from that trade alone whether it is market making or proprietary trading? Name the patterns in a desk's activity that separate the two, and explain why each one points to purpose.
+
+Question three. The market making exemption is framed around reasonably expected near-term demand from customers. Why is that the natural anchor for the exemption, and what does it mean if a desk's inventory is many times larger than the customer flow it expects?
+
+Question four. A bank holds ten billion dollars of corporate loans and buys credit protection on thirty billion. Which part is a hedge and which part is a bet, and what three questions separate them? Use your answer to explain how the London Whale's portfolio drifted from one into the other.
+
+Question five. The stress study found that downgraded corporate bonds got harder to sell after the rule, while costs on ordinary days barely moved. Why would a limit on dealer inventory bite much harder in stress than in calm markets? And how does that same finding support both the rule's defenders and its critics?
+
+That is the episode. Reply with your answers whenever you like.

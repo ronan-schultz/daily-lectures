@@ -1288,5 +1288,20 @@
       "Sony reused the same nonce in its signatures. Using your answer to question three, explain why that leaked the private key. And why is a nonce that is merely predictable, rather than reused, also dangerous?",
       "In the Fiat-Shamir transform, the challenge is the hash of the commitment, the message and the public inputs. Why does putting the commitment inside the hash stop a prover from faking a proof the way the simulator does? And what goes wrong if some public input is left out of the hash?"
     ]
+  },
+  {
+    "number": 87,
+    "slug": "087-volcker-rule",
+    "title": "The Volcker rule: banning bets that look like everything else",
+    "series": "afternoon",
+    "date": "2026-12-29",
+    "summary": "Builds the risk-shifting case for keeping insured deposits away from bets with a ten-dollar toy bank, then works the rule's core problem: market making and hedging are the same trades as proprietary bets, so the law has to read purpose from patterns like customer demand and identifiable risk. The London Whale shows a hedge drifting into a bet, and the stress-liquidity evidence feeds both sides.",
+    "questions": [
+      "In the toy bank with ten dollars of equity and ninety of insured deposits, why do the shareholders prefer a bet that loses money on average? Who bears the difference, and why does this argument support regulating banks without, by itself, explaining why trading should be banned while lending is not?",
+      "A dealer buys ten million dollars of a rarely traded bond from a pension fund at ninety-nine. Why can a regulator not tell from that trade alone whether it is market making or proprietary trading? Name the patterns in a desk's activity that separate the two, and explain why each one points to purpose.",
+      "The market making exemption is framed around reasonably expected near-term demand from customers. Why is that the natural anchor for the exemption, and what does it mean if a desk's inventory is many times larger than the customer flow it expects?",
+      "A bank holds ten billion dollars of corporate loans and buys credit protection on thirty billion. Which part is a hedge and which part is a bet, and what three questions separate them? Use your answer to explain how the London Whale's portfolio drifted from one into the other.",
+      "The stress study found that downgraded corporate bonds got harder to sell after the rule, while costs on ordinary days barely moved. Why would a limit on dealer inventory bite much harder in stress than in calm markets? And how does that same finding support both the rule's defenders and its critics?"
+    ]
   }
 ]
