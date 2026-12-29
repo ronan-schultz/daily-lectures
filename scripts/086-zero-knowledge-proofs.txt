@@ -1,0 +1,155 @@
+Zero-knowledge proofs: how to prove you know a secret without revealing any of it.
+
+In December of twenty ten, a group of hackers stood on stage at a conference in Berlin and showed how they had recovered Sony's master signing key for the PlayStation 3. That is the key that decides which software the console will run. They did not break the math. Sony's signature scheme was sound. What Sony did was reuse one number that was supposed to be fresh and random every single time. Because of that one mistake, two signatures were enough to solve for the secret key with schoolbook algebra.
+
+Hold on to that story. By the end of this lecture you will be able to do that algebra yourself, and you will see that it is not just a bug. It is the exact same mechanism that makes a zero-knowledge proof convincing in the first place.
+
+Here is the question for today. Can you convince someone that you know a secret, a password or a private key or the solution to a puzzle, without telling them anything about the secret? Not a hint, not a partial digit, nothing. That sounds like a contradiction. If I learn nothing, how am I convinced? The answer, worked out by Shafi Goldwasser, Silvio Micali and Charles Rackoff in the mid nineteen eighties, is yes. It is one of the strangest and most useful ideas in computer science.
+
+Here is the roadmap. Part one builds the intuition with a cave and a coin flip: how repetition turns a weak test into a strong one. Part two asks what "learning nothing" actually means, and the answer is a beautiful trick called the simulator. Part three makes it real with an actual protocol, the Schnorr identification protocol, worked with small numbers. That is where Sony comes back. Part four shows how to remove the conversation entirely and turn the proof into a digital signature, and what goes wrong when that step is done carelessly.
+
+Three core ideas, built slowly. Let's go.
+
+Part one. The cave.
+
+There is a famous teaching story, from a paper whose title is literally "How to Explain Zero-Knowledge Protocols to Your Children." Picture a cave shaped like a ring. You walk in through one entrance, and the path immediately splits left and right. The two branches curve around and meet at the back, where there is a locked door. The door only opens with a secret word.
+
+Two characters. Peggy is the prover. She claims to know the secret word. Victor is the verifier. He wants to be convinced, but Peggy refuses to tell him the word.
+
+So they play a game. Victor waits outside. Peggy walks in and picks a branch, left or right, at random. Victor cannot see which. Then Victor walks to the fork and shouts which branch he wants Peggy to come out of. Left, or right. His choice, at random.
+
+If Peggy knows the word, this is trivial. If she happens to be on the side Victor called, she just walks back. If she is on the other side, she opens the door, passes through, and comes out the side he asked for. Either way she succeeds.
+
+Now suppose Peggy is bluffing. She does not know the word. Then she can only come out of the side she went in on. She succeeds only if Victor happens to call the branch she already picked. That is a coin flip. One half.
+
+So one round proves very little. A bluffer passes half the time. But here is the move that makes everything work. Repeat it.
+
+Two rounds, and a bluffer has to win two independent coin flips. One quarter. Ten rounds, one in about a thousand. Twenty rounds, about one in a million. Forty rounds, about one in a trillion. Every round halves the bluffer's chance, so the error falls exponentially while the work only grows linearly. Victor can pick whatever confidence he wants and just keep going.
+
+Notice the one thing that has to be true for this to work. Victor's challenge has to come after Peggy commits to a branch. If Victor announced "I will ask for left" before she walked in, a bluffer would simply walk in on the left and walk out on the left. The whole power of the test comes from the order of events: first the prover commits, then the verifier challenges, then the prover responds. Commit, challenge, response. That three-step rhythm is going to show up in every protocol for the rest of this lecture.
+
+Now let me name the properties we want, because cryptographers do this precisely.
+
+The first is called completeness. If Peggy is honest and really knows the secret, Victor accepts. Our cave has that.
+
+The second is soundness. If Peggy is lying, Victor rejects, except with some tiny probability that we can drive down by repeating. Our cave has that too, with a bluff probability of one half per round.
+
+The third is the strange one. Zero knowledge. Victor learns nothing except the single fact that Peggy knows the word. And here is where you should be suspicious. Victor watched her come out the right side twenty times. Surely he learned something? That is part two.
+
+Part two. What does learning nothing mean?
+
+Let's think about what Victor actually saw. He saw a sequence of his own random calls, left, right, right, left, and he saw Peggy emerge from the called side every time. That's it. He never heard the word. He never saw the door open.
+
+But "he never saw the secret" is not a proof. Maybe the pattern of her timing leaks something. Maybe in some fancier protocol the responses contain partial information. We need a definition that is airtight, and the definition Goldwasser, Micali and Rackoff gave is wonderfully indirect.
+
+Here is the idea. Victor learned nothing if he could have produced the same evidence himself, without Peggy.
+
+Picture this. Victor goes home and tries to fake a video of the cave game. He has a friend who does not know the word play Peggy. He films the friend walking in, then films himself shouting a branch. If the friend happens to come out the correct side, he keeps that clip. If not, he deletes it and reshoots. Since the friend matches about half the time, Victor needs about two takes per round. After an afternoon of filming and editing, he has a video of twenty perfect rounds.
+
+Now ask the key question. Could anyone tell the faked video apart from a real one? No. In both videos, Victor's calls look like random coin flips, and Peggy comes out the called side every time. The two videos have exactly the same statistics.
+
+So think about what that means. Anything Victor could compute or deduce from the real interaction, he could have computed from the fake one. And the fake one was made without the secret. So the real interaction cannot have taught him anything about the secret. Whatever he "learned," he could have manufactured at home.
+
+The thing that makes the fake is called a simulator. The formal definition says a protocol is zero knowledge if there exists a simulator that, without the secret, produces transcripts that cannot be distinguished from real ones. Let me say that a second way. Zero knowledge does not mean "the transcript looks random." It means "the transcript is something the verifier could have faked." The conversation contains no information the verifier did not already have the power to produce.
+
+Now here is the catch, and it is subtle. If Victor can fake the video, then the video convinces nobody else. Show it to a third person, Carol, and she should shrug. For all she knows, it was edited. So how did it convince Victor?
+
+The answer is that Victor knows something Carol does not. He knows the calls were made live, after Peggy was already inside. He knows nobody reshot anything. In the fake, the cheating works because the editor gets to see the challenge before deciding which clip to keep. In other words, the simulator gets to break the order of events. The real prover cannot.
+
+So soundness and zero knowledge come from the same place, viewed from two sides. Soundness says: if the order is respected, commit then challenge, a bluffer is caught. Zero knowledge says: if you are allowed to violate the order, you can produce the exact same transcript without any secret. The transcript itself is worthless. What is valuable is the guarantee that the challenge was unpredictable at the moment of commitment.
+
+Keep that sentence. It is the key to part four.
+
+Part three. A real protocol, with real numbers.
+
+Caves are nice, but no computer has a cave. What does this look like in actual cryptography? The cleanest example is the Schnorr protocol, published by Claus Schnorr around nineteen eighty nine. It proves that you know a private key, without revealing it.
+
+First, the setting. We work with arithmetic on a clock, meaning we only keep remainders. The cryptographic hardness comes from what is called the discrete logarithm problem. Pick a public base number. Raising the base to a power is easy. But given the result, finding the power you used is believed to be extremely hard when the numbers are hundreds of digits long.
+
+So your private key is a secret exponent. Your public key is the base raised to that secret exponent. Anyone can see the public key. Nobody can work backward to the secret.
+
+To make this concrete, let's use a toy clock with twenty-three positions. Every result gets reduced to its remainder after dividing by twenty-three. The base is two. And there is a neat fact here: on this clock, the powers of two cycle back to one after eleven steps. So exponents only matter up to a remainder after dividing by eleven. Two clocks, then: twenty-three for the values, eleven for the exponents.
+
+Peggy's secret exponent is seven. Her public key is two to the seventh, which is one hundred twenty-eight, and on the twenty-three clock that reduces to thirteen. So everybody knows the number thirteen. Only Peggy knows the exponent seven.
+
+Now the protocol has the same three steps as the cave. Commit, challenge, response.
+
+Step one, commit. Peggy picks a fresh random exponent, just for this run. Call it her nonce, a number used once. Say she picks three. She sends Victor the base raised to the nonce. Two cubed is eight. So she sends eight. This is her walking into a branch of the cave. She has locked herself into something, but Victor cannot see the nonce inside it.
+
+Step two, challenge. Victor picks a random challenge number. Say two. He sends it to Peggy.
+
+Step three, response. Peggy computes the nonce plus the challenge times the secret, on the eleven clock. That is three plus two times seven, which is seventeen, and on the eleven clock that is six. She sends six.
+
+Now Victor checks. He computes the base raised to the response: two to the sixth is sixty-four, which on the twenty-three clock is eighteen. Then he computes the commitment times the public key raised to the challenge: eight times thirteen squared. Thirteen squared is one hundred sixty-nine, which reduces to eight. Eight times eight is sixty-four, which again reduces to eighteen. Both sides give eighteen. Victor accepts.
+
+Why does that check work? Because exponents add when you multiply. The base to the nonce, times the base to the challenge-times-secret, equals the base to the nonce-plus-challenge-times-secret. Which is exactly the response Peggy sent. The check is an identity that holds automatically for anyone who really knows the secret. That is completeness.
+
+Now let's do the two harder properties, and they're going to mirror the cave exactly.
+
+Soundness first. Why can't a bluffer do this? Here is the sharpest way to see it. Suppose some prover, honest or not, could answer two different challenges for the same commitment. Same nonce, two challenges, two valid responses. Watch what happens.
+
+The first response is the nonce plus the first challenge times the secret. The second response is the nonce plus the second challenge times the secret. Subtract them. The nonce cancels. You are left with the difference in responses equals the difference in challenges times the secret. Divide, and out pops the secret.
+
+Let's check with our numbers. With the challenge two, the response was six. Suppose with the same commitment and a challenge of five, the response would be three plus five times seven, which is thirty-eight, which on the eleven clock is five. Difference in responses: six minus five is one. Difference in challenges: two minus five is minus three, which on the eleven clock is eight. So we need the secret such that eight times the secret equals one, on the eleven clock. Eight times seven is fifty-six, which is five elevens plus one. So the secret is seven. Recovered.
+
+Let me restate why this is the soundness argument. Anyone who can reliably pass, meaning anyone who can handle whichever challenge Victor throws, must be able to answer at least two different challenges from the same starting point. And anyone who can do that holds the secret, because we just showed how to extract it. So a prover who does not know the secret can only be prepared for one challenge per commitment. With a challenge space of a few hundred bits, the chance of guessing Victor's challenge in advance is astronomically small. It's the cave again: one branch prepared, and Victor picks among a gigantic number of branches instead of two. That is why one round of Schnorr is enough, where the cave needed forty.
+
+Cryptographers call this property special soundness, and the extraction trick is the reason we call these proofs of knowledge. Not just "a secret exists," but "this prover actually has it."
+
+And now, Sony. Their signature scheme was not Schnorr. It was a close cousin called ECDSA, on elliptic curves. But it has the same skeleton: a fresh random nonce per signature, and a response that mixes the nonce, the challenge and the private key in a linear way. Sony used the same nonce for every signature. So every pair of signatures was two different challenges answered from the same commitment. Subtract, the nonce cancels, divide, private key. The very mechanism that makes the protocol sound, the fact that two answers from one commitment reveal the secret, becomes the attack the moment the nonce is not fresh.
+
+So the rule is not a style guideline. The nonce must be unpredictable and never reused. A biased nonce is dangerous too. Researchers have recovered keys from signatures whose nonces leaked just a few bits each, by combining many of them. The nonce is the thing hiding the secret in the response, and any weakness in it is a leak.
+
+Now zero knowledge. Can we build a simulator for Schnorr, a way to fake a valid-looking transcript without the secret? Yes, and it's the cave trick in algebra.
+
+The simulator does things in the wrong order. Instead of choosing a nonce and then waiting for a challenge, it picks the challenge and the response first, both at random. Then it solves for the commitment that makes the check pass: the commitment is the base raised to the response, divided by the public key raised to the challenge. That's a computation anyone can do. No secret required.
+
+Let's try it. The simulator picks challenge two and response six. It needs a commitment that, multiplied by thirteen squared, gives two to the sixth. We already know thirteen squared reduces to eight and two to the sixth reduces to eighteen, so the commitment must satisfy eight times the commitment equals eighteen on the twenty-three clock. The answer is eight, because eight times eight is sixty-four, which reduces to eighteen. The simulator outputs the transcript: commitment eight, challenge two, response six. Exactly the transcript the honest Peggy produced. And it never touched the secret seven.
+
+So here is the whole picture of Schnorr in two sentences. If you respect the order, commitment before challenge, then passing proves you hold the secret, because two answers would reveal it. If you are allowed to pick the challenge before the commitment, you can fake a perfect transcript with no secret at all, which shows the transcript leaks nothing.
+
+One honest footnote. What I just described works when the verifier picks the challenge randomly. If Victor is malicious and picks his challenge in some clever way that depends on the commitment, the simple simulator can't directly copy him. Schnorr is what is called honest-verifier zero knowledge. Full zero knowledge against any verifier needs extra machinery. But the core intuition is exactly what we built.
+
+Part four. Removing the conversation.
+
+So far, the proof needs Victor to be live, sending a random challenge after he sees the commitment. That is a problem in practice. You cannot have a live conversation with every person who ever wants to check a blockchain transaction or a software update. And remember part two: a recorded transcript convinces nobody, because it could have been faked.
+
+In nineteen eighty six, Amos Fiat and Adi Shamir proposed a fix that is almost cheeky. Replace Victor with a hash function.
+
+Here's how. Peggy makes her commitment as before. Then, instead of waiting for a challenge, she computes the challenge herself, as the hash of the commitment together with the message she wants to sign and the public key. Then she computes the response as usual and publishes the whole thing. Anyone can recompute the hash and check.
+
+Why is this safe? Think about what a good hash function does. Its output looks unpredictable, and changing anything in the input scrambles the output completely. So Peggy cannot know the challenge until after she has fixed the commitment, because the commitment is an input to the hash. If she tries to cheat the simulator's way, picking the challenge and response first and solving for the commitment, she hits a wall. The commitment she solves for will hash to some completely different challenge. She would have to search for a commitment that hashes to exactly the challenge she picked, and with a good hash that is hopeless.
+
+So the hash enforces the order of events. Commit, then challenge. The hash function plays the role of an honest Victor who cannot be predicted. And because the message is inside the hash, the proof is bound to that message. That is exactly a digital signature. The Schnorr signature is the Schnorr protocol with the challenge replaced by a hash. Bitcoin adopted Schnorr signatures in its twenty twenty-one Taproot upgrade, and the related Ed25519 signature scheme is everywhere, including SSH keys.
+
+Now remember that sentence from part two: what is valuable is the guarantee that the challenge was unpredictable at the moment of commitment. Fiat-Shamir works only if the hash really includes everything the challenge is supposed to depend on. Leave something out, and you have reopened the door for the simulator.
+
+This is not hypothetical. In twenty twenty two, the security firm Trail of Bits disclosed a family of bugs they named Frozen Heart, for "forging of zero knowledge proofs." Several real implementations of modern proof systems computed the Fiat-Shamir challenge without hashing all of the public inputs. That meant an attacker could choose some of those unhashed values after seeing the challenge. In other words, pick the challenge first and then adjust the statement to fit, which is precisely the simulator's out-of-order trick. The result: forged proofs of false statements that the verifier would accept. The algebra was fine. The order of events was broken.
+
+It's the same lesson as Sony, from the other direction. Sony broke the prover's side of the order by reusing the nonce. Frozen Heart broke the verifier's side by letting the challenge be predicted. Both times the math was correct and the protocol died anyway.
+
+Let me connect this to where the field has gone, briefly. Everything today was about proving you know one secret exponent. But the same commit, challenge, response pattern scales up enormously. Modern systems called zk-SNARKs let you prove things like "I ran this program on some private inputs and got this output" with a proof a few hundred bytes long that checks in milliseconds, no matter how long the computation took. The privacy coin Zcash launched with these in twenty sixteen, and today they are used to compress thousands of blockchain transactions into one short proof that all of them were valid.
+
+And there is a nice finance angle. After the collapse of FTX in late twenty twenty two, exchanges started publishing proof-of-reserves: evidence that customer balances are fully backed, without publishing every customer's balance. The simple versions use Merkle trees, from episode fifty four, so each customer can check their own balance was included. The more ambitious versions use zero-knowledge proofs to show that the total of liabilities is less than the reserves, and that no balance was secretly entered as negative to shrink the total, without revealing any individual number. The hard part, as usual, is not the math. A proof of reserves says nothing about debts the exchange has hidden off the books. A zero-knowledge proof proves exactly the statement it encodes, and no more.
+
+Recap.
+
+Idea one: commit, challenge, response. The prover locks in a choice, then the verifier issues an unpredictable challenge, then the prover answers. A bluffer can only be ready for one challenge, so each round caps their success chance, and repetition, or a huge challenge space, drives it toward zero.
+
+Idea two: zero knowledge means simulatable. The verifier learned nothing if he could have faked an indistinguishable transcript himself. The fake works by choosing the challenge before the commitment, which is exactly what a real prover is forbidden to do. So the transcript alone proves nothing. The value lies entirely in the order of events.
+
+Idea three: in Schnorr, two answers to the same commitment reveal the secret, by subtracting so the nonce cancels. That is the soundness argument, and it's also why a reused nonce, like Sony's, hands over the key. Fiat-Shamir replaces the live verifier with a hash of the commitment, the message and all public inputs, and it is safe only if the hash covers everything. Leave an input out, and attackers can run the simulator's trick for real, which is what Frozen Heart showed.
+
+Quiz time. Five questions. Pause after each one and answer out loud or in your head before moving on.
+
+Question one. In the cave, why must Victor shout his choice of branch only after Peggy has gone in? And explain why repeating the game twenty times makes a bluffer's chance about one in a million, while a single round only gives one half.
+
+Question two. A perfectly convincing video of twenty successful rounds is shown to a third person, Carol. Why should it convince her of nothing, even though the same events convinced Victor? Connect your answer to the definition of zero knowledge.
+
+Question three. In the Schnorr protocol, suppose a prover can give valid responses to two different challenges for the same commitment. Walk through why that reveals the secret exponent, and explain why this fact is the argument that the protocol is sound.
+
+Question four. Sony reused the same nonce in its signatures. Using your answer to question three, explain why that leaked the private key. And why is a nonce that is merely predictable, rather than reused, also dangerous?
+
+Question five. In the Fiat-Shamir transform, the challenge is the hash of the commitment, the message and the public inputs. Why does putting the commitment inside the hash stop a prover from faking a proof the way the simulator does? And what goes wrong if some public input is left out of the hash?
+
+That's the episode. Reply with your answers whenever you're ready.

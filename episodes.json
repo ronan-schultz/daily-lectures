@@ -1273,5 +1273,20 @@
       "Why was the rating-downgrade clause especially dangerous compared with the market-value clause alone? Describe the feedback loop it creates.",
       "Under Maiden Lane III the counterparties ended up with roughly one hundred cents on the dollar. Where did that money come from, in its two pieces? Give the strongest argument that paying par was necessary and the strongest that it was a subsidy, and explain why the rescue's eventual profit cannot by itself settle which side is right."
     ]
+  },
+  {
+    "number": 86,
+    "slug": "086-zero-knowledge-proofs",
+    "title": "Zero-knowledge proofs: proving you know a secret without revealing it",
+    "series": "morning",
+    "date": "2026-12-29",
+    "summary": "Builds zero knowledge from the cave game (commit, challenge, response, and why repetition crushes a bluffer), defines 'learning nothing' through the simulator, then works the Schnorr protocol with small numbers: why two answers to one commitment reveal the key, which is both the soundness proof and how Sony's PlayStation 3 key leaked. Ends with Fiat-Shamir signatures and the Frozen Heart bugs.",
+    "questions": [
+      "In the cave, why must Victor shout his choice of branch only after Peggy has gone in? And why does repeating the game twenty times make a bluffer's chance about one in a million, while a single round only gives one half?",
+      "A perfectly convincing video of twenty successful rounds is shown to a third person, Carol. Why should it convince her of nothing, even though the same events convinced Victor? Connect your answer to the definition of zero knowledge.",
+      "In the Schnorr protocol, suppose a prover can give valid responses to two different challenges for the same commitment. Walk through why that reveals the secret exponent, and why this fact is the argument that the protocol is sound.",
+      "Sony reused the same nonce in its signatures. Using your answer to question three, explain why that leaked the private key. And why is a nonce that is merely predictable, rather than reused, also dangerous?",
+      "In the Fiat-Shamir transform, the challenge is the hash of the commitment, the message and the public inputs. Why does putting the commitment inside the hash stop a prover from faking a proof the way the simulator does? And what goes wrong if some public input is left out of the hash?"
+    ]
   }
 ]

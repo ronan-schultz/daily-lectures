@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 086. Zero-knowledge proofs: proving you know a secret without revealing it</title>
+      <description>Builds zero knowledge from the cave game (commit, challenge, response, and why repetition crushes a bluffer), defines 'learning nothing' through the simulator, then works the Schnorr protocol with small numbers: why two answers to one commitment reveal the key, which is both the soundness proof and how Sony's PlayStation 3 key leaked. Ends with Fiat-Shamir signatures and the Frozen Heart bugs.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In the cave, why must Victor shout his choice of branch only after Peggy has gone in? And why does repeating the game twenty times make a bluffer's chance about one in a million, while a single round only gives one half?
+2. A perfectly convincing video of twenty successful rounds is shown to a third person, Carol. Why should it convince her of nothing, even though the same events convinced Victor? Connect your answer to the definition of zero knowledge.
+3. In the Schnorr protocol, suppose a prover can give valid responses to two different challenges for the same commitment. Walk through why that reveals the secret exponent, and why this fact is the argument that the protocol is sound.
+4. Sony reused the same nonce in its signatures. Using your answer to question three, explain why that leaked the private key. And why is a nonce that is merely predictable, rather than reused, also dangerous?
+5. In the Fiat-Shamir transform, the challenge is the hash of the commitment, the message and the public inputs. Why does putting the commitment inside the hash stop a prover from faking a proof the way the simulator does? And what goes wrong if some public input is left out of the hash?</description>
+      <itunes:summary>Builds zero knowledge from the cave game (commit, challenge, response, and why repetition crushes a bluffer), defines 'learning nothing' through the simulator, then works the Schnorr protocol with small numbers: why two answers to one commitment reveal the key, which is both the soundness proof and how Sony's PlayStation 3 key leaked. Ends with Fiat-Shamir signatures and the Frozen Heart bugs.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In the cave, why must Victor shout his choice of branch only after Peggy has gone in? And why does repeating the game twenty times make a bluffer's chance about one in a million, while a single round only gives one half?
+2. A perfectly convincing video of twenty successful rounds is shown to a third person, Carol. Why should it convince her of nothing, even though the same events convinced Victor? Connect your answer to the definition of zero knowledge.
+3. In the Schnorr protocol, suppose a prover can give valid responses to two different challenges for the same commitment. Walk through why that reveals the secret exponent, and why this fact is the argument that the protocol is sound.
+4. Sony reused the same nonce in its signatures. Using your answer to question three, explain why that leaked the private key. And why is a nonce that is merely predictable, rather than reused, also dangerous?
+5. In the Fiat-Shamir transform, the challenge is the hash of the commitment, the message and the public inputs. Why does putting the commitment inside the hash stop a prover from faking a proof the way the simulator does? And what goes wrong if some public input is left out of the hash?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/086-zero-knowledge-proofs.mp3" length="7747725" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-086-zero-knowledge-proofs</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:21:31</itunes:duration>
+      <itunes:episode>86</itunes:episode>
+    </item>
+    <item>
       <title>PM 085. AIG: how insuring the safest slice nearly sank the world's biggest insurer</title>
       <description>Why the safety of a super senior CDO tranche is a bet on default correlation rather than average default rates, and how collateral clauses on AIG's credit default swaps turned a slow solvency risk into a fast liquidity drain, with a rating trigger closing the loop. Ends with the Maiden Lane III rescue, why counterparties got roughly par, and both sides of that argument.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Sun, 29 Nov 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:24:13</itunes:duration>
       <itunes:episode>27</itunes:episode>
-    </item>
-    <item>
-      <title>PM 026. How skills are actually learned: practice, spacing and sleep, after the fact-checks</title>
-      <description>The ten thousand hour rule versus what Ericsson actually found, the meta-analysis and violin replication that cut it down, chunking and the OK plateau, desirable difficulties (spacing, retrieval, interleaving), and why the famous twenty percent overnight sleep gain mostly shrank. Ends with a concrete guitar practice plan.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Deliberate practice explained only about twelve percent of the variance in performance across studies, yet it is still the most important thing you control. Explain how both can be true, and name at least two other sources of the remaining variance.
-2. Chess masters reconstructed real game positions far better than novices, but their advantage mostly vanished on random positions. What does that tell us about the mechanism of expertise, and how does it connect to a skilled guitarist playing while talking?
-3. Why does automaticity, the goal of practice, also cause people to stop improving? Describe what deliberate practice does mechanically to get around that.
-4. In the painting study, people learned better from interleaved examples but believed blocked study worked better. Explain why interleaving helps, and why fluency during practice is a poor guide to learning.
-5. The famous result that sleep improved finger-tapping speed by about twenty percent shrank on re-examination. Explain the main confound, why it inflates the overnight gain, and what it implies about judging your progress at the end of a long session.</description>
-      <itunes:summary>The ten thousand hour rule versus what Ericsson actually found, the meta-analysis and violin replication that cut it down, chunking and the OK plateau, desirable difficulties (spacing, retrieval, interleaving), and why the famous twenty percent overnight sleep gain mostly shrank. Ends with a concrete guitar practice plan.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Deliberate practice explained only about twelve percent of the variance in performance across studies, yet it is still the most important thing you control. Explain how both can be true, and name at least two other sources of the remaining variance.
-2. Chess masters reconstructed real game positions far better than novices, but their advantage mostly vanished on random positions. What does that tell us about the mechanism of expertise, and how does it connect to a skilled guitarist playing while talking?
-3. Why does automaticity, the goal of practice, also cause people to stop improving? Describe what deliberate practice does mechanically to get around that.
-4. In the painting study, people learned better from interleaved examples but believed blocked study worked better. Explain why interleaving helps, and why fluency during practice is a poor guide to learning.
-5. The famous result that sleep improved finger-tapping speed by about twenty percent shrank on re-examination. Explain the main confound, why it inflates the overnight gain, and what it implies about judging your progress at the end of a long session.</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/026-how-skills-are-actually-learned.mp3" length="7463757" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-026-how-skills-are-actually-learned</guid>
-      <pubDate>Sat, 28 Nov 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:20:43</itunes:duration>
-      <itunes:episode>26</itunes:episode>
     </item>
   </channel>
 </rss>
