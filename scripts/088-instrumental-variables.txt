@@ -1,0 +1,117 @@
+Instrumental variables: finding the one clean wiggle.
+
+Picture a trading desk that wants to know its own market impact. Every time it buys a stock, how far does it push the price? The desk has years of its own fills, so somebody runs the obvious regression: the stock's return over the trade, on the size of the trade. The slope comes out large. Big buys, big moves. The desk concludes that impact is expensive, cuts its order sizes, and leaves money on the table for a year.
+
+Here is the catch. The desk doesn't buy at random. It buys when its model says the stock is about to go up. So on the days it buys a lot, the stock was going to rise anyway. The regression can't tell the difference between "my buying pushed the price" and "I bought because the price was about to move." It hands you both, glued together, and labels the sum "impact."
+
+That glue is the central problem of causal inference, and tonight we're going to take apart one tool built to dissolve it: the instrumental variable. It was invented, as far as anyone can tell, in an appendix to a 1928 book about the tariff on butter and flaxseed. It now runs through econometrics, epidemiology and, quietly, a lot of quant research.
+
+Here is the roadmap. Part one: why a regression on observational data gives you the wrong answer, and the two ways it goes wrong, confounding and simultaneity. Part two: the instrumental variable itself, which turns out to be nothing more than a ratio of two simple slopes. We'll build it with small numbers until it feels obvious. Part three: how it breaks. Because that ratio has a denominator, and when the denominator is small, every small sin in the numerator gets magnified. Then a recap, and five questions.
+
+Part one. Why regression lies.
+
+Let's make the trading desk concrete with tiny numbers. Suppose the true impact is simple: every thousand shares the desk buys pushes the price up by one basis point. That's the causal number we want.
+
+Now add the model. On some days the signal fires. On those days, the stock is going to rise by five basis points regardless of anything the desk does; that's the information the model found. And on those days the desk buys ten thousand shares. On days with no signal, the desk buys nothing and the stock, on average, does nothing.
+
+What does the data show? On signal days the stock rises by ten basis points from the desk's own impact, ten thousand shares at one basis point per thousand, plus five from the information. Fifteen in total. On quiet days, zero. So the naive slope is fifteen basis points per ten thousand shares, or one and a half basis points per thousand. The true number is one. The regression overstates impact by fifty percent.
+
+Notice what happened. There's a third thing, the signal, that drives both the trade and the return. Economists call that a confounder. The regression sees trade size and return moving together and gives all the credit to trade size, because it has never been told the signal exists. The textbook name is omitted variable bias, and it has a clean shape: the bias equals how strongly the hidden factor moves the outcome, times how strongly it lines up with the thing you're measuring. Here the signal adds five basis points to the return, and it comes packaged with ten thousand shares of buying. Five basis points per ten thousand shares is exactly the extra half basis point per thousand that we found.
+
+Let me say it a second way. A regression slope answers a predictive question: if I see a bigger trade, what return should I expect? That's a perfectly good question, and the answer really is one and a half. But it isn't the causal question: if I make the trade bigger, holding everything else fixed, what happens to the return? Those two questions have the same answer only when nothing else moves along with the trade. In observational data, something almost always does.
+
+So why not just add the signal to the regression as a control? Sometimes you can. If the desk logs its signal, control for it and the bias vanishes. But the trouble is everything you didn't log. The trader's discretion. The news the model didn't see but the trader did. A control only fixes what you can measure, and the confounders that hurt most are usually the ones you can't.
+
+There's a second way regression fails, and it's the one that started this whole field. It's called simultaneity, and the classic case is supply and demand.
+
+Imagine you're an economist in the 1920s and you want the demand curve for butter: if the price goes up a dollar, how much less butter do people buy? You have years of data on price and quantity. Each year you see one point, one price and one quantity. So you plot them and draw a line through them.
+
+What line did you just draw? Each point is where that year's supply curve crossed that year's demand curve. Some years demand shifted, because incomes rose or tastes changed. Some years supply shifted, because the weather was good or feed was cheap. When demand shifts out, price and quantity both go up. When supply shifts out, price goes down and quantity goes up. Your cloud of points is a mixture of the two, and the line through it is neither curve. It's a muddle whose slope depends on which kind of shock happened more often. You could even get a line that slopes up, and conclude, absurdly, that people buy more butter when it's expensive.
+
+This is the same disease as the trading desk, wearing different clothes. Price isn't set independently and then quantity responds. Both are decided together, by forces that hit both at once. The regression has no way to know which force made which point.
+
+So here's the question that sets up part two. If every point in the data is contaminated, how could you ever recover the demand curve? The answer is: find something that moves only one of the curves.
+
+Part two. The instrument as a ratio.
+
+In 1928 an economist named Philip Wright published a book on tariffs on animal and vegetable oils. In an appendix, he worked out exactly this. Suppose some factor shifts the supply curve but has nothing to do with demand. Weather in the growing regions is the natural example: a good season makes more feed and more butter, and nobody's appetite for butter depends on the rainfall in the dairy counties. When supply moves and demand stays put, the equilibrium slides along the demand curve. The points you get from those shifts trace out demand itself.
+
+There's a small historical twist. For years people wondered whether the appendix was really written by his son, Sewall Wright, a famous geneticist who had invented path analysis. In 2003 the economists James Stock and Francesco Trebbi ran a stylometric analysis, comparing word and grammar patterns against known writings of each man, and concluded the father wrote it. So the instrumental variable began as an appendix to a tariff study. Now let's do the math.
+
+Let's build a toy market with round numbers. Demand: people buy a hundred units, minus two units for every dollar of price. That slope, minus two, is what we want to learn. Supply: farmers sell ten units, plus one unit for every dollar of price, plus a weather bonus. In a normal year the bonus is zero. In a good year it's six extra units.
+
+Solve for the equilibrium in a normal year. Set demand equal to supply: a hundred minus two times the price equals ten plus the price. That gives three times the price equals ninety, so the price is thirty dollars. Quantity is a hundred minus sixty, which is forty units.
+
+Now a good weather year. Supply is ten plus the price plus six. Set it equal to demand: a hundred minus two times the price equals sixteen plus the price. Three times the price equals eighty-four, so the price is twenty-eight. Quantity is a hundred minus fifty-six, which is forty-four.
+
+Look at what weather did. It moved the price down by two dollars, and it moved the quantity up by four units. Divide one by the other: four units over minus two dollars is minus two units per dollar. That's exactly the demand slope. We never observed demand directly. We just compared good years to normal years and took a ratio.
+
+That ratio is the whole idea, so let's name its pieces. The instrument is weather. The treatment is price, the thing whose effect we want. The outcome is quantity. The bottom of the ratio is how much the instrument moves the treatment; that's called the first stage. The top of the ratio is how much the instrument moves the outcome; that's called the reduced form. The instrumental variable estimate is the reduced form divided by the first stage. When the instrument is a simple yes-or-no, like good year versus normal year, this is known as the Wald estimator, and it's literally a difference in average outcomes divided by a difference in average treatments.
+
+Why does the ratio work? Here's the intuition in one sentence. The instrument only reaches the outcome by passing through the treatment, so whatever it does to the outcome must be the treatment's effect, scaled by how much treatment it delivered. Weather moved price by minus two. If each dollar of price moves quantity by minus two, then weather should move quantity by minus two times minus two, which is plus four. That's what we saw. Run it backwards and the ratio hands you the effect per dollar.
+
+Let me restate it a second way, because there's a more general picture behind the ratio. Think of price as having two kinds of wiggles. Some wiggles come from demand shocks, and those are contaminated, because demand shocks also move quantity directly. Other wiggles come from weather, and those are clean. The instrumental variable method throws away all the contaminated wiggles and keeps only the part of price that weather explains. Then it asks how quantity responds to that clean part alone.
+
+That's exactly what two-stage least squares does, and the name tells you the steps. Stage one: regress price on weather and keep the fitted values, the part of price that weather predicts. Stage two: regress quantity on those fitted values. With one instrument, you get precisely the same answer as the ratio. With several instruments, stage one just uses all of them to build the best clean version of price.
+
+For the ratio to mean anything, the instrument has to pass two tests, and they're worth stating carefully.
+
+The first is relevance: the instrument has to actually move the treatment. If weather didn't change supply, price wouldn't move, the denominator would be zero, and you'd learn nothing. Relevance is testable. You just check that the first stage is strong.
+
+The second is exclusion: the instrument must affect the outcome only through the treatment. Weather may not shift demand. If rainy summers also made people eat more butter for some unrelated reason, then part of the change in quantity would come straight from weather, not through price, and the ratio would attribute that to the price effect. Here's the part that makes economists nervous: exclusion is not testable from the data. With one instrument, any reduced form is consistent with some story. You have to argue for exclusion from what you know about the world.
+
+Now let's go back to the trading desk and see what an instrument looks like there. We need something that changes trade size but has nothing to do with whether the stock is about to move. The cleanest version is one you make yourself. Suppose the execution system adds a random jitter to every order: flip a coin, and on heads trade twenty percent more than planned. The coin is relevant, because it changes size. And it's excluded, because a coin flip can't know what the stock will do. Compare heads days to tails days. Suppose heads days trade two thousand more shares, and those days show returns two basis points higher. Two basis points over two thousand shares is one basis point per thousand, the true impact, with the signal's contamination gone.
+
+That example teaches something deep. A randomized experiment is the perfect instrument. The coin is relevant by design and excluded by design. Every natural instrument, weather, policy changes, quirks of timing, is an attempt to find something in the wild that behaves like a coin someone else flipped for you.
+
+And there's a subtlety worth one paragraph. When different units respond to the instrument differently, the ratio doesn't give you the average effect for everyone. It gives you the average effect for the units the instrument actually moved. The economists Guido Imbens and Joshua Angrist made this precise in 1994 and called it the local average treatment effect. On the desk, the coin's answer is the impact of the extra slice of size it added, at those sizes, in those stocks. If impact grows nonlinearly with size, as it does, that's not the same as the impact of a giant block. An instrument answers a question about the people, or the trades, it pushes.
+
+Part three. When the denominator is small.
+
+Everything so far looks almost too easy. Find a clean wiggle, take a ratio. So let's look at how this tool fails, because it fails in a very specific way, and the way is written right into the ratio.
+
+Start with an honest bookkeeping. Suppose exclusion is violated just a little. The instrument has a small direct effect on the outcome, a leak that doesn't go through the treatment. Then the reduced form is the true effect times the first stage, plus the leak. Divide by the first stage, and the estimate becomes the true effect plus the leak divided by the first stage.
+
+Read that last expression slowly. The bias isn't the leak. It's the leak divided by how strongly the instrument moves the treatment.
+
+Small numbers make this vivid. Suppose the true effect is two outcome units per unit of treatment, and the leak is half a unit. With a strong instrument that moves treatment by ten, the reduced form is twenty plus a half, and the estimate is twenty and a half over ten, two point oh five. Two and a half percent off. Nobody would lose sleep. Now make the instrument weak, moving treatment by only one. The reduced form is two plus a half, the estimate is two and a half, and you're twenty-five percent off. Same leak, ten times the damage. A weak instrument is an amplifier for every flaw in your exclusion story.
+
+This is exactly what happened to one of the most famous instrument papers ever written. In 1991, Joshua Angrist and Alan Krueger wanted the causal return to schooling: how much does an extra year of education raise earnings? Ability confounds it, since smart people both stay in school and earn more. Their instrument was clever: the quarter of the year you were born. Because of school-entry ages and compulsory-attendance laws, children born early in the year could legally drop out with slightly less schooling than children born late in the year. So birth quarter nudges schooling, and on the face of it, the month of your birth shouldn't affect your pay any other way.
+
+But look at the size of the nudge. Birth quarter moved schooling by only about a tenth of a year. That's a tiny denominator. Now run the bookkeeping with an invented but plausible leak. Suppose season of birth also shifts earnings by a tenth of one percent for some unrelated reason, perhaps because families who have babies at different times of year differ a little in background, which some researchers have argued. Divide a tenth of a percent by a tenth of a year, and you've added a full percentage point to the estimated return per year of schooling. On an answer that's around seven or eight percent, that's a serious distortion from a leak you could never detect directly.
+
+And there's a second, sneakier failure, which doesn't need any leak at all. It comes from finite samples.
+
+Go back to the two-stage picture. Stage one fits treatment on the instrument and keeps the fitted part. In any finite sample, that fit catches some noise, a little of the contaminated variation that happens, by chance, to line up with the instrument. When the instrument is strong, that noise is a rounding error next to the real signal. When the instrument is weak, the chance alignment can be a large fraction of what stage one keeps. And the contaminated part carries the confounding with it. So with weak instruments, two-stage least squares drifts back toward the ordinary regression answer, the biased one you were trying to escape. The worst case makes it obvious: if your instruments were pure noise, stage one would be fitting nothing but chance correlation, and with enough of them it would just reproduce the original treatment, confounding and all.
+
+This gets worse with many instruments, because every extra instrument gives stage one another knob to overfit with. Angrist and Krueger, in some of their specifications, interacted birth quarter with year and state of birth to get well over a hundred instruments. In 1995, John Bound, David Jaeger and Regina Baker did something devastating. They replaced the real birth quarters with randomly generated ones, numbers that by construction could not affect anything, and ran the same procedure. They got estimates close to the real ones, with standard errors that looked reassuringly small. If a coin you made up gives the same answer as your instrument, your instrument isn't telling you much.
+
+I want to be fair here. That critique didn't show the return to schooling was wrong; later work with better methods found broadly similar answers. What it showed was that the original precision was partly an illusion, and that the weak-instrument problem was real and common.
+
+So the field built a diagnostic. Look at the first stage on its own, and compute its F statistic, which for a single instrument is just the square of its t statistic. In 1997 Douglas Staiger and James Stock proposed a rule of thumb: worry if it's below about ten. That's a t statistic a little over three. More recent work argues ten is too lax if you want honest confidence intervals from the usual t test, and that the bar should be far higher, closer to a hundred, unless you use inference methods designed to be robust to weak instruments. The direction of the lesson is the same either way: a first stage that's merely statistically significant is not nearly strong enough.
+
+Let me restate part three in one picture. The instrumental variable estimate is a ratio. A ratio is stable when its denominator is big, and wild when its denominator is small. Every problem we covered, a small exclusion leak and a small-sample tilt toward the biased answer, gets divided by the strength of the first stage. Strength is the one thing you can measure, so measure it, and distrust any result where it's thin.
+
+What does that mean for quant work? Two habits. First, when you want a causal number about your own process, impact, latency, the effect of a risk limit, the best instrument is one you create: randomize something small and log it. You'll never have to argue for exclusion, because a random number generator has no opinions about the market. Second, when someone hands you a natural experiment, ask two questions before you look at the answer. How strong is the first stage? And what's the story for why the instrument couldn't reach the outcome any other way? If the first is weak, even a small hole in the second can carry the whole result.
+
+Recap.
+
+We started with a trading desk measuring its own impact, and saw why the naive regression lies: the desk trades on information, so the information inflates the slope. That's confounding. The bias equals how much the hidden factor moves the outcome times how tightly it travels with the treatment. Then we saw a second failure, simultaneity: in a market, price and quantity are set together, so a line through the data is neither supply nor demand.
+
+The fix was the instrumental variable. Find something that moves the treatment and reaches the outcome only through the treatment. Then the effect is a ratio: how much the instrument moves the outcome, divided by how much it moves the treatment. In our butter market, good weather moved price down two dollars and quantity up four units, and the ratio recovered the demand slope of minus two. Two-stage least squares is the same idea: keep only the clean wiggle in the treatment and regress on that. A randomized coin is the ideal instrument; natural instruments are coins the world flipped for you. And with uneven responses, the answer belongs to the units the instrument actually moved.
+
+Finally, the failure mode lives in the denominator. Any leak around the exclusion restriction gets divided by the first-stage strength, and weak instruments in finite samples drift back toward the biased regression, so badly that random fake instruments can mimic real ones. Measure the first stage, demand that it be strong, and prefer instruments you randomize yourself.
+
+Now, five questions. Take your time with each.
+
+Question one. The desk buys ten thousand shares only on days its signal fires, and those days carry five basis points of information. Explain why the regression of returns on trade size overstates impact, and why the size of the overstatement depends on both how much the signal moves the return and how closely the signal travels with trade size.
+
+Question two. In a market where both supply and demand shift from year to year, why does a line drawn through the price and quantity data generally give you neither the demand curve nor the supply curve? What kind of shift do you need in order to trace out demand, and why?
+
+Question three. In the toy butter market, good weather lowered the price by two dollars and raised quantity by four units. Walk through why the ratio of those two changes equals the slope of demand, and explain what would go wrong with that ratio if good weather also made people want more butter directly.
+
+Question four. Why is a coin flip that randomly enlarges some of the desk's orders an ideal instrument for measuring impact? And why might its answer still differ from the impact of a very large block trade?
+
+Question five. Explain why a weak first stage makes an instrumental variable estimate fragile in two separate ways: through a small violation of the exclusion restriction, and through finite-sample drift toward the ordinary regression answer. How does the random-instrument experiment of Bound, Jaeger and Baker illustrate the second?
+
+That's the lecture. See you next time.

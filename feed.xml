@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 088. Instrumental variables: finding the one clean wiggle</title>
+      <description>Why a regression on observational data mixes cause with confounding and simultaneity, using a desk measuring its own market impact and a toy butter market. Builds the instrumental variable as a ratio of reduced form to first stage, then shows how weak instruments amplify exclusion leaks and drift back toward the biased answer.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The desk buys ten thousand shares only on days its signal fires, and those days carry five basis points of information. Explain why the regression of returns on trade size overstates impact, and why the size of the overstatement depends on both how much the signal moves the return and how closely the signal travels with trade size.
+2. In a market where both supply and demand shift from year to year, why does a line drawn through the price and quantity data generally give you neither the demand curve nor the supply curve? What kind of shift do you need in order to trace out demand, and why?
+3. In the toy butter market, good weather lowered the price by two dollars and raised quantity by four units. Walk through why the ratio of those two changes equals the slope of demand, and explain what would go wrong with that ratio if good weather also made people want more butter directly.
+4. Why is a coin flip that randomly enlarges some of the desk's orders an ideal instrument for measuring impact? And why might its answer still differ from the impact of a very large block trade?
+5. Explain why a weak first stage makes an instrumental variable estimate fragile in two separate ways: through a small violation of the exclusion restriction, and through finite-sample drift toward the ordinary regression answer. How does the random-instrument experiment of Bound, Jaeger and Baker illustrate the second?</description>
+      <itunes:summary>Why a regression on observational data mixes cause with confounding and simultaneity, using a desk measuring its own market impact and a toy butter market. Builds the instrumental variable as a ratio of reduced form to first stage, then shows how weak instruments amplify exclusion leaks and drift back toward the biased answer.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The desk buys ten thousand shares only on days its signal fires, and those days carry five basis points of information. Explain why the regression of returns on trade size overstates impact, and why the size of the overstatement depends on both how much the signal moves the return and how closely the signal travels with trade size.
+2. In a market where both supply and demand shift from year to year, why does a line drawn through the price and quantity data generally give you neither the demand curve nor the supply curve? What kind of shift do you need in order to trace out demand, and why?
+3. In the toy butter market, good weather lowered the price by two dollars and raised quantity by four units. Walk through why the ratio of those two changes equals the slope of demand, and explain what would go wrong with that ratio if good weather also made people want more butter directly.
+4. Why is a coin flip that randomly enlarges some of the desk's orders an ideal instrument for measuring impact? And why might its answer still differ from the impact of a very large block trade?
+5. Explain why a weak first stage makes an instrumental variable estimate fragile in two separate ways: through a small violation of the exclusion restriction, and through finite-sample drift toward the ordinary regression answer. How does the random-instrument experiment of Bound, Jaeger and Baker illustrate the second?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/088-instrumental-variables.mp3" length="7359501" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-088-instrumental-variables</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:20:26</itunes:duration>
+      <itunes:episode>88</itunes:episode>
+    </item>
+    <item>
       <title>PM 087. The Volcker rule: banning bets that look like everything else</title>
       <description>Builds the risk-shifting case for keeping insured deposits away from bets with a ten-dollar toy bank, then works the rule's core problem: market making and hedging are the same trades as proprietary bets, so the law has to read purpose from patterns like customer demand and identifiable risk. The London Whale shows a hedge drifting into a bet, and the stress-liquidity evidence feeds both sides.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Mon, 30 Nov 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:23:22</itunes:duration>
       <itunes:episode>29</itunes:episode>
-    </item>
-    <item>
-      <title>PM 028. How the Manhattan Project was managed</title>
-      <description>The Manhattan Project as an institution: the two-year drift after the Einstein letter, Groves and the Military Policy Committee, parallel paths and concurrent plant-building as real options, DuPont and the Hanford xenon crisis, the plutonium-240 pivot to implosion, compartmentalization and its limits, and when the 'Manhattan Project for X' template actually fits.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Why did the American uranium effort move so slowly between the Einstein letter and late 1941, and what two changes, one scientific and one institutional, broke the logjam?
-2. Using the logic of options, why did running several enrichment and production methods in parallel make sense despite the cost, and why were the Oak Ridge plants chained together rather than one chosen as the winner?
-3. Why did the Hanford B reactor shut itself down a few hours after starting, why had nobody seen this in earlier reactors, and what about the plant's design let it recover?
-4. Why did plutonium-240 kill the gun-type design for plutonium, and why did the parallel uranium path matter when that happened?
-5. Pick something people call for a 'Manhattan Project' for, and explain using the project's actual ingredients why the template does or does not fit.</description>
-      <itunes:summary>The Manhattan Project as an institution: the two-year drift after the Einstein letter, Groves and the Military Policy Committee, parallel paths and concurrent plant-building as real options, DuPont and the Hanford xenon crisis, the plutonium-240 pivot to implosion, compartmentalization and its limits, and when the 'Manhattan Project for X' template actually fits.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Why did the American uranium effort move so slowly between the Einstein letter and late 1941, and what two changes, one scientific and one institutional, broke the logjam?
-2. Using the logic of options, why did running several enrichment and production methods in parallel make sense despite the cost, and why were the Oak Ridge plants chained together rather than one chosen as the winner?
-3. Why did the Hanford B reactor shut itself down a few hours after starting, why had nobody seen this in earlier reactors, and what about the plant's design let it recover?
-4. Why did plutonium-240 kill the gun-type design for plutonium, and why did the parallel uranium path matter when that happened?
-5. Pick something people call for a 'Manhattan Project' for, and explain using the project's actual ingredients why the template does or does not fit.</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/028-how-the-manhattan-project-was-managed.mp3" length="8465709" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-028-how-the-manhattan-project-was-managed</guid>
-      <pubDate>Sun, 29 Nov 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:23:30</itunes:duration>
-      <itunes:episode>28</itunes:episode>
     </item>
   </channel>
 </rss>

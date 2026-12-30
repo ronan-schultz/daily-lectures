@@ -1303,5 +1303,20 @@
       "A bank holds ten billion dollars of corporate loans and buys credit protection on thirty billion. Which part is a hedge and which part is a bet, and what three questions separate them? Use your answer to explain how the London Whale's portfolio drifted from one into the other.",
       "The stress study found that downgraded corporate bonds got harder to sell after the rule, while costs on ordinary days barely moved. Why would a limit on dealer inventory bite much harder in stress than in calm markets? And how does that same finding support both the rule's defenders and its critics?"
     ]
+  },
+  {
+    "number": 88,
+    "slug": "088-instrumental-variables",
+    "title": "Instrumental variables: finding the one clean wiggle",
+    "series": "morning",
+    "date": "2026-12-30",
+    "summary": "Why a regression on observational data mixes cause with confounding and simultaneity, using a desk measuring its own market impact and a toy butter market. Builds the instrumental variable as a ratio of reduced form to first stage, then shows how weak instruments amplify exclusion leaks and drift back toward the biased answer.",
+    "questions": [
+      "The desk buys ten thousand shares only on days its signal fires, and those days carry five basis points of information. Explain why the regression of returns on trade size overstates impact, and why the size of the overstatement depends on both how much the signal moves the return and how closely the signal travels with trade size.",
+      "In a market where both supply and demand shift from year to year, why does a line drawn through the price and quantity data generally give you neither the demand curve nor the supply curve? What kind of shift do you need in order to trace out demand, and why?",
+      "In the toy butter market, good weather lowered the price by two dollars and raised quantity by four units. Walk through why the ratio of those two changes equals the slope of demand, and explain what would go wrong with that ratio if good weather also made people want more butter directly.",
+      "Why is a coin flip that randomly enlarges some of the desk's orders an ideal instrument for measuring impact? And why might its answer still differ from the impact of a very large block trade?",
+      "Explain why a weak first stage makes an instrumental variable estimate fragile in two separate ways: through a small violation of the exclusion restriction, and through finite-sample drift toward the ordinary regression answer. How does the random-instrument experiment of Bound, Jaeger and Baker illustrate the second?"
+    ]
   }
 ]
