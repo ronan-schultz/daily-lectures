@@ -1,0 +1,177 @@
+Where does the government's money come from? Modern Monetary Theory versus the mainstream.
+
+In March of twenty nineteen, the Booth School at the University of Chicago put a statement to its standing panel of prominent economists. The statement went roughly like this: countries that borrow in their own currency should not worry about government deficits, because they can always create money to pay their debt.
+
+Thirty eight economists answered. Not one agreed. Most of them strongly disagreed.
+
+That looks like a rout. A whole school of thought, Modern Monetary Theory, voted down by the profession in a single afternoon. But here is the twist. The leading Modern Monetary Theory economists said they did not agree with that statement either. Their reply was, more or less: of course deficits can matter. Nobody on our side says otherwise. You just voted against a cartoon.
+
+So who was right? That is the wrong first question. The better first question is: what exactly do the two sides disagree about? Because once you strip away the slogans, the disagreement is much narrower, and much more interesting, than either side's fans usually admit.
+
+This is a politically charged topic, so I will describe how the machinery works and what each side argues, and I will not hand you a verdict. You can make your own.
+
+Here is the roadmap. Three ideas.
+
+First, the plumbing: where government money actually comes from, using a parable about business cards, and a toy economy where we can count every dollar. Here, the two sides mostly agree on the accounting, and it is worth seeing why.
+
+Second, the real constraint. Modern Monetary Theory says the limit on government spending is inflation, not running out of money. We will work through what that means with a toy economy, and see where the mainstream agrees and where it pushes back.
+
+Third, the interest rate. This is the most technical part, and the part I think is least understood. In a modern central banking system, the line between printing money and borrowing has become surprisingly thin. We will see why, and why that makes the fight really a fight about who controls inflation.
+
+Then a recap, and five questions.
+
+Part one. The plumbing.
+
+Start with a parable. Warren Mosler, a bond trader who became the founding figure of Modern Monetary Theory, tells a story about his own kids. Stephanie Kelton retells it in her twenty twenty book, The Deficit Myth.
+
+Mosler offers his children his business cards as payment for chores. A few cards for making the bed, more for washing the car. The kids do nothing. Why would they? The cards are worthless. They are little pieces of paper with their dad's name on them.
+
+Then he changes one rule. If you want to keep living here, with the television and the pool and the rides to the mall, you owe me thirty business cards at the end of every month.
+
+Suddenly the kids are working. The cards have value. And notice what gave them value. Not gold behind them. Not a promise to convert them into anything. A tax. An obligation that can only be paid in one thing, which only the father can issue.
+
+Now notice two more things, because they are the core of the Modern Monetary Theory view.
+
+First, the father does not need the cards back in order to pay for chores. He has an unlimited supply. He can print more business cards whenever he likes. When the kids hand him thirty cards, he does not need them to fund anything. He can throw them away. The tax is not there to raise money. It is there to make people want the money.
+
+Second, the order of events is spending first, taxes second. The kids cannot pay the tax until the father has spent cards into circulation. Where else would they get them?
+
+Here is the claim, then, in plain words. For a government that issues its own currency, like the United States, Japan, or the United Kingdom, taxes do not fund spending in the way they fund a household budget. The government spends by creating money, and taxes delete money.
+
+Now let's make this concrete with actual plumbing, because a parable can hide things.
+
+When the United States Treasury pays a defense contractor a hundred dollars, what happens? The Treasury's account at the Federal Reserve goes down by a hundred. The contractor's bank gets a hundred dollars of new reserves at the Federal Reserve, and the bank credits the contractor's deposit account with a hundred. So the private sector now holds a hundred more dollars of deposits, and the banking system holds a hundred more dollars of reserves.
+
+When you pay a hundred dollars of tax, the exact reverse happens. Your deposit goes down, your bank's reserves go down, and the Treasury's account at the Fed goes up.
+
+So spending adds money to the private sector, and taxes subtract it. It is the same move as a bank loan creating a deposit, from the money creation episode, one level up.
+
+And what about government bonds? When the Treasury sells a bond, a buyer gives up a hundred dollars of deposits, and the bank gives up a hundred of reserves, and in exchange the buyer gets a hundred-dollar Treasury security. Kelton's metaphor is that a bond is just moving money from a checking account at the government to a savings account at the government. The total amount of government-issued financial assets held by the private sector does not change. Only the form does.
+
+Now, the toy economy. This is where the accounting gets strict, and both sides agree on it.
+
+Suppose this year the government spends one hundred into the economy, and collects ninety in taxes. Leave foreigners out for now. The government's deficit is ten. Where did those ten dollars go?
+
+They have to be somewhere. The government put in a hundred and took back ninety. So the private sector, households and firms together, ended the year holding ten more dollars of government-issued assets than it started with, either as money or as bonds.
+
+In other words: the government's deficit is, to the penny, the private sector's surplus. Said a second way: if the government ran a surplus instead, collecting a hundred and ten against spending of a hundred, the private sector would have to end the year ten dollars poorer in financial assets. Somebody has to run the deficit. Add foreigners back and the three sectors' balances, government, private, and rest of the world, must sum to zero. That is the sectoral balances identity.
+
+Mainstream economists agree with every line of this. It is accounting.
+
+So where is the disagreement in part one? It is about what the accounting means, and about the rules.
+
+The rules first. In the United States, the Treasury cannot simply type money into existence. It must have a balance in its account at the Fed before it spends. It gets that balance from taxes and from selling bonds. Since the mid nineteen thirties, the Fed has generally not been allowed to buy bonds directly from the Treasury; it buys them in the open market, from dealers. And Congress sets a debt ceiling.
+
+Modern Monetary Theory economists say all of these are self-imposed rules. Rules the government wrote, and could rewrite. They are not a law of nature, so they cannot be the real constraint.
+
+Mainstream economists reply: yes, they are self-imposed, and that is the point. They are commitment devices, like a recovering spender cutting up a credit card. They exist because history is full of governments that leaned on their central banks to finance spending, with bad results. Saying a rule is self-imposed does not tell you it is a bad rule.
+
+And on the meaning of the accounting, the mainstream adds one more thing. An identity tells you that the numbers must add up. It does not tell you which number moves when something changes. If the government runs a bigger deficit, the identity says the private sector's surplus gets bigger. But it does not say whether that happens because people got richer and saved more, or because prices rose, or because the trade deficit widened. The identity holds no matter what. The economics is in which of those happens.
+
+So the plumbing is mostly agreed. The real question is what happens when the government uses its ability to create money. Which brings us to inflation.
+
+Part two. The real constraint.
+
+If the government can always create money, why not spend ten trillion dollars tomorrow?
+
+Modern Monetary Theory's answer is immediate, and it is the same as the mainstream's: because of inflation. The constraint is not money. It is real resources: workers, machines, materials, energy. Money is a claim on those things. If you create more claims than there are things to claim, prices rise.
+
+Let's build that with a toy. Picture an economy that can produce, at full stretch, one thousand units of goods and services this year. That is its capacity. Right now, households, firms and the government together want to buy nine hundred and fifty. So fifty units of capacity are sitting idle: unemployed workers, empty factory shifts.
+
+Now the government spends an extra fifty, building something. Idle workers and machines get put to work, output rises to a thousand, and prices barely move. Nobody had to give anything up.
+
+Now instead the government spends an extra one hundred and fifty. The first fifty soaks up the idle capacity. The next hundred has nothing left to use. The economy cannot produce one thousand one hundred. So buyers bid against each other for the same thousand units, and prices rise. The extra money buys no extra stuff; it just changes who gets the stuff.
+
+Modern Monetary Theory takes this picture and draws a policy rule from it. Do not ask whether the budget is balanced. Ask whether the economy is at capacity. If it is below capacity, with idle workers, the government should spend more or tax less, and it should not worry about the deficit. If it is above capacity, with rising inflation, the government should spend less or tax more. Taxes, in this view, are the brake. Their job is to pull money out of the private sector so that the private sector cannot bid for resources the government wants to use.
+
+Abba Lerner called this functional finance, back in nineteen forty three.
+
+Here is the catch. And this is where the mainstream pushes hard.
+
+The mainstream also thinks inflation is the constraint, at least for a country that borrows in its own currency. Plenty of mainstream economists will tell you that the United States is not going to be forced into a default on its dollar debt. So what is the fight?
+
+The fight is about who presses the brake, and how fast.
+
+In the mainstream setup, which is how most rich countries run today, the brake is the central bank's interest rate. When the economy runs hot, an independent central bank raises rates. It can be done in an afternoon, reversed at the next meeting, and the people deciding do not face an election.
+
+In the Modern Monetary Theory setup, the main brake is fiscal: raise taxes or cut spending. Think about what that requires. A bill has to be drafted, pass both houses of Congress, and be signed. And the people voting on it face voters who hate tax increases, especially when prices are already rising.
+
+Said a second way: the two sides agree there is a speed limit. They disagree about whether to give the brake pedal to a technical agency or to the legislature. Modern Monetary Theory economists argue that fiscal brakes can be built in ahead of time, through automatic stabilizers, taxes and benefits that change by themselves as the economy moves, and that fiscal policy is more powerful and more targeted than an interest rate. Critics argue that in practice, discretionary fiscal tightening is slow and politically rare, so a system that depends on it will tend to run too hot.
+
+And both sides share a measurement problem. In the toy, capacity was exactly one thousand. In real life nobody knows that number, and you mostly find out you passed it after the fact, when inflation shows up.
+
+And now the one real-world episode both sides argue about: twenty twenty one and twenty twenty two.
+
+In early twenty twenty one, the United States passed a one point nine trillion dollar relief package on top of earlier pandemic spending. In February of that year, Larry Summers, a former Treasury Secretary and a mainstream Keynesian, wrote that the package was much bigger than the gap it was meant to fill, and warned it could set off inflation. Inflation did rise, with consumer price inflation peaking at about nine percent in June of twenty twenty two.
+
+How does each side read that?
+
+The mainstream critics' reading: this was the toy economy's second case. Spending far beyond the shortfall in demand, money chasing goods the economy could not produce, so prices rose. And the brake came from the central bank, raising rates fast, not from Congress raising taxes.
+
+The Modern Monetary Theory reading: much of the inflation came from supply, not demand. Shipping snarls, factory closures, a shift from services to goods, and then an energy shock after Russia invaded Ukraine. Inflation also rose in countries that spent far less. And they point out that inflation came down while unemployment stayed low, which they take as a sign the economy was not as badly overheated as the critics claimed.
+
+Most careful studies find a mix of both, and the split depends on the method. The episode did not settle the argument.
+
+So part two's lesson: the two sides agree that inflation is the real limit. They disagree about how well we can see the limit, and who should hit the brake when we get close.
+
+Part three. The interest rate, and why printing and borrowing have nearly merged.
+
+Here is a question that sounds simple. If the government can create money, why does it borrow at all? Why pay interest to bondholders when you could just create the money and pay nothing?
+
+The intuitive answer is: because creating money is inflationary, and borrowing is not. Borrowing takes money out of the private sector and gives back a bond, so it does not add spending power.
+
+Let's test that intuition against how the system actually works today.
+
+Recall the episode on how the Fed sets rates. Since two thousand eight, the United States has run what is called a floor system. Banks hold a large quantity of reserves at the Fed, and the Fed pays interest on those reserves, the interest rate on reserve balances. The Fed controls short-term interest rates by setting that rate. If the Fed pays banks, say, four percent on reserves, no bank will lend overnight for much less than four percent, because it can earn four percent risk-free by leaving money at the Fed.
+
+Now think about what that means for "just printing money."
+
+Suppose the government wants to spend a hundred dollars more than it taxes. Option one: it sells a hundred dollars of three-month Treasury bills, paying, say, four percent. Option two: it does not sell any bonds, and the spending simply shows up as a hundred dollars of extra reserves in the banking system. That is what people usually mean by printing.
+
+In option one, the government pays four dollars a year in interest to bill holders.
+
+In option two, there are a hundred dollars more reserves, and the Fed pays four percent on reserves. So the consolidated government, Treasury and Fed together, pays four dollars a year in interest to banks.
+
+Same cost. Same interest rate. The "printed" money is not free. In a floor system, a reserve is simply a government liability with a maturity of one night that pays interest. A Treasury bill is a government liability with a maturity of three months that pays interest. The difference between printing and borrowing has shrunk to a difference in maturity.
+
+Said a second way: in the old days, before the Fed paid interest on reserves, printing really was different. Extra reserves earned nothing, so banks would try to get rid of them by lending, pushing short-term rates toward zero. That is why printing was loosening. Today, the Fed can create a huge quantity of reserves and still hold rates at whatever level it wants by paying interest on them. Quantity and price have been separated.
+
+Modern Monetary Theory economists actually like this point, and they push it further. They say: the government does not need bond markets to fund itself; the interest rate is a policy choice, not a market verdict. So choose a low one. Many of them propose keeping the overnight rate permanently at or near zero, and letting fiscal policy, taxes and spending, do all the work of managing demand.
+
+Now connect this to the debt arithmetic from the sovereign debt episode. The change in the debt ratio is roughly the interest rate minus the growth rate, times the debt ratio, minus the primary surplus. Let's put numbers on it. Debt equal to one hundred percent of the economy. Growth of four percent a year, counting inflation. If the interest rate is pinned at zero, the interest-minus-growth term is negative four percent times one hundred percent of the economy. That means the government can run a primary deficit of up to four percent of the economy every year, and the debt ratio still does not rise. The debt problem, in that world, mostly disappears.
+
+Now move the interest rate to five percent. Interest minus growth is plus one. On debt of a hundred percent of the economy, the debt ratio now drifts up by one percent of the economy each year, unless the government runs a primary surplus to offset it. And the interest bill, once the debt rolls over at the new rate, is five percent of the economy, every year. For scale, that is more than the United States spends on its military, which runs around three percent of the economy.
+
+Here is the catch, and it is the heart of the mainstream objection.
+
+If the central bank holds the rate at zero forever, then the central bank has given up its brake. Inflation control now sits entirely with fiscal policy, which brings us right back to part two: will the legislature raise taxes when it needs to? The mainstream worry has a name, fiscal dominance. It is the situation where the central bank cannot raise rates to fight inflation, because the interest bill on the government's debt would become unbearable. Then inflation is controlled by nobody. And if people expect the central bank not to fight, they build higher inflation into wages and prices.
+
+The Modern Monetary Theory reply has two parts. First, a government with its own currency can always pay the interest bill in a mechanical sense, so "unbearable" really means "inflationary," and the remedy is fiscal. Second, they argue rate hikes are a blunter brake than the mainstream thinks: they work partly by causing unemployment, and when debt is large, the extra interest paid to bondholders may even add to demand.
+
+And both sides point at Japan. Japan has government debt well over twice the size of its economy, and for decades had near-zero interest rates and almost no inflation. Modern Monetary Theory economists say: look, a huge deficit-financed government, no crisis, no runaway inflation. Mainstream economists say Japan fits the conventional story too: a weak-demand trap with private saving piling up, from the lost decades episode. That tells you about weak demand, not about an economy already at capacity.
+
+So part three's lesson: in a floor system, printing and borrowing are close cousins, both are interest-bearing government debt. The real choice is not how to fund spending. It is who sets the interest rate, and whether the central bank keeps the freedom to raise it.
+
+Let's recap.
+
+Part one, the plumbing. For a currency issuer, spending adds money and taxes remove it, and taxes give the currency value, as with Mosler's business cards. A government deficit is, by accounting, a private surplus. Both sides agree on that. They disagree about whether the self-imposed rules are pointless or useful commitments, and the mainstream adds that an identity does not say which number moves.
+
+Part two, the real constraint. Both sides say the limit is inflation, not money. Spending into idle capacity raises output; spending past it raises prices. Modern Monetary Theory wants taxes as the brake; the mainstream wants the central bank's rate, because it is faster and insulated from elections. Twenty twenty one and twenty two did not settle it.
+
+Part three, the interest rate. When the Fed pays interest on reserves, created money is just overnight government debt, costing the same as a bill. So the real choice is the rate. Pin it at zero, and the debt arithmetic is easy, but the central bank loses its brake. Keep it free, and higher rates raise the interest bill. The mainstream fears fiscal dominance; Modern Monetary Theory says rate hikes are a blunt tool anyway.
+
+And remember where we started: the Booth panel voted against a statement neither side really holds. The honest version of the debate is not "deficits matter" versus "deficits don't matter." It is: how well can we see the inflation limit, and who should we trust to stop when we reach it?
+
+Now, five questions. Pause after each one and answer out loud before moving on.
+
+Question one. In Mosler's business card story, the cards had no value until he imposed a monthly requirement. Explain why that requirement gives the cards value, and why, in this view, the government must spend before it can collect taxes.
+
+Question two. The government spends one hundred and taxes ninety, with no foreign sector. Explain why the private sector must end the year holding ten more dollars of government-issued assets, and then explain why a mainstream economist would say this identity, on its own, does not tell you whether a bigger deficit makes people better off.
+
+Question three. Both sides say inflation, not running out of money, is the real limit on spending. Using the toy economy with capacity of one thousand, explain why an extra fifty and an extra one hundred and fifty of government spending have such different effects, and then explain what the two sides actually disagree about once they agree on that.
+
+Question four. In a floor system where the Fed pays four percent on reserves, explain why financing a deficit by creating reserves costs the government about the same as selling Treasury bills. What changed, compared with the days before the Fed paid interest on reserves?
+
+Question five. Modern Monetary Theory economists often favor holding the policy rate near zero permanently. Using the debt arithmetic of interest rate minus growth rate, explain why that makes the debt problem easier, and then explain the mainstream's fiscal dominance objection: what control does the economy lose?
+
+That's the episode. Answer those, and send them over.

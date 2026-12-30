@@ -1318,5 +1318,20 @@
       "Why is a coin flip that randomly enlarges some of the desk's orders an ideal instrument for measuring impact? And why might its answer still differ from the impact of a very large block trade?",
       "Explain why a weak first stage makes an instrumental variable estimate fragile in two separate ways: through a small violation of the exclusion restriction, and through finite-sample drift toward the ordinary regression answer. How does the random-instrument experiment of Bound, Jaeger and Baker illustrate the second?"
     ]
+  },
+  {
+    "number": 89,
+    "slug": "089-mmt-vs-mainstream",
+    "title": "Where does the government's money come from? Modern Monetary Theory versus the mainstream",
+    "series": "afternoon",
+    "date": "2026-12-30",
+    "summary": "What MMT and mainstream economists actually disagree about once the slogans are stripped away: the plumbing of government spending and taxes (mostly agreed), inflation as the real constraint and who should press the brake, and why paying interest on reserves has nearly erased the line between printing and borrowing.",
+    "questions": [
+      "In Mosler's business card story, the cards had no value until he imposed a monthly requirement. Explain why that requirement gives the cards value, and why, in this view, the government must spend before it can collect taxes.",
+      "The government spends one hundred and taxes ninety, with no foreign sector. Explain why the private sector must end the year holding ten more dollars of government-issued assets, and why a mainstream economist would say this identity, on its own, does not tell you whether a bigger deficit makes people better off.",
+      "Both sides say inflation, not running out of money, is the real limit on spending. Using the toy economy with capacity of one thousand, explain why an extra fifty and an extra one hundred and fifty of government spending have such different effects, and then explain what the two sides actually disagree about once they agree on that.",
+      "In a floor system where the Fed pays four percent on reserves, explain why financing a deficit by creating reserves costs the government about the same as selling Treasury bills. What changed compared with the days before the Fed paid interest on reserves?",
+      "Modern Monetary Theory economists often favor holding the policy rate near zero permanently. Using the debt arithmetic of interest rate minus growth rate, explain why that makes the debt problem easier, and then explain the mainstream's fiscal dominance objection: what control does the economy lose?"
+    ]
   }
 ]

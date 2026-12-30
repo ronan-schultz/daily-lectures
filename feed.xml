@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 089. Where does the government's money come from? Modern Monetary Theory versus the mainstream</title>
+      <description>What MMT and mainstream economists actually disagree about once the slogans are stripped away: the plumbing of government spending and taxes (mostly agreed), inflation as the real constraint and who should press the brake, and why paying interest on reserves has nearly erased the line between printing and borrowing.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In Mosler's business card story, the cards had no value until he imposed a monthly requirement. Explain why that requirement gives the cards value, and why, in this view, the government must spend before it can collect taxes.
+2. The government spends one hundred and taxes ninety, with no foreign sector. Explain why the private sector must end the year holding ten more dollars of government-issued assets, and why a mainstream economist would say this identity, on its own, does not tell you whether a bigger deficit makes people better off.
+3. Both sides say inflation, not running out of money, is the real limit on spending. Using the toy economy with capacity of one thousand, explain why an extra fifty and an extra one hundred and fifty of government spending have such different effects, and then explain what the two sides actually disagree about once they agree on that.
+4. In a floor system where the Fed pays four percent on reserves, explain why financing a deficit by creating reserves costs the government about the same as selling Treasury bills. What changed compared with the days before the Fed paid interest on reserves?
+5. Modern Monetary Theory economists often favor holding the policy rate near zero permanently. Using the debt arithmetic of interest rate minus growth rate, explain why that makes the debt problem easier, and then explain the mainstream's fiscal dominance objection: what control does the economy lose?</description>
+      <itunes:summary>What MMT and mainstream economists actually disagree about once the slogans are stripped away: the plumbing of government spending and taxes (mostly agreed), inflation as the real constraint and who should press the brake, and why paying interest on reserves has nearly erased the line between printing and borrowing.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In Mosler's business card story, the cards had no value until he imposed a monthly requirement. Explain why that requirement gives the cards value, and why, in this view, the government must spend before it can collect taxes.
+2. The government spends one hundred and taxes ninety, with no foreign sector. Explain why the private sector must end the year holding ten more dollars of government-issued assets, and why a mainstream economist would say this identity, on its own, does not tell you whether a bigger deficit makes people better off.
+3. Both sides say inflation, not running out of money, is the real limit on spending. Using the toy economy with capacity of one thousand, explain why an extra fifty and an extra one hundred and fifty of government spending have such different effects, and then explain what the two sides actually disagree about once they agree on that.
+4. In a floor system where the Fed pays four percent on reserves, explain why financing a deficit by creating reserves costs the government about the same as selling Treasury bills. What changed compared with the days before the Fed paid interest on reserves?
+5. Modern Monetary Theory economists often favor holding the policy rate near zero permanently. Using the debt arithmetic of interest rate minus growth rate, explain why that makes the debt problem easier, and then explain the mainstream's fiscal dominance objection: what control does the economy lose?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/089-mmt-vs-mainstream.mp3" length="7704813" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-089-mmt-vs-mainstream</guid>
+      <pubDate>Wed, 30 Dec 2026 14:00:00 +0000</pubDate>
+      <itunes:duration>00:21:24</itunes:duration>
+      <itunes:episode>89</itunes:episode>
+    </item>
+    <item>
       <title>AM 088. Instrumental variables: finding the one clean wiggle</title>
       <description>Why a regression on observational data mixes cause with confounding and simultaneity, using a desk measuring its own market impact and a toy butter market. Builds the instrumental variable as a ratio of reduced form to first stage, then shows how weak instruments amplify exclusion leaks and drift back toward the biased answer.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Mon, 30 Nov 2026 14:00:00 +0000</pubDate>
       <itunes:duration>00:21:12</itunes:duration>
       <itunes:episode>30</itunes:episode>
-    </item>
-    <item>
-      <title>AM 029. Fusion confinement and the Lawson criterion</title>
-      <description>Deriving the Lawson criterion and triple product from a heating-versus-loss balance, then using it to explain tokamaks and stellarators, high-field magnets, laser-driven inertial fusion at NIF, and the neutron, tritium and engineering-gain problems between a burning plasma and a power plant. Opens with a callback on the GPS eccentricity correction.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In the derivation of the Lawson criterion, why does the condition end up on the product of density and confinement time, rather than on either one alone? Explain it from how heating and losses each scale with density.
-2. Why does a purely toroidal magnetic field fail to confine a plasma, and how does twisting the field lines, in either a tokamak or a stellarator, fix the problem?
-3. Fusion power density in a magnetic machine rises with the fourth power of the magnetic field strength, at a fixed ratio of plasma pressure to magnetic pressure. Why, and what does that mean for the size of a device built with high-temperature superconducting magnets?
-4. In inertial fusion, why does the criterion become a condition on areal density, mass density times radius, and why does that make extreme compression essential rather than merely helpful?
-5. NIF produced more fusion energy than the laser energy hitting the target, yet the facility consumed vastly more energy than it produced. Explain the difference between those two kinds of gain, and name the other obstacles, besides gain, between a burning plasma and a working power plant.</description>
-      <itunes:summary>Deriving the Lawson criterion and triple product from a heating-versus-loss balance, then using it to explain tokamaks and stellarators, high-field magnets, laser-driven inertial fusion at NIF, and the neutron, tritium and engineering-gain problems between a burning plasma and a power plant. Opens with a callback on the GPS eccentricity correction.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In the derivation of the Lawson criterion, why does the condition end up on the product of density and confinement time, rather than on either one alone? Explain it from how heating and losses each scale with density.
-2. Why does a purely toroidal magnetic field fail to confine a plasma, and how does twisting the field lines, in either a tokamak or a stellarator, fix the problem?
-3. Fusion power density in a magnetic machine rises with the fourth power of the magnetic field strength, at a fixed ratio of plasma pressure to magnetic pressure. Why, and what does that mean for the size of a device built with high-temperature superconducting magnets?
-4. In inertial fusion, why does the criterion become a condition on areal density, mass density times radius, and why does that make extreme compression essential rather than merely helpful?
-5. NIF produced more fusion energy than the laser energy hitting the target, yet the facility consumed vastly more energy than it produced. Explain the difference between those two kinds of gain, and name the other obstacles, besides gain, between a burning plasma and a working power plant.</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/029-fusion-confinement-and-the-lawson-criterion.mp3" length="8417181" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-029-fusion-confinement-and-the-lawson-criterion</guid>
-      <pubDate>Mon, 30 Nov 2026 09:00:00 +0000</pubDate>
-      <itunes:duration>00:23:22</itunes:duration>
-      <itunes:episode>29</itunes:episode>
     </item>
   </channel>
 </rss>
