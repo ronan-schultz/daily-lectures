@@ -1,0 +1,123 @@
+At about a quarter to three in the afternoon, Eastern time, on Thursday, May sixth, twenty ten, shares of Accenture, the big consulting firm, traded at one cent. Not one dollar. One cent. A few minutes earlier they had been around forty dollars. At the same moment, a handful of other stocks printed trades at a hundred thousand dollars a share. The Dow Jones average, already down a few percent on bad news out of Europe, fell another five or six percent in a matter of minutes, roughly a trillion dollars of market value gone. And then, within about twenty minutes, most of it came back.
+
+Nothing about the world had changed in those twenty minutes. No company announced anything. No war began. So what happened?
+
+This is the Flash Crash. The popular version you may have heard is one of three stories. A trader fat-fingered an order. Or high-frequency traders caused it. Or a lone trader in his bedroom in West London caused it. Each of those has a grain of truth, and each one, told alone, is wrong. The real story is more interesting, and it teaches you something that matters every single day the market is open: volume is not liquidity, and liquidity is a promise made by people who are allowed to break it.
+
+Here is the plan. In part one, we will build the core mechanism in a single market, the S and P five hundred futures contract in Chicago: a seller who doesn't care about price meets market makers who can only hold so much, and they pass the risk back and forth until the price gives way. In part two, we will follow that shock from Chicago into the stock market in New York, and see how a futures sell-off ended with a stock trading at a penny. In part three, we will look at the repairs: why simply pausing the market works, the rules that exist now because of that afternoon, and the honest debate about whether those rules help.
+
+Part one. The seller, the middlemen, and the hot potato.
+
+Start with what a market maker actually does, because everything follows from it. A market maker stands ready to buy from anyone who wants to sell, and to sell to anyone who wants to buy. It posts a bid a little below its estimate of fair value, and an offer a little above. If fair value is a hundred dollars, it might bid ninety-nine ninety-five and offer a hundred dollars and five cents. When an ordinary seller hits the bid and an ordinary buyer lifts the offer, the market maker has bought low and sold high, and it keeps ten cents.
+
+Notice what the market maker is not doing. It is not betting on direction. Its business model is to be flat, to have as close to zero inventory as possible, and to earn the spread on lots of small round trips. Inventory is the enemy. Every share it holds is a share whose price can move against it.
+
+So every market maker has an inventory limit. Maybe it's written in a risk system, maybe it's in a trader's head, but it exists. Past some position, the market maker stops buying and starts trying to get rid of what it has.
+
+Now, let me add a second worry, the one that matters most in a crash. When you post a bid, you are giving the whole world a free option. Anyone may sell to you at ninety-nine ninety-five, at any moment, and you don't get to choose who. Most sellers are ordinary people rebalancing, and they don't know anything special. But some sellers know the price is about to drop. Maybe they've seen something you haven't. Maybe they're just faster.
+
+Let's put numbers on it. Say ordinary sellers earn you a nickel each, the half spread. Say an informed seller, one who knows the price is about to fall by a dollar, costs you ninety-five cents, because you bought at ninety-nine ninety-five something that will soon be worth ninety-nine. How many informed sellers can you tolerate? You break even when one informed seller is offset by nineteen ordinary ones. So if more than about one seller in twenty is informed, quoting that tight spread loses money.
+
+In a calm market, that fraction is small, and spreads are tight. In a fast-falling market, two things happen at once. The fraction of people who know something seems to rise, and you can't tell who they are. And your own information gets stale faster, because the price moves before you can update your quotes. Both push the market maker the same way: widen the spread, shrink the size, or leave.
+
+Hold that thought. Here is the seller.
+
+On that Thursday, a large mutual fund company, identified in press reports as Waddell and Reed, decided to hedge a big stock portfolio by selling S and P five hundred futures, the contract traders call the E-mini. The amount was seventy-five thousand contracts, about four billion dollars' worth. That is large but not crazy. The E-mini traded millions of contracts that day.
+
+What mattered was how the order was executed. The fund used an algorithm told to sell at a rate of nine percent of the volume traded in the previous minute. It was given no price limit and no time limit. Just: keep your selling at nine percent of what everyone else is doing.
+
+That sounds sensible. Volume-targeting is a common way to avoid pushing the price too hard. The idea is that if the market is busy, you can sell more without anyone noticing, and if it's quiet, you slow down.
+
+Here is the catch. That rule assumes volume measures how much other people want to trade. On May sixth, volume stopped meaning that.
+
+Let's build it with small numbers. Suppose in a normal minute ten thousand contracts change hands. Nine percent is nine hundred, so the algorithm sells nine hundred. The buyers, at first, are the fast market makers. They absorb the selling. But they don't want to hold it. Each one has an inventory limit. So as soon as one has bought more than it likes, it sells to another market maker. That one, now over its limit, sells to a third. And so on.
+
+Say three thousand contracts of inventory are being passed around like this. If each contract changes hands ten times in a minute, that's thirty thousand contracts of volume. Real new buying, money that actually wants to hold the risk, might be only a few hundred contracts. But the tape shows thirty thousand.
+
+And what does the algorithm see? It sees thirty thousand. Nine percent of that is twenty-seven hundred. So it triples its selling, into a market where the real appetite to buy hasn't grown at all.
+
+That is the feedback loop. The middlemen's passing back and forth inflates the volume. The volume tells the algorithm the market is deep. The algorithm sells harder. The harder selling pushes market makers over their limits faster, and they pass the risk around even more.
+
+The joint report by the Securities and Exchange Commission and the Commodity Futures Trading Commission, published that September, called this "hot potato" trading. They counted it. In one fourteen-second stretch just before the bottom, high-frequency traders traded more than twenty-seven thousand E-mini contracts, almost half of all volume, while their net buying over that stretch was only about two hundred contracts. Huge volume, almost no one actually taking on risk. Meanwhile, the resting buy orders in the E-mini order book had shrunk to under one percent of their level that morning.
+
+So let me restate the idea a second way, because it's the core of the episode. Liquidity is the capacity of the market to absorb a trade without the price moving much. It lives in the inventory capacity and risk appetite of whoever is willing to take the other side and hold it. Volume is just a count of trades. Normally the two move together, so people use one as a proxy for the other. In a crisis they come apart, and a rule that treats volume as liquidity will sell hardest exactly when the market can take it least.
+
+Now, the honest part. Was the fund's algorithm the cause? The regulators' report treated it as the trigger in an already nervous market. The exchange, CME Group, pushed back hard. It pointed out that seventy-five thousand contracts was only about one percent of the day's E-mini volume, that the orders went in as many small pieces, and that during the steepest part of the fall, this seller was under five percent of sales. Academic work since then has mostly landed in the middle. A widely cited study by Andrei Kirilenko and coauthors, using the regulators' trade-level data, found that high-frequency traders did not trigger the crash, but that their behavior, trading rapidly with one another and then pulling back, made it worse.
+
+I think the fairest version is this: a big, price-blind seller was the push, a fragile liquidity setup was the cliff, and neither alone explains the fall.
+
+And the trader in his bedroom? In twenty fifteen, United States authorities charged a London futures trader named Navinder Sarao with spoofing, placing large sell orders in the E-mini that he did not intend to have filled, to make the book look heavier on the sell side, and cancelling them before they executed. The regulators said he had been doing this for more than two hours that afternoon, putting close to two hundred million dollars of fake selling pressure on the book. He pleaded guilty in twenty sixteen, and in twenty twenty was sentenced to a year of home confinement. Did he cause the crash? That remains genuinely disputed. His program was reportedly switched off before the worst minutes. The most defensible claim is the one the prosecutors made, that he contributed to an imbalance, not that he alone flipped the market over.
+
+Part two. From Chicago to a penny.
+
+The E-mini is a futures contract in Chicago. Accenture is a stock in New York. How does one drag down the other?
+
+Through arbitrage. The E-mini, the big S and P five hundred exchange-traded fund called SPY, and the five hundred underlying stocks all represent essentially the same thing. If the futures price drops below the value of the stocks, an arbitrageur buys the cheap futures and sells the relatively expensive stocks or the ETF. That trade is what keeps them tied together. So when the E-mini fell, arbitrageurs bought futures and sold stocks, and the selling pressure jumped from Chicago into every listed stock at once. Arbitrage doesn't absorb a shock. It spreads it.
+
+Now we are in the stock market, and here the story gets messier, because the US stock market is not one market. It's more than a dozen exchanges plus many off-exchange venues, all trading the same stocks, linked by routing rules and data feeds. In normal times, market makers on all of them post quotes, and an order that arrives anywhere finds a price close to everyone else's.
+
+That afternoon, many of those market makers did what the free-option logic from part one predicts. Prices were moving violently. Some firms saw their data feeds lagging, or saw prices they didn't trust, and their risk systems paused them. The regulators' report describes many market makers widening their quotes, cutting their size, or withdrawing completely, with some staying out for seconds and others for much longer. Many brokers who normally fill customer orders internally also stopped doing that and sent their orders straight to the exchanges, so the flow hitting the public order books got bigger at exactly the moment the books got thinner.
+
+Here is the second piece of the puzzle, and it explains the penny. In twenty ten, many market makers had an obligation to keep a quote posted at all times. But there was no rule about how close to the real price that quote had to be. So when a market maker didn't actually want to trade, it would keep a placeholder quote: a bid at one cent and an offer at a hundred thousand dollars. These were called stub quotes. They existed only to tick a compliance box. Nobody imagined they would ever be hit.
+
+Let's build an order book with small numbers. Take a stock trading at forty dollars. Normally the buy side of the book looks like this: five hundred shares bid at thirty-nine ninety-nine, a few hundred more at thirty-nine ninety-five, a few hundred at thirty-nine ninety, and on down for many levels. Now the real market makers pull out. What's left? Maybe a few hundred shares bid at thirty-nine ninety-nine, a couple hundred at thirty-nine fifty. Below that, empty. And far, far below, a stub bid at one cent.
+
+Now a market order to sell two thousand shares arrives. A market order says: sell now, at whatever price there is. It takes the few hundred at thirty-nine ninety-nine, the couple hundred at thirty-nine fifty, and then the next bid is one cent. The rest fills at a penny. That's not a judgment about Accenture. That's just what a market order does when the book is empty.
+
+And there was a multiplier. Many investors had stop-loss orders: if the price falls to thirty-six, sell. A stop-loss is a market order that wakes up when its trigger is crossed. So each print lower woke up more stop orders, which hit an even thinner book, which printed lower still, which woke up more. Every investor who placed a stop to protect themselves was, in that moment, adding to the cascade.
+
+Exchange-traded funds were hit especially hard. The regulators found that ETFs were disproportionately represented among the trades that went haywire. That makes sense with what we've built. An ETF market maker prices the fund off its underlying stocks. If the prices of those stocks are themselves jumping around or look unreliable, the ETF market maker can't value what it's quoting, so it steps back, and the ETF's book empties out too.
+
+Let me pause on the scale, because it's easy to exaggerate. The regulators found more than twenty thousand trades, across more than three hundred securities, that executed sixty percent or more away from where those securities stood at two forty. Those were cancelled afterward by the exchanges. But more than ninety-eight percent of the shares traded that day traded within ten percent of their two forty value. So the penny trades were the tail. The broad market really did fall about nine percent at the bottom and really did bounce back, and the absurd prints happened where specific books went fully empty.
+
+Let me say this part a second way. In part one, liquidity vanished because the people providing it hit their inventory limits and their information got stale. In part two, the same thing happened in hundreds of separate order books at once, and two pieces of plumbing, placeholder quotes and orders that say "any price," turned an empty book into a catastrophic price. The market didn't decide Accenture was worth a cent. There was simply nobody there.
+
+Part three. Why pausing works, and the rules that came out of it.
+
+Watch what actually stopped the crash. At two forty-five and twenty-eight seconds, the exchange's automatic protection in Chicago, a feature called Stop Logic, kicked in on the E-mini. It halted trading for five seconds. Five. When trading resumed, prices stabilized, and then began to recover.
+
+Why would five seconds matter? Here's the intuition. In a crash, the problem isn't that nobody in the world will buy at these prices. Plenty of people would buy the S and P five hundred at a nine percent discount. Value funds, pension managers, anyone with cash. The problem is timing. Those buyers are slow. They need to see the price, check that it's real, check their own risk, and send an order. The forced sellers, the stop orders and price-blind algorithms, are instant. A crash happens when instant sellers outrun slow buyers.
+
+A pause changes the race. For a few seconds, nobody can sell. Fast market makers get to recheck their data and their positions. Slower buyers see the low price and get their orders into the book. When trading resumes, the book has refilled. So a pause isn't hiding information. It's buying time for the patient money to show up.
+
+Let's restate it with numbers. Say the selling arrives at a thousand contracts a second and new buying interest arrives at a hundred a second. While trading continues, the book drains fast, and price must fall until it reaches some resting buyers far below. Now stop the clock for a few seconds. Selling is frozen, but buy orders keep queuing up at about a hundred a second. Restart, and the first wave of sellers meets a wall that wasn't there before.
+
+The rules written after May sixth mostly apply this same idea, plus a fix for the penny.
+
+The penny fix first. In December twenty ten, new rules took effect requiring market makers to keep their quotes within a band around the real best price, eight percent for big stocks during most of the day, wider for smaller stocks and near the open and close. Stub quotes at one cent were effectively banned. Exchanges also tightened their rules on cancelling clearly erroneous trades, so traders know in advance which trades will stand.
+
+Second, the pause idea, applied to every big stock. The current version is called limit up, limit down. For a large stock, there's a price band around its average price over the last five minutes, five percent either way during most of the day. Trades outside the band are not allowed. If the stock sits pinned at the edge of its band for fifteen seconds, trading in it pauses for five minutes. This was phased in during twenty twelve and twenty thirteen, and later made permanent.
+
+Third, market-wide circuit breakers were redesigned. Today, if the S and P five hundred falls seven percent from the prior close, the whole market halts for fifteen minutes. Thirteen percent, another fifteen-minute halt. Twenty percent, trading stops for the day. The earlier version, based on the Dow at ten percent, didn't even trigger on May sixth. The new ones did trigger, four times, in March twenty twenty, as COVID hit.
+
+So do these rules work? Here, it's honest to show both sides.
+
+The case for them is the logic we just built. Pauses give slow buyers time, band rules stop prints at absurd prices, and in the years since twenty ten, the US has not had another twenty-minute crash where blue-chip stocks print at a penny.
+
+The case against them has real substance too. First, there's what traders call the magnet effect. If everyone knows trading will halt at a certain price, then as the price approaches it, people rush to sell before the door shuts, pulling the price toward the line. Researchers have looked for this, and the evidence is mixed. Second, pausing pieces of a linked system can break the links. On August twenty-fourth, twenty fifteen, a violent open triggered over a thousand individual trading pauses, most of them in ETFs. With some stocks paused and others trading, ETF market makers couldn't hedge or value their funds, and some ETFs traded at steep discounts to what they held. The pause that protects one stock can blind the people pricing everything built on top of it.
+
+And there's the deeper debate, the one about market makers. Today's fast market makers have no obligation to stay when things get bad. In calm markets they provide very tight spreads and lots of depth. Their critics call them fair-weather friends: liquidity that is there when you don't need it and gone when you do. Some people argue for rules that require market makers to stay in the market in stress. Their defenders answer with the arithmetic from part one. If you force a market maker to keep giving away a free option exactly when that option is most valuable to informed traders, you make market making a losing business in bad times, and firms respond by quoting less, or not at all, in good times too. The obligation that sounds protective may just make the spread wider every day. Both arguments use the same economics. They differ on which cost is bigger.
+
+Let me recap.
+
+First idea: a market maker is a business that wants to be flat, has inventory limits, and is giving out free options with every quote. When prices move fast, those options get expensive and the market maker pulls back. On May sixth, a large seller using a volume-based rule met inventory-limited middlemen who passed the risk back and forth, a hot potato. That passing inflated volume, the algorithm read the volume as depth, and it sold harder. Volume is not liquidity.
+
+Second idea: arbitrage carried the shock from Chicago futures into New York stocks and ETFs. There, market makers withdrew, books went empty, and two pieces of plumbing, stub quotes and market orders, turned an empty book into trades at a penny. Stop-loss orders amplified the cascade. The extreme prints were the tail, not the whole market.
+
+Third idea: what stopped the crash was a five-second pause, and the reason it works is that fast forced sellers outrun slow patient buyers, and a pause lets the patient money arrive. The post-twenty-ten rules, quote bands, limit up limit down, and market-wide circuit breakers, build on that, and the debate about them centers on magnet effects, broken links in a fragmented market, and whether market makers can be forced to stay.
+
+And the causation story: a big price-blind seller, an already nervous market, fast middlemen who traded with each other and then stepped away, and a spoofer whose contribution is still argued about. No single villain.
+
+Now the quiz. Five questions. Pause the episode after each one if you like.
+
+Question one. The fund's algorithm was told to sell nine percent of the previous minute's volume. Explain why hot potato trading among market makers caused that rule to sell faster precisely when the market could absorb less.
+
+Question two. A market maker posts a bid five cents below fair value. Why does a fast-moving market make that bid more dangerous to keep posting, even if the market maker has no position yet? Use the idea of a free option in your answer.
+
+Question three. The crash started in an S and P five hundred futures contract in Chicago. What mechanism carried the selling into individual stocks in New York, and why does that mechanism spread a shock rather than absorb it?
+
+Question four. Walk through how a stock normally trading at forty dollars ended up with trades at one cent. What role did stub quotes, market orders, and stop-loss orders each play?
+
+Question five. Why did a five-second pause in the E-mini help stop the fall, when nothing about the world changed during those five seconds? And give one reason a critic might argue that trading pauses can make things worse.
+
+That's the episode. Send me your answers when you're ready.

@@ -1348,5 +1348,20 @@
       "Why does a Hawkes process produce trade counts with much more variance than a Poisson process with the same average rate? Answer in terms of what is actually being counted.",
       "A market has no self-excitation at all, but its outside activity is much higher at the open than at lunch. Why would a Hawkes model with a constant background still report a positive branching ratio, and how does this help explain why two careful teams got such different branching ratios for the same futures contract?"
     ]
+  },
+  {
+    "number": 91,
+    "slug": "091-flash-crash",
+    "title": "The Flash Crash: when volume stopped meaning liquidity",
+    "series": "afternoon",
+    "date": "2026-12-31",
+    "summary": "How a price-blind futures sell program met inventory-limited market makers on May 6, 2010, why their hot-potato trading looked like depth, how the shock reached stocks and printed trades at a penny, and why a five-second pause helped stop it, plus the debate over the circuit-breaker rules that followed.",
+    "questions": [
+      "The fund's algorithm was told to sell nine percent of the previous minute's volume. Explain why hot potato trading among market makers caused that rule to sell faster precisely when the market could absorb less.",
+      "A market maker posts a bid five cents below fair value. Why does a fast-moving market make that bid more dangerous to keep posting, even if the market maker has no position yet? Use the idea of a free option in your answer.",
+      "The crash started in an S&P 500 futures contract in Chicago. What mechanism carried the selling into individual stocks in New York, and why does that mechanism spread a shock rather than absorb it?",
+      "Walk through how a stock normally trading at forty dollars ended up with trades at one cent. What role did stub quotes, market orders, and stop-loss orders each play?",
+      "Why did a five-second pause in the E-mini help stop the fall, when nothing about the world changed during those five seconds? And give one reason a critic might argue that trading pauses can make things worse."
+    ]
   }
 ]
