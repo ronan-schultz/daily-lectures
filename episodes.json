@@ -1333,5 +1333,20 @@
       "In a floor system where the Fed pays four percent on reserves, explain why financing a deficit by creating reserves costs the government about the same as selling Treasury bills. What changed compared with the days before the Fed paid interest on reserves?",
       "Modern Monetary Theory economists often favor holding the policy rate near zero permanently. Using the debt arithmetic of interest rate minus growth rate, explain why that makes the debt problem easier, and then explain the mainstream's fiscal dominance objection: what control does the economy lose?"
     ]
+  },
+  {
+    "number": 90,
+    "slug": "090-hawkes-processes",
+    "title": "Hawkes processes: when trades breed trades",
+    "series": "morning",
+    "date": "2026-12-31",
+    "summary": "Why order flow isn't Poisson, how a self-exciting intensity turns one trade into a cascade, and how the branching ratio measures how much of the market is reacting to itself, plus why estimates of it near one are still argued about.",
+    "questions": [
+      "Under a Poisson process, why does the time since the last trade tell you nothing about when the next one will arrive, and which feature of real trade tapes shows that this assumption fails?",
+      "The background intensity is one per second, and each event adds one and a half events per second to the intensity, fading with an average lifetime of half a second. Explain why each event directly triggers three quarters of an event on average, and use a balance argument to explain why the long-run rate is four per second rather than one.",
+      "Using the family-tree picture, explain why the fraction of events that are reactions rather than outside arrivals equals the branching ratio, and why the expected family size blows up as the branching ratio approaches one.",
+      "Why does a Hawkes process produce trade counts with much more variance than a Poisson process with the same average rate? Answer in terms of what is actually being counted.",
+      "A market has no self-excitation at all, but its outside activity is much higher at the open than at lunch. Why would a Hawkes model with a constant background still report a positive branching ratio, and how does this help explain why two careful teams got such different branching ratios for the same futures contract?"
+    ]
   }
 ]

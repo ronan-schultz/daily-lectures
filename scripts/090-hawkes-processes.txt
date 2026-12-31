@@ -1,0 +1,155 @@
+Episode ninety. Hawkes processes: when trades breed trades.
+
+Picture the trade tape for a busy futures contract. Not the prices, just the moments when trades happen, ticks on a timeline. If you squint at it for an afternoon, you notice something. The ticks are not sprinkled evenly. They come in clumps. Long quiet stretches, then a burst of fifty trades in two seconds, then a ragged tail of stragglers, then quiet again.
+
+Now ask a simple question. When a trade has just happened, is the next trade more likely to come soon? On a real tape, the answer is obviously yes. And that one fact breaks the most famous model of random arrivals, the Poisson process, which says the answer should be no.
+
+Tonight is about the model that replaces it. It is called a Hawkes process, after the statistician Alan Hawkes, who wrote it down in nineteen seventy one. The idea fits in one sentence: every event temporarily raises the rate of future events. Trades breed trades.
+
+Here is the roadmap. Part one: what the Poisson process assumes, and exactly where order flow violates it. Part two: the self-exciting intensity, built slowly with a worked example. Part three: the branching picture, which turns the model into a family tree, and gives you one number, the branching ratio, that measures how much of the market is reacting to itself. Part four: what happens when that number creeps toward one, and why a famous measurement of it is still argued about. Then a recap and five questions.
+
+Part one. The Poisson baseline.
+
+Start with the model everyone learns first. Events arrive at a constant rate, call it the intensity. Say sixty trades per minute, one per second on average. The defining property is memorylessness. Whatever happened in the past, the chance of a trade in the next tiny slice of time is always the same: the intensity times the length of the slice. The clock has no memory.
+
+Two consequences follow, and both are testable.
+
+First, waiting times. The gap between trades has an exponential distribution. And the exponential has the strange property that how long you have already waited tells you nothing about how much longer you will wait. If a trade happened a tenth of a second ago, or ten seconds ago, your forecast for the next one is identical.
+
+Second, counts. Count the trades in each minute. Under Poisson, the variance of that count equals its mean. With a mean of sixty, the variance is sixty, so the standard deviation is the square root of sixty, about eight. Nearly every minute lands between about forty five and seventy five trades.
+
+Now hold that up against real order flow. Both tests fail, and they fail in the same direction.
+
+The waiting times are too often very short and too often very long. Lots of tiny gaps inside bursts, lots of long gaps between them. And time since the last trade carries real information: a trade that just happened predicts more trades soon.
+
+The counts are overdispersed. The variance of trades per minute is many times the mean. Some minutes have twenty trades, some have three hundred.
+
+Here is the catch, though. There are two very different stories that both produce clumps, and the whole rest of this episode depends on keeping them apart.
+
+Story one: the rate itself moves around for outside reasons. The open is busier than lunch. A data release at eight thirty brings a flood. Nobody's trade caused anybody else's; the world simply got busier. This is still Poisson at heart, just with a rate that changes over time.
+
+Story two: events cause events. A large market order eats through the best price. Other algorithms see the price move and react. Some are momentum traders piling on. Some are market makers pulling and re-posting quotes. Some are execution algorithms that were waiting for liquidity and now see it. Each of those reactions is itself a trade that others react to. The clump is generated from inside.
+
+Both stories make clumps. Only the second one is what the Hawkes process is built to describe. Hold on to that distinction; it comes back in part four with real money attached to it.
+
+Part two. The self-exciting intensity.
+
+Here is the model. Instead of a constant intensity, the intensity at each moment is a sum of two pieces.
+
+The first piece is a baseline rate. Call it the background intensity. These are the events that arrive on their own, from outside: news, a portfolio manager deciding to rebalance, a fresh order from somebody who was not watching the screen. The background is just a Poisson stream.
+
+The second piece is a memory of the past. Every event that has already happened adds a little bump to the current intensity, and that bump fades over time. The shape of the bump is called the kernel. The simplest choice, and the one Hawkes himself worked with most, is exponential: right after an event, the intensity jumps up by some amount, and then that extra intensity decays away smoothly, like a cooling cup of coffee.
+
+So the intensity right now equals the background intensity, plus the sum, over every past event, of the kernel evaluated at the time elapsed since that event. Recent events count a lot. Old events have faded to nothing.
+
+Let's make it concrete with small numbers.
+
+Background intensity: one event per second.
+
+Kernel: each event adds one and a half events per second to the intensity, immediately. That extra intensity then decays exponentially with an average lifetime of half a second.
+
+Walk through a moment. The market is quiet. The intensity is just the background, one per second. Then a trade happens. Instantly the intensity jumps to two and a half per second: the background one, plus the fresh bump of one and a half. Half a second later, the bump has decayed to roughly a third of its starting size, about half an event per second, so the intensity is about one and a half. A couple of seconds later it is back to essentially one.
+
+But here is the part that makes it interesting. While the intensity was elevated at two and a half, there was a good chance of a second trade. And if a second trade happens, it adds its own bump on top. Now the intensity is well above three. Which raises the chance of a third. That is the clump. A single outside event can set off a cascade, and the cascade dies out only because each bump fades.
+
+Now a key question. On average, how many extra events does one event cause directly? Not counting grandchildren yet, just its immediate offspring.
+
+To answer it, add up all of the extra intensity that one bump contributes over its whole life. That is the area under the kernel. An intensity is events per second; integrate it over seconds and you get a number of events. For an exponential bump, the area is the height times the average lifetime. Here that is one and a half events per second, times half a second, which is three quarters of an event.
+
+So each event, on average, directly triggers three quarters of an event. That number, the area under the kernel, is the single most important quantity in the whole model. It is called the branching ratio.
+
+Let me say that a second way, because it is the hinge of the episode. Forget formulas. Imagine you could watch one trade and then look only at the trades it personally provoked: the algorithms that reacted to that specific print. Sometimes it provokes none. Sometimes one. Occasionally two or three. Averaged over many trades, the number is the branching ratio. Here, three quarters.
+
+Now we can get the long-run average rate, and the derivation is one line of reasoning. Suppose the market settles into a steady average rate, call it the mean intensity. Where do those events come from? Some come from the background, at one per second. The rest are children of earlier events. If events happen at the mean intensity, and each one produces three quarters of a child on average, then children arrive at three quarters times the mean intensity. So the mean intensity equals the background, plus three quarters of the mean intensity.
+
+Solve that. The mean intensity times one quarter equals one. So the mean intensity is four events per second.
+
+Pause on that. The outside world supplies one event per second. The market itself turns that into four. Three out of every four events are reactions.
+
+In general, the mean intensity equals the background intensity divided by one minus the branching ratio. And that denominator, one minus the branching ratio, is about to become the star of the show.
+
+Before we leave this part, one practical note. How do you actually fit a model like this to a tape? You write down the probability of the exact sequence of event times you observed, given a background, a jump size and a lifetime, and you choose the values that make the observed tape most likely. Maximum likelihood. It works because the intensity at each moment is a known function of the past, so the likelihood can be computed exactly. You also get a free diagnostic. If you stretch and squeeze the time axis according to the fitted intensity, so that busy periods are slowed down and quiet periods sped up, the event times should look like a plain Poisson process with rate one. If the stretched gaps still clump, the model has missed something.
+
+Part three. The family tree.
+
+The formula from part two hides a beautiful picture, worked out by Hawkes and David Oakes in nineteen seventy four. You can rebuild any Hawkes process as a population of families.
+
+The background events are immigrants. They arrive from outside, as a plain Poisson stream at the background rate. Each immigrant, once it lands, has children: a random number of them, averaging the branching ratio, scattered in time according to the kernel's shape. Each child has its own children, on the same rule. And so on, generation after generation. Every event on the tape is either an immigrant or a descendant of one.
+
+Seen this way, a clump on the tape is simply one family. An outside event, plus its children, grandchildren and great-grandchildren, all landing close together because each generation follows quickly on the last.
+
+How big is a typical family? Count generations. One immigrant. On average three quarters of a child. Each child has three quarters of a child, so three quarters squared grandchildren, about point five six. Then three quarters cubed great-grandchildren, about point four two. And so on. The expected family size is one plus three quarters plus three quarters squared plus three quarters cubed, forever. That is a geometric series, and it sums to one over one minus three quarters. Four.
+
+Notice that we got the same four as before, from a completely different direction. Before, we balanced rates. Now, we counted descendants. One immigrant per second, four members per family, four events per second. The two views agree, and that agreement is a good check that you actually understand the model rather than just the formula.
+
+Here is what the family picture buys you that the formula does not. It gives the branching ratio a plain-language meaning. Out of every family of four, one is the immigrant and three are descendants. So the fraction of all events that are endogenous, generated by the market's reaction to itself rather than by outside news, is three quarters. And in general, the fraction of endogenous events equals the branching ratio itself. That is why people in this literature call the branching ratio the degree of endogeneity, or, borrowing George Soros's word, the degree of reflexivity.
+
+Now let's use the family picture to go back and explain the overdispersion from part one. Under Poisson, events arrive one at a time, independently, so counts have variance equal to their mean. Under Hawkes, events arrive in families. Think about what that does to a count over a long window. You are no longer counting independent single events. You are counting families, and each family drops a random, sometimes large, batch of events at once. Counting lumps is noisier than counting singletons. Work it through properly and you find that, over long windows, the variance of the count divided by its mean approaches one over the square of one minus the branching ratio.
+
+With a branching ratio of three quarters, that is one over one quarter squared, which is sixteen. Sixteen times the Poisson variance, so four times the Poisson standard deviation. Our sixty-trades-a-minute market, which under Poisson would wobble by about eight trades a minute, now wobbles by something like thirty. That is the kind of overdispersion you actually see.
+
+So the three symptoms from part one, short gaps clustering, the past predicting the future, and fat count variance, all come from a single mechanism: events arriving in families.
+
+Part four. Creeping toward one.
+
+Look at the formulas we built and stare at the denominator, one minus the branching ratio.
+
+With a branching ratio of one half, the average family has two members, and the mean rate is twice the background.
+
+At nine tenths, a family averages ten members.
+
+At ninety nine hundredths, a family averages a hundred.
+
+At exactly one, the geometric series no longer converges. Every event, on average, replaces itself. Families never reliably die out, and the expected size is infinite. Above one, the process explodes: activity grows without bound, at least until something outside the model, like a halt or a circuit breaker, steps in.
+
+So the branching ratio is a distance to a cliff. Physicists call branching ratio one the critical point, and the analogy they reach for is a nuclear reactor. Each fission releases neutrons that cause, on average, some number of further fissions. Below one, the reaction dies out without outside neutrons. At one, it sustains itself. Above one, it runs away.
+
+Why does the cliff matter so much even before you reach it? Because near the cliff, the system becomes hypersensitive. With a branching ratio of three quarters, a burst of ten outside orders turns into about forty events. At ninety nine hundredths, the same ten become about a thousand, and the size of any one family becomes wildly unpredictable. Small outside shocks produce enormous, erratic responses. A market sitting near criticality can produce violent moves without any news at all.
+
+That raises an irresistible empirical question. Where is the actual market? How endogenous is it, and is it getting more so as trading becomes automated?
+
+In twenty twelve, Vladimir Filimonov and Didier Sornette fit Hawkes models to mid-price changes in the E-mini S and P five hundred futures. They used an exponential-style kernel over short windows. Their headline was striking. The estimated branching ratio rose from around three tenths in nineteen ninety eight to between seven and eight tenths from twenty oh seven on. In their reading, the market had become far more reflexive, mostly reacting to itself, as algorithmic and high-frequency trading took over. They pitched the branching ratio as a kind of reactor gauge for flash-crash risk.
+
+A year later, Stephen Hardiman, Nicolas Bercot and Jean-Philippe Bouchaud looked at essentially the same contract and got a different answer. Their key change was the kernel. Instead of a bump that fades exponentially, they let it fade like a power law, slowly, with a long tail stretching out over hours and even days. With that kernel, they found the branching ratio was close to one, and roughly the same across the whole period. Not rising toward criticality. Sitting at it, all along. What had changed over the years, in their reading, was the time scale. Reactions were happening faster, not more.
+
+So: same market, same model family, one group says it went from three tenths to three quarters, the other says it was near one the whole time. How can both be careful researchers?
+
+This is where the distinction from part one comes back with force.
+
+Remember the two stories that produce clumps. Outside activity that varies over time, and events triggering events. A Hawkes model with a constant background has only one way to explain clumping: self-excitation. So if the true background is not constant, if the open is busier than lunch, if news flows in waves, the model will read those waves as families. It will attribute outside variation to internal reaction. The estimated branching ratio is pushed up.
+
+Make it concrete. Imagine a market with no self-excitation at all, branching ratio truly zero. But the background rate is two per second in the first hour of the session, and only one every two seconds over lunch. Fit a Hawkes model with a constant background to a full day. The busy morning looks, to the model, like one giant family: why else would events cluster? You will estimate a positive branching ratio, possibly a large one, for a market in which no trade ever caused another.
+
+And the longer the kernel's tail is allowed to be, the worse this gets. A power-law kernel that reaches out over hours can soak up slow swings in the outside rate, the morning-versus-lunch pattern, and relabel them as reaction. Filimonov and Sornette made roughly this argument back in reply, in a twenty fifteen paper on what they called apparent criticality: that estimates near one can be produced by calibration issues, including a moving background and outliers, rather than by a market truly at the edge. Others argued the reverse, that short exponential windows cut off genuine long-range reaction and so understate it.
+
+I am not going to tell you who won, because the honest answer is that the question is still argued. What you should take away is the shape of the problem, because it is general. The branching ratio is only identified relative to an assumption about the background. Self-excitation and a time-varying background are two explanations for the same clumps, and the data alone have a hard time telling them apart. If that sounds familiar, it should. It is the confounding problem from the instrumental variables episode, in a point-process costume. You are trying to separate the effect of the past on the present from a hidden common driver of both.
+
+Where does that leave a practitioner? Three habits. First, model the background seriously, with at least a time-of-day shape and known news times, before you believe any branching ratio. Second, treat the branching ratio as a fitted quantity with real uncertainty, and check how much it moves when you change the kernel. If changing the kernel's tail moves it from point seven to point nine five, then the number is telling you about your assumptions, not about the market. Third, use the time-change diagnostic from part two. If the stretched gaps still clump, something is missing.
+
+And for short-horizon trading, you often do not need to settle the philosophical question at all. The fitted intensity is a forecast. Right after a burst, the model says more activity is coming, and how much depends on how fast the bumps decay. That is useful for deciding when to post quotes, when to slow an execution down, and when your fills are likely to be followed by adverse moves. The extension that makes it really useful is to have separate streams, buys and sells, each exciting itself and each other. A burst of aggressive buying raises the intensity of more aggressive buying, and also the intensity of sellers stepping in. That cross-excitation is how these models capture the way order flow and liquidity chase each other.
+
+Recap.
+
+The Poisson process assumes events have no memory. Real order flow has memory. Trades cluster, the time since the last trade predicts the next, and counts are far more variable than Poisson allows.
+
+There are two ways to get clumps: an outside rate that moves, and events that trigger events. The Hawkes process models the second. The intensity is a background rate plus a fading bump from every past event.
+
+The area under one bump is the branching ratio, the expected number of direct offspring per event. In our example, a bump of one and a half per second lasting half a second on average gives three quarters.
+
+From that one number, everything follows. The mean rate is the background divided by one minus the branching ratio: one becomes four. The family picture gives the same four, as a geometric series of generations, and says that the fraction of events which are reactions rather than news equals the branching ratio. Long-window count variance is inflated by one over the square of one minus the branching ratio: sixteen in our example.
+
+As the branching ratio approaches one, families grow without bound and the market becomes hypersensitive. Whether real markets sit near that point depends heavily on how you model the background and the kernel's tail, because a moving background masquerades as self-excitation.
+
+Quiz time. Five questions. Pause after each and answer out loud if you can.
+
+Question one. Under a Poisson process, why does the time since the last trade tell you nothing about when the next one will arrive, and which feature of real trade tapes shows that this assumption fails?
+
+Question two. In our example, the background intensity is one per second, and each event adds one and a half events per second to the intensity, fading with an average lifetime of half a second. Explain why each event directly triggers three quarters of an event on average, and then use a balance argument to explain why the long-run rate is four per second rather than one.
+
+Question three. Using the family-tree picture, explain why the fraction of events that are reactions rather than outside arrivals equals the branching ratio, and why the expected family size blows up as the branching ratio approaches one.
+
+Question four. Why does a Hawkes process produce trade counts with much more variance than a Poisson process with the same average rate? Answer in terms of what is actually being counted.
+
+Question five. Suppose a market has no self-excitation at all, but its outside activity is much higher at the open than at lunch. Why would fitting a Hawkes model with a constant background still report a positive branching ratio, and how does this help explain why two careful teams got such different branching ratios for the same futures contract?
+
+That's the episode. Reply with your answers whenever you're ready.

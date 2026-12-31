@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 090. Hawkes processes: when trades breed trades</title>
+      <description>Why order flow isn't Poisson, how a self-exciting intensity turns one trade into a cascade, and how the branching ratio measures how much of the market is reacting to itself, plus why estimates of it near one are still argued about.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Under a Poisson process, why does the time since the last trade tell you nothing about when the next one will arrive, and which feature of real trade tapes shows that this assumption fails?
+2. The background intensity is one per second, and each event adds one and a half events per second to the intensity, fading with an average lifetime of half a second. Explain why each event directly triggers three quarters of an event on average, and use a balance argument to explain why the long-run rate is four per second rather than one.
+3. Using the family-tree picture, explain why the fraction of events that are reactions rather than outside arrivals equals the branching ratio, and why the expected family size blows up as the branching ratio approaches one.
+4. Why does a Hawkes process produce trade counts with much more variance than a Poisson process with the same average rate? Answer in terms of what is actually being counted.
+5. A market has no self-excitation at all, but its outside activity is much higher at the open than at lunch. Why would a Hawkes model with a constant background still report a positive branching ratio, and how does this help explain why two careful teams got such different branching ratios for the same futures contract?</description>
+      <itunes:summary>Why order flow isn't Poisson, how a self-exciting intensity turns one trade into a cascade, and how the branching ratio measures how much of the market is reacting to itself, plus why estimates of it near one are still argued about.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Under a Poisson process, why does the time since the last trade tell you nothing about when the next one will arrive, and which feature of real trade tapes shows that this assumption fails?
+2. The background intensity is one per second, and each event adds one and a half events per second to the intensity, fading with an average lifetime of half a second. Explain why each event directly triggers three quarters of an event on average, and use a balance argument to explain why the long-run rate is four per second rather than one.
+3. Using the family-tree picture, explain why the fraction of events that are reactions rather than outside arrivals equals the branching ratio, and why the expected family size blows up as the branching ratio approaches one.
+4. Why does a Hawkes process produce trade counts with much more variance than a Poisson process with the same average rate? Answer in terms of what is actually being counted.
+5. A market has no self-excitation at all, but its outside activity is much higher at the open than at lunch. Why would a Hawkes model with a constant background still report a positive branching ratio, and how does this help explain why two careful teams got such different branching ratios for the same futures contract?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/090-hawkes-processes.mp3" length="7406877" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-090-hawkes-processes</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:20:34</itunes:duration>
+      <itunes:episode>90</itunes:episode>
+    </item>
+    <item>
       <title>PM 089. Where does the government's money come from? Modern Monetary Theory versus the mainstream</title>
       <description>What MMT and mainstream economists actually disagree about once the slogans are stripped away: the plumbing of government spending and taxes (mostly agreed), inflation as the real constraint and who should press the brake, and why paying interest on reserves has nearly erased the line between printing and borrowing.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:24:02</itunes:duration>
       <itunes:episode>31</itunes:episode>
-    </item>
-    <item>
-      <title>PM 030. Asch and Robbers Cave: conformity, conflict, and what held up</title>
-      <description>Sherif's autokinetic norms, Asch's line experiments and the variations that reveal the mechanism (group size, the lone ally, private answers), and how the effect replicated through Bond and Smith and the 2021 Bern study. Then Robbers Cave, the failed Middle Grove camp Gina Perry dug up, Tajfel's minimal groups, and what randomized studies say about the contact hypothesis.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In Asch's experiments, writing answers privately sharply reduced conformity. What does that tell you about whether the group changed what people perceived, and which kind of social influence does it point to?
-2. An ally who broke from the majority by giving a different wrong answer still cut conformity sharply. Why does that matter for understanding what gave the unanimous majority its power?
-3. Sherif's dark-room experiments and Asch's line experiments both produced conformity. Why did Asch think his design was the stronger test, and what kind of influence dominated in each?
-4. The Middle Grove camp in 1953 collapsed when the boys suspected the staff. Explain why that failure, and the way the 1954 design differed from it, weakens the claim that Robbers Cave showed hostility arising naturally from competition.
-5. Tajfel's minimal group experiments produced in-group favoritism without any competition. Why does that complicate Sherif's realistic conflict theory, and why might the favoritism Tajfel found still fall short of the hostility seen at Robbers Cave?</description>
-      <itunes:summary>Sherif's autokinetic norms, Asch's line experiments and the variations that reveal the mechanism (group size, the lone ally, private answers), and how the effect replicated through Bond and Smith and the 2021 Bern study. Then Robbers Cave, the failed Middle Grove camp Gina Perry dug up, Tajfel's minimal groups, and what randomized studies say about the contact hypothesis.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In Asch's experiments, writing answers privately sharply reduced conformity. What does that tell you about whether the group changed what people perceived, and which kind of social influence does it point to?
-2. An ally who broke from the majority by giving a different wrong answer still cut conformity sharply. Why does that matter for understanding what gave the unanimous majority its power?
-3. Sherif's dark-room experiments and Asch's line experiments both produced conformity. Why did Asch think his design was the stronger test, and what kind of influence dominated in each?
-4. The Middle Grove camp in 1953 collapsed when the boys suspected the staff. Explain why that failure, and the way the 1954 design differed from it, weakens the claim that Robbers Cave showed hostility arising naturally from competition.
-5. Tajfel's minimal group experiments produced in-group favoritism without any competition. Why does that complicate Sherif's realistic conflict theory, and why might the favoritism Tajfel found still fall short of the hostility seen at Robbers Cave?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/030-asch-and-robbers-cave.mp3" length="7632525" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-030-asch-and-robbers-cave</guid>
-      <pubDate>Mon, 30 Nov 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:21:12</itunes:duration>
-      <itunes:episode>30</itunes:episode>
     </item>
   </channel>
 </rss>
