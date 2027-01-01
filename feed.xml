@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 093. Sarbanes-Oxley: who the auditor works for, and checking the machine</title>
+      <description>What the 2002 Sarbanes-Oxley Act actually does, built from the WorldCom fraud: the auditor-as-gatekeeper conflict and the audit committee fix, personal CEO and CFO certification, and Section 404's test of internal controls, with both sides of the small-company cost debate.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The standard argument says an accounting firm will not bend the rules for one client, because its reputation across thousands of clients is worth more than any one client's fees. Explain why that argument failed to protect investors at Enron, and how moving the power to hire and fire the auditor to an independent audit committee is supposed to address the failure.
+2. In the WorldCom example, a company reclassifies twenty of its line costs as a ten-year network investment. Why does that one move raise both profit and assets? And why does a trick like this tend to grow larger every year instead of staying the same size?
+3. Sections 302 and 906 require the CEO and CFO to personally certify the company's reports. Explain the mechanism by which a signature changes the 'I did not know' defense, and why the effect shows up more in behavior inside the company than in criminal convictions.
+4. Using the sampling example, explain why testing a company's outputs can easily miss a handful of large fraudulent entries, and why a control over who can make certain entries, and what must back them up, attacks the problem differently.
+5. Why does the cost of Section 404 fall hardest on small companies? Give the strongest argument for keeping the outside auditor's opinion on controls for small firms, and the strongest argument for exempting them.</description>
+      <itunes:summary>What the 2002 Sarbanes-Oxley Act actually does, built from the WorldCom fraud: the auditor-as-gatekeeper conflict and the audit committee fix, personal CEO and CFO certification, and Section 404's test of internal controls, with both sides of the small-company cost debate.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. The standard argument says an accounting firm will not bend the rules for one client, because its reputation across thousands of clients is worth more than any one client's fees. Explain why that argument failed to protect investors at Enron, and how moving the power to hire and fire the auditor to an independent audit committee is supposed to address the failure.
+2. In the WorldCom example, a company reclassifies twenty of its line costs as a ten-year network investment. Why does that one move raise both profit and assets? And why does a trick like this tend to grow larger every year instead of staying the same size?
+3. Sections 302 and 906 require the CEO and CFO to personally certify the company's reports. Explain the mechanism by which a signature changes the 'I did not know' defense, and why the effect shows up more in behavior inside the company than in criminal convictions.
+4. Using the sampling example, explain why testing a company's outputs can easily miss a handful of large fraudulent entries, and why a control over who can make certain entries, and what must back them up, attacks the problem differently.
+5. Why does the cost of Section 404 fall hardest on small companies? Give the strongest argument for keeping the outside auditor's opinion on controls for small firms, and the strongest argument for exempting them.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/093-sarbanes-oxley.mp3" length="8439501" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-093-sarbanes-oxley</guid>
+      <pubDate>Fri, 01 Jan 2027 14:00:00 +0000</pubDate>
+      <itunes:duration>00:23:26</itunes:duration>
+      <itunes:episode>93</itunes:episode>
+    </item>
+    <item>
       <title>AM 092. Attention: a soft lookup, a square root, and a square</title>
       <description>How transformer attention works as a soft dictionary lookup with queries, keys and values, why scores are divided by the square root of the key dimension, and how the online softmax behind FlashAttention computes exact attention without ever storing the quadratic score table.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Wed, 02 Dec 2026 14:00:00 +0000</pubDate>
       <itunes:duration>00:21:56</itunes:duration>
       <itunes:episode>34</itunes:episode>
-    </item>
-    <item>
-      <title>AM 033. How batteries work, and why lithium</title>
-      <description>A battery as a reaction cut in half, voltage as a chemical-potential gap, why lithium metal anodes grew dendrites and intercalation fixed it, the self-made SEI skin that protects graphite kinetically, layered oxides versus iron phosphate, and how cells age and why cold fast charging plates lithium.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. A battery's electrolyte must conduct ions but not electrons. Explain why both halves of that requirement are necessary: what happens if it conducts neither, and what happens if it conducts both?
-2. Lithiated graphite sits at a potential where the carbonate electrolyte should be destroyed. Why does the cell work anyway, and where does the battery's core design rule show up again in your answer?
-3. Why can you only pull a bit over half the lithium out of lithium cobalt oxide in practice? And what two effects of lithium iron phosphate's phosphate groups make it both safer and higher in voltage than plain iron would suggest?
-4. Why does fast charging a cold battery risk plating lithium on graphite? Explain the role of graphite's potential relative to lithium metal, and why high current and low temperature push in the same direction.
-5. A new anode material reaches 99.9% coulombic efficiency. Why is that still not good enough for a long-lived cell, and why does SEI-driven capacity loss slow down as a cell ages?</description>
-      <itunes:summary>A battery as a reaction cut in half, voltage as a chemical-potential gap, why lithium metal anodes grew dendrites and intercalation fixed it, the self-made SEI skin that protects graphite kinetically, layered oxides versus iron phosphate, and how cells age and why cold fast charging plates lithium.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. A battery's electrolyte must conduct ions but not electrons. Explain why both halves of that requirement are necessary: what happens if it conducts neither, and what happens if it conducts both?
-2. Lithiated graphite sits at a potential where the carbonate electrolyte should be destroyed. Why does the cell work anyway, and where does the battery's core design rule show up again in your answer?
-3. Why can you only pull a bit over half the lithium out of lithium cobalt oxide in practice? And what two effects of lithium iron phosphate's phosphate groups make it both safer and higher in voltage than plain iron would suggest?
-4. Why does fast charging a cold battery risk plating lithium on graphite? Explain the role of graphite's potential relative to lithium metal, and why high current and low temperature push in the same direction.
-5. A new anode material reaches 99.9% coulombic efficiency. Why is that still not good enough for a long-lived cell, and why does SEI-driven capacity loss slow down as a cell ages?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/033-how-batteries-work-and-why-lithium.mp3" length="7128381" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-033-how-batteries-work-and-why-lithium</guid>
-      <pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>
-      <itunes:duration>00:19:48</itunes:duration>
-      <itunes:episode>33</itunes:episode>
     </item>
   </channel>
 </rss>

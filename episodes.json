@@ -1378,5 +1378,20 @@
       "The square root scaling is a fix at initialization. Why is it not a guarantee for the rest of training, and what do some large models do about it?",
       "In the online softmax, when a new block contains a score larger than any seen before, you multiply the old running sum and running blend by a single factor. Why is one multiplication enough to correct them, and why does this let FlashAttention save memory without making attention any less quadratic in arithmetic?"
     ]
+  },
+  {
+    "number": 93,
+    "slug": "093-sarbanes-oxley",
+    "title": "Sarbanes-Oxley: who the auditor works for, and checking the machine",
+    "series": "afternoon",
+    "date": "2027-01-01",
+    "summary": "What the 2002 Sarbanes-Oxley Act actually does, built from the WorldCom fraud: the auditor-as-gatekeeper conflict and the audit committee fix, personal CEO and CFO certification, and Section 404's test of internal controls, with both sides of the small-company cost debate.",
+    "questions": [
+      "The standard argument says an accounting firm will not bend the rules for one client, because its reputation across thousands of clients is worth more than any one client's fees. Explain why that argument failed to protect investors at Enron, and how moving the power to hire and fire the auditor to an independent audit committee is supposed to address the failure.",
+      "In the WorldCom example, a company reclassifies twenty of its line costs as a ten-year network investment. Why does that one move raise both profit and assets? And why does a trick like this tend to grow larger every year instead of staying the same size?",
+      "Sections 302 and 906 require the CEO and CFO to personally certify the company's reports. Explain the mechanism by which a signature changes the 'I did not know' defense, and why the effect shows up more in behavior inside the company than in criminal convictions.",
+      "Using the sampling example, explain why testing a company's outputs can easily miss a handful of large fraudulent entries, and why a control over who can make certain entries, and what must back them up, attacks the problem differently.",
+      "Why does the cost of Section 404 fall hardest on small companies? Give the strongest argument for keeping the outside auditor's opinion on controls for small firms, and the strongest argument for exempting them."
+    ]
   }
 ]

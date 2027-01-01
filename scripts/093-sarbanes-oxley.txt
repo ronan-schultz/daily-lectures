@@ -1,0 +1,143 @@
+In the spring of two thousand two, a woman named Cynthia Cooper was running the internal audit department at WorldCom, then the second largest long distance company in America. Internal audit is not a glamorous job. You check that the company follows its own rules. But Cooper and a small team had noticed something odd about how the company was booking its biggest expense, and they started working late, sometimes at night, pulling records from the computer system to see where certain numbers had gone.
+
+What they found was simple enough to explain in one sentence. WorldCom had taken billions of dollars of ordinary operating costs and quietly reclassified them as investments.
+
+On June twenty fifth, two thousand two, the company announced that it had overstated its earnings by more than three point eight billion dollars. The total would later grow to roughly eleven billion. And here is the part that matters for tonight. WorldCom had an outside auditor. The auditor had signed off. So had the board. The numbers had passed every check the system had, and they were fiction.
+
+A month later, on July thirtieth, President Bush signed the Sarbanes-Oxley Act. It passed the Senate ninety nine to zero and the House four hundred twenty three to three. Laws do not pass like that unless something has genuinely frightened everyone.
+
+So tonight is about what that law actually does, and whether it works. This is the law and rules of money lane, and it picks up a thread from the episode on the Securities Acts of nineteen thirty three and thirty four. Those acts built a system based on disclosure: tell investors the truth, and let them decide. Sarbanes-Oxley is about a harder question. What do you do when the disclosures themselves are false, and the people paid to catch that did not?
+
+Here is the roadmap. We will build three ideas, slowly. First, the gatekeeper problem: why an auditor who is paid by the company it audits can drift into its pocket, and how the law tried to change who the auditor works for. Second, making the signature personal: why the law forces the chief executive and the chief financial officer to sign the numbers themselves, and what that does and does not accomplish. Third, the most expensive and most argued-over piece, Section four oh four, which asks a company to prove not just that its numbers are right, but that the machine producing them is sound. We will end with the cost debate, both sides, and then five questions.
+
+But first, let me make the WorldCom trick concrete, because everything else hangs on it.
+
+Part one. How a cost becomes an asset, and why the auditor did not stop it.
+
+WorldCom's biggest expense was something called line costs. When a WorldCom customer made a call that ran over another company's wires, WorldCom paid that company a fee. That is an operating cost, like rent or electricity. You use it up this quarter, and it goes straight onto the income statement as an expense.
+
+Now think about a different kind of spending. If a company buys a switch, a big piece of network equipment that will last ten years, accounting does not charge the whole price against this quarter's profit. It records the switch as an asset and spreads the cost over its useful life. That is called capitalizing. It is completely legitimate, when the thing really is a long-lived asset.
+
+Here is the trick in small numbers. Suppose a company has revenue of one hundred, and line costs of sixty, and other costs of thirty. Honest profit is ten. Now suppose the company takes twenty of those line costs and calls them an investment in the network, to be spread over ten years. This year, only two of that twenty hits the income statement. Expenses fall from ninety to seventy two. Profit jumps from ten to twenty eight. And the balance sheet now shows a new asset of about eighteen that does not really exist.
+
+So one reclassification does two things at once. It inflates profit, and it inflates assets. That is why it is so seductive.
+
+And here is the catch. Next year, the real costs are still there. To keep showing the same growth, you have to capitalize even more. The trick does not buy you a year of breathing room. It borrows from the future, and the hole compounds. Frauds like this rarely stay small. They tend to grow until they break.
+
+So why did the outside auditor not catch it? This is where the story stops being about one company and becomes about a structure.
+
+An outside auditor is what lawyers call a gatekeeper. The idea is elegant. Investors cannot check a company's books themselves. So an independent firm, with its own reputation on the line, checks them and attaches its name. Investors trust the name.
+
+The standard economic argument for why this works goes like this. An accounting firm audits thousands of companies. Its reputation is worth far more than the fees from any one client. So it would be crazy to bend the rules for a single client, because getting caught would damage the brand across all the others. The firm's total reputation acts like a bond that it forfeits if it cheats.
+
+That argument is not wrong. But it has a gap, and Enron and WorldCom drove a truck through it.
+
+The reputation belongs to the firm. But the decision about a particular client is made by particular people, usually a local office and a lead partner. And their pay, their standing inside the firm, and their careers depend heavily on that one client.
+
+Let me put numbers on it. Suppose a lead audit partner has a client that pays two million dollars a year for the audit, and another three million a year for consulting work, like designing computer systems or advising on taxes. Five million a year, and the relationship might last a decade. That is fifty million dollars of future revenue attached to this partner's name inside the firm.
+
+Now the client's chief financial officer comes to the partner with an aggressive accounting choice. Not obviously illegal. Just a judgment call, tilted in the company's favor. If the partner says no, the client might take its business elsewhere. If the partner says yes, the chance of it ever blowing up is small, and if it does, much of the damage lands on the firm as a whole, not on the partner.
+
+You can see the problem. The firm's incentives say be careful. The partner's incentives say keep the client happy. And the partner is the one in the room.
+
+This was not hypothetical. Enron paid Arthur Andersen around twenty five million dollars a year for the audit and around twenty seven million for other work. More than half of the relationship was not auditing at all. And when the trouble came, people in Andersen's Houston office shredded Enron documents. The firm was convicted of obstruction of justice in June two thousand two. The Supreme Court unanimously overturned that conviction in two thousand five, on the grounds that the jury instructions were flawed. But by then it did not matter. Andersen, one of the five biggest accounting firms in the world, was gone.
+
+So let me restate the gatekeeper problem a second way. The auditor's customer was the management it was supposed to be checking. Management hired the auditor, negotiated the fee, and could fire it. That is a bit like letting the students pick and pay the person who grades their exams.
+
+Sarbanes-Oxley's answer was, at heart, to change who the customer is.
+
+Section three oh one says the audit committee of the board, made up entirely of independent directors, is directly responsible for hiring, paying, and overseeing the outside auditor. The auditor reports to them, not to the chief financial officer. Section two oh one bans the auditor from selling a list of consulting services to its audit clients, things like bookkeeping, designing financial information systems, and running the client's internal audit, and requires the audit committee to pre-approve most other work. Section two oh three makes the lead audit partner rotate off a client every five years, so no single person stays in that room for a decade.
+
+And then the law went after the profession itself. Before two thousand two, auditing firms were largely checked by other auditing firms, in a system called peer review. Sarbanes-Oxley created the Public Company Accounting Oversight Board, usually just called the P C A O B. It registers audit firms, writes auditing standards, inspects audits, and can discipline firms. Self-regulation was replaced with a regulator.
+
+Here is the honest caveat, the kind of thing the popular story leaves out. Did consulting fees actually cause bad audits? The evidence is weaker than the narrative. Several studies looked at whether companies paying their auditors more for consulting had more restatements or got softer audit opinions, and the link was small or hard to find. Supporters of the ban reply that the point was never just measured outcomes. It was appearances, and the quiet way a big consulting stream shapes who the partner feels loyal to. And critics point out that the deepest conflict survived the law untouched. The company still pays its own auditor. The money just flows through the audit committee now. Congress considered making companies switch audit firms on a fixed schedule, and did not do it.
+
+So, to connect it. The gatekeeper idea works only if the person making the call feels the reputation cost. Sarbanes-Oxley tried to make that true by changing who hires the auditor, removing side payments that deepen the relationship, rotating the individual, and putting an inspector over the whole profession.
+
+Part two. Making the signature personal.
+
+After these scandals, a recurring defense came from the top. The chief executive did not know. He was a visionary, a salesman, a deal maker. The accounting was done by people far below him. Bernie Ebbers, WorldCom's chief executive, essentially argued this at his trial. He was convicted anyway in two thousand five and sentenced to twenty five years. But that case was brought under older fraud law, and prosecutors had to prove what he knew.
+
+Congress wanted to close that gap. So it did something that sounds almost too simple. It made the top two officers sign.
+
+Section three oh two requires the chief executive and the chief financial officer, every quarter and every year, to personally certify several things. That they have reviewed the report. That, based on their knowledge, it contains no untrue statement of a material fact and leaves nothing out that would make it misleading. That the financial statements fairly present the company's condition. That they are responsible for the company's internal controls and have evaluated them. And that they have told the auditors and the audit committee about any significant weaknesses in those controls, and any fraud involving management.
+
+Section nine oh six goes further and puts it in the criminal code. A chief executive who certifies a report knowing it does not comply faces up to a million dollars in fines and ten years in prison. If the false certification is willful, it is up to five million and twenty years.
+
+Now, why would a signature matter? People are already forbidden to commit fraud.
+
+Here is the mechanism. Before certification, ignorance could work as a shield. If the chief executive carefully did not ask, he could later say he did not know, and the prosecutor had to prove otherwise. After certification, the chief executive has made a personal statement that he reviewed the report and evaluated the controls. Ignorance is no longer a neutral state. It is itself a breach of something he swore to. Not knowing has become a thing he can be blamed for.
+
+Let me restate it with an everyday comparison. Think of a building inspector. If you just pass a law saying buildings must be safe, the owner can say the contractor cut corners without his knowledge. If instead the owner must sign a statement each year saying, I have inspected this building and it is safe, then the owner has a reason to go and look.
+
+And that is what happened inside companies. Certification cascaded downward. A chief financial officer who must sign asks the division heads to sign sub-certifications. The division heads ask their controllers. You get a chain of signatures reaching down into the organization. The point is not the paper. The point is that every link now has a reason to ask questions.
+
+Here is where the popular claim is oversimplified. People often say Sarbanes-Oxley puts chief executives in prison for bad numbers. In practice, prosecutions under the criminal certification section have been rare. The first big test was Richard Scrushy, chief executive of the hospital company HealthSouth, charged in part under this section after a huge accounting fraud. In two thousand five, a jury acquitted him of the fraud charges. Prosecutors still usually lean on older, familiar fraud statutes.
+
+So is certification toothless? Not quite. Its main effect is probably not in the courtroom. It is in the civil enforcement cases the S E C can bring, in the lawsuits, and above all in behavior: in the questions executives ask before they sign. A related section, three oh four, adds a financial edge. If a company has to restate its numbers because of misconduct, the chief executive and chief financial officer can be made to repay bonuses and stock profits from the following year. Section four oh two, meanwhile, simply banned companies from making personal loans to their executives. That was aimed squarely at WorldCom, which had lent Ebbers about four hundred million dollars.
+
+So, the connection. Part one changed who the outside checker works for. Part two made the insiders at the top personally answer for the result. But both of those still focus on the final numbers. The third idea is about something underneath the numbers.
+
+Part three. Checking the machine, not the output. Section four oh four.
+
+Start with an intuition. Suppose you want to know whether a restaurant is safe. You could taste a few dishes. That is what a traditional audit does. It samples the outputs. Or you could inspect the kitchen: are the fridges cold, do the cooks wash their hands, is raw chicken kept apart from the salad. That is what Section four oh four asks for. It asks whether the process that produces the numbers is designed and working to catch errors and fraud.
+
+Why does the kitchen matter if you can taste the food?
+
+Because of sampling. Let me make that concrete. A large company might record a million journal entries in a year. An auditor cannot examine a million entries. Suppose they pick one hundred at random to test. Now suppose twenty of those million entries are fraudulent, big ones, each moving a large amount. What is the chance any of the twenty lands in a random sample of one hundred? Each sampled entry has a twenty in a million chance of being fraudulent. Across a hundred picks, that is roughly two thousand in a million, or about one in five hundred. The auditor almost certainly misses all of them.
+
+Of course, real auditors do not sample blindly. They target big and unusual items. But the point stands. Testing outputs is a needle-in-a-haystack problem, and the person hiding the needle knows where you are likely to look.
+
+Now think about a control instead. A control is a rule built into the process. For example: any journal entry that moves more than a certain amount from an expense account into an asset account must carry supporting documents and must be approved by someone who did not create it. That rule does not sample. It applies to every entry. If it works, the fraudulent entry either never gets made, or it leaves a trail that someone independent had to sign.
+
+And that is close to how WorldCom's fraud was actually carried out. The reclassifications were large adjusting entries, made at headquarters after the quarter had closed, often in round numbers, with little or nothing in the way of real invoices behind them. A sound control over who can make those entries, and what has to back them up, aims directly at that weakness. Notice who found it in the end. Not the outside auditor. The internal audit team, the people whose job was to check the machine.
+
+So here is what Section four oh four requires. Under part A, management must assess the company's internal control over financial reporting every year and say whether it is effective. Under part B, the outside auditor must give its own opinion on those controls. If there is a material weakness, meaning a reasonable possibility that a material error will not be prevented or caught in time, the company has to say so publicly.
+
+Let me restate this second way. Parts one and two of the law ask, are the numbers right, and who answers if they are not. Section four oh four asks a different question. If someone tried to make the numbers wrong, would the system notice? It is a test of robustness, not of a single result.
+
+Now the fight. Because this section turned out to be very expensive.
+
+When the S E C wrote its rule in two thousand three, it estimated the cost of complying with Section four oh four at about ninety one thousand dollars per company. That number became famous, because it was so far off. Surveys of large companies in the first year of compliance reported averages in the millions of dollars.
+
+Here is a detail worth knowing, because the usual telling is too simple. The ninety one thousand dollar figure was not really a forecast of total cost. It was a narrow paperwork estimate: the hours management would spend on its own assessment, times a wage rate. It left out the auditor's attestation under part B, which is where much of the money went, and it left out the cost of actually fixing weak controls. So it was less a wrong answer than an answer to a smaller question. But it was the number everyone quoted, and it made the law look like a bait and switch.
+
+Costs came down after the first years, partly because companies learned, and partly because regulators rewrote the auditing standard in two thousand seven to make it more risk-based: focus on the controls that matter most, rather than documenting everything. But a large share of the cost is fixed. You need the documentation, the testing and the audit work whether you are big or small.
+
+That fixed cost is the heart of the debate. Let me put numbers on it. Suppose compliance costs a million dollars a year. For a company with five billion dollars of revenue, that is two hundredths of a percent, a rounding error. For a company with fifty million dollars of revenue, it is two percent of revenue, and possibly a large slice of its profit. A fixed cost falls hardest on the smallest firms.
+
+Congress and the S E C have responded by exempting small companies from part B, the outside auditor's opinion. Management still has to assess its own controls under part A. The Dodd-Frank Act in two thousand ten permanently exempted companies with less than seventy five million dollars of publicly traded stock. In two thousand twenty, the S E C widened the exemption to many small companies with revenue under one hundred million dollars, estimating each would save about two hundred ten thousand dollars a year. The two thousand twelve JOBS Act also gave newly public emerging companies up to five years before part B applies.
+
+So what does each side argue?
+
+Supporters of the auditor's opinion argue that management grading its own controls is not enough. The outside check has a detection role, finding weaknesses management missed or did not want to see, and an incentive role, because managers behave better when someone is going to look. They point to research suggesting that requiring the outside attestation would noticeably cut the rate at which small companies misreport the state of their controls, and to studies finding that control quality improves most when there is both a management assessment and an auditor's opinion. And they note that small companies are where a lot of accounting trouble tends to happen, so exempting them removes the check where it may matter most.
+
+Critics argue that for a small company, the cost is a real drag, a meaningful fraction of revenue, and that the marginal benefit of the auditor's opinion on top of the regular financial statement audit is modest. They argue that this cost discourages small companies from going public at all. And they point out that the S E C's own estimated savings, around seven tenths of a percent of the median exempted company's revenue, are money that could go to the business.
+
+On that last claim, about going public, here is where the evidence gets more complicated than either side's slogan. The number of American public companies did fall a lot after the late nineteen nineties, and Sarbanes-Oxley is often blamed. But the decline in small I P Os started before two thousand two, with the end of the dot-com bubble. And much of the research argues that the bigger driver is that small growth companies increasingly find it better to sell themselves to a larger company, or to keep raising private money, than to list on their own. Regulation may be part of the story, but it is hard to show it is most of it.
+
+So, to connect the whole thing. Section four oh four is the law's answer to the sampling problem. It tries to make fraud hard to commit, rather than relying on finding it afterward. That is also exactly why it costs so much: inspecting the whole kitchen is a lot more work than tasting a few dishes. The argument is not really about whether controls are good. Everyone agrees they are. It is about who should pay to have an outsider check them, and at what size the check stops being worth it.
+
+Let me recap.
+
+We started with the WorldCom trick: calling an operating cost an investment, which inflates both profit and assets in one move, and then has to keep growing, because the real costs never go away.
+
+In part one, we built the gatekeeper problem. The outside auditor's reputation belongs to the firm, but the decision about a client is made by a partner whose career depends on that client, and whose customer was the very management being checked. Sarbanes-Oxley moved hiring and firing to independent audit committees, banned a list of consulting services, rotated the lead partner, and replaced the profession's self-policing with the P C A O B. The evidence that consulting fees caused bad audits is weaker than the story, and the basic conflict, that the company pays its auditor, remains.
+
+In part two, we made the signature personal. Certification turns not knowing into a breach of something the chief executive swore to, and it cascades down the organization as sub-certifications. Criminal prosecutions under it have been rare; its main force is in civil enforcement, clawbacks, and the questions executives now ask before they sign.
+
+In part three, we moved from checking outputs to checking the machine. Sampling a million entries barely touches a few hidden frauds, while a control that applies to every entry can stop them. Section four oh four makes management assess those controls and, for larger companies, makes the auditor give an opinion on them. It cost far more than the famous ninety one thousand dollar estimate, partly because that estimate measured a narrower thing. Its fixed cost weighs most on small companies, which is why they are now largely exempt from the auditor's opinion, and both sides have real arguments about whether that trade is right.
+
+Now, five questions. Take a moment with each before the next.
+
+Question one. The standard argument says an accounting firm will not bend the rules for one client, because its reputation across thousands of clients is worth more than any one client's fees. Explain why that argument failed to protect investors at Enron, and how moving the power to hire and fire the auditor to an independent audit committee is supposed to address the failure.
+
+Question two. In the WorldCom example, a company reclassifies twenty of its line costs as a ten-year network investment. Why does that one move raise both profit and assets? And why does a trick like this tend to grow larger every year instead of staying the same size?
+
+Question three. Sections three oh two and nine oh six require the chief executive and chief financial officer to personally certify the company's reports. Explain the mechanism by which a signature changes the I did not know defense, and why the effect shows up more in behavior inside the company than in criminal convictions.
+
+Question four. Using the sampling example, explain why testing a company's outputs can easily miss a handful of large fraudulent entries, and why a control over who can make certain entries, and what must back them up, attacks the problem differently.
+
+Question five. Why does the cost of Section four oh four fall hardest on small companies? Give the strongest argument for keeping the outside auditor's opinion on controls for small firms, and the strongest argument for exempting them.
+
+That is it for tonight. Drive safe, and send me your answers.
