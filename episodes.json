@@ -1363,5 +1363,20 @@
       "Walk through how a stock normally trading at forty dollars ended up with trades at one cent. What role did stub quotes, market orders, and stop-loss orders each play?",
       "Why did a five-second pause in the E-mini help stop the fall, when nothing about the world changed during those five seconds? And give one reason a critic might argue that trading pauses can make things worse."
     ]
+  },
+  {
+    "number": 92,
+    "slug": "092-attention",
+    "title": "Attention: a soft lookup, a square root, and a square",
+    "series": "morning",
+    "date": "2027-01-01",
+    "summary": "How transformer attention works as a soft dictionary lookup with queries, keys and values, why scores are divided by the square root of the key dimension, and how the online softmax behind FlashAttention computes exact attention without ever storing the quadratic score table.",
+    "questions": [
+      "Why does attention use a soft blend of all the values, weighted by a softmax, rather than returning the value of the single best-matching key? And why are the key and the value two separate vectors rather than one?",
+      "The scores two, zero and one gave a top weight of about two thirds; when every score was doubled, the top weight rose to about eighty seven percent. Explain why scaling the scores changes how decisive the softmax is, even though the ranking of the keys did not change.",
+      "Walk through why the dot product of a random query and a random key, each with sixty four entries of variance one, has a typical size of about eight. Then explain why scores that large stop the model from learning, in terms of how a softmax weight responds when its score is nudged.",
+      "The square root scaling is a fix at initialization. Why is it not a guarantee for the rest of training, and what do some large models do about it?",
+      "In the online softmax, when a new block contains a score larger than any seen before, you multiply the old running sum and running blend by a single factor. Why is one multiplication enough to correct them, and why does this let FlashAttention save memory without making attention any less quadratic in arithmetic?"
+    ]
   }
 ]

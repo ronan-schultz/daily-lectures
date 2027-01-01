@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 092. Attention: a soft lookup, a square root, and a square</title>
+      <description>How transformer attention works as a soft dictionary lookup with queries, keys and values, why scores are divided by the square root of the key dimension, and how the online softmax behind FlashAttention computes exact attention without ever storing the quadratic score table.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why does attention use a soft blend of all the values, weighted by a softmax, rather than returning the value of the single best-matching key? And why are the key and the value two separate vectors rather than one?
+2. The scores two, zero and one gave a top weight of about two thirds; when every score was doubled, the top weight rose to about eighty seven percent. Explain why scaling the scores changes how decisive the softmax is, even though the ranking of the keys did not change.
+3. Walk through why the dot product of a random query and a random key, each with sixty four entries of variance one, has a typical size of about eight. Then explain why scores that large stop the model from learning, in terms of how a softmax weight responds when its score is nudged.
+4. The square root scaling is a fix at initialization. Why is it not a guarantee for the rest of training, and what do some large models do about it?
+5. In the online softmax, when a new block contains a score larger than any seen before, you multiply the old running sum and running blend by a single factor. Why is one multiplication enough to correct them, and why does this let FlashAttention save memory without making attention any less quadratic in arithmetic?</description>
+      <itunes:summary>How transformer attention works as a soft dictionary lookup with queries, keys and values, why scores are divided by the square root of the key dimension, and how the online softmax behind FlashAttention computes exact attention without ever storing the quadratic score table.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Why does attention use a soft blend of all the values, weighted by a softmax, rather than returning the value of the single best-matching key? And why are the key and the value two separate vectors rather than one?
+2. The scores two, zero and one gave a top weight of about two thirds; when every score was doubled, the top weight rose to about eighty seven percent. Explain why scaling the scores changes how decisive the softmax is, even though the ranking of the keys did not change.
+3. Walk through why the dot product of a random query and a random key, each with sixty four entries of variance one, has a typical size of about eight. Then explain why scores that large stop the model from learning, in terms of how a softmax weight responds when its score is nudged.
+4. The square root scaling is a fix at initialization. Why is it not a guarantee for the rest of training, and what do some large models do about it?
+5. In the online softmax, when a new block contains a score larger than any seen before, you multiply the old running sum and running blend by a single factor. Why is one multiplication enough to correct them, and why does this let FlashAttention save memory without making attention any less quadratic in arithmetic?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/092-attention.mp3" length="7478589" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-092-attention</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0000</pubDate>
+      <itunes:duration>00:20:46</itunes:duration>
+      <itunes:episode>92</itunes:episode>
+    </item>
+    <item>
       <title>PM 091. The Flash Crash: when volume stopped meaning liquidity</title>
       <description>How a price-blind futures sell program met inventory-limited market makers on May 6, 2010, why their hot-potato trading looked like depth, how the shock reached stocks and printed trades at a penny, and why a five-second pause helped stop it, plus the debate over the circuit-breaker rules that followed.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:19:48</itunes:duration>
       <itunes:episode>33</itunes:episode>
-    </item>
-    <item>
-      <title>PM 032. Negotiation as a learnable skill</title>
-      <description>What sixty years of research says about negotiating: walk-away points and BATNA, Nash's bargaining solution, anchors and first offers (and the shaky precise-offer trick), creating value from differences and the fixed-pie bias, fairness and reactive devaluation, and how the 'women don't ask' finding has been complicated.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Two candidates get the same job offer; one has a competing offer, the other has none. Using the disagreement point in Nash's bargaining solution, explain why the first should expect a better deal even with identical skill.
-2. Galinsky and Mussweiler found first offers anchor outcomes but that the advantage could be largely neutralized. What did the receiving side do, and why does that defense work given how anchoring operates?
-3. Explain how a lose-lose agreement happens, where both sides end up worse off on an issue where they wanted the same thing. What assumption causes it, and what habit prevents it?
-4. Two business partners disagree about how fast a company will grow, and it is blocking a sale. Why can that disagreement make a deal easier, and what kind of contract exploits it?
-5. The 'women don't ask' finding has been complicated by later research. Describe two later findings and explain why they change the practical advice from 'ask more' to something different.</description>
-      <itunes:summary>What sixty years of research says about negotiating: walk-away points and BATNA, Nash's bargaining solution, anchors and first offers (and the shaky precise-offer trick), creating value from differences and the fixed-pie bias, fairness and reactive devaluation, and how the 'women don't ask' finding has been complicated.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Two candidates get the same job offer; one has a competing offer, the other has none. Using the disagreement point in Nash's bargaining solution, explain why the first should expect a better deal even with identical skill.
-2. Galinsky and Mussweiler found first offers anchor outcomes but that the advantage could be largely neutralized. What did the receiving side do, and why does that defense work given how anchoring operates?
-3. Explain how a lose-lose agreement happens, where both sides end up worse off on an issue where they wanted the same thing. What assumption causes it, and what habit prevents it?
-4. Two business partners disagree about how fast a company will grow, and it is blocking a sale. Why can that disagreement make a deal easier, and what kind of contract exploits it?
-5. The 'women don't ask' finding has been complicated by later research. Describe two later findings and explain why they change the practical advice from 'ask more' to something different.</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/032-negotiation-as-a-learnable-skill.mp3" length="7966605" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-032-negotiation-as-a-learnable-skill</guid>
-      <pubDate>Tue, 01 Dec 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:22:07</itunes:duration>
-      <itunes:episode>32</itunes:episode>
     </item>
   </channel>
 </rss>

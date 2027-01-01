@@ -1,0 +1,135 @@
+Episode ninety two. Attention: a soft lookup, a square root, and a square.
+
+Here is a sentence. "The fund sold the bonds because they were too risky." What does "they" refer to? You knew instantly: the bonds. Now change one word. "The fund sold the bonds because they were too cautious." Now "they" is the fund. Same position in the sentence, same word, completely different meaning, and the only thing that changed was a word several places away.
+
+A language model has to do what you just did, millions of times a second. Every word has to go look at the other words, decide which ones matter to it, and pull in information from them. The mechanism that does this is called attention. It is the core of every transformer, from the translation model in the original two thousand seventeen paper to the chat models you use today.
+
+Back in episode twenty one we walked through how a language model is trained, and attention got about two minutes. Tonight it gets the whole episode, because three small ideas hide inside it, and each one repays going slowly.
+
+Here is the roadmap. Part one: attention as a soft dictionary lookup, with queries, keys and values, worked through with three words and small numbers. Part two: the strange division by the square root of the key dimension, where it comes from, and why without it the model cannot learn. Part three: the square. Attention compares every word with every other word, so its cost grows with the square of the length, and we will see the clever trick, built on the floating point lessons from episode eighty two, that lets modern hardware live with that. Then a recap and five questions.
+
+Part one. A lookup that never commits.
+
+Start with an ordinary dictionary, the kind in a programming language. You have keys, and each key has a value stored next to it. You arrive with a query. The dictionary checks which key matches your query exactly, and hands you that key's value. One match, one value, all or nothing.
+
+Attention is the same thing, made soft. Instead of demanding an exact match, it measures how well your query matches every key. Instead of handing you one value, it hands you a blend of all the values, weighted by how well each key matched. Good matches contribute a lot. Poor matches contribute a little. Nothing is ever exactly zero.
+
+Why make it soft? Because a hard lookup has no slope. If you pick the single best key, then nudging the query slightly either changes nothing or flips the answer to a different key all at once. There is no gradient to follow, and gradient descent is the only way these models learn. A soft blend changes smoothly as the query moves, so the model can learn, a little at a time, what to look for.
+
+So what are the query, the keys, and the values, concretely? Every word, or more precisely every token, starts as a vector, a list of numbers. The model multiplies that vector by three different learned matrices to produce three new vectors. The query is what this token is looking for. The key is what this token advertises about itself, the label on the outside of the box. The value is what this token hands over if someone picks it, the contents of the box.
+
+Here is why the key and the value are separate. The thing that makes a word findable is not always the thing you want from it. When "they" goes looking, it wants to find plural nouns that could be a subject. That is the label. But what it wants to pull in, once it finds the bonds, is everything the model knows about bonds, their riskiness, the fact that they were sold. That is the contents. Separating the two lets the model learn them independently.
+
+Now the worked example. Keep it tiny. Three tokens earlier in the sentence, and keys with only two numbers each.
+
+Token one has the key two, zero. Token two has the key zero, two. Token three has the key one, one. And to keep the arithmetic easy, give each token a value that is just a single number. Token one's value is ten. Token two's value is zero. Token three's value is four.
+
+Our query is one, zero.
+
+Step one: score each key against the query with a dot product. Multiply matching entries and add. Query one, zero against key two, zero: one times two plus zero times zero, which is two. Against key zero, two: zero. Against key one, one: one. So the scores are two, zero, and one. Token one matches best, token two not at all, token three in between.
+
+Step two: turn scores into weights with the softmax. Exponentiate each score, then divide by the total so the weights add to one. The exponential of two is about seven point four. The exponential of zero is one. The exponential of one is about two point seven. The total is about eleven. So the weights are roughly two thirds, one tenth, and one quarter.
+
+Notice what the exponential did. The scores were two, zero, one, evenly spaced. But the weights are not evenly spaced. The exponential stretches differences, so the best match gets a disproportionate share. That is a feature. It lets the model be decisive when it wants to be.
+
+Step three: blend the values. Two thirds of ten, plus one tenth of zero, plus one quarter of four. That is about six and two thirds, plus zero, plus one. The output is roughly seven and a half.
+
+So the output is mostly token one's value, pulled a bit toward token three, with a trace of token two. That one number, seven and a half, becomes part of this token's new representation. In a real model, the values are vectors with dozens of entries, not single numbers, but the blend works exactly the same way, entry by entry.
+
+Let me restate the whole thing a second way, because it is worth having two pictures. Think of the query as a question shouted into a room. Every token in the room holds up a sign, its key. The loudness with which each token answers depends on how well its sign matches the question, exponentially. And what you hear is the mix of all their answers, the values, at those volumes.
+
+Two more pieces finish the picture.
+
+First, in self attention, every token does this at once. Every token produces its own query and goes looking among everyone's keys. So a sentence of ten tokens runs ten lookups in parallel, each with its own blend.
+
+Second, in a language model that writes left to right, a token must not peek at words that come after it, because at generation time those words do not exist yet. The fix is blunt. Before the softmax, set the score for every future token to minus infinity. The exponential of minus infinity is zero, so those tokens get no weight at all. This is called the causal mask.
+
+And one more honest note. A real transformer runs many of these lookups side by side in each layer, called heads, each with its own query, key and value matrices, so one head can track pronouns while another tracks, say, which number goes with which noun. We will not need heads tonight. Everything we do applies to one head, and the others are copies.
+
+Here is the catch that sets up part two. Look again at what the softmax does to the scale of the scores. Our scores were two, zero, one, and the top weight was about two thirds. What happens if I double every score, to four, zero, two? The exponentials become about fifty five, one, and seven point four. Now the top weight is about eighty seven percent, and the worst is under two percent. Double again and the top token takes almost everything.
+
+So the softmax has no fixed personality. Its decisiveness depends entirely on how big the scores are. Small scores give a gentle blend. Large scores give something close to a hard lookup. And we just said hard lookups cannot learn. So the size of the scores is not a detail. It decides whether the whole mechanism works.
+
+Part two. The square root.
+
+In the original transformer paper, the attention formula has one odd piece. After computing each dot product between a query and a key, you divide by the square root of the key dimension, the number of entries in each key vector. In that paper the key dimension was sixty four, so every score gets divided by eight. Why eight? Why not nothing, or sixty four?
+
+Let's derive it, because the derivation is short and it is the real reason.
+
+When a network starts training, its weights are random, set so that each entry of a query and each entry of a key behaves roughly like a random number with average zero and variance one. Variance one means typical size about one.
+
+Now take the dot product of a random query and a random key with two entries each, like our toy example. The dot product is the first entry times the first entry, plus the second times the second. Each of those products is a random number with average zero and variance one: multiply two independent unit-variance numbers with mean zero and the variance of the product is one times one. And when you add independent random numbers, their variances add. So two terms give a total variance of two.
+
+With sixty four entries, you add sixty four such terms, and the variance is sixty four. The standard deviation, the typical size, is the square root of that, which is eight.
+
+So here is the problem in one line. The bigger the key dimension, the bigger the raw scores, growing like the square root of the dimension. At dimension sixty four, the scores for different keys are spread out with a typical size of eight. Two keys whose scores differ by eight produce exponentials that differ by a factor of the exponential of eight, about three thousand. The best key takes essentially all the weight. The softmax has collapsed into a hard lookup, on day one, before the model has learned anything.
+
+And why does that kill learning? Look at how a softmax weight responds when you nudge its score. The sensitivity of a weight to its own score is the weight times one minus the weight. If a weight is one half, that is one quarter, a healthy slope. If a weight is ninety nine point nine percent, it is about one thousandth. If a weight is a hundredth of a percent, it is again tiny. Saturated weights, near one or near zero, barely move when you push on them. So the gradient flowing back into the queries and keys nearly vanishes, and the model cannot learn what to attend to. It is stuck with whatever the random initialization pointed at.
+
+The fix is now obvious. If the raw scores have a standard deviation equal to the square root of the key dimension, divide by the square root of the key dimension. The scaled scores have a standard deviation of one, whatever the dimension. At dimension sixty four, divide by eight. At dimension one hundred twenty eight, divide by about eleven. The softmax starts its life in the gentle, learnable regime, where weights are spread out and gradients flow.
+
+Let me say it a second way. The square root is a unit conversion. The dot product measures agreement in a currency that inflates with the number of dimensions, because every dimension adds its own random noise. Dividing by the square root of the dimension converts it back into a currency where a score of one means the same thing whether your keys have sixteen entries or two hundred fifty six.
+
+Now, the popular version of this story is a little too neat, and it is worth getting the real version. The argument is about initialization. It assumes the entries are independent with variance one, which is roughly true at the start and not true later. Once training gets going, the query and key matrices can grow, and the scores can drift large again. In very large models, people have in fact seen attention scores blow up during training and the softmax collapse onto a single token, which can make training unstable. So practitioners sometimes add extra normalization to the queries and keys themselves, holding their size fixed throughout training. The square root is the first line of defense, set for the starting point. It is not a guarantee for the whole journey.
+
+One more connection, so this is not an isolated trick. The same move appears anywhere you add up many random contributions. In the multi-armed bandit episode, uncertainty shrank like one over the square root of the number of pulls. In the bootstrap episode, standard errors shrank like one over the square root of the sample size. Here, a sum of sixty four noisy terms grows like the square root of sixty four. It is the same fact every time: independent noise adds in variance, so it grows in size only like a square root. Attention just happens to divide it back out.
+
+Part three. The square.
+
+Go back to self attention with a whole sequence. Every token has a query. Every token has a key. Every query gets scored against every key. With ten tokens, that is ten times ten, one hundred scores. With a thousand tokens, a million scores. With a hundred thousand tokens, the long documents models read today, ten billion scores. For one head, in one layer.
+
+That is the square. Double the length, and the number of scores quadruples. Almost everything else in a transformer grows in proportion to the length. Attention grows with its square.
+
+The arithmetic cost is real, but for a long time the bigger problem was memory. The straightforward way to compute attention builds the full table of scores, runs the softmax across each row, then multiplies by the values. Ten billion scores at two bytes each is twenty gigabytes, just for the table, for one head in one layer. Even at shorter lengths where it fits, the table has to be written out to the graphics card's main memory and read back in, several times. And on modern chips, moving numbers to and from that main memory is far slower than doing arithmetic on them. The math units sit idle, waiting for data.
+
+So the question becomes: can you compute exactly the same attention output without ever holding the whole table?
+
+The obstacle is the softmax. To turn a score into a weight, you divide by the sum of the exponentials across the entire row. It seems you must see every score before you can finish any of them.
+
+And there is a second obstacle, from episode eighty two. Exponentials overflow. These chips often compute in sixteen bit floating point, whose largest number is about sixty five thousand. The exponential of twelve is already over one hundred sixty thousand. So a score of twelve, perfectly ordinary, overflows to infinity. The standard fix is to subtract the largest score in the row before exponentiating. That changes nothing, because the common factor cancels when you divide by the sum, but now the biggest exponential is exactly one and nothing overflows. But look what that fix demands: you need the maximum of the whole row first. Another reason, it seems, to see everything before you start.
+
+Here is the trick that gets around both. It is called the online softmax, and it is the heart of a method called FlashAttention, published in two thousand twenty two. You walk through the keys in blocks. For each query you keep just three running numbers: the largest score you have seen so far, the running sum of exponentials measured relative to that largest score, and the running blend of values, also measured relative to it. When a new block arrives, if it contains a bigger score than any you have seen, you rescale your old sum and your old blend, once, to the new maximum. Then you add in the new block. At the end, divide the blend by the sum. That is it.
+
+Let's do it with our three tokens from part one, and deliberately feed them in a bad order, so the maximum changes partway through.
+
+Recall the scores were two, zero, and one, with values ten, zero, and four. Feed the first block: the tokens with scores zero and one.
+
+The largest score so far is one. Measure each exponential relative to it. The score one gives the exponential of zero, which is one. The score zero gives the exponential of minus one, about point three seven. So the running sum is about one point three seven. The running blend is one times its value four, plus point three seven times its value zero. That is four.
+
+Now the second block arrives: the token with score two and value ten. Two is bigger than our old maximum of one. So first, rescale the old numbers to the new maximum. Moving the reference point up by one means multiplying by the exponential of minus one, about point three seven. The old sum, one point three seven, becomes about a half. The old blend, four, becomes about one and a half.
+
+Now add the new token. Measured against the new maximum of two, its exponential is the exponential of zero, which is one. So the sum becomes about one and a half, and the blend gains one times ten, becoming about eleven and a half.
+
+Finally divide: eleven and a half over one and a half. About seven and a half. Exactly the answer we got in part one, when we had all three scores in hand at once.
+
+Why does the rescaling work? Because every number we kept was a sum of exponentials measured against a reference point. Changing the reference point multiplies every term in the sum by the same factor. So you do not need the individual terms back. You just multiply the running total. That is the whole insight, and it means the softmax, which looked like it needed the whole row at once, can be computed in one streaming pass, with the overflow protection built in.
+
+The payoff is that each block of scores is created, used and discarded inside the chip's small, fast on-chip memory, and the giant table never exists. The memory needed grows with the length, not with its square. And because the slow trips to main memory mostly disappear, it runs substantially faster, even though it does the same number of multiplications.
+
+Here is the thing to be precise about, because it is often blurred. FlashAttention is exact. It computes the same attention as the textbook formula, up to rounding. It did not make attention less than quadratic. The arithmetic still grows with the square of the length. What it removed was the quadratic memory and most of the memory traffic, which in practice was the real bottleneck. Methods that genuinely reduce the quadratic arithmetic do exist, but they approximate, by only letting each token look at a subset of the others, or by compressing the keys, and they trade away some of what makes attention work.
+
+Let me restate part three a second way. Attention asks every token to compare itself with every other token. That is a square, and no bookkeeping trick changes the count of comparisons. But the softmax only needs three running numbers per query, because exponentials rescale cleanly when you move the reference point. So you can do the comparisons in small batches and throw each batch away, the way you can compute a running average without keeping the whole list.
+
+And one consequence you will see in practice. When a model generates text one token at a time, each new token computes one new query and compares it against the keys of every earlier token. Those earlier keys and values do not change, so the model stores them, in what is called the key value cache, instead of recomputing them. That makes each new token cost in proportion to the length so far, rather than its square. But the cache itself grows with the length, and for long conversations it is often the biggest thing in memory. A lot of recent model design, such as letting several heads share one set of keys and values, is about shrinking that cache.
+
+Recap.
+
+Attention is a soft dictionary lookup. Each token makes a query, what it is looking for, a key, what it advertises, and a value, what it hands over. Scores are dot products of the query with every key. The softmax exponentiates and normalizes them into weights, stretching differences so good matches dominate, and the output is the weighted blend of values. Softness is what makes it learnable: a hard lookup has no gradient. In our example, scores of two, zero, one became weights of about two thirds, a tenth and a quarter, and blended values ten, zero, four into about seven and a half.
+
+The softmax's decisiveness depends on the size of the scores. A dot product of random unit-variance vectors has variance equal to the dimension, so its typical size grows like the square root of the dimension. At sixty four dimensions, scores of typical size eight saturate the softmax, and saturated weights pass back almost no gradient, because the slope of a weight is the weight times one minus the weight. Dividing by the square root of the key dimension restores scores of typical size one at initialization. It does not prevent scores from growing later in training, which is why some large models also normalize queries and keys.
+
+Self attention compares every token with every other, so scores grow with the square of the length. The naive method stores that whole table, which costs quadratic memory and slow memory traffic. The online softmax keeps a running maximum, a running sum and a running blend, rescaling them whenever a larger score appears, which gives the exact answer in one streaming pass. FlashAttention uses this to avoid ever building the table: memory becomes linear, speed improves, but the arithmetic is still quadratic.
+
+Quiz time. Five questions. Pause after each and answer out loud if you can.
+
+Question one. Why does attention use a soft blend of all the values, weighted by a softmax, rather than simply returning the value of the single best-matching key? And why are the key and the value two separate vectors rather than one?
+
+Question two. In our example, the scores two, zero and one gave a top weight of about two thirds. When every score was doubled, the top weight rose to about eighty seven percent. Explain why scaling the scores changes how decisive the softmax is, even though the ranking of the keys did not change.
+
+Question three. Walk through why the dot product of a random query and a random key, each with sixty four entries of variance one, has a typical size of about eight. Then explain why scores that large stop the model from learning, in terms of how a softmax weight responds when its score is nudged.
+
+Question four. The square root scaling is described as a fix at initialization. Why is it not a guarantee for the rest of training, and what do some large models do about it?
+
+Question five. In the online softmax, when a new block contains a score larger than any seen before, you multiply the old running sum and old running blend by a single factor. Why is one multiplication enough to correct them, and why does this let FlashAttention save memory without making attention any less quadratic in arithmetic?
+
+That's the episode. Reply with your answers whenever you're ready.
