@@ -1,0 +1,131 @@
+In February 2009, Wired magazine ran a story with a memorable headline. It called a single equation "the formula that killed Wall Street." The equation was the Gaussian copula, as applied to default correlation by a quant named David Li in a paper published in 2000. The story was vivid, it was widely shared, and it is worth taking seriously. But it is also oversimplified, and the real version is more interesting.
+
+So this morning we are going to build the thing itself. Not a cartoon of it. The actual machinery, slowly, with small numbers, so that by the end you can judge the headline for yourself.
+
+Here is the roadmap. We have three ideas. First, what a copula is: a way of separating each thing's own odds from the way things move together. Second, the one-factor default model, and why correlation does something strange to a pool of loans. It leaves the average loss exactly where it was, but it moves risk from the bottom of the structure to the top. Third, tail dependence: the specific blind spot of the Gaussian copula, and then the honest account of what actually failed in 2007.
+
+Let's start.
+
+Part one. What a copula is.
+
+Imagine two companies. Call them the steel company and the shipping company. Each has a five percent chance of defaulting in the next year. You know those two numbers precisely. Now here is the question. What is the chance that both default?
+
+You cannot answer it. Not from those numbers alone. If the two companies are completely unrelated, the chance that both default is five percent times five percent, which is a quarter of one percent. One year in four hundred. But if they are tightly linked, so that whenever one fails the other almost always fails too, the chance of both defaulting could be close to five percent. One year in twenty. That is a twenty-fold difference, and nothing in the individual default probabilities tells you which world you are in.
+
+So the individual probabilities, which statisticians call the marginals, are not enough. You need a second ingredient: a description of how the two move together. That second ingredient is the copula.
+
+Here is the trick that makes it precise. Take any random quantity with a continuous distribution. A company's time until default. A stock's return. A person's height. Now, instead of looking at its value, look at its percentile. Where does this outcome rank among all the outcomes it could have had? A height at the median becomes one half. A height taller than ninety percent of people becomes zero point nine.
+
+The remarkable fact is this. If you convert any continuous random quantity into its own percentile, the result is always spread evenly between zero and one. It does not matter whether the original was bell-shaped, skewed, or fat-tailed. Percentiles are uniform by construction, because exactly ten percent of outcomes land in the bottom ten percent, exactly ten percent land in the next slice, and so on.
+
+So now do this to two quantities at once. Convert the steel company's outcome to its percentile, and the shipping company's outcome to its percentile. Each one, on its own, is now a featureless uniform number. All the information about each company's individual risk has been stripped out. What is left? Only the relationship. Only the question: when one of them lands in its bottom five percent, where does the other tend to land?
+
+The joint distribution of those two percentiles is the copula. That is the entire definition. It is the dependence structure, with the units and the individual shapes peeled off.
+
+In 1959, the mathematician Abe Sklar proved that this decomposition always works. Any joint distribution of continuous variables can be written as the individual distributions plus a copula that glues them together, and the copula is unique. So you can always build a joint model in two separate steps. Step one, get each marginal right. Step two, choose how they are glued.
+
+Let me say that a second way, because it is the idea everything else rests on. A copula is a recipe for ranks. It says nothing about how large a default loss is, or how likely any one default is. It only says how the rankings of different outcomes line up with each other.
+
+Why was this so attractive for credit? Because in credit markets, the marginals are the one thing you can actually observe. Each company has credit default swaps trading on it, and the price of that insurance tells you, roughly, the market's probability that this particular company defaults by a given date. Each company's number is different. What you cannot observe directly is how the defaults are linked. The copula let you take all those individual default curves from the market, exactly as they were, and then bolt on a dependence structure separately.
+
+Li's choice for the glue was the normal distribution. Here is the move. Take each company's percentile and convert it into a standard normal score: the number of standard deviations you would have to go on a bell curve to reach that same percentile. A five percent chance of default corresponds to a normal score of about minus one point six four. So the rule becomes: the company defaults this year if its normal score lands below minus one point six four. Then assume all the companies' normal scores are jointly bell-shaped with some correlation between them.
+
+That is the Gaussian copula. Bell curves are not being assumed for anyone's actual losses. The bell curve is only being used as the glue.
+
+Part two. The one-factor model, and the seesaw.
+
+A joint normal distribution for a hundred companies would need a correlation for every pair. That is nearly five thousand numbers. Nobody can estimate that. So the industry used a simplification, one that goes back to work by Oldrich Vasicek on loan portfolios. It is called the one-factor model, and it is the heart of this episode.
+
+Here is the story it tells. Each company's normal score is built from two pieces. One piece is shared by everyone: think of it as the state of the economy this year. Call it the market draw. The other piece belongs only to that company: its own management, its own luck. Each company's score is a weighted sum of the market draw and its own private draw.
+
+The weights are set by a single number: the correlation. The weight on the market draw is the square root of the correlation. The weight on the private draw is the square root of one minus the correlation. Those particular weights are chosen so that each company's score still has a standard deviation of one, which keeps each company's default probability at exactly five percent. And any two companies end up with a correlation equal to that single number, because the only thing they share is the market draw.
+
+Now here is the key insight, and it is worth slowing down for. Once you know the market draw, the companies are independent. All the linkage between them runs through that one shared number. So you can think of the world in two stages. First, nature rolls the economy. Then, given the economy, each company independently rolls its own private die.
+
+Let's put numbers on it. Take a correlation of zero point three. Every company, on average across all possible years, has a five percent chance of default.
+
+In a perfectly average year, where the market draw lands right at the middle, each company's chance of default is not five percent. It is about two and a half percent. Why lower? Because in an average year, nothing bad is pushing scores down, so only the companies whose private luck is terrible fall below the line.
+
+In a year where the market draw is one standard deviation bad, roughly a one-in-six year, each company's default chance rises to about nine and a half percent.
+
+In a year two standard deviations bad, roughly one year in forty-four, each company's default chance is about twenty-six percent. More than one in four.
+
+And in a good year, one standard deviation up, the default chance drops to less than half a percent.
+
+Average all of those years together, weighting each by how often it happens, and you get back exactly five percent. The average never changed. What changed is that the five percent is no longer spread evenly across years. It is concentrated in bad years.
+
+Now let's build a pool. A hundred loans, each with that five percent chance. To keep the arithmetic clean, assume that when a loan defaults you lose all of it. The expected number of defaults in a year is five. That is true whatever the correlation is. Expected values add up regardless of dependence.
+
+First, the world with zero correlation. Every loan is an independent coin with a five percent chance of coming up bad. The number of defaults then hugs five very tightly. The standard deviation is a little over two. The chance of a year with zero defaults is well under one percent. And the chance of twenty or more defaults? About one in ten million. Essentially never.
+
+Now set the correlation to zero point three. The expected number of defaults is still five. But look at the shape. Zero defaults now happens about one year in four, because in a good economy almost nobody fails. And twenty or more defaults happens about one year in twenty. One in ten million has become one in twenty. Same average. Same individual loans. Same five percent each.
+
+Here is another way to see it. Correlation makes a pool of a hundred small bets behave like a few big bets. With independence, the law of large numbers works for you: the good and bad luck of individual loans cancels out. With correlation, there is one thing that does not cancel, the market draw, and no amount of diversification inside the pool removes it. A hundred loans at correlation zero point three diversify away the private luck, but they leave you fully exposed to the economy.
+
+Now let's slice the pool, the way a collateralized debt obligation does. The equity tranche absorbs the first three defaults. Whoever holds it is wiped out once three loans have failed. The senior tranche only loses money once more than fifteen loans have failed. It sits on top, protected by everyone below.
+
+With zero correlation, the equity tranche is nearly doomed. Five defaults are expected, and the equity only has room for three, so in almost every year it is wiped out. Its expected loss is about ninety-five percent of its value. Meanwhile, the senior tranche is almost perfectly safe. The chance it loses anything at all is about one in twenty-seven thousand.
+
+Now raise the correlation to zero point three. The equity tranche's expected loss drops to about sixty percent. Why? Because a quarter of the time there are no defaults at all, and in many other good years there are only one or two. The equity survives those years. Correlation has given the equity holder good years to live in.
+
+But the senior tranche's chance of taking a loss jumps from one in twenty-seven thousand to about eight percent. Roughly one year in thirteen. Its safety came from the law of large numbers, and correlation is exactly what breaks the law of large numbers.
+
+This is the seesaw. Correlation does not change how much money the pool loses on average. Five defaults, on average, in both worlds. What it changes is who bears the loss. Low correlation puts the risk in the bottom tranche. High correlation pushes it up to the top. Equity holders are effectively long correlation. Senior holders are effectively short it.
+
+And notice what that means for whoever sold protection on the senior slices at very low prices. In the episode on AIG, we talked about the super senior positions that looked almost riskless. This is the mathematical reason. Their safety was not a property of the loans. It was a property of the assumed correlation. If you believed correlation was low, the super senior tranche really was almost riskless. If correlation turned out higher, the same position was a real bet on the economy.
+
+One more wrinkle, because it connects to something you already know. By the mid two thousands, dealers were quoting tranches on standard credit indexes in terms of implied correlation. Given a tranche's market price, you solve for the correlation that makes the one-factor model reproduce it. This is exactly what traders do with Black-Scholes and implied volatility. And just like implied volatility, the implied correlation did not come out the same for every tranche. Different slices of the same pool, built from the same hundred names, implied different correlations. That is the credit version of the volatility smile. When one model needs a different parameter for every contract, the market is telling you the model's shape is wrong, and the parameter has become a quoting convention rather than a fact about the world.
+
+Part three. Tail dependence, and what actually failed.
+
+So far, correlation has been doing all the work. But the Gaussian copula has a subtler feature that correlation alone does not capture. It concerns what happens in the extreme tail.
+
+Here is the question. Take two companies whose normal scores have a correlation of zero point five. Fairly linked. Suppose the first company has a truly terrible year: it lands in its own worst five percent. What is the chance that the second company is also in its worst five percent?
+
+Under the Gaussian copula, the answer is about twenty-four percent.
+
+Now push deeper. Suppose the first company lands in its worst one percent. What is the chance the second is also in its worst one percent? Under the Gaussian copula, about thirteen percent.
+
+Deeper still. The first company is in its worst tenth of a percent: a one-in-a-thousand disaster. The chance the second is also in its worst tenth of a percent? About five percent.
+
+Do you see the pattern? The deeper into the tail you go, the less the two companies crash together. Keep going and the joint crash probability, given that one has crashed, heads all the way to zero. The Gaussian copula says that truly extreme events are essentially private. In the language of the field, it has zero tail dependence.
+
+Why? Think about what produces an extreme score in the one-factor picture. A company's score is a blend of the market draw and its own private draw. To land one-in-a-thousand bad, you need a big shock from somewhere. Under the bell curve, huge shocks are extraordinarily rare, and it is much cheaper, probabilistically, to get there mostly through the company's own bad luck plus a moderately bad economy than through a catastrophic economy. And private bad luck is, by definition, not shared. So at the extremes, the model thinks disasters are mostly individual.
+
+Now compare a different glue: the Student t copula. Let's use one with four degrees of freedom and the same correlation of zero point five. Same question, same percentiles.
+
+Worst five percent: about thirty-four percent chance the other is also in its worst five percent. Worst one percent: about twenty-nine percent. Worst tenth of a percent: about twenty-seven percent. And it levels off there, at roughly a quarter, no matter how deep you go. Extreme disasters stay joint.
+
+What is the mechanism? A Student t variable can be built as a normal variable divided by a random scale. And in the t copula, that random scale is shared across all the companies. Think of it as the regime. Some years are calm, and everyone's shocks are small. Some years are wild, and every company's shocks, market and private alike, are stretched out at the same time. When you observe that one company had a catastrophic year, the most likely explanation is not that it was unlucky. It is that this was a wild year. And in a wild year, everyone else's shocks are stretched too.
+
+So here is the distinction, said plainly. Correlation tells you how tightly things move together in ordinary times. Tail dependence tells you whether they stay together in a crisis. The Gaussian copula ties both to a single number and says that crisis co-movement fades away. Many practitioners who have lived through a crisis would say the opposite is true: in a crisis, correlations go toward one.
+
+So, did the formula kill Wall Street? Here is the honest version.
+
+The Gaussian copula genuinely had the blind spot we just built. It understated the chance of many defaults at once, especially when calibrated with a modest correlation. And a single correlation number, estimated from a few years of data or backed out from prices during a calm period, was treated by many users as if it were a stable fact about the world. That was a real failure of the model and of the way it was used.
+
+But swapping in a Student t copula would not have saved the mortgage securities that did the most damage. Remember Sklar's two steps. Step one is the marginals, each loan's own default probability. Step two is the glue. For subprime mortgage pools, step one was badly wrong. The individual default probabilities were estimated from a history in which national house prices had not fallen broadly at once, and from loan records that did not reflect how loosely the newest loans had been underwritten. If every loan's own chance of default is too low, no choice of glue fixes that. And the dependence that mattered most was not some abstract statistical correlation. It was a single, concrete common factor, national house prices, that the models treated as very unlikely to fall hard everywhere at once.
+
+So the better headline would be something like this. An elegant tool for separating individual risk from joint risk was fed individual risks that were too low and a joint risk that was too calm, and then a single summary number from that tool was used to rate and price instruments whose value depended almost entirely on the tail. The formula was part of it. The inputs, and the confidence placed in them, were the bigger part.
+
+Let's recap.
+
+First, a copula is what is left of a joint distribution once you convert every variable into its own percentile. Sklar's theorem says any joint distribution splits into the individual distributions plus a copula, so you can model each company's default probability separately and then choose how they are glued together. Li's Gaussian copula converts each percentile into a normal score and glues the scores with a bell curve.
+
+Second, in the one-factor model, every company's score blends a shared market draw with a private draw, with weights set by the correlation. Given the market draw, defaults are independent, so all linkage runs through the economy. Raising correlation leaves the average number of defaults unchanged but fattens both ends: more years with no defaults and more years with many. That moves risk from the equity tranche to the senior tranche. In our hundred-loan pool, the senior tranche went from a one-in-twenty-seven-thousand chance of loss to about one in thirteen.
+
+Third, the Gaussian copula has zero tail dependence. The chance of a joint disaster, given one disaster, fades toward zero as you go deeper into the tail. The Student t copula, through a shared random scale that acts like a calm-or-wild regime, keeps extreme events joint. But the 2007 losses came mostly from wrong individual default probabilities and an underestimated common house-price factor, not from the choice of glue alone.
+
+Now, your five questions. Take a moment with each.
+
+Question one. Two pairs of companies each have a five percent individual chance of default, yet one pair is far more likely to default together than the other. What information is missing from the individual probabilities, and how does converting each outcome to its percentile isolate exactly that missing piece?
+
+Question two. In the one-factor model, why are the companies independent once you know the market draw? And how does that two-stage structure produce years with twenty or more defaults out of a hundred, even though every single loan still has only a five percent chance of default?
+
+Question three. When we raised the correlation from zero to zero point three, the equity tranche's expected loss fell and the senior tranche's chance of loss rose sharply. Explain the mechanism behind each change, and explain why the pool's total expected loss did not move at all.
+
+Question four. Under the Gaussian copula, the chance that a second company crashes, given that the first one has crashed, shrinks toward zero as you go deeper into the tail. Under the Student t copula, it levels off. What is the shared random scale in the t copula, and why does it keep extreme events joint?
+
+Question five. Using Sklar's two-step split between individual probabilities and the glue, explain why replacing the Gaussian copula with a t copula alone would not have prevented the losses on subprime mortgage securities in 2007. Which inputs mattered more, and why?
+
+That's the episode. Reply with your answers whenever you're ready.

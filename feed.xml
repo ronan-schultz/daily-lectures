@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>AM 094. Copulas and correlated defaults: the glue, the seesaw, and the tail</title>
+      <description>What a copula is (Sklar's split of marginals from dependence), how the one-factor Gaussian copula moves risk from equity to senior tranches without changing expected loss, and why zero tail dependence mattered less in 2007 than the inputs it was fed.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Two pairs of companies each have a five percent individual chance of default, yet one pair is far more likely to default together than the other. What information is missing from the individual probabilities, and how does converting each outcome to its percentile isolate exactly that missing piece?
+2. In the one-factor model, why are the companies independent once you know the market draw? And how does that two-stage structure produce years with twenty or more defaults out of a hundred, even though every single loan still has only a five percent chance of default?
+3. When we raised the correlation from zero to zero point three, the equity tranche's expected loss fell and the senior tranche's chance of loss rose sharply. Explain the mechanism behind each change, and explain why the pool's total expected loss did not move at all.
+4. Under the Gaussian copula, the chance that a second company crashes, given that the first one has crashed, shrinks toward zero as you go deeper into the tail. Under the Student t copula, it levels off. What is the shared random scale in the t copula, and why does it keep extreme events joint?
+5. Using Sklar's two-step split between individual probabilities and the glue, explain why replacing the Gaussian copula with a t copula alone would not have prevented the losses on subprime mortgage securities in 2007. Which inputs mattered more, and why?</description>
+      <itunes:summary>What a copula is (Sklar's split of marginals from dependence), how the one-factor Gaussian copula moves risk from equity to senior tranches without changing expected loss, and why zero tail dependence mattered less in 2007 than the inputs it was fed.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. Two pairs of companies each have a five percent individual chance of default, yet one pair is far more likely to default together than the other. What information is missing from the individual probabilities, and how does converting each outcome to its percentile isolate exactly that missing piece?
+2. In the one-factor model, why are the companies independent once you know the market draw? And how does that two-stage structure produce years with twenty or more defaults out of a hundred, even though every single loan still has only a five percent chance of default?
+3. When we raised the correlation from zero to zero point three, the equity tranche's expected loss fell and the senior tranche's chance of loss rose sharply. Explain the mechanism behind each change, and explain why the pool's total expected loss did not move at all.
+4. Under the Gaussian copula, the chance that a second company crashes, given that the first one has crashed, shrinks toward zero as you go deeper into the tail. Under the Student t copula, it levels off. What is the shared random scale in the t copula, and why does it keep extreme events joint?
+5. Using Sklar's two-step split between individual probabilities and the glue, explain why replacing the Gaussian copula with a t copula alone would not have prevented the losses on subprime mortgage securities in 2007. Which inputs mattered more, and why?</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/094-copulas-correlated-defaults.mp3" length="6960333" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-094-copulas-correlated-defaults</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0000</pubDate>
+      <itunes:duration>00:19:20</itunes:duration>
+      <itunes:episode>94</itunes:episode>
+    </item>
+    <item>
       <title>PM 093. Sarbanes-Oxley: who the auditor works for, and checking the machine</title>
       <description>What the 2002 Sarbanes-Oxley Act actually does, built from the WorldCom fraud: the auditor-as-gatekeeper conflict and the audit committee fix, personal CEO and CFO certification, and Section 404's test of internal controls, with both sides of the small-company cost debate.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
       <itunes:duration>00:22:17</itunes:duration>
       <itunes:episode>35</itunes:episode>
-    </item>
-    <item>
-      <title>PM 034. How a jury trial actually works, and what TV gets wrong</title>
-      <description>Why only about two percent of federal defendants go to trial and how the trial still prices every plea deal, what gets decided before a jury is seated, jury selection from Batson to Arizona's abolition of peremptory strikes, the rules of evidence as an information filter, and what research says about how juries actually decide.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Only about two percent of federal criminal defendants go to trial. Explain why the jury trial nonetheless shapes the outcome of the other ninety-eight percent of cases, and what the trial penalty has to do with it.
-2. Federal grand juries almost never refuse to indict. Why doesn't that statistic, by itself, prove that grand juries are rubber stamps?
-3. The hearsay rule excludes a statement like "my neighbor told me she saw the defendant at the scene." What is the underlying reason for excluding it, and why does the same reasoning justify exceptions like excited statements or business records?
-4. Kalven and Zeisel found that when judges and juries disagreed, juries were usually more lenient. What explanation did they offer, and why does it matter that complex cases did not produce more disagreement than simple ones?
-5. Why can the government not appeal an acquittal, even one that followed a legal error in the defendant's favor, and what does that asymmetry have in common with the reasonable doubt standard?</description>
-      <itunes:summary>Why only about two percent of federal defendants go to trial and how the trial still prices every plea deal, what gets decided before a jury is seated, jury selection from Batson to Arizona's abolition of peremptory strikes, the rules of evidence as an information filter, and what research says about how juries actually decide.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. Only about two percent of federal criminal defendants go to trial. Explain why the jury trial nonetheless shapes the outcome of the other ninety-eight percent of cases, and what the trial penalty has to do with it.
-2. Federal grand juries almost never refuse to indict. Why doesn't that statistic, by itself, prove that grand juries are rubber stamps?
-3. The hearsay rule excludes a statement like "my neighbor told me she saw the defendant at the scene." What is the underlying reason for excluding it, and why does the same reasoning justify exceptions like excited statements or business records?
-4. Kalven and Zeisel found that when judges and juries disagreed, juries were usually more lenient. What explanation did they offer, and why does it matter that complex cases did not produce more disagreement than simple ones?
-5. Why can the government not appeal an acquittal, even one that followed a legal error in the defendant's favor, and what does that asymmetry have in common with the reasonable doubt standard?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/034-how-a-jury-trial-actually-works.mp3" length="7898349" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-034-how-a-jury-trial-actually-works</guid>
-      <pubDate>Wed, 02 Dec 2026 14:00:00 +0000</pubDate>
-      <itunes:duration>00:21:56</itunes:duration>
-      <itunes:episode>34</itunes:episode>
     </item>
   </channel>
 </rss>

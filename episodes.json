@@ -1393,5 +1393,20 @@
       "Using the sampling example, explain why testing a company's outputs can easily miss a handful of large fraudulent entries, and why a control over who can make certain entries, and what must back them up, attacks the problem differently.",
       "Why does the cost of Section 404 fall hardest on small companies? Give the strongest argument for keeping the outside auditor's opinion on controls for small firms, and the strongest argument for exempting them."
     ]
+  },
+  {
+    "number": 94,
+    "slug": "094-copulas-correlated-defaults",
+    "title": "Copulas and correlated defaults: the glue, the seesaw, and the tail",
+    "series": "morning",
+    "date": "2027-01-02",
+    "summary": "What a copula is (Sklar's split of marginals from dependence), how the one-factor Gaussian copula moves risk from equity to senior tranches without changing expected loss, and why zero tail dependence mattered less in 2007 than the inputs it was fed.",
+    "questions": [
+      "Two pairs of companies each have a five percent individual chance of default, yet one pair is far more likely to default together than the other. What information is missing from the individual probabilities, and how does converting each outcome to its percentile isolate exactly that missing piece?",
+      "In the one-factor model, why are the companies independent once you know the market draw? And how does that two-stage structure produce years with twenty or more defaults out of a hundred, even though every single loan still has only a five percent chance of default?",
+      "When we raised the correlation from zero to zero point three, the equity tranche's expected loss fell and the senior tranche's chance of loss rose sharply. Explain the mechanism behind each change, and explain why the pool's total expected loss did not move at all.",
+      "Under the Gaussian copula, the chance that a second company crashes, given that the first one has crashed, shrinks toward zero as you go deeper into the tail. Under the Student t copula, it levels off. What is the shared random scale in the t copula, and why does it keep extreme events joint?",
+      "Using Sklar's two-step split between individual probabilities and the glue, explain why replacing the Gaussian copula with a t copula alone would not have prevented the losses on subprime mortgage securities in 2007. Which inputs mattered more, and why?"
+    ]
   }
 ]
