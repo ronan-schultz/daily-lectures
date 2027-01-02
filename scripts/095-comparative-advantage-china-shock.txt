@@ -1,0 +1,141 @@
+Sometime in the nineteen sixties, the mathematician Stanislaw Ulam, one of the people who worked on the hydrogen bomb, threw down a challenge to the economist Paul Samuelson. Name me one proposition in all of the social sciences, Ulam said, that is both true and not trivial.
+
+Samuelson took years to answer. When he did, his answer was comparative advantage. It is logically true, he said, it does not need to be argued before a mathematician. And it is not trivial, because thousands of important and intelligent men have never been able to grasp it, or to believe it after it was explained to them.
+
+Here is the uncomfortable sequel. About forty years after that exchange, the United States opened its market much more fully to China. And a group of economists, some of them trained in exactly that tradition, went looking for the effects. What they found in certain American towns was not the smooth story from the textbook. It was job losses that lasted for decades, and people who never found their way back to work.
+
+So which is it? Is the most solid idea in economics wrong? Or did people misread what it promised?
+
+That is tonight. This is the economics and money lane, and we will build three ideas, slowly.
+
+First, comparative advantage itself. Why two countries can both gain from trade even when one of them is better at making everything. We will do it with small numbers until it feels obvious.
+
+Second, the fine print. Comparative advantage says the total pie gets bigger. It says nothing about everyone's slice getting bigger. We will see exactly why some people lose, even when the country as a whole wins.
+
+Third, the China shock. What the evidence actually shows about what happened in American labor markets after two thousand, how economists measured it, and where the findings have been challenged. Then a recap, and five questions.
+
+Part one. Better at everything, and still gaining.
+
+Let me start with a person, not a country, because the logic is easier to see.
+
+Imagine a senior lawyer who is also the fastest typist in her office. She types faster than her assistant. She is also, obviously, a better lawyer. She is better at both jobs. So should she do her own typing?
+
+Almost everyone's gut says no. And the reason is not that she is bad at typing. It is that every hour she spends typing is an hour she is not spending on legal work that bills at, say, five hundred dollars. Her assistant is slower at typing, but the assistant's hour, spent not doing law, costs almost nothing in legal work, because the assistant cannot do the legal work anyway.
+
+That is the whole idea in one sentence. What matters is not what you are good at. What matters is what it costs you to do it, measured in what you give up. Economists call that the opportunity cost.
+
+Now let me turn it into countries, with numbers you can hold in your head. David Ricardo's original example, from eighteen seventeen, used England and Portugal, cloth and wine. I will simplify his numbers a little.
+
+Say that in Portugal, it takes nine days of work to make a bolt of cloth, and eight days of work to make a barrel of wine. In England, it takes ten days for a bolt of cloth, and twelve days for a barrel of wine.
+
+Look at those numbers. Portugal is faster at both. Nine beats ten for cloth. Eight beats twelve for wine. Portugal has what's called an absolute advantage in everything. If you think trade is about who is better, you would conclude England has nothing to offer.
+
+But now ask the opportunity cost question. In Portugal, making one bolt of cloth takes nine days, and those nine days could have made nine eighths of a barrel of wine. So in Portugal, one bolt of cloth costs about one and an eighth barrels of wine.
+
+In England, one bolt of cloth takes ten days, and those ten days could have made ten twelfths of a barrel of wine. So in England, one bolt of cloth costs about five sixths of a barrel of wine.
+
+So where is cloth cheap? Not in Portugal, where the workers are faster. Cloth is cheap in England, because England gives up less wine to make it. And by the same logic, wine is cheap in Portugal. England is less bad at cloth than it is at wine. That relative gap is the comparative advantage.
+
+Now let's see the gain with actual days of work. Suppose Portugal moves seventy two days of work out of cloth and into wine. It loses eight bolts of cloth, because seventy two divided by nine is eight. It gains nine barrels of wine, because seventy two divided by eight is nine.
+
+And suppose England moves one hundred and eight days of work out of wine and into cloth. It loses nine barrels of wine, because one hundred and eight divided by twelve is nine. And it gains ten point eight bolts of cloth, because one hundred and eight divided by ten is ten point eight.
+
+Add up the world. Wine: Portugal gained nine, England lost nine. Exactly the same amount of wine as before. Cloth: Portugal lost eight, England gained ten point eight. The world now has two point eight more bolts of cloth than it did.
+
+Nobody worked harder. Nobody got any new technology. The only thing that changed is who makes what. And the world is richer by almost three bolts of cloth.
+
+Here is the catch, though. So far, England has the extra cloth and Portugal has the extra wine. For both to be better off, they have to trade. At what price?
+
+Think about it from each side. Portugal will not buy cloth for more than one and an eighth barrels of wine per bolt, because it could make a bolt at home for that. England will not sell cloth for less than five sixths of a barrel per bolt, because that's what it costs England to make. So any price in between, say one barrel of wine for one bolt of cloth, leaves both countries better off than if they had made everything themselves. Where exactly the price lands decides how the gain is split. But as long as it lands between the two home costs, both sides come out ahead.
+
+Let me restate the whole thing a second way, because it is worth having two handles on it. Trade is a kind of technology. England could make wine by growing grapes. Or England could make wine by making cloth and shipping it to Portugal. The second method turns ten days of work into a bolt of cloth, and that bolt into one barrel of wine. The first method turns twelve days of work into one barrel. So for England, the trade route is simply a more efficient machine for producing wine. Comparative advantage is the observation that such a machine almost always exists, whenever the two countries' internal cost ratios differ.
+
+One popular misreading deserves a word here. People often say that trade with a poor, low-wage country must be a race to the bottom, because their cheap labor undercuts everyone. Ricardo's model actually says something subtler. Portugal's workers are more productive at everything, so in equilibrium, Portugal's wages end up higher than England's. Wages reflect productivity. A low-wage country is usually low-wage because its workers are, on average, less productive, not because it has a magic cost advantage across the board. High wages and low wages both fit inside comparative advantage. What the low-wage country cannot do is undercut everybody in everything, because if it exported everything and imported nothing, its currency and wages would rise until that stopped.
+
+So far, Samuelson looks right. Logically true, and not obvious. Now for the fine print.
+
+Part two. The pie grows. Not every slice does.
+
+Look back at our example and notice a quiet assumption. When England moved one hundred and eight days of work from wine into cloth, I treated a day of work as a day of work. The vineyard worker just walked over to the textile mill and started weaving, with no pay cut, no retraining, no move.
+
+In Ricardo's model, there is only one kind of input, labor, and it is perfectly mobile between industries. Under that assumption, nobody in England loses from trade. Every worker can do either job, the economy shifts, and wages, measured in what they can buy, go up for everyone.
+
+Real economies are not like that. So let's add one realistic wrinkle and watch what happens.
+
+Suppose English winemaking uses two things: workers, and vineyard land. And suppose some of the workers are winemakers with ten years of skill that is useful only in a vineyard. Now Portuguese wine starts arriving. The price of wine in England falls.
+
+Who loses? The owner of the vineyard land, for sure. That land is good for grapes and not much else, and grapes are now worth less. The land's value drops. The skilled winemakers lose too. Their skill was valuable because English wine was valuable. Now they can either take a lower wage in a shrinking industry, or go to the textile mill, where their ten years of skill are worth nothing and they start as beginners.
+
+Meanwhile, who gains? Everyone in England who drinks wine, because wine is cheaper. The mill owners and the workers in cloth, because there's a big new export market.
+
+So here is the pattern. The gains are real and they are larger than the losses. But they are spread thin, across every consumer in the country. The losses are concentrated, on specific people, in specific industries, often in specific towns.
+
+Economists formalized a version of this in nineteen forty one, in what's called the Stolper-Samuelson theorem, the same Samuelson. The cleanest statement is this: when trade lowers the price of a good, the input used most intensively in making that good loses, not just relative to others, but in absolute terms, in what its income can actually buy. If a rich country imports goods made mostly with less-skilled labor, the theory predicts that less-skilled workers in the rich country can end up genuinely worse off, even after you count their cheaper shopping.
+
+Let me put rough numbers on the shape of this, because the shape is the point. Imagine a country of a hundred million households. Trade lowers prices enough to save each household a hundred dollars a year. That is ten billion dollars a year of gains. Now imagine that fifty thousand workers lose jobs that paid fifty thousand dollars, and the ones who find new work earn twenty percent less, for years. If half find new work and half leave the labor force, the annual loss is somewhere around one and a half billion dollars. The gains are far bigger. But the gain is a hundred dollars a household that nobody notices, and the loss is a life turned upside down that everyone in that town notices.
+
+This is why economists make a careful distinction. Trade, in the standard models, creates gains large enough that the winners could compensate the losers and still come out ahead. That is a statement about the size of the pie. Whether the winners actually do compensate the losers is not economics. It is policy. It depends on taxes, on transfers, on programs for retraining and moving. The theorem promises that compensation is possible. It does not promise that it happens.
+
+So go back to Samuelson's answer. Comparative advantage is true. But the true statement is about total output and aggregate gains. If someone heard it as everyone wins, they heard more than the theorem says.
+
+Now, the real question is empirical. How big are the losses, how long do they last, and how concentrated are they? For decades, many economists assumed the answer was: not very big, and not very long. Workers move between industries and between cities. Losses fade in a few years. And then came a very large natural experiment.
+
+Part three. The China shock.
+
+Around the year two thousand, China's exports began to grow at a pace no large economy had seen before. Congress granted China permanent normal trade relations in two thousand, and China joined the World Trade Organization at the end of two thousand one. Over the following decade, the share of American manufacturing spending that went to Chinese imports rose severalfold.
+
+In two thousand thirteen, three economists, David Autor, David Dorn, and Gordon Hanson, published a paper that changed how the profession thought about trade. The idea of their method is worth understanding, because the method is what makes the result believable.
+
+Here is the problem they faced. You cannot just compare manufacturing job losses in the whole country before and after China. Lots of things happened in those years: automation, a housing boom, a financial crisis. You need variation. So they cut the country into about seven hundred commuting zones, regions where people live and work, and they noticed that these regions were exposed to China very differently.
+
+A region that made furniture, toys, or electronics components was directly in the path. A region that made aircraft parts, or did mostly services, was much less exposed. So they built an exposure measure for each region: roughly, how much Chinese import growth hit the specific industries that region happened to specialize in, scaled by the size of the local workforce.
+
+Then comes the clever part, and if you remember the episode on instrumental variables, this will feel familiar. There's a worry. Maybe Chinese imports flooded into particular American industries because those American industries were already weak, because demand was falling, say. Then the imports would be a symptom, not a cause. So they used Chinese import growth into other rich countries, in the same industries, as an instrument. If Chinese furniture exports surged into Europe and Australia at the same time as into America, that surge is probably about China getting better and cheaper at furniture, not about some American demand problem. That isolates the supply push coming from China.
+
+What did they find? Regions that were more exposed had larger drops in manufacturing employment. That alone is not surprising. The surprise was what happened next. The lost manufacturing jobs were not made up by growth in other local industries. Unemployment rose. More people left the labor force entirely. Enrollment in disability programs and other government transfers went up. And, crucially, people mostly did not move away to find work somewhere else.
+
+A follow-up paper, with more coauthors, put a rough national number on it. Their estimate was a net loss of about two to two and a half million American jobs from Chinese import competition between nineteen ninety nine and two thousand eleven. That counts not just factory jobs, but jobs at the local suppliers and shops that depended on those factories.
+
+And then the persistence. In two thousand twenty one, Autor, Dorn and Hanson looked again, this time following the same regions through two thousand nineteen. The damage had not healed. Manufacturing employment was still lower, overall employment rates were still lower, and income per person was still lower in the more exposed regions, almost two decades after the shock began. The adjustment had happened mostly by people dropping out of work, not by moving. They compared it to the decline of coal regions since the nineteen eighties: similar in kind.
+
+Let me restate what this means against part two. The standard story assumed labor was mobile enough that the winemaker becomes a weaver in a few years. The China shock evidence says that for many workers, especially older workers, less-educated workers, and workers in places that depended on one industry, that mobility was much weaker than assumed. The losses were concentrated the way Stolper-Samuelson predicts, and they lasted far longer than the profession expected.
+
+Now the other side of the ledger, because the fine print cuts both ways. Cheaper imports are a real gain. One study, by Xavier Jaravel and Erick Sager, looked at consumer prices between two thousand and two thousand seven. They estimated that trade with China lowered prices enough to raise the purchasing power of the average American household by roughly fifteen hundred dollars a year. And here is the number that frames the whole debate. They put the consumer gains at roughly four hundred thousand dollars per year for each job displaced, against average pay in those jobs of about forty thousand dollars.
+
+Read that carefully, because it is exactly our toy example, scaled up. The aggregate gain is much larger than the aggregate loss. That is comparative advantage working. And the loss is concentrated on specific people in specific places, for a very long time. That is the fine print working. Both findings are true at the same time. Neither one refutes the other.
+
+It is also worth being honest about the limits of the China shock research, because it has been challenged. First, American manufacturing employment as a share of all jobs had been falling for decades before China joined the World Trade Organization, largely because factories got more productive and needed fewer workers. The China shock explains a piece of the decline in the two thousands, not the whole long trend. Second, the regional method compares more exposed places to less exposed places. It is very good at measuring how unequal the damage was. It is less good at measuring the national total, because effects that spread to every region, like cheaper goods everywhere, or new jobs created in services, partly cancel out in the comparison. Some later research has argued that job losses in manufacturing were partly offset by gains in services elsewhere, especially in more educated regions. And third, China was only one part of the story. Automation and the financial crisis hit many of the same places.
+
+So the fair summary of the evidence is something like this. The losses were real, concentrated, and unusually persistent. The gains were real, diffuse, and larger in total. How large the national net effect on jobs was remains debated.
+
+Where does that leave policy? This is political, so let me describe the positions rather than pick one.
+
+One view says the lesson is that the losses were a policy failure after the fact. Trade raised total income, so the right response was to help the people hurt by it: stronger adjustment assistance, wage insurance for workers who take a lower-paying job, help with moving, and investment aimed at the places that were hit. America has had a Trade Adjustment Assistance program since nineteen sixty two, and people in this camp argue it was too small and too hard to use to matter.
+
+A second view says the lesson is about the pace and the terms of opening. It argues that the shock was so fast and so concentrated that no realistic transfer program could have offset it, and that trade policy itself, including tariffs, should weigh the cost of concentrated losses and the value of keeping certain industries, whether for communities or for national security. People in this camp point to the persistence findings as evidence that markets did not adjust the way the models assumed.
+
+And critics of that second view answer that tariffs also have concentrated costs, on the industries that use imported inputs, and diffuse costs on consumers, and that, as we saw in the tariff episode, a tariff's burden often falls largely on the importing country itself. They also point out that trying to reverse a shock years later does not bring back the same jobs to the same people.
+
+Notice that all three positions accept both halves of tonight's evidence. The disagreement is not about whether comparative advantage is true. It is about what to do with the fine print.
+
+Let's recap.
+
+Comparative advantage says trade pays whenever two countries have different internal costs, measured in what each gives up to make a good. It does not matter that one country is better at everything. In our example, Portugal was faster at both cloth and wine, but cloth cost England less wine than it cost Portugal, so England specialized in cloth, Portugal in wine, and the world got almost three extra bolts of cloth with the same work. Any trading price between the two home costs leaves both better off. Trade is a more efficient machine for turning your work into the goods you want.
+
+The fine print is that this is a statement about the total. Once workers and land are tied to particular industries and places, the industry facing imports loses, and Stolper-Samuelson says those losses can be absolute, not just relative. The gains are spread thin across consumers, the losses concentrated on specific people. Winners could compensate losers. Whether they do is a policy choice.
+
+The China shock tested how mobile labor really is. Using regional exposure and Chinese exports to other rich countries as an instrument, Autor, Dorn and Hanson found large, concentrated, and persistent losses in exposed American regions, with adjustment through people leaving work rather than moving. Consumer gains were large in total, by one estimate around fifteen hundred dollars a household a year. The national net job effect is still debated, and the research has limits: it measures the unevenness of the damage better than the national total.
+
+Now, five questions. Take your time with each.
+
+Question one. In our example, Portugal was faster than England at making both cloth and wine, yet England still ended up specializing in cloth. Explain, using opportunity cost, why cloth was actually cheaper to make in England, and why any trading price between the two countries' home costs leaves both of them better off.
+
+Question two. We shifted seventy two days of Portuguese work into wine and one hundred and eight days of English work into cloth, and the world ended up with the same wine and more cloth. What is the source of that extra cloth, given that nobody worked harder and no technology changed?
+
+Question three. In Ricardo's original model, nobody in England loses from trade. What assumption delivers that result, and when you relax it by tying workers and land to particular industries, who loses and why can their loss be absolute rather than only relative?
+
+Question four. Autor, Dorn and Hanson used Chinese import growth into other rich countries as an instrument for Chinese import growth into American industries. What specific problem does that instrument solve, and why does it help separate a push from China from a pull caused by weakness in American demand?
+
+Question five. Consumer gains from trade with China were estimated to be many times larger than the pay of the jobs displaced, yet exposed regions were still worse off in income two decades later. Explain why both findings can be true at once, and explain why a comparison of more exposed and less exposed regions is better at measuring the unevenness of the damage than the national total.
+
+That's the episode. Reply with your answers whenever you are ready.

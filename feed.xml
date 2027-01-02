@@ -11,6 +11,30 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>PM 095. Comparative advantage and the China shock: a bigger pie, uneven slices</title>
+      <description>Why two countries gain from trade even when one is better at everything, why those gains are aggregate rather than universal (Stolper-Samuelson), and what the Autor-Dorn-Hanson China shock research found about concentrated, persistent losses alongside large diffuse consumer gains.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In our example, Portugal was faster than England at making both cloth and wine, yet England still ended up specializing in cloth. Explain, using opportunity cost, why cloth was actually cheaper to make in England, and why any trading price between the two countries' home costs leaves both of them better off.
+2. We shifted seventy two days of Portuguese work into wine and one hundred and eight days of English work into cloth, and the world ended up with the same wine and more cloth. What is the source of that extra cloth, given that nobody worked harder and no technology changed?
+3. In Ricardo's original model, nobody in England loses from trade. What assumption delivers that result, and when you relax it by tying workers and land to particular industries, who loses and why can their loss be absolute rather than only relative?
+4. Autor, Dorn and Hanson used Chinese import growth into other rich countries as an instrument for Chinese import growth into American industries. What specific problem does that instrument solve, and why does it help separate a push from China from a pull caused by weakness in American demand?
+5. Consumer gains from trade with China were estimated to be many times larger than the pay of the jobs displaced, yet exposed regions were still worse off in income two decades later. Explain why both findings can be true at once, and why a comparison of more exposed and less exposed regions is better at measuring the unevenness of the damage than the national total.</description>
+      <itunes:summary>Why two countries gain from trade even when one is better at everything, why those gains are aggregate rather than universal (Stolper-Samuelson), and what the Autor-Dorn-Hanson China shock research found about concentrated, persistent losses alongside large diffuse consumer gains.
+
+Quiz (reply in that episode's Daily Lecture chat):
+1. In our example, Portugal was faster than England at making both cloth and wine, yet England still ended up specializing in cloth. Explain, using opportunity cost, why cloth was actually cheaper to make in England, and why any trading price between the two countries' home costs leaves both of them better off.
+2. We shifted seventy two days of Portuguese work into wine and one hundred and eight days of English work into cloth, and the world ended up with the same wine and more cloth. What is the source of that extra cloth, given that nobody worked harder and no technology changed?
+3. In Ricardo's original model, nobody in England loses from trade. What assumption delivers that result, and when you relax it by tying workers and land to particular industries, who loses and why can their loss be absolute rather than only relative?
+4. Autor, Dorn and Hanson used Chinese import growth into other rich countries as an instrument for Chinese import growth into American industries. What specific problem does that instrument solve, and why does it help separate a push from China from a pull caused by weakness in American demand?
+5. Consumer gains from trade with China were estimated to be many times larger than the pay of the jobs displaced, yet exposed regions were still worse off in income two decades later. Explain why both findings can be true at once, and why a comparison of more exposed and less exposed regions is better at measuring the unevenness of the damage than the national total.</itunes:summary>
+      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/095-comparative-advantage-china-shock.mp3" length="7775373" type="audio/mpeg"/>
+      <guid isPermaLink="false">daily-lectures-095-comparative-advantage-china-shock</guid>
+      <pubDate>Sat, 02 Jan 2027 14:00:00 +0000</pubDate>
+      <itunes:duration>00:21:35</itunes:duration>
+      <itunes:episode>95</itunes:episode>
+    </item>
+    <item>
       <title>AM 094. Copulas and correlated defaults: the glue, the seesaw, and the tail</title>
       <description>What a copula is (Sklar's split of marginals from dependence), how the one-factor Gaussian copula moves risk from equity to senior tranches without changing expected loss, and why zero tail dependence mattered less in 2007 than the inputs it was fed.
 
@@ -1425,30 +1449,6 @@ Quiz (reply in that episode's Daily Lecture chat):
       <pubDate>Thu, 03 Dec 2026 14:00:00 +0000</pubDate>
       <itunes:duration>00:23:10</itunes:duration>
       <itunes:episode>36</itunes:episode>
-    </item>
-    <item>
-      <title>AM 035. Why your covariance matrix lies: random matrix theory for portfolios</title>
-      <description>Why sample covariance matrices smear their eigenvalues when assets are a sizable fraction of observations, from Wishart and Wigner to the Marchenko-Pastur law and the 1999 papers that found most stock correlations look like noise, the BBP detection threshold, why optimizers amplify the error, and the fixes: clipping, Ledoit-Wolf linear shrinkage and nonlinear shrinkage.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In the proportional limit, the average of the sample eigenvalues is still correct, yet the matrix is badly wrong. Explain what kind of error that is, and why it specifically hurts a minimum-variance optimizer rather than an estimate of total variance for an equal-weight portfolio.
-2. The Marchenko-Pastur upper edge depends on the variance you assume for the noise. Why did the presence of a giant market eigenvalue force researchers to adjust that variance before drawing the noise band, and which way did the adjustment move the edge?
-3. The BBP transition says a true factor below a certain strength is invisible in the sample. Explain why that is not a failure of the estimator that a smarter method could overcome, and what the two distortions are when the factor is strong enough to appear.
-4. Linear shrinkage toward a scaled identity moves every eigenvalue toward the average and leaves the eigenvectors alone. Why does that help the optimizer, and why can nonlinear shrinkage do better than any single shrinkage intensity?
-5. A colleague cleans the covariance matrix with nonlinear shrinkage and complains that the portfolio's estimated volatility went up, so the cleaning must have made things worse. What would you tell them, using the in-sample versus out-of-sample result?</description>
-      <itunes:summary>Why sample covariance matrices smear their eigenvalues when assets are a sizable fraction of observations, from Wishart and Wigner to the Marchenko-Pastur law and the 1999 papers that found most stock correlations look like noise, the BBP detection threshold, why optimizers amplify the error, and the fixes: clipping, Ledoit-Wolf linear shrinkage and nonlinear shrinkage.
-
-Quiz (reply in that episode's Daily Lecture chat):
-1. In the proportional limit, the average of the sample eigenvalues is still correct, yet the matrix is badly wrong. Explain what kind of error that is, and why it specifically hurts a minimum-variance optimizer rather than an estimate of total variance for an equal-weight portfolio.
-2. The Marchenko-Pastur upper edge depends on the variance you assume for the noise. Why did the presence of a giant market eigenvalue force researchers to adjust that variance before drawing the noise band, and which way did the adjustment move the edge?
-3. The BBP transition says a true factor below a certain strength is invisible in the sample. Explain why that is not a failure of the estimator that a smarter method could overcome, and what the two distortions are when the factor is strong enough to appear.
-4. Linear shrinkage toward a scaled identity moves every eigenvalue toward the average and leaves the eigenvectors alone. Why does that help the optimizer, and why can nonlinear shrinkage do better than any single shrinkage intensity?
-5. A colleague cleans the covariance matrix with nonlinear shrinkage and complains that the portfolio's estimated volatility went up, so the cleaning must have made things worse. What would you tell them, using the in-sample versus out-of-sample result?</itunes:summary>
-      <enclosure url="https://ronan-schultz.github.io/daily-lectures/episodes/035-random-matrix-covariance.mp3" length="8025645" type="audio/mpeg"/>
-      <guid isPermaLink="false">daily-lectures-035-random-matrix-covariance</guid>
-      <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
-      <itunes:duration>00:22:17</itunes:duration>
-      <itunes:episode>35</itunes:episode>
     </item>
   </channel>
 </rss>

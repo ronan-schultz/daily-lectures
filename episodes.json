@@ -1408,5 +1408,20 @@
       "Under the Gaussian copula, the chance that a second company crashes, given that the first one has crashed, shrinks toward zero as you go deeper into the tail. Under the Student t copula, it levels off. What is the shared random scale in the t copula, and why does it keep extreme events joint?",
       "Using Sklar's two-step split between individual probabilities and the glue, explain why replacing the Gaussian copula with a t copula alone would not have prevented the losses on subprime mortgage securities in 2007. Which inputs mattered more, and why?"
     ]
+  },
+  {
+    "number": 95,
+    "slug": "095-comparative-advantage-china-shock",
+    "title": "Comparative advantage and the China shock: a bigger pie, uneven slices",
+    "series": "afternoon",
+    "date": "2027-01-02",
+    "summary": "Why two countries gain from trade even when one is better at everything, why those gains are aggregate rather than universal (Stolper-Samuelson), and what the Autor-Dorn-Hanson China shock research found about concentrated, persistent losses alongside large diffuse consumer gains.",
+    "questions": [
+      "In our example, Portugal was faster than England at making both cloth and wine, yet England still ended up specializing in cloth. Explain, using opportunity cost, why cloth was actually cheaper to make in England, and why any trading price between the two countries' home costs leaves both of them better off.",
+      "We shifted seventy two days of Portuguese work into wine and one hundred and eight days of English work into cloth, and the world ended up with the same wine and more cloth. What is the source of that extra cloth, given that nobody worked harder and no technology changed?",
+      "In Ricardo's original model, nobody in England loses from trade. What assumption delivers that result, and when you relax it by tying workers and land to particular industries, who loses and why can their loss be absolute rather than only relative?",
+      "Autor, Dorn and Hanson used Chinese import growth into other rich countries as an instrument for Chinese import growth into American industries. What specific problem does that instrument solve, and why does it help separate a push from China from a pull caused by weakness in American demand?",
+      "Consumer gains from trade with China were estimated to be many times larger than the pay of the jobs displaced, yet exposed regions were still worse off in income two decades later. Explain why both findings can be true at once, and why a comparison of more exposed and less exposed regions is better at measuring the unevenness of the damage than the national total."
+    ]
   }
 ]
